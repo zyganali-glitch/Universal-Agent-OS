@@ -51,5 +51,5 @@ htmlcov/
 *.tmp
 *.log
 
-# UAOS owner-private master plan: never version-control on any branch
-/plans/PLAN_20261011_UAOS_ADAPTIVE_GOVERNANCE_EVOLUTION.md
+# UAOS evolution master plan is tracked on its public development branch ONLY.
+# Do not place it in main, published archives or user installer payloads.
