@@ -14,7 +14,7 @@
 > **Last independently QA-VERIFIED UAOS development SHA:** `NONE`. Never promote observed or self-reported commits to independent PASS.
 > **Executor:** the owner-selected sole active coding agent; ChatGPT with connected GitHub preferred, Codex/Antigravity/Cursor/etc. permitted across nonoverlapping batches. **Independent QA:** separate NON-EXECUTOR review context; the executor cannot audit its own work independently.
 > **Window rhythm:** normally exactly TWO consecutive development rounds per new executor chat — `TUR-1/2` then `TUR-2/2` — one consolidated report/handoff and independent QA at the authorized boundary. Exceptions for security/ownership/phase gates; no fabricated PASS.
-> **Languages:** Turkish operator dialogue, English self-contained executor prompts, EN/TR parity of user-facing governance/installer assets.
+> **Languages:** Turkish operator dialogue and all self-contained agent execution, independent QA, repair and next-window handoff prompts. Preserve original technical identifiers and code terminology. EN/TR parity of user-facing governance/installer assets remains mandatory.
 > **Baseline metadata:** npm/core `1.2.2`, VS Code extension manifest `1.4.7` in observed source; these are not proof of currently published npm/Marketplace versions.
 > **Mission:** preserve a provider-neutral, free, consultation-first governance core; adapt plan depth to project risk and enforce truth about requirements, changes, execution evidence, current state, approvals and cross-environment results.
 > **Visibility:** OWNER ACCEPTS public branch development **and a public versioned evolution plan** for durable GitHub-based continuity. This is not a secret document. Normal main-branch source ZIP and packaged installers do not select the branch automatically, but ordinary full `git clone` can fetch branch objects into `.git`; never promise total non-downloadability to source cloners. DO NOT merge plan-bearing ancestry into main.
@@ -22,6 +22,8 @@
 ---
 
 ## 0) DOCUMENT IDENTITY, GOVERNANCE HIERARCHY AND RELEASE CONTAINMENT
+
+**Owner decision — 2026-12-12 — UAOS-EVO-PLAN-REVISION-AND-PROMPT-LANGUAGE-20261212 (development program only):** The canonical master plan stays at the same path and retains revision `v06`. Routine task/status/evidence/date/checkpoint updates and commits MUST NOT increment the plan revision or create a new versioned plan file; Git commit SHA, blob SHA and history provide exact identity and traceability. Change the revision only when a material change to methodology or scope genuinely warrants it, with the reason and owner decision recorded. All agent execution, independent QA, consolidated repair and next-window handoff prompts MUST be in Turkish; preserve original technical identifiers and code terminology. This is a UAOS development-program convention, not a universal product restriction; EN/TR product parity remains unchanged. This owner-authorized administrative plan update does not reopen the two-round B-00A executor window, advance tasks, alter acceptance criteria or confer QA/merge/release approval.
 
 ### 0.1 Required source / two-turn bootstrap
 
@@ -118,7 +120,7 @@ Owner decision, 2026-12-12, replacing earlier single-turn/private-staging assump
 - At round start, refresh development branch SHA and exact changed file/allowed scope. At round end, report the changed files, actual commands/tests or `NOT_RUN`, commit SHA, residual risks and next safe action. **Neither round self-certifies independent PASS.**
 - The first window uses B-00A: `TUR-1/2` = P-00.01–P-00.02 (baseline + branch plan/release boundary); `TUR-2/2` = P-00.03 (policy/EN/TR/adapter update with tests), only if scope/permissions are safe. B-00A used the legacy 2–3 cap; the P-00.03 candidate now defines the replacement contract, which must not authorize B-00B before external QA.
 - From B-00B onward, distribute normally 4–5 coherent same-phase microtasks between two rounds in the window. Focused tests per round and one consolidated report/handoff after TUR-2/2. Whole-window **independent QA in another non-executor context** (or earlier when genuine safety/phase prerequisite demands). If independent QA is required before safely starting TUR-2/2, STOP and obtain it rather than fake a review or ignore the boundary.
-- After TUR-2/2, produce a compact English self-contained prompt for the NEXT executor window (branch SHA, last external QA, next task, scope, forbidden actions, tests/NOT_RUN, owner). No third development round in same window unless owner explicitly changes the two-turn rule. User can later reduce to one turn via explicit decision without rewriting task IDs.
+- After TUR-2/2, produce a compact Turkish self-contained prompt for the NEXT executor window (branch SHA, last external QA, next task, scope, forbidden actions, tests/NOT_RUN, owner). No third development round in same window unless owner explicitly changes the two-turn rule. User can later reduce to one turn via explicit decision without rewriting task IDs.
 - QA review of both rounds = one complete change-set review, all same-scope defects together and ONE repair prompt. External QA verdict cannot be issued by the executor itself. An executor may perform self-review/independent-like perspectives but label them honestly.
 
 ### 0.3 Master Integrity Lock (IL) Registry — preserve all seventeen
@@ -534,7 +536,7 @@ After `TUR-1/2` provide a short real change/evidence checkpoint; after `TUR-2/2`
 3. Per-task acceptance evidence, actual commands/runners/results/NOT_RUN, source/plan/gate provenance and status (selftest is not independent PASS).
 4. Branch exact-SHA CI if executed; otherwise NOT_RUN with reason (no branch workflow ≠ PASS). Dependency-lock/source/packaging checks if applicable.
 5. Material docs, EN/TR/adapter parity, donor/license/cost and actual debt delta, owner/next-window release record.
-6. Full same-scope defects and deferred cosmetic items; compact English self-contained next-window handoff after TUR-2/2, then STOP.
+6. Full same-scope defects and deferred cosmetic items; compact Turkish self-contained next-window handoff after TUR-2/2, then STOP.
 
 **Independent QA:** use a different non-executor window; read exact branch ancestry since last independently verified SHA (none initially), compare main baseline, code/config/tests/docs/full changes, source-vs-package evidence, claims vs provenance, privacy and relevant runtime/CI truth. Report `P-XX.XX — PASS ✅` or `REPAIR ❌` per task; collect all reasonably discoverable same-scope issues and ONE consolidated repair prompt. Do not call self-review independent QA. Do not start a new phase without genuine phase-gate external QA. If TUR-2/2 depends on external approval after TUR-1/2, pause early and obtain that gate.
 
@@ -554,7 +556,7 @@ Two repair loops, wrong SHA, leakage, role/permission confusion or degraded cont
 
 ### 10.1 NEW-WINDOW EXECUTOR PROMPT — TWO-TURN BRANCH MASTER PLAN
 
-A fresh executor prompt should say: read the live **branch-tracked** plan first; no local attachment is required. Never promote a plan commit to task PASS or main release. Implement only specifically authorized P-00 scope; keep exact ID/QA and two-turn contracts.
+A fresh executor prompt must be written in Turkish and should say: read the live **branch-tracked** plan first; no local attachment is required. Never promote a plan commit to task PASS or main release. Implement only specifically authorized P-00 scope; keep exact ID/QA and two-turn contracts.
 
 ---
 
@@ -563,7 +565,7 @@ A fresh executor prompt should say: read the live **branch-tracked** plan first;
 ```markdown
 ## UAOS-EVO CHECKPOINT — BRANCH MASTER PLAN
 - Active phase/batch: P-00 / B-00A; P-00.01–03 IN_PROGRESS / QA_PENDING; both rounds delivered as candidates; STOP
-- Master plan revision: v06 2026-12-12; tracked on feature branch, read exact blob/SHA each window
+- Master plan revision: v06 (fixed for routine updates); tracked on feature branch, read exact blob/SHA each window. All execution, independent QA, repair and next-window handoff prompts: Turkish.
 - MAIN_BASE_SHA (observed): 6b83b06212101c238ec28076a2ba7ae819f483f2
 - FEATURE_BRANCH: evolution/adaptive-governance-20261212; refresh from GitHub, no fabricated HEAD
 - Last independently QA-VERIFIED SHA: NONE
