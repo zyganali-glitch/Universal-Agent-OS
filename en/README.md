@@ -26,7 +26,7 @@ Suggested flow:
 3. Select the native surface that matches the target agent ecosystem.
 4. Adapt the pack to the target repo root.
 5. Write or harden the repo-specific root template.
-6. Create a master roadmap plus child execution plans before implementation.
+6. Create a master roadmap and draft and prioritize ALL necessary child execution plans before implementation (IL-15); no heading-only register. Follow the authorized safe batch contract and snapshot requirement (IL-17) in `AGENTS.md`.
 
 Rule:
 - Agent-native files are not thin bridge notes. They are richer operational surfaces for each ecosystem.

@@ -35,7 +35,7 @@ Kullanim:
 3. Hedef ajanin bekledigi native surface'i sec.
 4. Paketi hedef repo kokune uyarlayarak uygula.
 5. Proje-ozel kok template'i yaz veya sertlestir.
-6. Master roadmap + child execution plan portfoyu uret.
+6. Ana yol haritasını oluştur; gerekli TÜM alt yürütme planlarını uygulamadan önce yeterli derinlikte hazırla ve önceliklendir (IL-15); yalnız başlık listesi yeterli değildir. `AGENTS.md` içindeki yetkili güvenli paket ve snapshot (IL-17) sözleşmesine uy.
 
 Kural:
 - Agent-native dosyalar kopru notu degil, kendi ekosistemine uygun operasyon yuzeyidir.

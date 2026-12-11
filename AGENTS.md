@@ -20,7 +20,7 @@ Before writing any code or proposing solutions, you MUST:
 
 > [!CAUTION]
 > **ZERO-LEAK LOCK:**
-> An agent reading this file MUST first complete the **Interactive Mutual Agreement (Phase 0 Q&A)** before writing any code or executing commands. Phase-0 questions must be asked strictly ONE BY ONE.
+> An agent reading this file MUST first complete the **Interactive Mutual Agreement (Phase 0 Q&A)** before writing implementation code or executing implementation commands. Read-only inspection for alignment, resume or authorized QA does not grant write authority; revalidate existing valid decisions instead of repeating Phase-0. Phase-0 questions must be asked strictly ONE BY ONE.
 >
 > Bypassing this lock compromises the project's architecture.
 
@@ -30,11 +30,15 @@ Before writing any code or proposing solutions, you MUST:
 - **IL-15 (Master Roadmap & Coding Lock)**: After Phase-0 is complete, the agent MUST: (1) create a **project-specific global plan template**, (2) create a **Plan Creation Plan (Master Roadmap)** that lists ALL end-to-end child plans needed for the project. **NO CODING is permitted** until all child plans are drafted and prioritized. The Master Roadmap is a **living document** — updated as new work is discovered.
 - **IL-16 (Continuous Sync Lock)**: After EVERY completed task, synchronously update: Collective Memory (4 Pillars), Architecture docs, README, and all relevant documentation. No task is "done" until docs are current.
 - **IL-17 (Snapshot Lock)**: Before beginning a new phase or child execution plan, you MUST take a snapshot or commit of the current state as a pre-flight check to allow for safe rollbacks.
-- **IL-09 (Cross-Surface Parity) & IL-10 (Anti-Loop)**: Ensure all dependencies are updated atomically. Never get stuck in hallucination loops; timebox failures to 3 attempts.
+- **Cross-surface parity and anti-loop duties:** Ensure all dependencies are updated atomically. Never get stuck in hallucination loops; timebox failures to 3 attempts. IL-09 (Status rollback protocol) and IL-10 (Cross-table parity audit) retain their canonical donor meanings; these additional duties remain binding.
+
+## Authorized execution
+
+Follow the matching locale's authorized safe batch contract in AGENTS.md and AGENT_OS_RULES.md. Normally 4-5 coherent tasks across two agreed sequential rounds (maximum 5 per batch, 3 per round). Explicit implementation selects CODE-CHANGE, not default review; read-only tools do not change the executor's authorized role. Real STOP, owner approvals, independent QA where required and all IL-01 through IL-17 remain binding. All necessary child plans must be drafted at sufficient depth and prioritized before coding, not merely registered. Preserve existing decisions and brownfield safety. The canonical lock names/numbers are in the locale donor registry; the cross-surface and anti-loop duties above remain binding.
 
 ## Fast-Track Mode
 
-For trivial, well-scoped requests (e.g., "fix this typo", "rename this variable"), the agent MAY skip the full Phase-0 interview. However, the agent MUST still: (1) verify scope against the active plan, (2) run relevant gates, and (3) update docs. Fast-Track does NOT bypass IL-15 or IL-16.
+For trivial, well-scoped requests (e.g., "fix this typo", "rename this variable"), the agent MAY skip the full Phase-0 interview. However, the agent MUST still: (1) verify scope against the active plan, (2) run relevant gates, and (3) update docs. Fast-Track does NOT bypass IL-15, IL-16 or IL-17.
 
 ## Beginner-Friendly Bootstrap
 

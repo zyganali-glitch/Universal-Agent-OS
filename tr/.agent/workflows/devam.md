@@ -66,7 +66,7 @@ Devam etmek (Resume) bootstrap (başlangıç) mantığını atlamaz.
 İcradan önce şunları tekrar beyan et:
 - Kanıt planı
 - Test ve gate planı
-- Tek istekte maksimum ilerleme (one-request max-progress) sınırı
+- Yetkili güvenli paket, tur ve bağımlılık sınırları
 - Tek yazar kilidi (single-writer lock)
 - Sonraki kapanış kanıtı hedefi
 
@@ -78,8 +78,8 @@ Sadece görev tablosunu güncellemek yetersizdir; header, faz planı, backlog, t
 - `Plan -> Kanıt -> Test` dışında kapanış yoktur.
 - Zorunlu gate'ler `FAIL` veya `NOT_RUN` iken `DONE` yoktur.
 - Push/deploy/repo-sync kapsamında Triple-Sync Gate (Üçlü Senkron Kapısı) zorunludur.
-- Tek bir istekte maksimum güvenli mikro-fazı tamamla.
-- Ana ajan en fazla 2-3 aktif mikro-faz taşır.
+- Yetkili kapsamda en büyük güvenli ardışık paketi tamamla; zorunlu tur/onay sınırında dur.
+- Ana ajan iki mutabık turda normalde 4-5 uyumlu görevi, paket başına en fazla 5 ve tur başına en fazla 3 olacak şekilde yürütür.
 
 ## 11) Anti-Pattern'ler (Kaçınılması Gerekenler)
 - Sadece en son kullanıcı mesajını okuduktan sonra devam ediyormuş gibi yapmak
@@ -96,3 +96,7 @@ Bu iş akışından sonra ajan şunları açıkça belirtebilmelidir:
 - Hangi riskler açık kalmaya devam ediyor
 
 `/continue` komutunun amacı kısayolla hızlanmak değildir. Durum kaybı olmadan güvenli bir şekilde devam etmektir.
+
+## Yetkili icra ve kanıt sınırı
+
+`AGENTS.md` ve `AGENT_OS_RULES.md` içindeki yetkili güvenli paket sözleşmesini uygula (IL-01–IL-17). Açık yetkili uygulama KOD-DEGISIKLIGI modudur; Phase-0, eksiksiz alt plan hazırlığı, snapshot ve onaylar sağlandığında mevcut izinli yazma araçlarını kullan. Salt-okunur araçlar bu rolü değiştirmez. İnceleme/prompt üretimi değişiklik yapmaz; yalnız etkilenen güvensiz veya engelli kapsamda STOP uygula, gerekli tur/faz kapılarını koru, zorunlu kanıt olmadan DONE veya bağımsız QA iddiasında bulunma.

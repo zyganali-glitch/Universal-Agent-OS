@@ -45,3 +45,5 @@ It is intentionally richer than a shell checklist so the donor spine survives ac
 - No closure while a mandatory gate is `FAIL` or `NOT_RUN` without a documented exception.
 - Push/deploy/repo-sync work must obey Triple-Sync Lock.
 - Completed plans move to archive in the same closure edit.
+
+Authorized safe batch and execution boundary: follow `AGENTS.md` / `AGENT_OS_RULES.md`. Do not downgrade authorized code changes to review because a tool is read-only; preserve Phase-0, IL-15/17, single-writer ownership, required STOP, evidence and independent QA.

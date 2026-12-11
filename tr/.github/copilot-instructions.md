@@ -64,3 +64,5 @@ Hedef repo gerektiriyorsa stats/export/narrative/card continuity gate'leri de ek
 - instruction dosyasini donor yerine gecirmek
 - birden fazla shared file writer'i yaratmak
 - selftest veya related test etkisini yok saymak
+
+Yetkili güvenli paket ve icra sınırı: `AGENTS.md` / `AGENT_OS_RULES.md` sözleşmesini uygula. Açık yetkili kod değişikliğini salt-okunur araç yüzünden incelemeye dönüştürme; Phase-0, IL-15/17, tek-yazar, zorunlu STOP, kanıt ve bağımsız QA gerekliliklerini koru.

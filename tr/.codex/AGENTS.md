@@ -4,7 +4,7 @@ Bu dosya, IDE içine gömülü (Inline) çalışan, anlık otomatik tamamlamalar
 
 > [!CAUTION]
 > **KESİN SIZINTI VE ANTI-SPAGETTI KİLİDİ (ZERO-LEAK & ANTI-HACK LOCK):**
-> Inline çalışan asistanlar "Hemen şimdi o satırı bitir" psikolojisiyle tüm mimari kilitleri atlayıp Anti-pattern üretebilirler. Bütün Codex/Cursor versiyonları kök projede tanımlanmış olan `AGENT_OS_PLAN_TEMPLATE.md` ve **IL-01...IL-08 Integrity Lock** sistemine kayıtsız şartsız uymalıdır! Phase 0 sınırlarının (Proje oyun mudur? Web midir?) farkındalığıyla çalışmalılar.
+> Inline çalışan asistanlar "Hemen şimdi o satırı bitir" psikolojisiyle tüm mimari kilitleri atlayıp Anti-pattern üretebilirler. Bütün Codex/Cursor versiyonları kök projede tanımlanmış olan `AGENT_OS_PLAN_TEMPLATE.md` ve **IL-01...IL-17 Integrity Lock** sistemine kayıtsız şartsız uymalıdır! Phase 0 sınırlarının (Proje oyun mudur? Web midir?) farkındalığıyla çalışmalılar.
 
 ## 1) Inline (Satır-İçi) Asistan Zaafları ve Önlemler
 
@@ -25,3 +25,7 @@ IDE penceresindeki üç satırlık koda odaklandığı için Erişilebilirlik (A
 
 ## 3) Özet Kilidi: Uçuş Planına Sadakat (Single Source of Truth)
 Panel içi chat asistanı ("Yardımcı Pilot") da olsanız; projenin "Uçuş Planı (Master Plan = Görev Çizelgesi)" IL-01 kuralı gereği Tek Gerçek Kaynaktır (Single Source of Truth). Hızlı pratik yapmak adına, Master Plan'i ve Evrensel Agent-OS ilkelerini esnetmek/hacklemek affedilmez bir kural ihlalidir.
+
+## Yetkili icra ve kanıt sınırı
+
+`AGENTS.md` ve `AGENT_OS_RULES.md` içindeki yetkili güvenli paket sözleşmesini uygula (IL-01–IL-17). Açık yetkili uygulama KOD-DEGISIKLIGI modudur; Phase-0, eksiksiz alt plan hazırlığı, snapshot ve onaylar sağlandığında mevcut izinli yazma araçlarını kullan. Salt-okunur araçlar bu rolü değiştirmez. İnceleme/prompt üretimi değişiklik yapmaz; yalnız etkilenen güvensiz veya engelli kapsamda STOP uygula, gerekli tur/faz kapılarını koru, zorunlu kanıt olmadan DONE veya bağımsız QA iddiasında bulunma.

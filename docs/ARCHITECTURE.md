@@ -119,6 +119,10 @@ This layer is advisory. It may add examples, recommended gates, and profile guid
 
 ---
 
+## Authorized execution and integrity locks
+
+The EN/TR donor registry and operational AGENTS files preserve IL-01 through IL-17. Phase-0 and IL-15 require the project-specific template, master roadmap and all necessary child plans drafted and prioritized at sufficient depth before coding. IL-17 requires a recoverable snapshot before a new phase or child plan. The default authorized safe batch is 4-5 coherent same-phase tasks across two agreed sequential rounds, at most 5 per batch and 3 per round; a smaller batch is valid. Single-writer ownership, actual tests, per-task evidence, STOP boundaries and independent QA where required are unchanged. Read-only tooling does not downgrade authorized execution. These are governance contracts, not claims of runtime enforcement by the CLI or IDE.
+
 ## Honesty Boundary
 
 This package enforces an explicit honesty boundary:

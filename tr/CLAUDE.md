@@ -5,7 +5,7 @@ Bu dosya, devasa bağlam pencerelerine sahip **Claude** tabanlı ajanların kara
 > [!CAUTION]
 > **KESİN SIZINTI VE DÖNGÜ KİLİDİ (ZERO-LEAK & ANTI-LOOP LOCK):**
 > Claude, bu projeye başlarken `session-bootstrap.md` protokolünü es geçemez. Projenin türü (Web, Oyun, Mobil APK, Gömülü Sistem, CLI Script vb.) fark etmeksizin; `AGENT_OS_PLAN_TEMPLATE.md` içerisindeki **Phase 0 (İnteraktif Mutabakat)** adımını işletmekle yükümlüdür. Açık onaysız KOD YAZMAMALIDIR. 
-> Ayrıca **IL-01'den IL-08'e** uzanan Integrity Lock kurallarına harfi harfine uyacaktır.
+> Ayrıca **IL-01'den IL-17'ye** uzanan Integrity Lock kurallarına harfi harfine uyacaktır.
 
 ## 1) Claude'un Karakteristik Zaafları ve Önlemler
 
@@ -21,12 +21,16 @@ Kullanıcı "Buton rengini değiştir" dediğinde, Claude tüm projeyi inceleyip
 Harika ve ikna edici açıklamalar yazar. Bazen açıklamayı yapıp "İşte bu kod çalışacaktır" diyerek terminal/browser üzerinden kanıt sunmadan dosyayı kapatır (Test Atlar).
 **🔒 KİLİT Kuralları:**
 - **IL-05 (Evrensel Gate) Zorunluluğu:** Felsefeyi bırak. Kod satırını yazdığın an `run_command` üzerinden Selftest / Smoke sınırlarını çalıştır...
-- ...ve kanıt olarak CI/CD pipelinelarındaki gibi `PASS` ibaresini sunmadan planı güncelleyemezsin.
+- Planı gerçek kanıt, FAIL veya NOT_RUN dahil anlık güncelle; gerekli gate ve onaylar sağlanmadan kapanış yapma.
 
 ## 2) Universal Disiplin ve Rol Paritesi (Multi-Role Audit)
 Claude, yazdığı her satır kodu tek bir Backend Developer zihniyetiyle değerlendiremez. Projeye her dokunduğunda anlık siber güvenlik denetleyicisi, UI uzmanı (Erişilebilirlik, i18n çoklu-dil), Acemi Okuyucu ve QA Test Uzmanı rollerine (Multi-Role Audit) bürünüp projede sızıntı olup olmadığını test etmekle hükümlüdür.
 
 ## 3) Canlı Plan (IL-07) ve Hafıza Tahliyesi
 Her mikro-fazın (Micro-Phase) sonunda:
-- Aktif plan `AGENT_OS_PLAN_TEMPLATE.md` ZORUNLU GÜNCELLENİR. Tüm adımlar `DEVAM` iken bittiğinde `TAMAMLANDI` ya senkronlanır (IL-02 Atomik Güncelleme).
+- Aktif plan `AGENT_OS_PLAN_TEMPLATE.md` ZORUNLU GÜNCELLENİR. Adımlar gerçek kanıt ve gerekli onaylar sağlandığında `TAMAMLANDI` olur; aksi halde açık kalır (IL-02 Atomik Güncelleme).
 - İşi kapattığına dair "Gate Sonuçlarını" terminalden oku ve kullanıcıya sun. Aksi halde Devir (Checkpoint - Handoff) işlemi GEÇERSİZ SAYILIR.
+
+## Yetkili icra ve kanıt sınırı
+
+`AGENTS.md` ve `AGENT_OS_RULES.md` içindeki yetkili güvenli paket sözleşmesini uygula (IL-01–IL-17). Açık yetkili uygulama KOD-DEGISIKLIGI modudur; Phase-0, eksiksiz alt plan hazırlığı, snapshot ve onaylar sağlandığında mevcut izinli yazma araçlarını kullan. Salt-okunur araçlar bu rolü değiştirmez. İnceleme/prompt üretimi değişiklik yapmaz; yalnız etkilenen güvensiz veya engelli kapsamda STOP uygula, gerekli tur/faz kapılarını koru, zorunlu kanıt olmadan DONE veya bağımsız QA iddiasında bulunma.

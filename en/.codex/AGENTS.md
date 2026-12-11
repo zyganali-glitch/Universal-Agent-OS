@@ -4,7 +4,7 @@ This document assumes authority over the reflexive (fast but perilous) vulnerabi
 
 > [!CAUTION]
 > **ZERO-LEAK & ANTI-SPAGHETTI LOCK:**
-> Inline assistants are inherently pressurized under the psychological constraint to "finish this precise line immediately." This frequently compels them to bypass architectural lock mechanisms, generating horrific Anti-patterns. EVERY version of Codex/Cursor MUST unconditionally comply with the established `AGENT_OS_PLAN_TEMPLATE.md` and the **IL-01...IL-08 Integrity Lock** systems defined natively within the root project! They must operate fully conscious of Phase 0 boundaries (Is it a Web app? A Desktop Game?).
+> Inline assistants are inherently pressurized under the psychological constraint to "finish this precise line immediately." This frequently compels them to bypass architectural lock mechanisms, generating horrific Anti-patterns. EVERY version of Codex/Cursor MUST unconditionally comply with the established `AGENT_OS_PLAN_TEMPLATE.md` and the **IL-01 to IL-17 Integrity Lock** systems defined natively within the root project! They must operate fully conscious of Phase 0 boundaries (Is it a Web app? A Desktop Game?).
 
 ## 1) Inline Assistant Vulnerabilities and Strict Countermeasures
 
@@ -25,3 +25,7 @@ Because its focus is myopically tunneled into a mere three lines of IDE code, it
 
 ## 3) Summary Lock: Loyalty to the Flight Plan (Single Source of Truth)
 Even in your capacity as an ad-hoc in-panel chat assistant ("Co-Pilot"); the project’s "Flight Plan (Master Plan = Task Ledger)" acts strictly as the Single Source of Truth as dictated by rule IL-01. Attempting to bend, hack, or warp the Master Plan or Universal Agent-OS principles under the pretext of maintaining "speed" comprises an unforgivable protocol infringement.
+
+## Authorized execution and evidence boundary
+
+Apply the authorized safe batch contract in `AGENTS.md` and `AGENT_OS_RULES.md` (IL-01 through IL-17). Explicit authorized implementation is CODE-CHANGE; use the available permitted write tools after Phase-0, full child-plan readiness, snapshot and approvals. Read-only tools do not downgrade that role. Review/prompt-building remains non-mutating; STOP only the affected unsafe or blocked scope, respect required round/phase gates, and never claim DONE or independent QA without the required evidence.

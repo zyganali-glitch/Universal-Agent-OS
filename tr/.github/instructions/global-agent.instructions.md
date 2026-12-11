@@ -45,3 +45,5 @@ Kisa checklist degil; donor omurganin her dosyada hangi disiplinle korunacagini 
 - Zorunlu gate'lerden biri `FAIL` veya `NOT_RUN` ise kapanis yoktur.
 - Push/deploy/repo-sync isteginde Triple-Sync Lock zorunludur.
 - Tamamlanan plan ayni closure adiminda arsive tasinir.
+
+Yetkili güvenli paket ve icra sınırı: `AGENTS.md` / `AGENT_OS_RULES.md` sözleşmesini uygula. Açık yetkili kod değişikliğini salt-okunur araç yüzünden incelemeye dönüştürme; Phase-0, IL-15/17, tek-yazar, zorunlu STOP, kanıt ve bağımsız QA gerekliliklerini koru.

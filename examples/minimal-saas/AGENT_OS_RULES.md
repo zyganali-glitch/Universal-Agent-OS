@@ -52,6 +52,7 @@ This donor expects the target repo plan template and adapters to carry these loc
 - IL-14 Adapter Currency Lock
 - IL-15 Master Roadmap & Coding Lock
 - IL-16 Continuous Sync & Collective Memory Lock
+- IL-17 Snapshot Lock
 
 ### 0.2) Archive and Atomic Update Rule
 
@@ -69,7 +70,7 @@ For a new repository or a weak governance surface, the agent does the following 
 3. If missing or weak, write or harden the repo-root template from this donor package.
 4. Find or create the active plan.
 5. If this is a new project, run a structured question-and-answer agreement round with the user.
-6. Produce not just one plan, but a master roadmap plus child execution plans when needed.
+6. Produce the master roadmap and draft and prioritize ALL necessary child execution plans to sufficient depth before implementation (IL-15).
 7. Write scope lock, allowlist, and denylist.
 8. Build the request intake table.
 9. Define modular file strategy.
@@ -134,7 +135,7 @@ Once the agent collects these alignment decisions, it permanently ingests them a
 The default is not one giant plan.
 The agent creates:
 - one master roadmap
-- child execution plans for risky, large, or isolated workstreams
+- all necessary child execution plans, drafted and prioritized before coding; depth is proportionate to risk and dependencies
 - explicit dependency and parallelism rules
 - a single-writer boundary for shared files
 
@@ -171,10 +172,18 @@ The first line of the first response is mandatory:
 - `MODE = PROMPT-BUILDER`
 - `MODE = CODE-CHANGE`
 
-Default is review mode.
+Default is review mode only when implementation intent is absent or unclear. Explicit authorized implementation selects CODE-CHANGE.
 No code changes without explicit implementation intent.
 
 ---
+
+### Authorized safe batch contract
+- **Batch scope:** Use the largest safe contiguous batch explicitly authorized by the owner and active plan: normally 4-5 coherent tasks within one phase, at most 5 per batch, split across two agreed sequential rounds (at most 3 tasks per round). Smaller batches or a single round are valid when warranted; no padding, scope expansion, extra round, or phase-gate bypass. Record task IDs, dependencies, allowlist, round boundaries and required approvals before editing. The batch size is not a concurrency allowance.
+- **Execution authority:** Default to review only when implementation intent is absent or unclear. Explicit authorized implementation selects CODE-CHANGE; perform real code/config/test/doc changes within scope once Phase-0, IL-15, IL-17 and required approvals are satisfied. Reuse existing decisions and approvals; do not force another interview or micro-approval. QA/review and prompt-building remain non-mutating unless separately authorized. A read-only tool or supporting scout does not make the executor read-only and cannot confer write permission.
+- **Safe stop:** STOP the affected action on missing permission/approval, unsafe or irreversible work, stale/conflicting state, failed mandatory gate, unresolved dependency or scope violation. Continue only explicitly authorized independent work whose prerequisites and safety are unaffected; record the blocker and NOT_RUN evidence. A shared or phase-level blocker stops the whole affected scope. Do not bypass real gates or owner-required round boundaries.
+- **Evidence and ownership:** One accountable writer for shared state; supporting roles are read-only unless a disjoint write scope is explicitly assigned, and fallback-to-sequential remains valid. Execute dependencies in order, record per-task evidence, tests and live ledger/doc updates; checkpoint each agreed round. Candidate delivery is not independent acceptance. When independent QA is required, a different non-executor assesses the full batch; no self-certification, no fabricated subagents, no DONE/PASS while required gates or approvals remain open. NOT_RUN is not PASS.
+- **IL-15 planning readiness:** After Phase-0, create the project-specific global plan template and Master Roadmap (Plan Creation Plan). ALL necessary child plans must be drafted and prioritized before coding: each draft covers requirements, scope, dependencies, risks, approvals, tasks, acceptance criteria and test/evidence strategy at proportionate but sufficient depth. A title-only register or placeholders are not drafts. Later refinement strengthens already sufficient plans before their execution; newly discovered work returns to the roadmap and affected plan before execution. Fast-Track cannot waive IL-15, IL-16 or IL-17.
+- **IL-17 snapshot:** Before each new phase or child execution plan, take a recoverable snapshot or commit of the current state; preserve dirty/unpublished user changes, identify the baseline, and verify a safe rollback path. Never use destructive reset or overwrite as a substitute. No snapshot evidence means the affected execution waits.
 
 ## 5) Protocol-Level Non-Negotiables
 
@@ -199,7 +208,7 @@ No code changes without explicit implementation intent.
 19. **Anti-Loop Doctrine:** Maximum 3 consecutive attempts on a single bug. If it fails, revert to baseline and ask the user for help. Do not burn tokens.
 20. Component or Selftest-by-page/unit is mandatory for every affected scope.
 17. Selftest alone is not enough; related unit/integration/api tests must be run if they exist in the project scope.
-18. Maximum safe progress per request (limit to 2-3 micro-phases).
+18. Maximum safe progress per authorized batch, normally 4-5 coherent tasks across two agreed rounds; at most 5 per batch and 3 per round. See the authorized safe batch contract.
 19. The chat-facing agent is the default single owner/writer.
 20. Without real subagents, `fallback-to-sequential` must be explicitly planned.
 21. **Domain-Specific Continuity (If Applicable):** Does the project contain Export, Surface, Admin Panel, or Analytic Dashboard/Cards? IF YES, their strict parity (copy/export/roles) is maintained. IF NO, the Agent does not bloat the roadmap demanding them.
@@ -215,6 +224,7 @@ No code changes without explicit implementation intent.
 29. **IL-14: Adapter Currency Lock:** As the very first action upon entering this repository, the agent MUST inspect its own native root adapter file. If the agent's platform has evolved to support a more modern or advanced instruction-loading format than what is currently in the adapter, the agent MUST self-update the adapter file to the latest native standard before executing any code changes.
 30. **IL-15: Master Roadmap & Coding Lock:** After Phase-0, the agent MUST create a project-specific global plan template and a "Plan Creation Plan" (Master Roadmap). The Master Roadmap is a living document tracking all end-to-end child plans. **NO CODING OR EXECUTION CAN START** until all child plans listed in the Master Roadmap are drafted and prioritized.
 31. **IL-16: Continuous Sync & Collective Memory Lock:** At the end of EVERY executed task, the agent MUST synchronously update the project's Collective Memory (`AGENT_MEMORY_AND_LESSONS.md`, `AGENT_ARCHITECTURE_AND_PATTERNS.md`, `AGENT_ENVIRONMENT_AND_API.md`, `AGENT_USER_PREFERENCES.md`), the user repository's README, and any other relevant documentation. Keeping the living documentation updated is a hard requirement for marking a task as DONE. Agents make mistakes, but they MUST NEVER make the same mistake twice. Any lessons learned must be logged immediately.
+32. **IL-17: Snapshot Lock:** Before each new phase or child execution plan, take a recoverable snapshot or commit of the current state to enable safe rollback.
 
 ### 5.1) Multi-Role Review Stack
 
@@ -295,7 +305,7 @@ Parallel work is allowed only if:
 - allowlists do not conflict
 - the single-writer rule is preserved
 - gate proof does not depend on simultaneous conflicting edits
-- the main agent stays within 2-3 active micro-phases
+- the main agent stays within the authorized safe batch and dependency/round limits
 
 ---
 
@@ -535,7 +545,7 @@ From the perspective of an agent-platform builder and a senior automation engine
 - Is the repo-root plan-template hardening rule explicit?
 - Is consultation-first and roadmap-portfolio generation explicit?
 - Are hierarchy and dependency rules written down?
-- Are the main-agent / single-writer / 2-3 active micro-phase / fallback rules explicit everywhere?
+- Are the main-agent / single-writer / authorized safe batch / fallback rules explicit everywhere?
 - Are modularity, mobile, accessibility, i18n, security, offline/PWA, billing/admin, and TSL locks present?
 - Is the global plan template strong enough on its own?
 - Did the active plan allowlist cover the new files?

@@ -23,7 +23,7 @@ It MUST be initialized and configured as a task-specific plan for every new repo
 
 ### 0.1) Master Integrity Lock (IL) Registry — Non-Negotiable
 
-This section establishes universal, ironclad rules to prevent agentic infinite loops and internal tracking leaks. Any protocol violation immediately triggers a `BLOCKED` status.
+This section establishes universal, ironclad rules to prevent agentic infinite loops and internal tracking leaks. A protocol violation blocks the affected scope; a shared or phase-level violation blocks the whole affected scope.
 
 - **IL-01** Single source of truth (Task table)
 - **IL-02** Atomic updates
@@ -41,6 +41,17 @@ This section establishes universal, ironclad rules to prevent agentic infinite l
 - **IL-14** Adapter Currency Lock
 - **IL-15** Master Roadmap & Coding Lock
 - **IL-16** Continuous Sync & Collective Memory Lock
+- **IL-17** Snapshot Lock
+
+### Authorized safe batch contract
+- **Batch scope:** Use the largest safe contiguous batch explicitly authorized by the owner and active plan: normally 4-5 coherent tasks within one phase, at most 5 per batch, split across two agreed sequential rounds (at most 3 tasks per round). Smaller batches or a single round are valid when warranted; no padding, scope expansion, extra round, or phase-gate bypass. Record task IDs, dependencies, allowlist, round boundaries and required approvals before editing. The batch size is not a concurrency allowance.
+- **Execution authority:** Default to review only when implementation intent is absent or unclear. Explicit authorized implementation selects CODE-CHANGE; perform real code/config/test/doc changes within scope once Phase-0, IL-15, IL-17 and required approvals are satisfied. Reuse existing decisions and approvals; do not force another interview or micro-approval. QA/review and prompt-building remain non-mutating unless separately authorized. A read-only tool or supporting scout does not make the executor read-only and cannot confer write permission.
+- **Safe stop:** STOP the affected action on missing permission/approval, unsafe or irreversible work, stale/conflicting state, failed mandatory gate, unresolved dependency or scope violation. Continue only explicitly authorized independent work whose prerequisites and safety are unaffected; record the blocker and NOT_RUN evidence. A shared or phase-level blocker stops the whole affected scope. Do not bypass real gates or owner-required round boundaries.
+- **Evidence and ownership:** One accountable writer for shared state; supporting roles are read-only unless a disjoint write scope is explicitly assigned, and fallback-to-sequential remains valid. Execute dependencies in order, record per-task evidence, tests and live ledger/doc updates; checkpoint each agreed round. Candidate delivery is not independent acceptance. When independent QA is required, a different non-executor assesses the full batch; no self-certification, no fabricated subagents, no DONE/PASS while required gates or approvals remain open. NOT_RUN is not PASS.
+- **IL-15 planning readiness:** After Phase-0, create the project-specific global plan template and Master Roadmap (Plan Creation Plan). ALL necessary child plans must be drafted and prioritized before coding: each draft covers requirements, scope, dependencies, risks, approvals, tasks, acceptance criteria and test/evidence strategy at proportionate but sufficient depth. A title-only register or placeholders are not drafts. Later refinement strengthens already sufficient plans before their execution; newly discovered work returns to the roadmap and affected plan before execution. Fast-Track cannot waive IL-15, IL-16 or IL-17.
+- **IL-17 snapshot:** Before each new phase or child execution plan, take a recoverable snapshot or commit of the current state; preserve dirty/unpublished user changes, identify the baseline, and verify a safe rollback path. Never use destructive reset or overwrite as a substitute. No snapshot evidence means the affected execution waits.
+
+Record before execution: `{{BATCH_ID / TASK_IDS / ROUND_BOUNDARIES / ALLOWLIST / APPROVALS / SNAPSHOT_REF / QA_REQUIREMENTS}}`.
 
 ## 1) Universal Consensus Variables (Phase 0)
 

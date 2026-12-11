@@ -85,6 +85,9 @@ Bu donor belge yeni projedeki global plan sablonuna asagidaki kilitlerin aynen v
 **IL-16: Sürekli Senkronizasyon ve Kolektif Hafıza Kilidi (Continuous Sync & Collective Memory Lock)**
 - YAPILDI olarak işaretlenen her görevin sonunda ajan; projenin Kolektif Hafızasını (`AGENT_MEMORY_AND_LESSONS.md`, `AGENT_ARCHITECTURE_AND_PATTERNS.md`, vb.), README'yi ve belgeleri senkronize şekilde EŞZAMANLI güncellemek zorundadır. Hatalar yapıldığında dersler anında Kolektif Hafızaya kaydedilmelidir. Yeni bir ajan eski kod ruhunu bozamaz.
 
+**IL-17: Anlık Görüntü Kilidi (Snapshot Lock)**
+- Her yeni faz veya alt yürütme planı öncesinde güvenli geri dönüş için mevcut durumun geri yüklenebilir snapshot'ını veya commit'ini al.
+
 ### 0.2) Cross-Section Atomik Guncelleme ve Archive Cutover
 
 - Aktif planlar `plans/` altinda, kapanmis planlar `plans/completed/` altinda tutulur.
@@ -107,7 +110,7 @@ Yeni projede ajan su sirayi uygular:
 3. Kanonik global plan sablonunu bulur.
 4. Aktif plani bulur; yoksa yeni plan olusturur.
 5. Yeni proje baslangiciysa kullaniciyla soru-cevapli mutabakat turu yapar.
-6. Mutabakat sonucuna gore tek plan degil, gerekirse master roadmap + bagimli child planlardan olusan plan portfoyunu uretir.
+6. Ana yol haritasını oluştur; gerekli TÜM alt yürütme planlarını uygulama öncesinde yeterli derinlikte hazırla ve önceliklendir (IL-15).
 7. Scope lock + allowlist + denylist'i yazar.
 8. Talep derleme tablosunu cikarir.
 9. Moduler dosya tasarimini belirler.
@@ -175,9 +178,9 @@ Yeni proje baslangicinda ajan, tek bir dev planla her seyi yigmak yerine context
 
 Asgari kurallar:
 - proje genelini kapsayan bir master roadmap plani olur
-- yuksek riskli veya farkli alanlara ayrilan isler icin child execution planlari uretilir
+- gerekli tüm alt yürütme planları kodlamadan önce yeterli derinlikte hazırlanır ve önceliklendirilir (IL-15)
 - planlar bagimlilik, paralel yuruyebilme ve tek-yazar kurallarina gore birbirine baglanir
-- ana ajan en fazla 2-3 aktif mikro-faz tasir; geri kalan isler plan portfoyunda sirali bekler
+- ana ajan yalnızca yetkili güvenli paketi yürütür; geri kalan işler plan portföyünde sıralı bekler
 - child planlar master roadmap'e referans verir ama kapanis kaniti kendi dosyalarinda tutulur
 
 Amac: kullanici kahvesini icerken ajanin kacissiz, onceden tanimlanmis ve kanit zorunlu planlar uzerinden projeyi ilerletmesidir.
@@ -226,10 +229,18 @@ Ilk mesajin ilk satiri zorunlu:
 - `MODE = PROMPT-URETICI`
 - `MODE = KOD-DEGISIKLIGI`
 
-Varsayilan `QA/INCELEME`'dir.
+Uygulama niyeti yoksa veya belirsizse varsayılan `QA/INCELEME`'dir. Açık yetkili uygulama KOD-DEGISIKLIGI seçer.
 Kod degisikligi acikca istenmediyse patch uretmek yasaktir.
 
 ---
+
+### Yetkili güvenli paket sözleşmesi
+- **Paket kapsamı:** Sahibin ve aktif planın açıkça yetkilendirdiği en büyük güvenli ardışık paketi kullan: normalde aynı fazda 4-5 uyumlu görev, paket başına en fazla 5; mutabık kalınan iki ardışık tura böl (tur başına en fazla 3 görev). Gerekçeli küçük paket veya tek tur geçerlidir; yapay görev, kapsam genişletme, ek tur veya faz kapısı atlama yoktur. Düzenlemeden önce görev ID'lerini, bağımlılıkları, allowlist'i, tur sınırlarını ve gerekli onayları kaydet. Paket büyüklüğü eşzamanlı çalışma izni değildir.
+- **İcra yetkisi:** Uygulama niyeti yoksa veya belirsizse varsayılan incelemedir. Açık yetkili uygulama KOD-DEGISIKLIGI modunu seçer; Phase-0, IL-15, IL-17 ve gerekli onaylar sağlandığında kapsam içinde gerçek kod/yapılandırma/test/belge değişikliği yap. Mevcut kararları ve onayları yeniden kullan; yeni mülakat veya mikro-onay dayatma. QA/inceleme ve prompt üretimi ayrıca yetkilendirilmedikçe değişiklik yapmaz. Salt-okunur araç veya destekçi, yürütücüyü salt-okunur yapmaz ve yazma yetkisi veremez.
+- **Güvenli duruş:** Eksik izin/onay, güvensiz veya geri döndürülemez iş, eski/çelişkili durum, başarısız zorunlu gate, çözülmemiş bağımlılık veya kapsam ihlalinde etkilenen işlem için STOP uygula. Yalnızca önkoşulları ve güvenliği etkilenmeyen, açıkça yetkili bağımsız işlere devam et; engeli ve NOT_RUN kanıtını kaydet. Ortak veya faz düzeyindeki engel etkilenen kapsamın tamamını durdurur. Gerçek gate'leri veya sahibin zorunlu tur sınırlarını atlama.
+- **Kanıt ve sahiplik:** Paylaşılan durum için tek sorumlu yazar; ayrı yazma kapsamı açıkça atanmadıkça destekçi roller salt-okunurdur ve fallback-to-sequential geçerlidir. Bağımlılık sırasıyla ilerle; görev başına kanıt, test, canlı çizelge/belge güncellemelerini kaydet; mutabık kalınan her turda checkpoint oluştur. Aday teslim bağımsız kabul değildir. Bağımsız QA gerektiğinde yürütücü olmayan ayrı denetçi tüm paketi inceler; öz-onay, uydurma alt ajan, gerekli gate veya onaylar açıkken DONE/PASS yoktur. NOT_RUN, PASS değildir.
+- **IL-15 plan hazırlığı:** Phase-0 sonrasında projeye özel global plan şablonunu ve Plan Oluşturma Planını (Master Roadmap) oluştur. Gerekli TÜM alt planlar kodlamadan önce hazırlanıp önceliklendirilmelidir: her taslak orantılı ama yeterli derinlikte gereksinimleri, kapsamı, bağımlılıkları, riskleri, onayları, görevleri, kabul ölçütlerini ve test/kanıt stratejisini kapsar. Yalnız başlık listesi veya yer tutucu taslak değildir. Sonraki ayrıntılandırma zaten yeterli olan planları icra öncesinde güçlendirir; keşfedilen yeni iş icradan önce ana yol haritasına ve etkilenen plana geri bağlanır. Fast-Track, IL-15, IL-16 veya IL-17'yi kaldıramaz.
+- **IL-17 snapshot:** Her yeni faz veya alt yürütme planı öncesinde mevcut durumun geri yüklenebilir snapshot'ını veya commit'ini al; kaydedilmemiş/yayımlanmamış kullanıcı değişikliklerini koru, başlangıç durumunu tanımla ve güvenli geri dönüş yolunu doğrula. Yıkıcı reset veya üzerine yazmayı bunun yerine kullanma. Snapshot kanıtı yoksa etkilenen icra bekler.
 
 ## 5) Protokol Seviyesi Pazarlik Edilemezler
 
@@ -252,7 +263,7 @@ Bu bolum donor paketin fakirlestirilemeyecek cekirdegidir. Yeni projede bunlar r
 15. Dependency reproducibility zorunludur: lock dosyaları + temiz ortam tekrar üretilebilirliği.
 16. Selftest-by-page / Component Test etkilenen her sayfa veya birim için zorunludur.
 17. Selftest / Component test tek başına yeterli değildir; ilgili unit/integration/api/parity/no-ui testleri projenin kapsamına uygunsa birlikte koşulur.
-18. One-request max-progress uygulanır; aynı anda en fazla 2-3 aktif mikro-faz.
+18. Yetkili paket başına azami güvenli ilerleme: normalde iki mutabık turda 4-5 uyumlu görev; paket başına en fazla 5, tur başına en fazla 3. Yetkili güvenli paket sözleşmesine bak.
 19. Ana ajan tek yazar/owner olarak varsayılır.
 20. Alt ajan protokolü düşünülmeden closure verilmez; gerçek destek yoksa `fallback-to-sequential` zorunludur.
 21. **Domain Özgü Devamlılık Disiplini (Varsa Korunur):** Projede Export, Surface, Admin Panel veya Dashboard Analytics (Kart) özellikleri VAR MI? Varsa bu özelliklerin copy/export/iz/admin-continuity disiplinleri esnetilmeden korunur. Yoksa, Ajan bunu dayatarak projeyi tıkamaz.
@@ -358,7 +369,7 @@ Paralel yuruyebilecek isler yalnizca su kosullarda ayni anda planlanir:
 - allowlist cakismasi yoksa
 - tek-yazar ilkesini bozmuyorsa
 - gate kaniti birbirini kilitlemiyorsa
-- ana ajan 2-3 aktif mikro-faz ust limitini asmiyorsa
+- ana ajan yetkili güvenli paket ile bağımlılık/tur sınırlarını aşmıyorsa
 
 ---
 
@@ -613,7 +624,7 @@ Bir ajan-ureticisi ve ajan platformu gelistiricisi perspektifinden varsayilan en
 - Yeni repo baslangicinda proje-koku `AGENT_OS_PLAN_TEMPLATE.md` yazma/sertlestirme kurali acik mi?
 - Soru-cevapli mutabakat ve coklu plan portfoyu uretimi acik mi?
 - Yuzeyler arasi bagimlilik/hiyerarsi kurallari yazili mi?
-- Ana ajan / tek-yazar / 2-3 mikro-faz / fallback-to-sequential her yuzeyde acik mi?
+- Ana ajan / tek-yazar / yetkili güvenli paket / fallback-to-sequential her yüzeyde açık mı?
 - Modulerlik, mobil uyumluluk, accessibility, i18n, security, offline/PWA, billing/admin, TSL gibi ana kilitler donor sette mevcut mu?
 - Global plan sablonu yeterince zengin mi?
 - Aktif plan allowlist'i yeni dosyalari kapsadi mi?

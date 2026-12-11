@@ -31,9 +31,9 @@ The agent MUST ask these coherent and logical questions **STRICTLY ONE BY ONE**.
 
 ### 3.2) Template and Portfolio Generation
 Once the user's agreement is confirmed, the agent takes these technical steps:
-1. Compiles the responses and writes them as universal, Opradox-depth contract rules into the root `AGENT_OS_PLAN_TEMPLATE.md`.
+1. Compiles the responses and writes them as universal, project-appropriate and sufficiently detailed contract rules into the root `AGENT_OS_PLAN_TEMPLATE.md`.
 2. Creates not just one gigantic file, but a context-respecting **plan portfolio** comprising a `master roadmap` and underlying `child execution` plans.
-Production (coding) can only be initiated after this plan map is completed and has passed the user's approval.
+Production (coding) can only begin after ALL necessary child plans are drafted with requirements, scope, dependencies, risks, approvals, tasks, acceptance criteria and test/evidence strategy, prioritized, and the required user approval obtained (IL-15). A title register is not a plan. Reuse valid existing decisions and approvals on resume.
 
 ---
 
@@ -63,3 +63,7 @@ In its very first response step, before physically modifying any code/files, the
 - Skipping mandatory test gates is forbidden; the `Plan -> Evidence -> Test` chain guarantees zero-leak integrity.
 
 This workflow contract uniquely ensures that, regardless of the project's scale or nature, every agent guides the user like an empathetic co-pilot while maintaining an absolutely formidable military discipline towards the infrastructure's integrity. It ensures a leak-proof harmony protected thoroughly against infinite cross-file loops.
+
+## Authorized execution and evidence boundary
+
+Apply the authorized safe batch contract in `AGENTS.md` and `AGENT_OS_RULES.md` (IL-01 through IL-17). Explicit authorized implementation is CODE-CHANGE; use the available permitted write tools after Phase-0, full child-plan readiness, snapshot and approvals. Read-only tools do not downgrade that role. Review/prompt-building remains non-mutating; STOP only the affected unsafe or blocked scope, respect required round/phase gates, and never claim DONE or independent QA without the required evidence.

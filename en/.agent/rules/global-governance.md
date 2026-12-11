@@ -42,3 +42,5 @@ The canonical donor source in this package is `AGENT_OS_RULES.md`; this rule tra
 - Smoke test steps
 - Gate results
 - Score
+
+Authorized safe batch and execution boundary: follow `AGENTS.md` / `AGENT_OS_RULES.md`. Do not downgrade authorized code changes to review because a tool is read-only; preserve Phase-0, IL-15/17, single-writer ownership, required STOP, evidence and independent QA.

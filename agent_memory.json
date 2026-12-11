@@ -1,6 +1,10 @@
 {
   "version": "1.0",
-  "collective_lessons": [],
-  "architectural_patterns": [],
+  "collective_lessons": [
+    "Do not confuse a bounded authorized task batch with concurrent writers or a read-only helper with a read-only executor; keep actual evidence and independent QA distinct."
+  ],
+  "architectural_patterns": [
+    "The locale donor and operational AGENTS rules define the authorized safe batch contract, complete IL-15 child-plan readiness, and IL-17 recoverable snapshots; adapters delegate without weakening them."
+  ],
   "technical_debt": []
 }

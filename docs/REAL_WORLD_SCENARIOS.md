@@ -45,7 +45,7 @@ Expected flow:
 2. run Phase-0 one question at a time
 3. write the project-specific plan template
 4. create `plans/master-roadmap.md`
-5. draft first child plan
+5. draft and prioritize all necessary child plans at sufficient depth (IL-15), then choose the first safe child plan
 6. implement only after plan acceptance
 
 Avoid:

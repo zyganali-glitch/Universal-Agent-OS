@@ -14,7 +14,7 @@ Bu pakette okunmasi gereken ilk dosya `AGENT_OS_RULES.md`'dir.
 > - Sorular sorularak projenin ruhu (oyun mu, mobil mi, web mi?) anlaşılıp karara bağlanmadan,
 > - **KRİTİK:** Bu Phase 0 sorularını KESİNLİKLE TEK TEK sormak zorundasınız. Bir sonraki soruyu sormadan önce mutlaka kullanıcının cevabını bekleyin.
 > - Ve bu kararlar doğrultusunda kök dizindeki `AGENT_OS_PLAN_TEMPLATE.md` üretilmeden,
-> **Hiçbir dosya düzenlenemez, kod oluşturulamaz ve komut çalıştırılamaz.** Kilit atlamak, planı esnetmek ve yanlış teknoloji eğilimine kapılmak (Örn: oyun isteyen kullanıcıya ısrarla HTML sormak) mimariye açık bir ihanettir.
+> **Hiçbir uygulama dosyası düzenlenemez, uygulama kodu oluşturulamaz ve uygulama komutu çalıştırılamaz.** Mutabakat, devam veya yetkili QA için gerekli salt-okunur inceleme uygulama değildir ve yazma yetkisi vermez. Geçerli mevcut Phase-0 kararları yeniden doğrulanır, yeniden mülakat yapılmaz. Kilit atlamak, planı esnetmek ve yanlış teknoloji eğilimine kapılmak (Örn: oyun isteyen kullanıcıya ısrarla HTML sormak) mimariye açık bir ihanettir.
 >
 > **BROWNFIELD AUTO-DISCOVERY (AMATÖR UX KORUMASI):**
 > Ajan, halihazırda yoğun bir kod tabanı olan (örn: dolu bir `src/` dizini) devam eden bir projeye girdiğinde ve kullanıcı komut satırından `--legacy` bayrağı ile kurulum yapmamış olsa bile, bu projenin bir **Legacy/Brownfield** (Devam Eden Proje) olduğunu OTOMATİK OLARAK TESPİT ETMEK ZORUNDADIR.
@@ -58,7 +58,7 @@ Bu framework, yazilim gelistirme bilgisi olmayan kisiler icin de tasarlanmistir.
 - **Master Roadmap Lock (Plan Oluşturma Planı):** Uçtan uca tüm alt planları listeleyen yaşayan bir master roadmap yazılmalıdır. Bu listedeki tüm planlar hazırlanmadan ve önceliklendirilmeden **KESİNLİKLE KODLAMAYA BAŞLANAMAZ.**
 - **Continuous Sync Lock:** Ajan HER GÖREV BİTİMİNDE Memory, Mimari (Architecture), kullanıcı repo README'si ve ilgili tüm dokümanları eşzamanlı olarak güncellemek zorundadır.
 - Uygulama oncesi master roadmap + child execution planlarindan olusan hiyerarsik plan portfoyu uretimi zorunludur.
-- Ana ajan orkestrasyonu zorunludur: sohbet ajani ana ajandir, tek yazar/owner olarak varsayilir, en fazla 2-3 aktif mikro-faz tasir.
+- Ana ajan orkestrasyonu zorunludur: sohbet ajanı ana ajandır, tek yazar/owner olarak varsayılır; aşağıdaki yetkili güvenli paket sözleşmesine uyar.
 - Gercek alt ajan destegi yoksa ayni disiplin `fallback-to-sequential` ile korunur.
 - Integrity Lock (IL-01 to IL-12), IL-13 (Live-Docs Sync), IL-14 (Adapter Lock), IL-15 (Roadmap Lock), IL-16 (Continuous Sync Lock), IL-17 (Snapshot Lock) ve completed-plan archive kuralı zorunludur.
 - **Phase-X (Brownfield Quarantine) Kilidi:** Eğer kök dizinde karantina damgalı bir `TECH_DEBT_AND_SECURITY.md` dosyası varsa, bu repo Legacy (Devam Eden) modda başlatılmıştır. Ajan, eski spagetti koda asla dokunmamalı ve Phase-0 mülakatını dayatmamalıdır. Tüm OS kuralları SADECE projeye yeni eklenecek kodlar için katı bir şekilde uygulanmalıdır.
@@ -72,7 +72,7 @@ Bu framework, yazilim gelistirme bilgisi olmayan kisiler icin de tasarlanmistir.
 - `MODE = PROMPT-URETICI`
 - `MODE = KOD-DEGISIKLIGI`
 
-Varsayilan `QA/INCELEME`'dir.
+Uygulama niyeti yoksa veya belirsizse varsayılan `QA/INCELEME`'dir. Açık yetkili uygulama `MODE = KOD-DEGISIKLIGI` seçer.
 
 ## 1.1) Paket Ici Kanonik Kaynak
 - Bu pakette `AGENT_OS_RULES.md` ana donor kurallari tasir.
@@ -83,11 +83,19 @@ Varsayilan `QA/INCELEME`'dir.
 - Ana ajan = kullanicinin sohbet ettigi ajan.
 - Ana ajan plani yazar, allowlist'i kilitler, closure kararini verir.
 - Ana ajan, yeni repo baslangicinda soru-cevapli mutabakat turunu da yonetir ve roadmap portfoyunu sabitler.
-- Ana ajan ayni turda en fazla 2-3 aktif mikro-faz tasir.
+- Ana ajan yalnız yetkili güvenli paketi, bağımlılık sıralı turlarla ve çakışan yazar olmadan yürütür.
 - Varsayilan roller: canli sorun avi, plan challenger, test/gate verifier.
 - Opsiyonel roller: i18n, accessibility, security, performance, docs, release ve domain reviewer'lari.
 - Ortak plan/config/governance/template dosyalarinda tek-yazar ilkesi korunur.
 - Gercek alt ajan yoksa sequential fallback zorunludur.
+
+### Yetkili güvenli paket sözleşmesi
+- **Paket kapsamı:** Sahibin ve aktif planın açıkça yetkilendirdiği en büyük güvenli ardışık paketi kullan: normalde aynı fazda 4-5 uyumlu görev, paket başına en fazla 5; mutabık kalınan iki ardışık tura böl (tur başına en fazla 3 görev). Gerekçeli küçük paket veya tek tur geçerlidir; yapay görev, kapsam genişletme, ek tur veya faz kapısı atlama yoktur. Düzenlemeden önce görev ID'lerini, bağımlılıkları, allowlist'i, tur sınırlarını ve gerekli onayları kaydet. Paket büyüklüğü eşzamanlı çalışma izni değildir.
+- **İcra yetkisi:** Uygulama niyeti yoksa veya belirsizse varsayılan incelemedir. Açık yetkili uygulama KOD-DEGISIKLIGI modunu seçer; Phase-0, IL-15, IL-17 ve gerekli onaylar sağlandığında kapsam içinde gerçek kod/yapılandırma/test/belge değişikliği yap. Mevcut kararları ve onayları yeniden kullan; yeni mülakat veya mikro-onay dayatma. QA/inceleme ve prompt üretimi ayrıca yetkilendirilmedikçe değişiklik yapmaz. Salt-okunur araç veya destekçi, yürütücüyü salt-okunur yapmaz ve yazma yetkisi veremez.
+- **Güvenli duruş:** Eksik izin/onay, güvensiz veya geri döndürülemez iş, eski/çelişkili durum, başarısız zorunlu gate, çözülmemiş bağımlılık veya kapsam ihlalinde etkilenen işlem için STOP uygula. Yalnızca önkoşulları ve güvenliği etkilenmeyen, açıkça yetkili bağımsız işlere devam et; engeli ve NOT_RUN kanıtını kaydet. Ortak veya faz düzeyindeki engel etkilenen kapsamın tamamını durdurur. Gerçek gate'leri veya sahibin zorunlu tur sınırlarını atlama.
+- **Kanıt ve sahiplik:** Paylaşılan durum için tek sorumlu yazar; ayrı yazma kapsamı açıkça atanmadıkça destekçi roller salt-okunurdur ve fallback-to-sequential geçerlidir. Bağımlılık sırasıyla ilerle; görev başına kanıt, test, canlı çizelge/belge güncellemelerini kaydet; mutabık kalınan her turda checkpoint oluştur. Aday teslim bağımsız kabul değildir. Bağımsız QA gerektiğinde yürütücü olmayan ayrı denetçi tüm paketi inceler; öz-onay, uydurma alt ajan, gerekli gate veya onaylar açıkken DONE/PASS yoktur. NOT_RUN, PASS değildir.
+- **IL-15 plan hazırlığı:** Phase-0 sonrasında projeye özel global plan şablonunu ve Plan Oluşturma Planını (Master Roadmap) oluştur. Gerekli TÜM alt planlar kodlamadan önce hazırlanıp önceliklendirilmelidir: her taslak orantılı ama yeterli derinlikte gereksinimleri, kapsamı, bağımlılıkları, riskleri, onayları, görevleri, kabul ölçütlerini ve test/kanıt stratejisini kapsar. Yalnız başlık listesi veya yer tutucu taslak değildir. Sonraki ayrıntılandırma zaten yeterli olan planları icra öncesinde güçlendirir; keşfedilen yeni iş icradan önce ana yol haritasına ve etkilenen plana geri bağlanır. Fast-Track, IL-15, IL-16 veya IL-17'yi kaldıramaz.
+- **IL-17 snapshot:** Her yeni faz veya alt yürütme planı öncesinde mevcut durumun geri yüklenebilir snapshot'ını veya commit'ini al; kaydedilmemiş/yayımlanmamış kullanıcı değişikliklerini koru, başlangıç durumunu tanımla ve güvenli geri dönüş yolunu doğrula. Yıkıcı reset veya üzerine yazmayı bunun yerine kullanma. Snapshot kanıtı yoksa etkilenen icra bekler.
 
 ## 2.1) Hiyerarsi ve Bagimlilik
 - Hedef repo kok `AGENTS.md` en ust calisma kurali olarak yazilir.

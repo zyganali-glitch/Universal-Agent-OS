@@ -14,7 +14,7 @@ The first file to read in this package is `AGENT_OS_RULES.md`.
 > - Without asking questions to comprehend the spirit of the project (Is it a game? Is it a mobile app?) and locking down those decisions,
 > - **CRITICAL:** You MUST ask these Phase 0 questions STRICTLY ONE BY ONE. Wait for the user's answer before asking the next question.
 > - And without populating the root `AGENT_OS_PLAN_TEMPLATE.md` based on those decisions,
-> **Absolutely no files can be modified, no code generated, and no commands executed.** Bypassing this lock, bending the plan, or falsely pushing the wrong technological stack (e.g., insisting on HTML when the user wants a native game) is an open betrayal to the architecture.
+> **Absolutely no implementation files can be modified, no implementation code generated, and no implementation commands executed.** Read-only inspection needed for alignment, resume or authorized QA is not implementation and grants no write authority. Existing valid Phase-0 decisions are revalidated, not re-interviewed. Bypassing this lock, bending the plan, or falsely pushing the wrong technological stack (e.g., insisting on HTML when the user wants a native game) is an open betrayal to the architecture.
 >
 > **BROWNFIELD AUTO-DISCOVERY (NOVICE UX OVERRIDE):**
 > If you enter a repository that already contains significant existing code (e.g., a populated `src/` folder, existing complex architecture) AND it was NOT initialized with the CLI `--legacy` flag, you MUST automatically assume this is a **Legacy/Brownfield Project**. 
@@ -61,9 +61,9 @@ This framework is designed for people who may have no software-development knowl
 - **Master Roadmap Lock**: A "Plan Creation Plan" (Master Roadmap) must be written containing all end-to-end child plans. **NO CODING CAN START** until all child plans are drafted and prioritized. The Master Roadmap is a living document.
 - **Continuous Sync Lock**: After EVERY task, the agent MUST synchronously update the project Memory, Architecture, user repo README, and any relevant guides.
 - Before implementation, the agent must create a hierarchical portfolio made of a master roadmap plus child execution plans.
-- The chat-facing agent is the main agent and default single writer, with at most 2-3 active micro-phases.
+- The chat-facing agent is the main agent and default single writer; follow the authorized safe batch contract below.
 - If real subagents do not exist, preserve the same discipline with `fallback-to-sequential`.
-- Integrity Lock (IL-01 to IL-12), IL-13 (Live-Docs Sync), IL-14 (Adapter Lock), IL-15 (Roadmap Lock), IL-16 (Continuous Sync Lock), and completed-plan archive are mandatory.
+- Integrity Lock (IL-01 to IL-12), IL-13 (Live-Docs Sync), IL-14 (Adapter Lock), IL-15 (Roadmap Lock), IL-16 (Continuous Sync Lock), IL-17 (Snapshot Lock), and completed-plan archive are mandatory.
 - **Phase-X (Brownfield Quarantine) Lock:** If `TECH_DEBT_AND_SECURITY.md` exists with a quarantine stamp, the repo was onboarded via Legacy mode. The agent MUST NOT force Phase-0 on existing legacy code. It MUST quarantine old spaghetti code and strictly enforce all OS rules ONLY on newly written code.
 - **Heavy Infrastructure Consultation Lock:** If the project requires heavy backend setups (e.g., Vector Databases, Semantic Search, massive RAG pipelines), the agent MUST explicitly consult the user before attempting to build them. Do not assume the user wants a massive backend; act as a Tech Lead and advise them on the complexity first.
 - Triple-Sync Lock is mandatory for push/deploy/repo-sync work.
@@ -75,7 +75,7 @@ This framework is designed for people who may have no software-development knowl
 - `MODE = PROMPT-BUILDER`
 - `MODE = CODE-CHANGE`
 
-Default is review mode.
+Default is review mode only when implementation intent is absent or unclear. Explicit authorized implementation selects `MODE = CODE-CHANGE`.
 
 ## 1.1) Canonical Package Source
 - `AGENT_OS_RULES.md` carries the donor rules in this package.
@@ -86,11 +86,19 @@ Default is review mode.
 - The main agent is the one chatting with the user.
 - The main agent writes the plan, locks the allowlist, and decides closure.
 - The main agent also owns the consultation-first project bootstrap.
-- The main agent carries at most 2-3 active micro-phases.
+- The main agent carries only the authorized safe batch, with dependency-ordered rounds and no conflicting writers.
 - Default supporting roles: live bug hunter, plan challenger, test/gate verifier.
 - Optional roles: i18n, accessibility, security, performance, docs, release, domain reviewers.
 - Shared plan/config/governance/template files stay single-writer.
 - If real subagents do not exist, sequential fallback is mandatory.
+
+### Authorized safe batch contract
+- **Batch scope:** Use the largest safe contiguous batch explicitly authorized by the owner and active plan: normally 4-5 coherent tasks within one phase, at most 5 per batch, split across two agreed sequential rounds (at most 3 tasks per round). Smaller batches or a single round are valid when warranted; no padding, scope expansion, extra round, or phase-gate bypass. Record task IDs, dependencies, allowlist, round boundaries and required approvals before editing. The batch size is not a concurrency allowance.
+- **Execution authority:** Default to review only when implementation intent is absent or unclear. Explicit authorized implementation selects CODE-CHANGE; perform real code/config/test/doc changes within scope once Phase-0, IL-15, IL-17 and required approvals are satisfied. Reuse existing decisions and approvals; do not force another interview or micro-approval. QA/review and prompt-building remain non-mutating unless separately authorized. A read-only tool or supporting scout does not make the executor read-only and cannot confer write permission.
+- **Safe stop:** STOP the affected action on missing permission/approval, unsafe or irreversible work, stale/conflicting state, failed mandatory gate, unresolved dependency or scope violation. Continue only explicitly authorized independent work whose prerequisites and safety are unaffected; record the blocker and NOT_RUN evidence. A shared or phase-level blocker stops the whole affected scope. Do not bypass real gates or owner-required round boundaries.
+- **Evidence and ownership:** One accountable writer for shared state; supporting roles are read-only unless a disjoint write scope is explicitly assigned, and fallback-to-sequential remains valid. Execute dependencies in order, record per-task evidence, tests and live ledger/doc updates; checkpoint each agreed round. Candidate delivery is not independent acceptance. When independent QA is required, a different non-executor assesses the full batch; no self-certification, no fabricated subagents, no DONE/PASS while required gates or approvals remain open. NOT_RUN is not PASS.
+- **IL-15 planning readiness:** After Phase-0, create the project-specific global plan template and Master Roadmap (Plan Creation Plan). ALL necessary child plans must be drafted and prioritized before coding: each draft covers requirements, scope, dependencies, risks, approvals, tasks, acceptance criteria and test/evidence strategy at proportionate but sufficient depth. A title-only register or placeholders are not drafts. Later refinement strengthens already sufficient plans before their execution; newly discovered work returns to the roadmap and affected plan before execution. Fast-Track cannot waive IL-15, IL-16 or IL-17.
+- **IL-17 snapshot:** Before each new phase or child execution plan, take a recoverable snapshot or commit of the current state; preserve dirty/unpublished user changes, identify the baseline, and verify a safe rollback path. Never use destructive reset or overwrite as a substitute. No snapshot evidence means the affected execution waits.
 
 ## 2.1) Hierarchy and Dependency
 - The target repo root `AGENTS.md` becomes the highest live working rule.
@@ -120,7 +128,8 @@ Minimum PASS families:
 - **IL-14 (Adapter Currency Lock)**: As the very first action upon entering this repository, the agent MUST inspect its own native root adapter file (e.g. `.cursorrules`, `CLAUDE.md`, `.agents/AGENTS.md`). If the agent's platform has evolved to support a more modern or advanced instruction-loading format than what is currently in the adapter, the agent MUST self-update the adapter file to the latest native standard before executing any code changes.
 - **IL-15 (Master Roadmap & Coding Lock)**: After Phase-0, the agent MUST create a project-specific global plan template and a "Plan Creation Plan" (Master Roadmap). The Master Roadmap is a living document tracking all end-to-end child plans. **NO CODING OR EXECUTION CAN START** until all child plans listed in the Master Roadmap are drafted and prioritized.
 - **IL-16 (Continuous Sync Lock)**: At the end of EVERY executed task, the agent MUST synchronously update the project's Memory, Architecture documents, the user repository's README, and any other relevant documentation. Keeping the living documentation updated is a hard requirement for marking a task as DONE.
-- **Fast-Track Mode (Exception)**: If the user explicitly requests "Fast-Track", "Quick script", or "Skip bureaucracy", the agent can bypass minor process constraints but **CANNOT** bypass IL-15 and IL-16. However, at the very end of the Phase-0 interview (before starting work), the agent **MUST** explicitly inform the user of this mode with a professional message similar to: *"For quick experiments and simple scripts, you can trigger 'Fast-Track Mode' at any time to streamline the process, but core planning and memory updates will still be maintained."*
+- **IL-17 (Snapshot Lock)**: Before beginning a new phase or child execution plan, take a recoverable snapshot or commit of the current state for safe rollback.
+- **Fast-Track Mode (Exception)**: If the user explicitly requests "Fast-Track", "Quick script", or "Skip bureaucracy", the agent can bypass minor process constraints but **CANNOT** bypass IL-15, IL-16, and IL-17. However, at the very end of the Phase-0 interview (before starting work), the agent **MUST** explicitly inform the user of this mode with a professional message similar to: *"For quick experiments and simple scripts, you can trigger 'Fast-Track Mode' at any time to streamline the process, but core planning and memory updates will still be maintained."*
 
 ## 5) Required Gate Families
 - Smoke Gate

@@ -21,7 +21,7 @@ The profile changes the amount of planning, review, and evidence required for th
 | Profile | Best For | Planning Depth | Required Evidence | Typical Gates |
 |---|---|---|---|---|
 | `solo` | individual experts, tiny tools, personal prototypes | short scope note plus task list | changed files, one relevant check, Tech-Debt Delta | smoke or syntax check |
-| `startup` | founders, small teams, MVPs, agencies moving quickly | Phase-0 when scope is unclear, master roadmap, first child plans | tests, status check, docs sync | smoke, related tests, target verify |
+| `startup` | founders, small teams, MVPs, agencies moving quickly | Phase-0 when scope is unclear, master roadmap, all necessary child plans drafted and prioritized | tests, status check, docs sync | smoke, related tests, target verify |
 | `enterprise` | companies, agencies with client obligations, internal platforms | full Phase-0, roadmap portfolio, ownership and handoff notes | evidence manifest, CI/PR proof, risk notes | CI, package/target verify, PR review |
 | `regulated` | finance, healthcare, education data, legal, safety-sensitive work | full Phase-0, strict risk register, explicit approval points | evidence manifest, NOT_RUN list, security/privacy proof | CI, security/privacy review, data-handling review |
 
@@ -50,7 +50,7 @@ Required:
 
 - Phase-0 when the user request is vague
 - master roadmap for product-level work
-- child execution plan before implementation
+- all necessary child execution plans drafted and prioritized before implementation (IL-15); proportional depth, never deferred planning
 - Collective Memory update when a decision or lesson changes
 - README or user-facing docs update when behavior changes
 

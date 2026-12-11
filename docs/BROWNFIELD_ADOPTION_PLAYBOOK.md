@@ -22,7 +22,7 @@ How to adopt Universal Agent OS inside an existing messy repository without pret
 3. Create or update `TECH_DEBT_AND_SECURITY.md`.
 4. Initialize Collective Memory.
 5. Create `plans/master-roadmap.md`.
-6. Create first small child plan.
+6. Draft and prioritize all necessary child plans at sufficient depth; begin with the first safe child plan only after IL-15 readiness and required approvals.
 7. Run `agent-os verify --target`.
 
 ## Evidence Requirements

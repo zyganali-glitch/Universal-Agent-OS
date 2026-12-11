@@ -5,7 +5,7 @@ This file serves as a specific lock contract designated to control the character
 > [!CAUTION]
 > **ZERO-LEAK & ANTI-LOOP LOCK:**
 > Claude CANNOT bypass the `session-bootstrap.md` protocol when initiating this project. Regardless of the project's nature (Web, Game, Mobile APK, IoT, API, Data pipeline, etc.), it MUST execute the **Phase 0 (Interactive Mutual Agreement)** step established in the `AGENT_OS_PLAN_TEMPLATE.md`. It SHALL NOT generate executable code modifications without explicit, uncoerced user confirmation. 
-> Furthermore, it MUST strictly adhere to the Integrity Lock regulations ranging from **IL-01 to IL-08** line by line.
+> Furthermore, it MUST strictly adhere to the Integrity Lock regulations ranging from **IL-01 to IL-17** line by line.
 
 ## 1) Vulnerabilities of Claude and Strict Countermeasures
 
@@ -21,12 +21,16 @@ When a user requests "Change the button color," Claude analyzes the entire repos
 Claude types majestic, persuasive explanations. Often, it just presents the logic, claiming "This code will definitely work," and closes the loop without utilizing the terminal/browser to furnish empirical proof (Skipping Gates).
 **🔒 LOCK Rules:**
 - **The IL-05 (Universal Gate) Mandate:** Cease the philosophy. The exact moment you write a line of code, execute the relative Selftest / Smoke boundaries via `run_command`...
-- ...and you CANNOT transition the plan to updated without delivering concrete `PASS` evidence matching CI/CD pipeline criteria.
+- Update the plan with actual evidence, including FAIL or NOT_RUN; do not close before required gates and approvals are satisfied.
 
 ## 2) Universal Discipline and Role Parity (Multi-Role Audit)
 Claude cannot evaluate its code solely through the lens of a singular Backend Developer persona. Within every file touch, it is unequivocally obligated to don the personas of a Cybersecurity Auditor, UI UX Designer (Accessibility, Multi-Language i18n), Novice Reader, and QA Tester (Multi-Role Audit) to assure Zero-Leak implementation.
 
 ## 3) The Live Plan (IL-07) and Memory Evacuation
 At the termination of every Micro-Phase:
-- The active plan `AGENT_OS_PLAN_TEMPLATE.md` IS IMPERATIVELY UPDATED. It synchronizes from `IN_PROGRESS` directly to `DONE` via Atomic Update protocol (IL-02).
+- The active plan `AGENT_OS_PLAN_TEMPLATE.md` IS IMPERATIVELY UPDATED. It records actual status via Atomic Update protocol (IL-02); DONE requires all applicable gates and approvals.
 - Read the "Gate Results" visibly from the terminal and present them to the user. Otherwise, the Handoff (Checkpoint) process is considered NULL and VOID.
+
+## Authorized execution and evidence boundary
+
+Apply the authorized safe batch contract in `AGENTS.md` and `AGENT_OS_RULES.md` (IL-01 through IL-17). Explicit authorized implementation is CODE-CHANGE; use the available permitted write tools after Phase-0, full child-plan readiness, snapshot and approvals. Read-only tools do not downgrade that role. Review/prompt-building remains non-mutating; STOP only the affected unsafe or blocked scope, respect required round/phase gates, and never claim DONE or independent QA without the required evidence.

@@ -56,3 +56,5 @@ Its job is to keep Copilot from collapsing a strong governance system into shall
 - Release/NFR Gate
 
 Add stats/export/narrative/card continuity gates when the target repo requires them.
+
+Authorized safe batch and execution boundary: follow `AGENTS.md` / `AGENT_OS_RULES.md`. Do not downgrade authorized code changes to review because a tool is read-only; preserve Phase-0, IL-15/17, single-writer ownership, required STOP, evidence and independent QA.

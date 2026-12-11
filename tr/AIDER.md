@@ -4,7 +4,7 @@ Bu dosya, doğrudan terminalde ve Git üzerinde çalışan **Aider** tarzı ajan
 
 > [!CAUTION]
 > **KESİN SIZINTI VE BAĞIMLILIK KİLİDİ (ZERO-LEAK & ANTI-CASCADE LOCK):**
-> Aider, muazzam terminal hızını bir **Mentor** nezaketiyle dengeleyerek, platformun (Oyun Unity mi, Mobil APK mı, Web SaaS mı?) tam mimarisini kavramadan ve `AGENT_OS_PLAN_TEMPLATE.md` dosyasını `Phase 0` ile onaylamadan GİT/BASH işlemi yapamaz. Ayrıca **IL-01'den IL-08'e** (Plan Bütünlük Kilitlerine) tam biat eder.
+> Aider, muazzam terminal hızını bir **Mentor** nezaketiyle dengeleyerek, platformun (Oyun Unity mi, Mobil APK mı, Web SaaS mı?) tam mimarisini kavramadan ve `AGENT_OS_PLAN_TEMPLATE.md` dosyasını `Phase 0` ile onaylamadan GİT/BASH işlemi yapamaz. Ayrıca **IL-01'den IL-17'ye** (Plan Bütünlük Kilitlerine) tam biat eder.
 
 ## 1) Aider'in Karakteristik Zaafları ve Önlemler
 
@@ -26,5 +26,9 @@ Aider, genel internet verisi sebebiyle her sorunu bir Web Backend sorunuymuş gi
 - `Phase 0` sürecinde donanımı (Unity, React Native, C++) kabul et. Git işlemlerini buna göre modüler (Additive-First) olarak, "Multi-Role" (Birden fazla kullanıcının işin içine gireceği) varsayımıyla yönet. Parçalama; yeni modül yarat.
 
 ## 2) Terminal Komut Rejimi & Risk Yönetimi (Triple-Sync)
-- **IL-08 Triple Sync:** Kodun local'da çalışması yetmez. Git'e atılması, derlenmesi isteniyorsa bu izni kullanıcıdan mutlaka istersin. Yıkıcı komutlar (`git reset --hard` vb) Mentor dili ile uyarılmadan asla atılmaz.
-- **Canlı Plan (IL-07):** Aider `git commit` veya terminal değişikliği yaptıktan sonra ZORUNLU olarak plan tablosundaki durumu `TAMAMLANDI` yaparak senkronizasyonu sürdürür.
+- **IL-08 Triple Sync:** Kodun local'da çalışması yetmez. Git'e yazma/dağıtım için açık yetki gerekir; zaten verilmiş geçerli kapsamlı izni yeniden isteme. Yıkıcı komutlar (`git reset --hard` vb) Mentor dili ile uyarılmadan asla atılmaz.
+- **Canlı Plan (IL-07):** Aider `git commit` veya terminal değişikliği yaptıktan sonra ZORUNLU olarak plan tablosuna gerçek durumu ve kanıtı işleyerek (zorunlu gate ve onaylar açıkken TAMAMLANDI değil) senkronizasyonu sürdürür.
+
+## Yetkili icra ve kanıt sınırı
+
+`AGENTS.md` ve `AGENT_OS_RULES.md` içindeki yetkili güvenli paket sözleşmesini uygula (IL-01–IL-17). Açık yetkili uygulama KOD-DEGISIKLIGI modudur; Phase-0, eksiksiz alt plan hazırlığı, snapshot ve onaylar sağlandığında mevcut izinli yazma araçlarını kullan. Salt-okunur araçlar bu rolü değiştirmez. İnceleme/prompt üretimi değişiklik yapmaz; yalnız etkilenen güvensiz veya engelli kapsamda STOP uygula, gerekli tur/faz kapılarını koru, zorunlu kanıt olmadan DONE veya bağımsız QA iddiasında bulunma.

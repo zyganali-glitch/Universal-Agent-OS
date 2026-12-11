@@ -31,9 +31,9 @@ Ajan aşağıdakilere benzer mantıklı soruları **KESİNLİKLE TEK TEK** yöne
 
 ### 3.2) Şablon ve Portföy Üretimi
 Kullanıcı mutabakatı onaylandıktan sonra ajanın teknik yapacağı işlem:
-1. Yanıtları derleyip kök dizindeki `AGENT_OS_PLAN_TEMPLATE.md` içine evrensel dil ve Opradox düzeyindeki detaycılıkla sözleşme kuralları olarak yazar.
+1. Yanıtları derleyip kök dizindeki `AGENT_OS_PLAN_TEMPLATE.md` içine evrensel dil ve projeye uygun yeterli derinlikle sözleşme kuralları olarak yazar.
 2. Sadece bir devasa dosya değil, bağlam pencerelerine saygılı bir `master roadmap` ve duruma göre alt bileşenler (child execution) planlarından oluşan bir **plan portföyü** yaratır. 
-Üretime ancak bu plan haritası tamamlanıp kullanıcının onayından geçince başlanabilir.
+Üretime ancak gerekli TÜM alt planlar gereksinim, kapsam, bağımlılık, risk, onay, görev, kabul ölçütü ve test/kanıt stratejisiyle hazırlanıp önceliklendirildikten ve gerekli kullanıcı onayı alındıktan sonra başlanabilir (IL-15). Başlık listesi plan değildir. Devamda geçerli mevcut karar ve onayları yeniden kullan.
 
 ---
 
@@ -63,3 +63,7 @@ Kodu veya dosyayı fiziksel olarak değiştirmeden önceki ilk adımda ajanın v
 - `Plan -> Kanıt -> Test` zinciri bozulmadan hiçbir zorunlu test gate'i eksik bırakılmaz.
 
 Bu workflow sözleşmesi, projesi ve gereksinimleri ne olursa olsun her ajanın şefkatli bir yardımcı pilot gibi kullanıcıyı yönlendirmesini, fakat altyapı inşasında ise muazzam bir askeri disipline sadık kalmasını tek garantiye bağlar. Dosyalar arası sonsuz döngü engelleriyle (Loop prevention) sızıntısız bir uyum taşır.
+
+## Yetkili icra ve kanıt sınırı
+
+`AGENTS.md` ve `AGENT_OS_RULES.md` içindeki yetkili güvenli paket sözleşmesini uygula (IL-01–IL-17). Açık yetkili uygulama KOD-DEGISIKLIGI modudur; Phase-0, eksiksiz alt plan hazırlığı, snapshot ve onaylar sağlandığında mevcut izinli yazma araçlarını kullan. Salt-okunur araçlar bu rolü değiştirmez. İnceleme/prompt üretimi değişiklik yapmaz; yalnız etkilenen güvensiz veya engelli kapsamda STOP uygula, gerekli tur/faz kapılarını koru, zorunlu kanıt olmadan DONE veya bağımsız QA iddiasında bulunma.

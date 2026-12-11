@@ -34,7 +34,7 @@ In this package, the first reference is `AGENT_OS_RULES.md`; the skill applies i
 ## Orchestration Protocol
 - Main agent = chat-facing agent.
 - Single writer by default.
-- Maximum 2-3 active micro-phases.
+- Follow the authorized safe batch contract: normally 4-5 coherent tasks across two agreed rounds, at most 5 per batch and 3 per round.
 - Default roles: live bug hunter, plan challenger, test/gate verifier.
 - Optional roles: i18n, accessibility, security, performance, docs, release, domain.
 - If real subagents do not exist, the sequential fallback note is mandatory.
@@ -62,3 +62,7 @@ In this package, the first reference is `AGENT_OS_RULES.md`; the skill applies i
 5. Smoke test steps
 6. Gate results
 7. Score
+
+## Authorized execution and evidence boundary
+
+Apply the authorized safe batch contract in `AGENTS.md` and `AGENT_OS_RULES.md` (IL-01 through IL-17). Explicit authorized implementation is CODE-CHANGE; use the available permitted write tools after Phase-0, full child-plan readiness, snapshot and approvals. Read-only tools do not downgrade that role. Review/prompt-building remains non-mutating; STOP only the affected unsafe or blocked scope, respect required round/phase gates, and never claim DONE or independent QA without the required evidence.

@@ -145,6 +145,8 @@ It adds friction early so that agent-built repos are less chaotic later. The goa
 - **IL-14 (Adapter Currency Lock):** Agents self-update their native configurations to the latest standards
 - **IL-15 (Master Roadmap Lock):** Agents cannot write code until a master roadmap and ALL child plans are drafted and prioritized
 - **IL-16 (Continuous Sync Lock):** Documentation (Memory, Architecture, README) is synchronized autonomously after every task
+- **IL-17 (Snapshot Lock):** Recoverable snapshot or commit before each new phase or child execution plan
+- **Authorized safe batches:** Normally 4-5 coherent tasks across two agreed rounds (maximum 5 per batch, 3 per round); smaller scope is valid. Explicit implementation stays productive, review stays non-mutating, and real STOP, evidence and independent QA requirements remain binding.
 - Explicit **discovered-work tracking** instead of hidden scope drift
 - **Evidence-first closure** instead of narrative-only "done" claims
 - **Fast-Track Mode:** A bypass for simple prototype scripts, explicitly triggered by the user to avoid heavy bureaucracy when not needed
@@ -188,7 +190,7 @@ Example prompt:
 3. The agent runs a **Phase-0 interview** to capture platform, scale, risk, and quality expectations.
 4. The agent hardens the repo-root governance spine (`AGENT_OS_PLAN_TEMPLATE.md`).
 5. A **Master Roadmap** is created listing all end-to-end child plans.
-6. **All child plans are drafted and prioritized** before any code is written.
+6. **All necessary child plans are drafted and prioritized** before any code is written, with sufficient requirements, scope, dependencies, risks, approvals, tasks, acceptance and tests; a heading register is not enough.
 7. Implementation follows the `Plan → Evidence → Test` discipline.
 8. After every task, **Collective Memory** and documentation are synchronously updated.
 9. Completed plans are archived to `plans/completed/`.

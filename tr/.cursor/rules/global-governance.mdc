@@ -73,3 +73,5 @@ Bu rule altinda Cursor tabanli ajanin ciktilari su netligi saglar:
 - sonraki mikro-faz ne
 
 Bu rule'un amaci Cursor'u kisitlamak degil; hizli editin plansiz edit olmasini engellemektir.
+
+Yetkili güvenli paket ve icra sınırı: `AGENTS.md` / `AGENT_OS_RULES.md` sözleşmesini uygula. Açık yetkili kod değişikliğini salt-okunur araç yüzünden incelemeye dönüştürme; Phase-0, IL-15/17, tek-yazar, zorunlu STOP, kanıt ve bağımsız QA gerekliliklerini koru.
