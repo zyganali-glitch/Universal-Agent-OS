@@ -1,8 +1,8 @@
 # UNIVERSAL AGENT OS — ADAPTIVE GOVERNANCE EVOLUTION
 ## PUBLIC DEVELOPMENT-BRANCH MASTER ROADMAP + LIVE TASK LEDGER
 
-> **Status:** `REVISED 2026-12-12 / PLANNING / NO UAOS DEVELOPMENT TASK QA-ACCEPTED`
-> **Revision:** `v04 — versioned branch master plan, verified distribution boundary, 2026 developer-pain review, IL-17 discrepancy discovery, two-turn windows` (exact original 2026-10-11 task IDs and order preserved; no task promoted to PASS).
+> **Status:** `2026-12-12 / P-00 B-00A TUR-1/2 CANDIDATE / QA_PENDING`
+> **Revision:** `v05 — B-00A TUR-1/2 baseline and source-boundary regression; v04 roadmap preserved` (exact original 2026-10-11 task IDs and order preserved; no task promoted to PASS).
 > **Plan ID:** `UAOS-EVO-20261011`
 > **Plan file:** `plans/PLAN_20261011_UAOS_ADAPTIVE_GOVERNANCE_EVOLUTION.md`
 > **Distribution boundary:** `THIS MASTER PLAN IS PUBLICLY TRACKED ONLY ON THE DEVELOPMENT BRANCH; MUST NEVER ENTER main, npm/VSIX, installer copy payload, user workspace, release artifacts or a main ancestor.` Owner explicitly authorized visible branch storage on 2026-12-12; never store secrets/personal notes in the plan.
@@ -33,7 +33,7 @@ Read: (1) current UAOS `AGENTS.md`, canonical EN/TR donor rules, plan templates 
 
 ### 0.2 BRANCH-TRACKED PLAN / USER DISTRIBUTION ISOLATION
 
-**Owner decision (2026-12-12):** The complete roadmap is **PUBLIC** and version-controlled at `plans/PLAN_20261011_UAOS_ADAPTIVE_GOVERNANCE_EVOLUTION.md` on `evolution/adaptive-governance-20261212`. This is the **single active plan/task ledger** for development and multi-PC/ChatGPT continuity, not a chat attachment or a second local SSOT. All task updates belong in this branch file; `docs/UAOS_EVOLUTION_STATUS.md` is a short navigation projection, never a rival ledger. Secrets, private user data, tokens, personal machine paths and confidential decisions MUST NOT be written into either file.
+**Owner decision (2026-12-12):** The complete roadmap is **PUBLIC** and version-controlled at `plans/PLAN_20261011_UAOS_ADAPTIVE_GOVERNANCE_EVOLUTION.md` on `evolution/adaptive-governance-20261212`. This is the **single active plan/task ledger** for development and multi-PC/ChatGPT continuity, not a chat attachment or a second local SSOT. All task updates belong in this branch file; `plans/UAOS_EVOLUTION_STATUS.md` is a short navigation projection, never a rival ledger. Secrets, private user data, tokens, personal machine paths and confidential decisions MUST NOT be written into either file.
 
 **The real containment boundary is distribution, not visibility.** A normal checkout or ZIP of default `main` has its own branch tree; npm's current `package.json.files` whitelist excludes `plans/`; current Bash/PowerShell bootstraps copy localized root governance + enumerated shared directories/files, NOT `plans/` contents; the VS Code workspace initializer uses similar enumerated payloads. The VSIX is packaged from `extensions/vscode/`, not repository-root plans. These are **source inspections, not executed package acceptance**. Require actual negative proof by P-00.04/P-07.05/P-08 before release: `npm pack --dry-run --json`, VSIX manifest/package inspection, installer output diff, and `main` tree/history scanning at the exact intended SHA. Future packaging changes must not widen to `plans/` accidentally.
 
@@ -67,7 +67,7 @@ Read: (1) current UAOS `AGENTS.md`, canonical EN/TR donor rules, plan templates 
 | VS Code Marketplace / VSIX workspace init | Extension distributed from `extensions/vscode/`; bootstrap enumerates shared files/dirs, not branch plan. | Build/inspect VSIX and run actual workspace init where available; trace source ref (`main`) and ensure installed user folder excludes master plan. |
 | Approved final `main` integration | A release must be made from a **filtered clean tree** without bringing over plan-bearing ancestry. | Verify `main` history/trees, published artifact manifests, installed user output and actual version/readback; fresh candidate != shipped release. |
 
-Current evidence is **source inspection only**; executable negatives are `NOT_RUN` and assigned to P-00.04, P-02.05, P-07.05 and P-08.
+Current evidence includes the TUR-1/2 deterministic source-boundary checks; full executable package/installer negatives remain `NOT_RUN` and are assigned to P-00.04, P-02.05, P-07.05 and P-08. The navigation pointer is now under root `plans/`, not recursively copied `docs/`.
 
 ### 0.2B RECENT OPRADOX GOVERNANCE HARVEST (read-only donor, latest 2026-12-12)
 
@@ -218,7 +218,7 @@ Owner decision, 2026-12-12, replacing earlier single-turn/private-staging assump
 
 - **This file:** PUBLIC development-branch canonical master roadmap/status ledger; recover from GitHub at the exact feature-branch SHA across PCs/chats. No private side ledger or mandatory chat attachment.
 - **Phase child plans:** `plans/PLAN_YYYYMMDD_uaos_pXX_<topic>.md` only where complexity justifies separate documents, **on development branch only**; default is a concise section/appendix in this canonical branch plan. All plan-specific children must be excluded from main and user distributions. No fabricated child-plan completion.
-- **Branch operational status:** optional short `docs/UAOS_EVOLUTION_STATUS.md` pointer in the feature branch, not a second status authority. The full branch plan governs exact tasks/approvals and is itself public; the status pointer is expendable and should be excluded from normal user installer payload at final release. Never mark `INDEPENDENT_QA_PASS` before non-executor QA.
+- **Branch operational status:** optional short `plans/UAOS_EVOLUTION_STATUS.md` pointer in the feature branch, not a second status authority. The full branch plan governs exact tasks/approvals and is itself public; the status pointer is expendable and should be excluded from normal user installer payload at final release. Never mark `INDEPENDENT_QA_PASS` before non-executor QA.
 - **Evidence:** test logs/exact SHA CI, sanitized commands/results, diff, deterministic test/receipt artifacts; public only if safe and necessary.
 - **Donor record:** if source from OPRADOX or another cross-repo donor is reused, branch-only `plans/evidence/UAOS_DONOR_PROVENANCE.md` (or carefully curated user-facing provenance at release) must identify source path + immutable SHA + author/rights + license + target/transformation + tests + introduction commit. Default reuse class `CONCEPT_ONLY`. No donor-code transfer before P-06-specific authorization.
 
@@ -247,8 +247,8 @@ Every microtask must be recorded as `PENDING | IN_PROGRESS | SELFTEST_PASS_AWAIT
 
 | ID | Task | Explicit acceptance / proof | Initial status |
 |---|---|---|---|
-| **P-00.01** | Read-only exact-SHA baseline, clean worktree and current CLI/npm/VS Code/locale inventory | Exact current main/branch SHA/tree/ancestry, GitHub permissions, branch-tracked master-plan SHA/visibility, source/package/extension CI and existing failures; audit source-based distribution paths and the **IL-17 registry mismatch**. Administration/setup is not task QA PASS. | PENDING |
-| **P-00.02** | Set up branch-tracked plan, release-payload exclusion and rollback-safe multi-PC handoff | Verify plan lives at exact branch `plans/` path; obsolete `.gitignore` block removed only on branch; independent `main` tree/ancestry unchanged; classify plain clone vs main ZIP vs npm/VSIX/installer; define clean filtered main-integration and release-negative-tests; preserve source history and one-writer branch CAS. Admin setup is NOT whole-task QA PASS. | PENDING |
+| **P-00.01** | Read-only exact-SHA baseline, clean worktree and current CLI/npm/VS Code/locale inventory | Exact current main/branch SHA/tree/ancestry, GitHub permissions, branch-tracked master-plan SHA/visibility, source/package/extension CI and existing failures; audit source-based distribution paths and the **IL-17 registry mismatch**. Administration/setup is not task QA PASS. | IN_PROGRESS |
+| **P-00.02** | Set up branch-tracked plan, release-payload exclusion and rollback-safe multi-PC handoff | Verify plan lives at exact branch `plans/` path; obsolete `.gitignore` block removed only on branch; independent `main` tree/ancestry unchanged; classify plain clone vs main ZIP vs npm/VSIX/installer; define clean filtered main-integration and release-negative-tests; preserve source history and one-writer branch CAS. Admin setup is NOT whole-task QA PASS. | IN_PROGRESS |
 | **P-00.03** | Reconcile legacy 2–3 task cap, IL-17 and safe-batch policy | Testable canonical+EN/TR+adapter reconciliation: 2–3 cap → bounded 4–5 tasks across TWO turns, preserve 16 donor locks **plus observed IL-17 Snapshot Lock** and explicit provenance/priority; cannot silently renumber/drop protections. Verify execution authorization vs read-only tools; negative tests and compatibility. | PENDING |
 | **P-00.04** | Characterize existing CLI/VS Code install, Fast-Track, plan and target verification behavior | Golden reproducible greenfield/brownfield EN/TR and CLI/IDE fixtures; source→npm pack/VSIX→installed workspace negative proof **the branch master plan is absent**; assert VS Code clone/ref selection, `main` Git history boundary and false completeness of presence-only `verify --target`; clean-lock reproducibility. Review-only vs authorized code-change distinction. | PENDING |
 | **P-00.05** | Freeze product/non-goals, public progress and release boundaries | Public branch-tracked plan as task SSOT; optional status pointer as projection; user-install exclusion, **filtered source-only main integration**, branch/main/npm/VSIX distinct truth, source/rights/security checks, P-01 detail, owner-approved merge/release gates; no promised privacy from full Git clone. | PENDING |
@@ -389,7 +389,7 @@ Suggested coherent batches, **not automatic authorization to jump phase gates**;
 
 | Batch | Exact contiguous tasks | Independent QA boundary / notes | Status |
 |---|---|---|---|
-| B-00A | P-00.01 → P-00.03 | TUR-1/2 = P-00.01–02; TUR-2/2 = P-00.03; existing 2–3 cap applies until validated change; one external QA boundary. | PENDING |
+| B-00A | P-00.01 → P-00.03 | TUR-1/2 = P-00.01–02; TUR-2/2 = P-00.03; existing 2–3 cap applies until validated change; one external QA boundary. | IN_PROGRESS |
 | B-00B | P-00.04 → P-00.05 | Baseline and freeze; independent P-00 gate. | PENDING |
 | B-01 | P-01.01 → P-01.05 | 5 contract/spec tasks, inspect together. | PENDING |
 | B-02 | P-02.01 → P-02.05 | 5 generation/compatibility tasks. | PENDING |
@@ -407,12 +407,12 @@ If adjacent tasks must be separated for safety/unknown dependencies, executor re
 
 ## 6) THE TASK TRACKING LEDGER (SINGLE SOURCE OF TRUTH)
 
-Maintain updates here **locally**. Public `docs/UAOS_EVOLUTION_STATUS.md` is a sanitized *projection*, not competing task authority. Full task specifications and stable IDs live in §3; do **not** create a second divergent description table. Required fields per task follow:
+Maintain updates here **on the authorized development branch**. Public `plans/UAOS_EVOLUTION_STATUS.md` is a sanitized *projection*, not competing task authority. Full task specifications and stable IDs live in §3; do **not** create a second divergent description table. Required fields per task follow:
 
 | Task ID | Parent | Owner | Started (TZ) | Completed (TZ) | Current status | Remote SHA / Evidence / Notes |
 |---|---|---|---|---|---|---|
-| P-00.01 | P-00 | UNASSIGNED | — | — | PENDING | Observed baseline only; exact SHA refresh required. |
-| P-00.02 | P-00 | UNASSIGNED | — | — | PENDING | Pending evidence + independent QA. |
+| P-00.01 | P-00 | ChatGPT/GitHub | 2026-12-12 +03:00 | — | IN_PROGRESS | Exact remote baseline and historical CI inspected; fresh full-suite/clean-worktree checks NOT_RUN; see §11 TUR-1/2. QA_PENDING. |
+| P-00.02 | P-00 | ChatGPT/GitHub | 2026-12-12 +03:00 | — | IN_PROGRESS | Branch-only pointer relocation + deterministic source-boundary regression candidate; actual package/installer negatives deferred to P-00.04; see §11. QA_PENDING. |
 | P-00.03 | P-00 | UNASSIGNED | — | — | PENDING | Pending evidence + independent QA. |
 | P-00.04 | P-00 | UNASSIGNED | — | — | PENDING | Pending evidence + independent QA. |
 | P-00.05 | P-00 | UNASSIGNED | — | — | PENDING | Pending evidence + independent QA. |
@@ -562,19 +562,28 @@ A fresh executor prompt should say: read the live **branch-tracked** plan first;
 
 ```markdown
 ## UAOS-EVO CHECKPOINT — BRANCH MASTER PLAN
-- Active phase/batch: P-00 / B-00A (P-00.01–P-00.03), all PENDING external QA
-- Master plan revision: v04 2026-12-12; tracked on feature branch, read exact blob/SHA each window
+- Active phase/batch: P-00 / B-00A; P-00.01–02 IN_PROGRESS / QA_PENDING; P-00.03 PENDING
+- Master plan revision: v05 2026-12-12; tracked on feature branch, read exact blob/SHA each window
 - MAIN_BASE_SHA (observed): 6b83b06212101c238ec28076a2ba7ae819f483f2
 - FEATURE_BRANCH: evolution/adaptive-governance-20261212; refresh from GitHub, no fabricated HEAD
 - Last independently QA-VERIFIED SHA: NONE
-- TUR-1/2 planned: P-00.01–P-00.02; TUR-2/2 planned: P-00.03 (2–3 cap until formally reconciled)
-- Development tasks P-00.01–P-00.03: NOT STARTED/NOT independently accepted
+- TUR-1/2 candidate recorded: P-00.01–P-00.02; TUR-2/2 P-00.03 only after explicit owner DEVAM (2–3 cap until formally reconciled)
+- Development tasks P-00.01–02: candidate evidence below, unresolved checks NOT_RUN; P-00.03 NOT STARTED; no independent acceptance
 - Source inspections: npm package whitelist and installer enumeration omit root plans; actual pack/VSIX/install tests NOT_RUN
 - Additional discovered baseline discrepancy: root and en/tr AGENTS include IL-17 Snapshot Lock; donor rules enumerate 16. Reconcile without weakening protections.
 - Main/package/live publication: NOT AUTHORIZED; no release truth implied by public branch.
 - Plan visibility: owner approved public branch, never ship master plan to main, npm/VSIX or user workspaces.
-- Next action: only authorized B-00A in new two-turn executor window; non-executor independent QA after.
+- Next action: STOP after TUR-1/2; owner DEVAM authorizes P-00.03 only; non-executor independent QA after TUR-2/2.
 - Forbidden: ordinary plan-bearing merge to main, release/publish, P-09 branding, unauthorized P-06 donor code, paid tools, credentials.
 ```
 
-**Final boundary (revision v04):** Canonical development plan is versioned in public feature branch for ChatGPT/multi-PC continuity; it is **intentionally visible in branch history** but not a shipped artifact. Clean filtered main integration must exclude both the plan file and its ancestry. Existing users, all original donor locks plus observed IL-17, free/offline-first architecture, Phase-0 intent and non-executor QA remain protected.
+
+### 11.1 TUR-1/2 executor evidence — 2026-12-12 (QA_PENDING)
+
+- Start main: `6b83b06212101c238ec28076a2ba7ae819f483f2`, tree `ac63074bd7dfbf402ebfe939114737cd848f722b`; start development: `f0fab9ca0af59069ac81086cc5d175d5adf96f8e`, tree `d2e2edf76b3bf9883ee7cacd9a5fb513c6083f3b`. Compare: main is merge base, branch 5 ahead/0 behind; exactly .gitignore, old status pointer and master plan differed. Recursive trees were not truncated (205/208 entries). The master plan blob at start is `c80237cf70e12bff16f6d105ff76122d62270d33`; absent from current main tree. Repository public, GitHub read/write allowed. Main historical ancestry scan beyond merge-base proof NOT_RUN. Local worktree cleanliness NOT_RUN (GitHub API mode; direct clone DNS unavailable). This checkpoint is committed with its candidate; derive current SHA via remote ref, do not embed a circular self-SHA.
+- P-00.01 source inventory: npm 1.2.2 / Node >=18 / bin agent-os; CLI init (EN/TR, legacy, Bash/PowerShell), verify package/target, status. EN/TR rules, templates, root AGENTS, Antigravity/Codex/Claude/Gemini adapters inspected; full native adapter loading and semantic parity NOT_RUN. Root and EN/TR AGENTS include IL-17; both donor rules and both global templates enumerate only IL-01–16. Both locales retain 2–3 microphase cap; IL-15 requires drafted and prioritized child plans, not a heading register. Do not reconcile until P-00.03. VS Code manifest 1.4.7 / lockfile 1.4.5 / tracked artifact named 1.4.6.vsix; source and compiled entrypoints present; actual binary and clean-lock verification NOT_RUN (P-00.04). Existing pytest files: test_governance.py, test_locale_parity.py, test_skills.py. Two main push workflows completed success at exact main SHA; branch start had no push runs/statuses. CI workflows trigger main pushes or PRs, not this branch push. Historical CI is not fresh candidate testing; GitLab configuration inspected, live GitLab status NOT_RUN. Existing test failures cannot be ruled out without a fresh full run.
+- P-00.02: existing exact-plan ignore removed on branch; master plan already tracked. Move the branch-only status pointer from docs/ to plans/ because npm and all three installers recursively include docs/. No product runtime or published surface changed. New Node deterministic source guard checks explicit npm and Bash/PowerShell/TS/compiled-JS copy allowlists and forbidden named files outside root plans/. Python wrapper integrates it into existing pytest suite. Real code-mode execution on pinned source: 15 positive/adversarial cases succeeded, including original docs pointer rejection, wildcard/root/missing npm allowlist, all four copy-list regressions, relocated plan, legitimate example plans. Native Node/pytest run on full checkout NOT_RUN; this is source-boundary evidence, not a real package, binary, or installer run. Actual package/VSIX/installer tests and source-to-artifact parity remain assigned to P-00.04 and release gates. Guard does not prove absence of renamed/copied plan text or arbitrary changes to copy logic; later artifact fingerprint checks required.
+- Multi-PC contract: stop previous executor; record dirty/unpushed state (unknown is not clean), fetch branch and main, check exact HEAD and clean checkout before editing, use one writer and expected-HEAD non-force update, compare and read back; do not force push/reset. Rollback by scoped forward revert on authorized branch (after owner approval if destructive), retain plan history. For final main integration only after P-08 and explicit MERGE APPROVED: new commit from refreshed main using allowlisted product paths, exclude root plans and development-only pointer/history; inspect candidate tree, ancestry and actual npm/VSIX/installed output before separate publication approval. Plain full Git clone can retrieve public branch objects; default main working tree/ZIP does not. No credentials or personal data. No release authorized or performed by this window.
+- Owner clarification: public branch plan explicitly authorized, earlier local-only project instruction superseded. Keep progress here only; pointer is navigation, not a ledger. P-00.01–02 remain IN_PROGRESS pending independent QA and outstanding execution evidence. P-00.03 remains untouched. Gates G-DIST/G-BRANCH/G-BASE remain NOT_RUN for whole-gate acceptance; partial evidence above. No next-phase gate passed.
+
+**Final boundary (revision v05):** Canonical development plan is versioned in public feature branch for ChatGPT/multi-PC continuity; it is **intentionally visible in branch history** but not a shipped artifact. Clean filtered main integration must exclude both the plan file and its ancestry. Existing users, all original donor locks plus observed IL-17, free/offline-first architecture, Phase-0 intent and non-executor QA remain protected.
