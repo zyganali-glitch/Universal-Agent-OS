@@ -1,0 +1,580 @@
+# UNIVERSAL AGENT OS — ADAPTIVE GOVERNANCE EVOLUTION
+## PUBLIC DEVELOPMENT-BRANCH MASTER ROADMAP + LIVE TASK LEDGER
+
+> **Status:** `REVISED 2026-12-12 / PLANNING / NO UAOS DEVELOPMENT TASK QA-ACCEPTED`
+> **Revision:** `v04 — versioned branch master plan, verified distribution boundary, 2026 developer-pain review, IL-17 discrepancy discovery, two-turn windows` (exact original 2026-10-11 task IDs and order preserved; no task promoted to PASS).
+> **Plan ID:** `UAOS-EVO-20261011`
+> **Plan file:** `plans/PLAN_20261011_UAOS_ADAPTIVE_GOVERNANCE_EVOLUTION.md`
+> **Distribution boundary:** `THIS MASTER PLAN IS PUBLICLY TRACKED ONLY ON THE DEVELOPMENT BRANCH; MUST NEVER ENTER main, npm/VSIX, installer copy payload, user workspace, release artifacts or a main ancestor.` Owner explicitly authorized visible branch storage on 2026-12-12; never store secrets/personal notes in the plan.
+> **Canonical repository:** `zyganali-glitch/Universal-Agent-OS` (PUBLIC).
+> **Development branch:** `evolution/adaptive-governance-20261212` (PUBLIC branch — development code and commit ancestry are openly visible). Created from public `main` at `6b83b06212101c238ec28076a2ba7ae819f483f2` on 2026-12-12; **verify actual branch HEAD before every change**.
+> **Observed setup commits on development branch:** `a231562300f4f1425369bee704888224998e9bdd` (superseded private-plan ignore) and `18c628a3a3611d2ac76c54d499766d3293c480b5` (sanitized status); **administrative, NOT a task PASS**. v04 explicitly reverses the ignored-plan rule on the development branch only.
+> **Release branch:** `main`, initially observed `6b83b06212101c238ec28076a2ba7ae819f483f2`; READ ONLY for development. Final merge/publish requires a separate explicit owner approval after P-08.
+> **Observed OPRADOX donor HEAD:** `f48e6f546072d0c782d1f4ee0940e2895179615a`; donor reference only, **NOT independently certified acceptance**.
+> **Last independently QA-VERIFIED UAOS development SHA:** `NONE`. Never promote observed or self-reported commits to independent PASS.
+> **Executor:** the owner-selected sole active coding agent; ChatGPT with connected GitHub preferred, Codex/Antigravity/Cursor/etc. permitted across nonoverlapping batches. **Independent QA:** separate NON-EXECUTOR review context; the executor cannot audit its own work independently.
+> **Window rhythm:** normally exactly TWO consecutive development rounds per new executor chat — `TUR-1/2` then `TUR-2/2` — one consolidated report/handoff and independent QA at the authorized boundary. Exceptions for security/ownership/phase gates; no fabricated PASS.
+> **Languages:** Turkish operator dialogue, English self-contained executor prompts, EN/TR parity of user-facing governance/installer assets.
+> **Baseline metadata:** npm/core `1.2.2`, VS Code extension manifest `1.4.7` in observed source; these are not proof of currently published npm/Marketplace versions.
+> **Mission:** preserve a provider-neutral, free, consultation-first governance core; adapt plan depth to project risk and enforce truth about requirements, changes, execution evidence, current state, approvals and cross-environment results.
+> **Visibility:** OWNER ACCEPTS public branch development **and a public versioned evolution plan** for durable GitHub-based continuity. This is not a secret document. Normal main-branch source ZIP and packaged installers do not select the branch automatically, but ordinary full `git clone` can fetch branch objects into `.git`; never promise total non-downloadability to source cloners. DO NOT merge plan-bearing ancestry into main.
+
+---
+
+## 0) DOCUMENT IDENTITY, GOVERNANCE HIERARCHY AND RELEASE CONTAINMENT
+
+### 0.1 Required source / two-turn bootstrap
+
+Read: (1) current UAOS `AGENTS.md`, canonical EN/TR donor rules, plan templates and native adapter; (2) **this exact versioned feature-branch master plan**, (3) four Collective Memory pillars; (4) exact PUBLIC `main` and feature-branch SHAs, ancestry, complete changed-file set, applicable package/CLI/extension tests; (5) relevant OPRADOX donor source only when analyzing or planning its universal abstractions; (6) last actual independent QA verdict. Use source fingerprints and versioned evidence; never infer the authorized task from branch name or a navigation index.
+
+**Distinct authorities:** owner approvals and this branch master plan authorize intent; current feature branch and exact tests/CI establish candidate implementation truth; non-executor QA grants independent PASS; public `main` and actual npm/Marketplace readback establish release truth. A success log is not a live deployment; a staged branch commit is not a release. Reconcile at both turns and before any branch update.
+
+**Read-only until authorization:** user authorized feature-branch setup and public-safe tracking in this conversation, not automatic implementation of all tasks. Later prompts must explicitly bound the two turns. Do not rename, publish, add paid services, copy donor code, edit OPRADOX or mutate `main` without separate scope/approval.
+
+### 0.2 BRANCH-TRACKED PLAN / USER DISTRIBUTION ISOLATION
+
+**Owner decision (2026-12-12):** The complete roadmap is **PUBLIC** and version-controlled at `plans/PLAN_20261011_UAOS_ADAPTIVE_GOVERNANCE_EVOLUTION.md` on `evolution/adaptive-governance-20261212`. This is the **single active plan/task ledger** for development and multi-PC/ChatGPT continuity, not a chat attachment or a second local SSOT. All task updates belong in this branch file; `docs/UAOS_EVOLUTION_STATUS.md` is a short navigation projection, never a rival ledger. Secrets, private user data, tokens, personal machine paths and confidential decisions MUST NOT be written into either file.
+
+**The real containment boundary is distribution, not visibility.** A normal checkout or ZIP of default `main` has its own branch tree; npm's current `package.json.files` whitelist excludes `plans/`; current Bash/PowerShell bootstraps copy localized root governance + enumerated shared directories/files, NOT `plans/` contents; the VS Code workspace initializer uses similar enumerated payloads. The VSIX is packaged from `extensions/vscode/`, not repository-root plans. These are **source inspections, not executed package acceptance**. Require actual negative proof by P-00.04/P-07.05/P-08 before release: `npm pack --dry-run --json`, VSIX manifest/package inspection, installer output diff, and `main` tree/history scanning at the exact intended SHA. Future packaging changes must not widen to `plans/` accidentally.
+
+**Important Git nuance:** `git clone` commonly fetches *remote-tracking branches and their Git objects*, even though the default working tree checks out `main`; anyone intentionally checking out or downloading the feature branch can access this PUBLIC plan. We promise it will not ship in the normal **working tree of main, npm/VSIX packages, or installer's target workspace**, not that the plan is invisible to all source Git users. A single-branch main clone/ZIP is more narrowly scoped. The owner accepts this transparency.
+
+**Before a branch commit:** read fresh branch HEAD; inspect complete planned changed paths and content; verify the plan is tracked on the **development** branch and that `main` remains unchanged. The obsolete `.gitignore` exact-plan rule introduced in setup commit `a2315623…` must be removed *on this development branch* as an administrative reconciliation. Never force-add files by bypassing ignore rules; do not touch `main` to change ignores. Never copy this plan into `docs/`, `en/`, `tr/`, npm payload, `.agent/`, extension package, `examples/`, release archive or `plans/completed/` as a release workaround.
+
+**Before final main integration:** do not use an ordinary merge commit, cherry-pick of plan-bearing commits, or an unfiltered squash/PR that would carry the plan or its text into `main` history. Build **a clean, source-only integration tree/commit from current main** using an explicit allowlist excluding this plan and branch-only status/history, with owner-approved method and independent diff/evidence verification. The development branch retains the plan as history/ongoing audit record; it need not be deleted. If a plan file, its content or a secret enters main or a published artifact, STOP and disclose; deleting a later file does not erase history.
+
+**Development vs release:** current `main`, npm, VS Code Marketplace and other user distributions remain unchanged until separate owner approval. This plan's publication on a public feature branch is **not** permission for release or donor-code copy.
+
+### 0.2A OPEN FEATURE BRANCH → OWNER-APPROVED MAIN MERGE
+
+1. Source: `zyganali-glitch/Universal-Agent-OS`, `main` (initial observed BASE `6b83b06212101c238ec28076a2ba7ae819f483f2`). Development target: **the same PUBLIC repository**, branch `evolution/adaptive-governance-20261212`. The branch was created; its original exact-name `.gitignore` guard was subsequently superseded by the owner-authorized plan-tracking decision. Check fresh branch HEAD, branch/base ancestry, scope and changes before writing. New source commits MUST target only the named branch, not default `main`.
+2. Feature branch is PUBLIC. Its content, commit messages, history and possibly CI logs can be public immediately. Use only nonsecret, releasable code/doc/test artifacts; NO secrets, personal user notes, tokens, dataset, personal account information, unlicensed third-party code, unpublished sensitive vulnerability details or confidential owner-only evidence. The owner-authorized public master plan is allowed ONLY at its exact `plans/` path on the development branch.
+3. During development the owner allows public visibility but does **NOT** authorize public releases, tags, GitHub Releases, npm publication, Marketplace publication, production deployments, product rename or merging to main. Every authorized `TUR` can commit scoped work to this branch; capture exact HEAD and read back changes. Never silently switch targets to main, PR/fork or second branch.
+4. Development commits remain visible on the feature branch, but **plan-bearing branch ancestry must not become an ancestor of `main`**. At P-08 refresh main, review all commits/files/licenses/history and ask for approval of a **clean filtered source-tree integration** (for example, a new single main commit applying only the approved tested product diff, without plan/history). Ordinary merge commits, unfiltered PR merges/squashes or cherry-picks that import plan text/history are prohibited. No automatic release/merge authorization.
+5. Commit using expected-current-ref discipline and non-force CAS where supported. GitHub Contents API file updates require current blob SHA; reread branch HEAD and full batch diff before/after; detect intervening commits rather than clobbering them. No force push, blind rebase or destructive reset.
+6. Trigger scoped CI/tests as applicable and safe. A branch-only push may not trigger workflows configured only for `main`/PR. Report exact-SHA CI as `NOT_RUN` unless actually executed. Verify permissions/billing before enabling runners; no unexpected paid usage. In ChatGPT GitHub-only mode, available static/source checks ≠ native Node/VS Code/Windows execution; mark missing checks explicitly.
+7. **TSL-01, generalized:** SOURCE/branch sync, tested candidate, actual published artifact and running deployment are distinct evidence surfaces. During branch development, compare local candidate (if any) ↔ feature branch HEAD and mark main/npm/Marketplace/live as intentionally unchanged; they are NOT required to match a WIP branch. At merge, verify `main` readback. At actual npm/Marketplace/live publication, independently verify that specific installed/deployed artifact and health where applicable. No target means justified `N/A`, not fictitious Triple-Sync PASS.
+8. Filtered source-only integration to main is allowed only after P-08 whole-scope independent QA and the user's explicit **MERGE APPROVED** decision. Keep branch and main SHA namespaces distinct. Package/extension release and rename have separate explicit approvals.
+
+### 0.2A.1 USER INSTALL SURFACES — VERIFIED SOURCE VS PENDING EXECUTION
+
+| Channel | Current source behavior (observed on 2026-12-12) | Required negative test before public release |
+|---|---|---|
+| `main` checkout / GitHub main ZIP | Default branch remains `main`; development plan is not in its tree. | Exact `main` tree and chosen ZIP/commit must exclude `plans/PLAN_20261011_...md`. |
+| Plain `git clone` of public repo | Git may fetch other branch histories into `.git`; default checked-out working tree is `main`. | **Never claim the plan is absent from every clone's underlying Git database.** A branch checkout intentionally exposes it. |
+| npm / npx | `package.json.files` is a whitelist (`cli/`, `en/`, `tr/`, `docs/` etc.), **not** root `plans/`. | `npm pack --dry-run --json` + tarball content comparison; no exact plan filename, text fingerprint or extra plan artifact. |
+| Bash / PowerShell bootstrap | Enumerated source dirs/files + selected `en/` or `tr/`, creates target `plans/completed` dirs; does not copy repo-root active plans. | Execute greenfield and brownfield installs and search output tree for plan filename/fingerprint; ensure no unwanted directory walk. |
+| VS Code Marketplace / VSIX workspace init | Extension distributed from `extensions/vscode/`; bootstrap enumerates shared files/dirs, not branch plan. | Build/inspect VSIX and run actual workspace init where available; trace source ref (`main`) and ensure installed user folder excludes master plan. |
+| Approved final `main` integration | A release must be made from a **filtered clean tree** without bringing over plan-bearing ancestry. | Verify `main` history/trees, published artifact manifests, installed user output and actual version/readback; fresh candidate != shipped release. |
+
+Current evidence is **source inspection only**; executable negatives are `NOT_RUN` and assigned to P-00.04, P-02.05, P-07.05 and P-08.
+
+### 0.2B RECENT OPRADOX GOVERNANCE HARVEST (read-only donor, latest 2026-12-12)
+
+Observed OPRADOX commits: `50fb96bab085` (`REPO-MAP-01`), `fe30ec2fbe11` (`AGENT-OPS-01`), `f48e6f546072` (`PRODUCTION-CONTINUITY-01`). These are source observations, not proof of independent acceptance. Its `plans/PLAN_20261212_agent_governance_modernization.md` still marks `AO-P1..P4` `DEVAM`; actual real Node/Windows/complete governance gates were NOT_RUN per donor document.
+
+| Donor pattern | Provider-neutral UAOS extraction | Existing tasks | Excluded product specifics |
+|---|---|---|---|
+| REPO-MAP-01 | Optional compact source ownership/entrypoint map; current-source verification before broad scans; source navigation never outranks repository reality | P-01.04, P-02.02/03, P-05.02/04 | OPRADOX-specific paths or universal 150-line limit |
+| PLAN_INDEX / MEMORY_INDEX | Indexed targeted discovery with source hash, stable task links and ambiguity handling | P-03.01/04, P-05.01/02 | Fixed OPRADOX section syntax, aliases or authority |
+| Agent environment profile and handoff | LOCAL / GITHUB_ONLY / AUTHORIZED_CLOUD / HYBRID / offline; actual capabilities, dirty state, identity and one-writer release | P-04.03/04/05, P-05.02/04 | Pretend distributed locks or automatic permission grants |
+| Test impact, evidence reuse, retry history | Scope-aware conservative test suggestions, freshness/fingerprint comparisons, bounded repeat attempts and real measurements | P-03.03/05, P-04.05, P-05.02/03 | OPRADOX suite paths, hard-coded token limits, old PASS as current evidence |
+| PRODUCTION-CONTINUITY-01 | Explicit authorized implementation stays productive; read-only tool ≠ read-only agent; only affected unsafe action blocks, real STOP and Phase-0 remain binding | P-00.03, P-01.04, P-03.04, P-04.03, P-05.04, P-07.04 | DOT-only restrictions, authority escalation, main-only write rule |
+| Scoped rules + adapter routing | Universal core, exact task-scoped rules, real client discovery and role fallback; check semantic EN/TR parity and rule-to-adapter mapping | P-01.02/03, P-02.04/05, P-05.04 | The fixed eight OPRADOX personas or forced 27 gates |
+| Manual GitHub intermediate delivery | Distinguish source integration, final actual acceptance, and release; independent safe tasks can continue within owner-approved scope | P-00.02/05, P-04.03/05, P-07.05, P-08.03/04 | Automatic main integration or mere selftest → final PASS |
+
+### 0.2C EARLIER OPRADOX GOVERNANCE HARVEST — BROAD AUDIT
+
+Inspected donor sources: OPRADOX `AGENTS.md` §§0–14; `/GLOBAL_PLAN_TASK_TRACKING_TEMPLATE.md` §§0–37; `.github/instructions/_ARCHITECTURE.md` and selected domain skills; current donor HEAD above. **Classification** is about UAOS v02 plan coverage, not a claim of independently tested donor runtime.
+
+| Legacy protocol / idea | Prior UAOS v02 coverage | Universalization decision + necessary negative cases | Stable target task(s) |
+|---|---|---|---|
+| **TSL-01 / Triple-Sync** local↔Git↔live | Present as IL-12, release detail incomplete | Strengthen as conditional source↔candidate↔published-artifact↔runtime proof matrix; no live target => justified N/A, no false released/verified; separate npm and VS Code installed package readback | P-01.03, P-04.02/03/05, P-07.05, P-08.01/03/04 |
+| **Dependency-Freeze / reproducible clean environments** | Partial | Lockfile integrity, clean-package/test reproducibility and drift detection for Node/Python/extension; do not impose a foreign language/toolchain | P-00.04, P-02.05, P-03.03/05, P-07.05, P-08.01 |
+| **No-New-Debt / zero-loss edits / zero-zombie** | Existing principle, thin proof | Show actual debt delta + relevant removed/moved code tests; prevent truncated files, orphan imports, broken references; zero debt is objective, not invented self-attestation | P-00.04, P-03.05, P-04.01, P-07.02/04 |
+| **DoR, DoD, cross-section atomic IL sync** | Partial | Risk-based required fields and atomic task/status/gate/risks/deviations; distinguish plan quality from heading count; close only with required evidence | P-01.01/03, P-02.03/04, P-03.02/03 |
+| **Domain Discovery + Surface Impact Declaration** | Present in spirit | Derive applicable gates and impacted interfaces (CLI/npm, IDE, docs, agent adapters, API if any) based on real scope; no blanket 27 gate copy | P-01.02/03/05, P-02.04/05, P-03.03 |
+| **Gate Automation Status + manual fallback** | Partial | Identify executable validators, manually audited gates and `NOT_RUN`; do not claim a script enforces what only prose requires | P-03.02/04/05, P-04.02/03, P-07.05 |
+| **REQ→phase→code→selftest→related test** | Present | Add bidirectional traceability + independent actual test/source bindings, no file-only PASS | P-01.05, P-03.03, P-04.01/04 |
+| **Change Budget / anti-monolith guardrails** | Weak | Bounded reversible slices, architecture-scaled thresholds, risk/owner escalation for excessive files or dependency scope; no hard 400-line universal ban | P-01.02/03, P-02.03, P-03.03, P-05.04 |
+| **Flaky-test policy and negative-oracle discipline** | Weak | Distinguish flaky, environment limitation, stable test and real failing product; repeat critical flaky suites with recorded conditions where applicable | P-03.05, P-04.02/05, P-07.04/05 |
+| **Exceptions/waivers protocol** | Partial | Owner-bound scoped exception with reason, expiry, impact, rollback, gate identity; cannot waive truthfulness, security consent or real provenance | P-01.01/03, P-02.04, P-03.03/05, P-04.03 |
+| **Source↔dist mirror and browser freshness** | Partial | Generic source→packaged npm tarball / compiled VS Code extension→installed user artifact parity and stale-package detection; browser SW/cache only when target project actually has one | P-00.04, P-02.05, P-04.05, P-07.05, P-08.01/02/04 |
+| **Multi-role review + accessibility** | Existing | Dynamic review perspectives suited to project users/risk; sequential perspective ≠ independent auditor; ergonomic user tasks, accessibility where relevant | P-01.04, P-02.01, P-05.03/04, P-07.01/03 |
+| **Secrets, offline/PWA, admin/billing continuity** | Mixed | Preserve a universal no-surprise-cost/data-exfiltration boundary; only project-specific billing/admin/PWA gates when Phase-0 declares them relevant | P-01.02/03, P-02.04, P-03.05, P-07.03/05 |
+| **Release, rollback and historical archive placement** | Present, improved need | Reversible release strategy, honest current published identity, archived plan traceability and no development-plan content in main/package/installer; installed package ≠ GitHub source | P-02.03, P-04.03/05, P-08.02/04/05 |
+| **Durable memory/lesson and quarterly health review** | Partial | Source-backed stable lessons, expiry/conflict checks, optional project-scale periodic health audit; no compulsory per-session filler entry | P-05.01/02, P-07.05, P-08.03 |
+| **Outcome-first vertical slice / bounded change rhythm** | Present in batching | Demonstrate a useful user-visible path as early as safely possible, group coherent microtasks without weakening phase gates; handoff avoids repeated repo scans | P-00.03/04, P-02.01/03, P-05.03, P-07.01 |
+
+**Priority:** old gaps with highest UAOS value are conditional TSL-01/package readback, deterministic DoR/DoD and exceptions, reproducible toolchain, source-to-distribution parity, and verified adaptive gate/impact discovery. Do not make all OPRADOX product-specific locks universal. New functionality remains **planned**, not implemented by adding this table.
+
+**Donor provenance:** default `CONCEPT_ONLY`; any direct OPRADOX or other donor code copying is governed by P-06 and requires owner approval, immutable donor SHA, third-party rights/license check, source→target map, test/adapter compatibility and introduction commit. Repo-wide author identity is not a third-party license waiver.
+
+### 0.2D TWO DEVELOPMENT ROUNDS PER EXECUTOR WINDOW — TUR-1/2 + TUR-2/2
+
+Owner decision, 2026-12-12, replacing earlier single-turn/private-staging assumption:
+
+- Default **exactly two substantive development rounds in one ChatGPT executor window**, labeled `TUR-1/2` and `TUR-2/2`. Each round advances the next authorized, nonoverlapping safe task slice and produces actual branch code/config/test work when permitted. No QA-only pretending to implement.
+- At round start, refresh development branch SHA and exact changed file/allowed scope. At round end, report the changed files, actual commands/tests or `NOT_RUN`, commit SHA, residual risks and next safe action. **Neither round self-certifies independent PASS.**
+- The first window uses B-00A: `TUR-1/2` = P-00.01–P-00.02 (baseline + branch plan/release boundary); `TUR-2/2` = P-00.03 (policy/EN/TR/adapter update with tests), only if scope/permissions are safe. Before P-00.03 accepted, obey existing 2–3-microphase cap.
+- From B-00B onward, distribute normally 4–5 coherent same-phase microtasks between two rounds in the window. Focused tests per round and one consolidated report/handoff after TUR-2/2. Whole-window **independent QA in another non-executor context** (or earlier when genuine safety/phase prerequisite demands). If independent QA is required before safely starting TUR-2/2, STOP and obtain it rather than fake a review or ignore the boundary.
+- After TUR-2/2, produce a compact English self-contained prompt for the NEXT executor window (branch SHA, last external QA, next task, scope, forbidden actions, tests/NOT_RUN, owner). No third development round in same window unless owner explicitly changes the two-turn rule. User can later reduce to one turn via explicit decision without rewriting task IDs.
+- QA review of both rounds = one complete change-set review, all same-scope defects together and ONE repair prompt. External QA verdict cannot be issued by the executor itself. An executor may perform self-review/independent-like perspectives but label them honestly.
+
+### 0.3 Master Integrity Lock (IL) Registry — preserve all sixteen
+
+| Lock | Invariant | Evolution enforcement target |
+|---|---|---|
+| IL-01 | Single source of truth | One canonical task-ID / state mapping; no incompatible duplicate task tables. |
+| IL-02 | Atomic updates | Code + materially affected tests/config/docs in coherent commit(s). |
+| IL-03 | Staged closure | Implementation claim ≠ gate PASS ≠ external QA acceptance. |
+| IL-04 | Date integrity | Explicit timestamp/timezone and real event order, never invented. |
+| IL-05 | Gate closure lock | Incomplete/NOT_RUN required gates never silently close. |
+| IL-06 | Header/task sync | Plan header/status and task state agree. |
+| IL-07 | Discovered-work blocking | Newly found mandatory blockers recorded, cannot be skipped. |
+| IL-08 | Live task-table operation | Local branch master task ledger + optional concise status projection, never competing task authority. |
+| IL-09 | Status rollback | Reopen/downgrade when current evidence contradicts earlier status. |
+| IL-10 | Cross-table parity | Roadmap, child plan, requirement/traceability tables reconcile. |
+| IL-11 | Automated validation + next phase | Evidence-backed results and precise next safe batch. |
+| IL-12 | Triple-Sync Lock | Development branch / main / packaged release / actually deployed target are distinct; conditional exact-SHA parity after owner-approved merge or publication, no fake live proof. |
+| IL-13 | Live-Docs Sync | Material behavior/installation/security docs update; cosmetic text batched. |
+| IL-14 | Adapter Currency Lock | CLI/VS Code/agent adapter surfaces tested against actual current interfaces. |
+| IL-15 | Master Roadmap & Coding Lock | Roadmap + child plan skeletons approved before changes; progressively elaborate detailed child plans prior to executing them. |
+| IL-16 | Continuous Sync & Collective Memory | Relevant stable decisions/lessons persist; no untrusted memory promotion. |
+| IL-17 (observed existing; reconciliation pending) | Snapshot Lock | Root `AGENTS.md` and EN/TR `AGENTS.md` already require pre-phase/child-plan snapshot or reversible commit; preserve it until formal authoritative registry/parity reconciliation, not silently delete it. |
+
+**Compatibility note:** baseline has TWO independently observed rule conflicts: (1) `en/AGENT_OS_RULES.md` currently says a request advances at most **2–3 micro-phases**; (2) root `AGENTS.md` and EN/TR `AGENTS.md` reference **IL-17 Snapshot Lock** while the donor rules enumerate IL-01..16. P-00.03 must reconcile both, preserving IL-17 unless explicitly owner-authorized otherwise. Do not pretend the complete lock inventory is only 16 before resolution. This project owner's explicit preference is **safe batches of normally 4–5 coherent tasks**. P-00.03 authorizes a *visible and tested* policy amendment preserving all truth, scope and safety gates; until that accepted amendment exists, stay within the active canonical rule (prefer one initial 2–3 task bootstrap batch). Never silently override or pretend the conflict does not exist. The requirement for five sector-specific review *perspectives* may be fulfilled sequentially by one agent; never pretend five independent agents reviewed the work.
+
+---
+
+
+### 0.2D 2026 DEVELOPER PAIN / ORIGINAL PRODUCT HYPOTHESES (research, NOT observed UAOS PASS)
+
+**External signals checked 2026-12-12:** Stack Overflow Developer Survey 2026 reports that **48%** of surveyed respondents say they trust AI output when they can easily verify it; reported verification tactics include **running locally (about 76%)**, comparison with repository context (**about 64%**) and checking tests/security (**about 53%**). See https://survey.stackoverflow.co/2026/ai and https://survey.stackoverflow.co/2026/ai/data/ai-work-next. The 2025 survey separately reported AI answers “almost right” as a leading frustration (66%) and time-consuming debugging (45%): https://survey.stackoverflow.co/2025/ai. These are sampled developer responses, not proof that any UAOS feature is defective. OWASP's agentic security guidance identifies tool misuse, privilege violations and untrusted instruction sources as important classes of risk: https://owasp.github.io/www-project-agentic-skills-top-10/ ; platform/permission constraints remain opt-in and project-specific.
+
+**Original strategic interpretation, to validate rather than assume:** UAOS should compete on **time to first trustworthy change**, not length/number of rules. On an existing repository, a user should get an actionable, short diagnosis: what the agent can safely do now, what evidence is missing, which requirement changed and how to undo it. A lengthy interview or an impressive green status screen with no semantic audit is not user value. Preserve novice communication and existing Phase-0 decisions, but avoid repetitive questioning, fake complete plans, hidden tool permissions and noisy unverified evidence.
+
+| Candidate gap observed in UAOS source vs user pain | Research/inspection basis | Existing phase/task target | Acceptance intent / negative counterexample |
+|---|---|---|---|
+| **Presence ≠ semantic plan health** | Current `cli/verify.js --target` mainly tests required path existence; VS Code gate likewise checks workspace files. | P-00.04, P-03.02..05, P-05.03 | A verbose-but-unsafe plan must FAIL; a short-complete low-risk plan can PASS. Distinguish structural verify from proof. |
+| **Ambiguous 16 vs 17 locks** | Root and EN/TR `AGENTS.md` include IL-17 Snapshot Lock; donor `en/AGENT_OS_RULES.md` enumerates through IL-16. | P-00.01, P-00.03, P-03.02, P-05.04 | Detect drift, keep snapshot/rollback safety, reconcile official registry and tests explicitly; no silent lock deletion or fake parity. |
+| **Interview fatigue and model denial of authorized work** | Root says Phase-0 one question at a time and zero-leak; Fast-Track and existing brownfield exceptions are not identical in all texts. | P-01.04, P-02.02/04, P-05.04/05 | Reuse answered questions, offer relevant one-at-a-time when essential, preserve approval; authorized scoped fixes must not be blocked by a diagnostic CLI. |
+| **Untrusted agent instructions, skills and tool overreach** | OWASP agentic guidance and repo cross-platform adapters; file content may imitate policy/permission. | P-01.02/03, P-02.04, P-03.05, P-07.03/04 | Reject malicious task/issue/skill text seeking secrets, destructive commands, higher authority, unauthorized network, model impersonation; explicit capability map and security tests. |
+| **Packaged truth and updater surprise** | `package.json.files` excludes root `plans/`, but includes `docs/`; installers recursively copy shared `docs/`; VSIX works from extension subtree. | P-00.04, P-02.05, P-05.05, P-07.05, P-08.03/04 | Execute real negative searches for master plan in npm/VSIX/installed target and main ancestry; inspect preview, backup, rollback, and distribution idempotence. |
+| **Missing context / excess noise** | Research plus OPRADOX's compact REPO_MAP and PLAN/MEMORY indexes. | P-01.04, P-02.02/03, P-05.01/02 | Prioritize exact owner symbols/gates, show uncertainty, measure actual files read/latency when available; no forced online embedding. |
+| **Failure recovery and flaky proof laundering** | OPRADOX bounded retry/receipt concepts, source vs actual runtime distinctions. | P-03.03/05, P-04.02/04/05, P-07.04 | Simulate stale SHA, duplicate attempts, flaky tests, cancelled mid-write, missing owner release; visible safe resume and no fabricated PASS. |
+| **Measurable onboarding utility** | Current Phase-0/VS Code status prompts and survey verification preference. | P-05.03/05, P-07.01/02/05 | Measure steps/questions/time to first *verified* edit, false-block rate and install/update loss, using repeatable fixtures; no fabricated benchmark numbers. |
+
+**No roadmap inflation:** these are evidence-based acceptance extensions to **existing P-00..P-08 exact IDs**, not automatic extra phases, donor-code copy permission, or mandatory universal policy changes. Further complexity must justify itself in Phase-0 and preserve offline/free use.
+
+## 1) PHASE-0 CONSENSUS / UNIVERSAL SCOPE LOCK
+
+**The user has already established these decisions; do not re-ask answered interview questions.** The 2026-12-12 owner update explicitly authorized **creation of the public feature branch and a sanitized tracking file**; setup/ignore commit was made. No P-00 code task has been independently QA-approved and no main/packaging publication is authorized. If a genuinely blocking new decision emerges, ask only that one question.
+
+| Phase-0 variable | Locked decision |
+|---|---|
+| Identity | Existing UAOS governs coding agents; **not** a new all-in-one agent executor/agent SaaS. |
+| Users | Beginners, solo builders, small teams and regulated/enterprise users, across many app types. |
+| Platforms | Existing GitHub source + EN/TR governance packs, CLI/npm, VS Code extension, agent instructions/adapters, examples; ChatGPT/GitHub remote-only development must work where permitted. |
+| Architecture | Provider-neutral, **local/offline-first**, modular, backward-compatible; **one active executor at a time, freely replaceable between batches**. |
+| Revenue/billing | Free/open source; no paid service, card, automatic PAYG, trial-to-paid or forced API. |
+| UX | Novice-friendly VS Code path; CLI optional for developer workflows. |
+| Language | Operator TR; product must maintain EN/TR consistency and explicit localization boundaries. |
+| Change style | Additive-first, preserve installed users, no silent downgrade of existing IL-01..16 **or already-present IL-17 Snapshot Lock**; public feature branch development, public main untouched until explicit owner-approved merge. |
+| QA | Tests + non-executor read-only inspection of exact feature-branch SHA; separately approved main merge and actual published-package verification when released. Original intent, current state and provenance remain distinct. |
+| Scope | Adaptive plan quality, plan integrity verification, evidence traceability, memory trust, ergonomics and optional extensions. |
+| Non-goals | Turning UAOS into ChangeMesh/StillDone/Basebreak, running model calls by default, cloud-hosted agent orchestration, forced brand rename. |
+
+### 1.1 Scope / allowlist / denylist
+
+**Initially allowed for safe inspection:** all public repo files, read-only GitHub/CI metadata, test configurations; local nonsecret project copies and versioned branch master plan. feature-branch writes require fresh exact-ref and connector permission checks; the named branch already exists, and no main/second-branch fallback is authorized.
+
+**Implementation allowlist by authorized phase:** relevant files under `cli/`, `en/`, `tr/`, `docs/`, `tests/`, `extensions/vscode/src/`, `extensions/vscode/package.json`, `skills/`, `.github/workflows/` and required package/version manifests **only as justified**. Exact per-task files are established in child plans after P-00 inventory, not invented now.
+
+**Always denied without explicit owner authorization:** billing, credentials/secrets, live customer repositories or mutation, network telemetry, cloud DB, arbitrary shell execution on end-users' machines, transitive heavy runtime dependencies, removal of existing protections, release/publish, Marketplace identity change, GitHub repository rename, destructive broad refactor, donor source copy without provenance/rights test, leaking local plan.
+
+**Architectural invariant:** Distinguish *documented agent policy*, *deterministically enforced checks*, *advisory semantic analysis* and *external/runtime integration*. Never label a Markdown instruction an executable guardrail.
+
+### 1.2 Roles (agent-neutral, one active executor at a time)
+
+- **Executor / architecture implementer:** whichever AI coding agent and IDE the owner chooses for the *current batch* (e.g., Antigravity, Codex, Cursor, Gemini, Claude, OpenCode or another compatible agent). This is **not** a permanent platform dependency. One accountable executor per active batch; sequential security/test/reviewer perspectives allowed, no fictitious independent review.
+- **Operator / owner:** decisions, exceptional approvals, multi-PC plan custody.
+- **Independent QA:** ChatGPT reviewing remote diff, exact tests/CI and provided evidence; issue scoped PASS / REPAIR decisions; does not infer test execution from self-report.
+- **Dynamic project-domain review perspectives:** security, correctness/QA, accessibility/novice UX and *relevant* domain perspectives chosen by project type. Irrelevant personas may be documented N/A with reasons, not fabricated review certificates.
+
+### 1.3 Executor switch & native-instruction compatibility contract
+
+- The owner chooses or changes the execution tool/model **per batch or phase**, without modifying plan IDs, QA gates or the product's underlying contracts. Do not assume Antigravity, one proprietary UI, or one model is installed.
+- On switch, stop the preceding executor, capture its last report, check for uncommitted/unpushed work and pending secrets; the next executor must independently read canonical repo rules, the tracked branch master plan, current remote main, the **tracked branch master plan**, and last *external* QA verdict. No parallel unsynchronized writes or branch races.
+- Native adapters (`AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.agent/`, `.codex/`, `.cursor/`, `.github/` etc.) are **entrypoints/format translations**, not rival constitutions. Preserve the core meaning and supported EN/TR surfaces; because tool-specific instruction discovery/priority differs, **test rather than assume** each adapter actually loads the canonical rules.
+- If a model/tool cannot perform a required command or independent live check, report exact `NOT_RUN` and evidence gap; use a user-approved equivalent tool or stop at that gate. Never invent CLI access, execution capabilities or test evidence.
+- Handoff minimum: active executor/tool name, exact task IDs and scope, starting/current remote SHA, dirty-worktree status, commit/push state, verified and NOT_RUN checks, branch-tracked master plan path and distribution-exclusion guard, last independent QA PASS, outstanding blockers and next authorized batch. The next executor **does not inherit** its predecessor's asserted PASS.
+
+---
+
+## 2) PLAN PRODUCTION, PORTFOLIO & DEPENDENCY GRAPH
+
+### 2.1 Plan hierarchy
+
+- **This file:** PUBLIC development-branch canonical master roadmap/status ledger; recover from GitHub at the exact feature-branch SHA across PCs/chats. No private side ledger or mandatory chat attachment.
+- **Phase child plans:** `plans/PLAN_YYYYMMDD_uaos_pXX_<topic>.md` only where complexity justifies separate documents, **on development branch only**; default is a concise section/appendix in this canonical branch plan. All plan-specific children must be excluded from main and user distributions. No fabricated child-plan completion.
+- **Branch operational status:** optional short `docs/UAOS_EVOLUTION_STATUS.md` pointer in the feature branch, not a second status authority. The full branch plan governs exact tasks/approvals and is itself public; the status pointer is expendable and should be excluded from normal user installer payload at final release. Never mark `INDEPENDENT_QA_PASS` before non-executor QA.
+- **Evidence:** test logs/exact SHA CI, sanitized commands/results, diff, deterministic test/receipt artifacts; public only if safe and necessary.
+- **Donor record:** if source from OPRADOX or another cross-repo donor is reused, branch-only `plans/evidence/UAOS_DONOR_PROVENANCE.md` (or carefully curated user-facing provenance at release) must identify source path + immutable SHA + author/rights + license + target/transformation + tests + introduction commit. Default reuse class `CONCEPT_ONLY`. No donor-code transfer before P-06-specific authorization.
+
+### 2.2 Dependency order / hard phase gates
+
+`P-00 public feature-branch setup, baseline & authorized policy reconciliation` → `P-01 Adaptive specification & schema` → `P-02 Plan generation & compatibility` → `P-03 Deterministic integrity auditor` → `P-04 Evidence/traceability & truthful closure` → `P-05 Memory/adapter/novice UX` → `P-06 Optional donor integrations` → `P-07 Real-world QA matrix` → `P-08 release readiness`. `P-09 branding` is **optional**, separately authorized and never part of default implementation.
+
+A phase is **externally accepted** only when each required task has: exact **feature-branch SHA**, direct proof of its acceptance criteria, no material new security regression, scoped tests with honest NOT_RUN, and the **non-executor independent QA verdict**. Branch QA acceptance is not `main` merge or package release. Informational/cosmetic documentation drift can be accumulated and closed at a phase boundary. A false PASS or broken existing installer/test is material.
+
+### 2.3 Batching contract / operator speed
+
+- Default: **one agent prompt for normally 4–5 consecutive, same-phase, coherent, independently testable tasks across TUR-1/2 and TUR-2/2**, written only to the explicitly authorized feature branch after fresh ref/ignore checks. Execute in order, produce per-task evidence, report once. QA reviews the whole batch once and issues PASS/REPAIR by task. Phase transitions should await independent QA.
+- Initial exception: P-00.01–P-00.03 must first reconcile the existing **2–3-micro-phase cap**. After that policy is actually approved/changed, use 4–5 task batches.
+- Single-task exception only for first live external write, irreversible operation, security/authority change, donor-copy introduction, publisher release, unknown blocking dependency or phase boundary where independent QA establishes a prerequisite fact.
+- Discover defects throughout an authorized batch; no unrelated phase leak. Within an authorized scope, collect related defects in a **single consolidated repair**.
+- No artificial mandatory pause/review after each microtask. Focused checks remain necessary per task; broad tests and **feature-branch public-safe status** consolidation at window/phase boundaries; main/package release stays withheld.
+- Current repo rule that changes must be fully tested still applies; **faster process ≠ weaker proof**.
+
+---
+
+## 3) MASTER ROADMAP — EXACT TASK REGISTRY (DO NOT RENAME IDS)
+
+Every microtask must be recorded as `PENDING | IN_PROGRESS | SELFTEST_PASS_AWAITING_QA | PASS | REPAIR | BLOCKED | NOT_RUN | N/A`. `PASS` is reserved for *independent QA*. Dates/agent/remote SHA/evidence should be filled as work progresses. Tasks have stable IDs; `P-XX.Dn` for discovered tasks, require scope classification.
+
+### P-00 — BASELINE, PLAN DISTRIBUTION ISOLATION AND POLICY CONFLICT RESOLUTION
+
+| ID | Task | Explicit acceptance / proof | Initial status |
+|---|---|---|---|
+| **P-00.01** | Read-only exact-SHA baseline, clean worktree and current CLI/npm/VS Code/locale inventory | Exact current main/branch SHA/tree/ancestry, GitHub permissions, branch-tracked master-plan SHA/visibility, source/package/extension CI and existing failures; audit source-based distribution paths and the **IL-17 registry mismatch**. Administration/setup is not task QA PASS. | PENDING |
+| **P-00.02** | Set up branch-tracked plan, release-payload exclusion and rollback-safe multi-PC handoff | Verify plan lives at exact branch `plans/` path; obsolete `.gitignore` block removed only on branch; independent `main` tree/ancestry unchanged; classify plain clone vs main ZIP vs npm/VSIX/installer; define clean filtered main-integration and release-negative-tests; preserve source history and one-writer branch CAS. Admin setup is NOT whole-task QA PASS. | PENDING |
+| **P-00.03** | Reconcile legacy 2–3 task cap, IL-17 and safe-batch policy | Testable canonical+EN/TR+adapter reconciliation: 2–3 cap → bounded 4–5 tasks across TWO turns, preserve 16 donor locks **plus observed IL-17 Snapshot Lock** and explicit provenance/priority; cannot silently renumber/drop protections. Verify execution authorization vs read-only tools; negative tests and compatibility. | PENDING |
+| **P-00.04** | Characterize existing CLI/VS Code install, Fast-Track, plan and target verification behavior | Golden reproducible greenfield/brownfield EN/TR and CLI/IDE fixtures; source→npm pack/VSIX→installed workspace negative proof **the branch master plan is absent**; assert VS Code clone/ref selection, `main` Git history boundary and false completeness of presence-only `verify --target`; clean-lock reproducibility. Review-only vs authorized code-change distinction. | PENDING |
+| **P-00.05** | Freeze product/non-goals, public progress and release boundaries | Public branch-tracked plan as task SSOT; optional status pointer as projection; user-install exclusion, **filtered source-only main integration**, branch/main/npm/VSIX distinct truth, source/rights/security checks, P-01 detail, owner-approved merge/release gates; no promised privacy from full Git clone. | PENDING |
+
+**P-00 Gate:** branch master plan readable and versioned, **not** in main or normal user distributions; first real npm/VSIX/installer checks completed or explicitly NOT_RUN pending P-00.04; IL-17 mismatch recorded and reconciled safely; two-turn policy independently reviewed; `main` unchanged.
+
+### P-01 — ADAPTIVE PLAN SPECIFICATION (MODEL-NEUTRAL)
+
+| ID | Task | Explicit acceptance / proof | Initial status |
+|---|---|---|---|
+| **P-01.01** | Define versioned portable plan **schema**, required sections and canonical task state vocabulary | Deterministic contract separates identity/scope/decisions/requirements/tasks/gates/evidence/risks/links; schema accepts valid legacy inputs or signals migration need, never silently changes them. | PENDING |
+| **P-01.02** | Define risk/features classifier (solo/startup/enterprise/regulated) | Explainable interview-derived inputs: project type, user capabilities, data sensitivity, irreversible action, external service/deploy/release, provider/offline needs, dependency budget, integration, scale, existing code and access/billing. Include trusted/untrusted tool/content boundary, optional third-party skills and data-egress risk. Conditional TSL/release gates, change-budget and valid N/A; no blanket OPRADOX 27 gates or model-confidence-as-risk fact. | PENDING |
+| **P-01.03** | Define adaptive completeness rubric & justified N/A | Conditional DoR/DoD, impact/gate/waiver and target-publication matrix proportional to Phase-0 decisions; record whether published artifact and live runtime exist. Compact low-risk plans pass when complete, risky omissions fail. Scoped owner-bound exceptions cannot waive factual truth/consent. No fixed heading count or literal OPRADOX 27 gates. | PENDING |
+| **P-01.04** | Define Phase-0 agreement and question-evidence mapping | Owner interview captures product spirit, application class and risks; reuses answered decisions, asks minimal consequential follow-ups, preserves explicit authority. Derive a compact **project-specific repository navigation map** only when useful; source map is not rule/plan authority. Avoid **interview fatigue**: ask one consequential question at a time when needed, reuse existing Phase-0 answers, permit safe defaults and a reviewable agreement summary; never invent consent or force interviews on understood brownfield. Accessibility/platform gates relevant to actual target. | PENDING |
+| **P-01.05** | Define requirements→tasks→acceptance→tests→docs trace model | Stable IDs, bidirectional requirement→task→implementation→selftest/related test→docs→published artifact where applicable; discovered work, untested acceptance and orphan claims visibly flagged. | PENDING |
+
+**P-01 Gate:** at least four contrasting example specs (tiny offline tool, existing brownfield, regulated data tool, multi-platform product) classified transparently; no false uniform plan depth.
+
+### P-02 — GENERATION, ADOPTION, COMPATIBILITY
+
+| ID | Task | Explicit acceptance / proof | Initial status |
+|---|---|---|---|
+| **P-02.01** | Add additive greenfield template generation from the P-01 contract | Actual output includes justified scope, requirements, roadmap and gate matrix; never create blank placeholders and call it complete. | PENDING |
+| **P-02.02** | Add brownfield-aware plan strengthening without destructive rewriting | Detect existing rules/plans, prepare targeted map/entrypoint inventory and preview upgrade; preserve users' sections, decisions, comments, history, custom gates, exceptions and nonstandard task-table formats without blind scanning or truncating files. | PENDING |
+| **P-02.03** | Produce master roadmap plus proportionate child plans / progressive elaboration | Initial child-plan register before coding (IL-15), scoped elaboration before execution; compact navigation index from actual source when needed, advisory only. No duplicate authoritative task ledger, no per-turn boilerplate or orphan changes. | PENDING |
+| **P-02.04** | Add omission/intent-drift and conflict surfacing in generated plans | Missing risky requirement, contradictory owner decisions, missing surface-impact, conditional gate/N/A, unapproved exception/waiver, **untrusted instruction injection** and source-to-package impact flagged with evidence; no silent relaxation of security, QA or authorization. | PENDING |
+| **P-02.05** | Ensure EN/TR and installer/published package template parity | Snapshot/structural EN/TR parity, clean-lock reproducibility and source/package/VSIX actual content tests; existing Phase-0 and legacy install/upgrades remain compatible. | PENDING |
+
+**P-02 Gate:** generate plans from fixtures across domains, compare with human-known expected clauses; install or generate twice safely (idempotency, no overwrites without clear consent).
+
+### P-03 — DETERMINISTIC PLAN INTEGRITY AUDITOR
+
+| ID | Task | Explicit acceptance / proof | Initial status |
+|---|---|---|---|
+| **P-03.01** | Build safe local parse/normalization layer for Markdown/schema plans | Parse exact task/status/source ranges + optional source SHA-256, recognize multiple valid plan formats, fail to `REVIEW_REQUIRED` on ambiguous structures. No executing Markdown/network; bounded file/path inputs. OPRADOX helper is concept-only donor until separately approved. | PENDING |
+| **P-03.02** | Validate required IL-01…IL-16 invariants **where mechanically checkable** | Map each IL to `ENFORCED / HEURISTIC / REQUIRES_EXTERNAL_EVIDENCE / POLICY_ONLY`; no false claim of 16 machine-enforced locks. | PENDING |
+| **P-03.03** | Validate dependency, scope, status, cross-table and traceability parity | Missing links, duplicate IDs, invalid DONE, NOT_RUN mismatch, stale base/branch/runtime and package claims, missing approval/waiver/expiry, unresolved DoR/DoD/impact/change budget and flaky-test classification flagged with severity. Test hints never waive required tests. | PENDING |
+| **P-03.04** | Extend CLI target verification with optional `--plan` / `--report` capability | Keep existing `agent-os verify --package` / `--target` compatible; optional **read-only** plancheck/report/profile views, source links and clear NOT_RUN warnings. Explicitly distinguish diagnostic mode from executor authorization; no silent read-only agent lock, network, proprietary provider or implicit mutation. | PENDING |
+| **P-03.05** | Build comprehensive adversarial tests and fixtures | Detect verbose fake plans, missing risky parts, fabricated PASS, stale branch/main/published artifact claims, wrong IDs, invalid exceptions, fake clean-environment proof, flaky false PASS, conflicting authorization and mode denial, **repo/skill/issue text that attempts to override authority, secrets or tool permission**; accept short-but-complete/N_A. | PENDING |
+
+**P-03 Gate:** meaningful defect catch rate against curated fixtures; false positives documented/controlled; existing verification commands not regressed. Agent text alone cannot produce auditor PASS.
+
+### P-04 — TRACEABILITY, EVIDENCE, REVOCABLE COMPLETION
+
+| ID | Task | Explicit acceptance / proof | Initial status |
+|---|---|---|---|
+| **P-04.01** | Add deterministic requirement→implementation→test→documentation map | Every completed requirement has linked exact proof or visible gap; no file existence masquerading as test execution. | PENDING |
+| **P-04.02** | Separate evidence **provenance** from **verdict** | FIXTURE / SIMULATION / LOCAL_EXECUTION / RECORDED_LIVE / LIVE_WRITE as applicable; NOT_RUN, FAILED, BLOCKED, VERIFIED independent of origin; labels do not promote simulation to live. | PENDING |
+| **P-04.03** | Add staged task-closure checks with independent-QA handoff | Distinguish executor selftest, feature-branch CI/other tests, non-executor QA, branch candidate, main merge and actual npm/Marketplace deployment. User-authorized work may continue independently where one candidate blocks; review-only stays read-only; no invented approval. | PENDING |
+| **P-04.04** | Add content/SHA-bound local evidence manifest/receipt projection | Bind exact task/requirements, MAIN_BASE_SHA, FEATURE_BRANCH HEAD/tree, changed paths, actual tests, ownership release and fingerprints; no secret/user-private data; branch master plan identity and hash may be referenced. Receipt projects truth but cannot grant write/QA/merge authority. | PENDING |
+| **P-04.05** | Add staleness/reconciliation and status rollback logic where verifiable | HEAD/evidence/runner/dependency/fixture changes invalidate affected past evidence; optional fingerprint-aware reuse, bounded retry history surviving agent/window changes and source-state readback. Keep historical PASS as history, not current release proof; repeat-fix escalation cannot silently block unrelated safe work. | PENDING |
+
+**P-04 Gate:** run a simulated false-success case and ensure `NOT_RUN`/stale/failed semantics persist; prove real code/CI result never sourced only from model prose.
+
+### P-05 — COLLECTIVE MEMORY, IDE UX, ADAPTER PARITY
+
+| ID | Task | Explicit acceptance / proof | Initial status |
+|---|---|---|---|
+| **P-05.01** | Introduce memory trust/freshness rules to existing Four Pillars | Distinguish owner decisions, verified source facts, lessons and untrusted hints; optional local filename/index-based targeted recall before expensive semantic retrieval, no forced embeddings or duplicated lesson spam. Stale/untrusted memory cannot override current repo. | PENDING |
+| **P-05.02** | Make session handoff concise, contextual and falsification-resistant | Handoff records exact task, feature-branch SHA/tree, main baseline, actual execution profile, owner release, dirty/unpublished status, actual tests/NOT_RUN, blockers and repeated repair fingerprint; no false cross-PC clean handoff or public-release claim. Include optional short project map/index when justified. | PENDING |
+| **P-05.03** | Add usable **VS Code** plan-health + next safe action experience | Compact, explainable plan health, source links, applicable gate/N/A, evidence and measured performance where available, including **what is genuinely machine-enforced versus advisory, and why each next action is safe/blocked**. Never infer missing metric as zero or confuse advisory warnings with permission denial. Accessible, non-destructive and novice-friendly. | PENDING |
+| **P-05.04** | Reconcile CLI/npm/VS Code and native coding-agent adapter behavior | Test actual supported native instruction loading across EN/TR, Fast-Track, brownfield, user-approved coding-mode continuity, tool/model switching and GitHub-only/feature-branch workflow. Slim scoped adapters defer to core, no OPRADOX-specific client or DOT policy leakage; passive files are not runtime enforcement. | PENDING |
+| **P-05.05** | Improve installer/update/rollback novice flow | Show what will change, distinguish preview vs write, avoid overwriting existing files invisibly, portable local backups and recovery; **separate source checkout vs packaged install**, no master-plan payload; no auto-publish. | PENDING |
+
+**P-05 Gate:** beginner can see meaningful plan diagnosis without a terminal; test at least two distinct supported coding-agent instruction entrypoints plus a cross-agent handoff; legacy workspace preserved, no mandatory new API/database/service.
+
+### P-06 — OPTIONAL DONOR HARVEST (SEPARATE PER-DONOR AUTHORIZATION)
+
+**Important:** This phase is permitted to begin only after P-00..P-05 independent QA and owner re-approval. **Default** is `CONCEPT_ONLY`; no bulk-copy, platform coupling or heavy dependencies. The initial roadmap does **not** authorize introduction of donor code.
+
+| ID | Candidate | Explicit acceptance / proof | Initial status |
+|---|---|---|---|
+| **P-06.01** | Cross-repo provenance/licensing audit + donor selection ADR | Include **OPRADOX governance** and originally listed donor repos, immutable source SHA/path→target mapping, copyright/third-party rights/license, migration/additive impact, tested provenance status and class. OPRADOX AO-P1..P4 currently OPEN; do not promote source to verified without actual donor acceptance. | PENDING |
+| **P-06.02** | Codex Control Tower traceability/review/preflight patterns | Extract provider-neutral algorithms/contracts first; opt-in; regression tests in both baseline and enhanced flows. | PENDING |
+| **P-06.03** | ChangeMesh + ContextSeal scoped authority/evidence and impact preview | Portable, evidence-based optional risk/approval package; no forced DataHub/GCP. | PENDING |
+| **P-06.04** | StillDone current-truth/read-back and Basebreak causal witness *where appropriate* | Optional integration hooks only; never claim web/service mutation or causal proof without real external/current evidence. | PENDING |
+| **P-06.05** | UiPath/GitLab/Qwen/ZeroKit/As Intended capabilities as adapters or concepts | Per-platform adapter contracts; optional local memory, config preview and authority lessons; no automatic license/cost/external dependency. | PENDING |
+
+**P-06 Gate:** owner approves each donor source-copy event separately; sidecar/extension must be removable with core still passing all mandatory gates. `N/A` is acceptable where donor adds weight without broad benefit.
+
+### P-07 — UNIVERSAL REAL-WORLD ACCEPTANCE & REGRESSION MATRIX
+
+| ID | Task | Explicit acceptance / proof | Initial status |
+|---|---|---|---|
+| **P-07.01** | Tiny offline greenfield test | Short, appropriate plan passes; irrelevant billing/cloud/i18n gates explicitly N/A; false bureaucratic alarms minimized. | PENDING |
+| **P-07.02** | Existing brownfield app with nonstandard plan and heavy history | Install/update preserves project; discovered requirements/risks not erased; plan health useful without rewriting. | PENDING |
+| **P-07.03** | High-risk/regulated test | Incomplete authority/privacy/migration/rollback plan fails reliably; owner approvals and NOT_RUN remain visible. | PENDING |
+| **P-07.04** | Adversarial incomplete/evasive agent output | Fake PASS, missing test, duplicate task ID, scope drift, false live/public claim, future-phase leakage, fake ownership release, read-only-helper mistaken for agent ban, **malicious repo/skill instructions**, reviewer-role spoofing, unauthorized tool/ejection attempt and false cross-stage QA properly flagged. | PENDING |
+| **P-07.05** | EN/TR + CLI/IDE + offline/no-cost + cross-agent migration check | Reproducible commands, lockfile clean install, npm pack/extension compile/VSIX/installer **negative search for development plan**, GitHub-only mode on public feature branch, two executor rounds per window and agent-switch handoff without false QA/main/release claims; no-cost/offline modes remain. | PENDING |
+
+**P-07 Gate:** independent full-suite QA at exact SHA, plus disclosed unrun end-user Marketplace/install validation if not executed. Confirm no silent change to old adopters.
+
+### P-08 — RELEASE READINESS / PUBLIC CLAIMS / FINAL DISTRIBUTION SWEEP
+
+| ID | Task | Explicit acceptance / proof | Initial status |
+|---|---|---|---|
+| **P-08.01** | Clean-checkout reproducible complete verification | Exact feature-branch SHA clean checkout, locked package/target verify, Python/Node tests and VS Code compilation, npm pack/VSIX payload matching source, applicable security/secret scan, outputs captured; branch CI may remain NOT_RUN if workflow not triggered. | PENDING |
+| **P-08.02** | Truthful product docs and release migration package | Existing/new capabilities labeled real vs planned; novice installation instructions and upgrade note; minor doc queue consolidated. | PENDING |
+| **P-08.03** | Independent P-Ω architecture, plan integrity and regression audit | Independent non-executor audit of exact feature-branch final tree/ancestry, branch plan versioned task ledger, real tests/NOT_RUN, donor/license, source/adapter/package parity and **negative distribution proof; plan intentionally present on branch**. Distinct from later main/installed-package verification. | PENDING |
+| **P-08.04** | Version/release readiness decision **without automatic publication** | Semver/core/npm/extension proposals and rollback plan. Only if **MERGE APPROVED**, refresh main and branch ancestry, audit rights/history and integrate **clean filtered tested source without plan-bearing branch ancestry** via specifically approved method; CAS/readback/exact-main-SHA CI distinct from branch QA. npm/Marketplace/rename still require separate approvals. | PENDING |
+| **P-08.05** | Branch plan retention / multi-PC end-state / public handoff closure | Final independently verified main SHA after approved filtered integration; retain development-branch plan/lineage as the historical master record; verify **no plan file or fingerprint in main Git ancestry, npm/VSIX installer outputs**. Mark the branch plan complete only with actual evidence; do not auto-copy it to main. | PENDING |
+
+**P-08 Gate:** project considered technically ready only with independent QA; new versions/release actions require separate explicit operator approval.
+
+### P-09 — OPTIONAL REBRANDING, NOT AUTHORIZED NOW
+
+| ID | Task | Explicit acceptance / proof | Initial status |
+|---|---|---|---|
+| **P-09.01** | Research short-list names, package/VS Code/domain/GitHub conflicts and brand rights | Document real availability checks and risks; no assumption that a GitHub search constitutes trademark clearance. | DEFERRED |
+| **P-09.02** | Backward-compatible rename/migration plan | Protect existing npm/VS Code identity and installs; tested redirects, hard-coded URLs, package names, CI, documentation, external references. | DEFERRED |
+| **P-09.03** | Execute rename/publish only after separate owner approval | Stage/migrate/verify with documented rollback; don't infer publishing permission from this master plan. | DEFERRED |
+
+**P-09 Gate:** phase remains out of scope until explicitly requested.
+
+---
+
+## 4) UNIVERSAL SELFTEST TOPOLOGY
+
+| Surface | Focused tests / smoke | Mandatory boundary |
+|---|---|---|
+| CLI / npm package | `npm test` (current script delegates to pytest), `npm run verify:package`, `npm run verify:target` where applicable; new plan auditor commands | Existing documented invocations and exit codes remain compatible; report command existence honestly. |
+| Python governance tests | `python -m pytest tests -v` or repository's exact current dependency/setup commands | Locale parity, structure, security and package assertions; baseline pre-existing failures distinguishable. |
+| VS Code extension | compile `npm run compile` from extension path; extension tests/smoke where available | Marketplace `displayName`/ID preserved absent approval; novice UI and no-op behavior tested. |
+| EN/TR governance assets | Paired fixture/snapshot validations | Equivalent lock meaning, no drift; intentionally translated labels allowed. |
+| Greenfield / brownfield fixtures | Existing scaffold remains intact; idempotent installation/update | No silent overwrites or ownership transfer of product files. |
+| Plan audit adversarial | Short-complete, verbose-incomplete, fake PASS, plan omissions | Deterministic honest verdict and explanatory findings. |
+| File/network security | Path traversal/symlink/secret privacy tests; offline mode | No automatic spend, remote writes or execution of plan-contained commands. |
+| Optional donor integrations | Isolated contract + no-donor fallback | Core works without source repository/service/API. |
+| Live/public surfaces | Explicit only if owner authorizes live checks | NOT_RUN cannot become PASS; no automatic npm/Marketplace publish. |
+
+**Minimum proof per microtask:** scoped diff + exact tests/commands/results + source/revision identity + material documentation truth + omitted gates + rollback/impact assessment. A test failing due to old known baseline issue must be identified, not explained away as current PASS.
+
+---
+
+## 5) MICRO-PHASE OPERATIONS BACKLOG (LIVE)
+
+Suggested coherent batches, **not automatic authorization to jump phase gates**; each executor chat has TUR-1/2 and TUR-2/2 unless a genuine safety prerequisite stops the window:
+
+| Batch | Exact contiguous tasks | Independent QA boundary / notes | Status |
+|---|---|---|---|
+| B-00A | P-00.01 → P-00.03 | TUR-1/2 = P-00.01–02; TUR-2/2 = P-00.03; existing 2–3 cap applies until validated change; one external QA boundary. | PENDING |
+| B-00B | P-00.04 → P-00.05 | Baseline and freeze; independent P-00 gate. | PENDING |
+| B-01 | P-01.01 → P-01.05 | 5 contract/spec tasks, inspect together. | PENDING |
+| B-02 | P-02.01 → P-02.05 | 5 generation/compatibility tasks. | PENDING |
+| B-03 | P-03.01 → P-03.05 | 5 auditor/negative tests tasks. | PENDING |
+| B-04 | P-04.01 → P-04.05 | 5 traceability/evidence tasks. | PENDING |
+| B-05 | P-05.01 → P-05.05 | 5 memory/UX/adapter tasks. | PENDING |
+| B-06 | P-06.01 → P-06.05 | **Not authorized** before explicit owner donor approvals. | PENDING |
+| B-07 | P-07.01 → P-07.05 | 5 real-world QA scenarios. | PENDING |
+| B-08 | P-08.01 → P-08.05 | Release readiness, **no release/publish**. | PENDING |
+| B-09 | P-09.01 → P-09.03 | OPTIONAL, owner approval needed. | DEFERRED |
+
+If adjacent tasks must be separated for safety/unknown dependencies, executor reports exact reason and verified prerequisites; avoid artificial single-task QA. The two turns in an approved window execute **sequentially**, run focused tests per turn, then collect full window checks and one report; independent QA only in separate non-executor context. Defects are consolidated into one same-scope repair request after independent QA.
+
+---
+
+## 6) THE TASK TRACKING LEDGER (SINGLE SOURCE OF TRUTH)
+
+Maintain updates here **locally**. Public `docs/UAOS_EVOLUTION_STATUS.md` is a sanitized *projection*, not competing task authority. Full task specifications and stable IDs live in §3; do **not** create a second divergent description table. Required fields per task follow:
+
+| Task ID | Parent | Owner | Started (TZ) | Completed (TZ) | Current status | Remote SHA / Evidence / Notes |
+|---|---|---|---|---|---|---|
+| P-00.01 | P-00 | UNASSIGNED | — | — | PENDING | Observed baseline only; exact SHA refresh required. |
+| P-00.02 | P-00 | UNASSIGNED | — | — | PENDING | Pending evidence + independent QA. |
+| P-00.03 | P-00 | UNASSIGNED | — | — | PENDING | Pending evidence + independent QA. |
+| P-00.04 | P-00 | UNASSIGNED | — | — | PENDING | Pending evidence + independent QA. |
+| P-00.05 | P-00 | UNASSIGNED | — | — | PENDING | Pending evidence + independent QA. |
+| P-01.01 | P-01 | UNASSIGNED | — | — | PENDING | Pending evidence + independent QA. |
+| P-01.02 | P-01 | UNASSIGNED | — | — | PENDING | Pending evidence + independent QA. |
+| P-01.03 | P-01 | UNASSIGNED | — | — | PENDING | Pending evidence + independent QA. |
+| P-01.04 | P-01 | UNASSIGNED | — | — | PENDING | Pending evidence + independent QA. |
+| P-01.05 | P-01 | UNASSIGNED | — | — | PENDING | Pending evidence + independent QA. |
+| P-02.01 | P-02 | UNASSIGNED | — | — | PENDING | Pending evidence + independent QA. |
+| P-02.02 | P-02 | UNASSIGNED | — | — | PENDING | Pending evidence + independent QA. |
+| P-02.03 | P-02 | UNASSIGNED | — | — | PENDING | Pending evidence + independent QA. |
+| P-02.04 | P-02 | UNASSIGNED | — | — | PENDING | Pending evidence + independent QA. |
+| P-02.05 | P-02 | UNASSIGNED | — | — | PENDING | Pending evidence + independent QA. |
+| P-03.01 | P-03 | UNASSIGNED | — | — | PENDING | Pending evidence + independent QA. |
+| P-03.02 | P-03 | UNASSIGNED | — | — | PENDING | Pending evidence + independent QA. |
+| P-03.03 | P-03 | UNASSIGNED | — | — | PENDING | Pending evidence + independent QA. |
+| P-03.04 | P-03 | UNASSIGNED | — | — | PENDING | Pending evidence + independent QA. |
+| P-03.05 | P-03 | UNASSIGNED | — | — | PENDING | Pending evidence + independent QA. |
+| P-04.01 | P-04 | UNASSIGNED | — | — | PENDING | Pending evidence + independent QA. |
+| P-04.02 | P-04 | UNASSIGNED | — | — | PENDING | Pending evidence + independent QA. |
+| P-04.03 | P-04 | UNASSIGNED | — | — | PENDING | Pending evidence + independent QA. |
+| P-04.04 | P-04 | UNASSIGNED | — | — | PENDING | Pending evidence + independent QA. |
+| P-04.05 | P-04 | UNASSIGNED | — | — | PENDING | Pending evidence + independent QA. |
+| P-05.01 | P-05 | UNASSIGNED | — | — | PENDING | Pending evidence + independent QA. |
+| P-05.02 | P-05 | UNASSIGNED | — | — | PENDING | Pending evidence + independent QA. |
+| P-05.03 | P-05 | UNASSIGNED | — | — | PENDING | Pending evidence + independent QA. |
+| P-05.04 | P-05 | UNASSIGNED | — | — | PENDING | Pending evidence + independent QA. |
+| P-05.05 | P-05 | UNASSIGNED | — | — | PENDING | Pending evidence + independent QA. |
+| P-06.01 | P-06 | UNASSIGNED | — | — | PENDING | Pending evidence + independent QA. |
+| P-06.02 | P-06 | UNASSIGNED | — | — | PENDING | Pending evidence + independent QA. |
+| P-06.03 | P-06 | UNASSIGNED | — | — | PENDING | Pending evidence + independent QA. |
+| P-06.04 | P-06 | UNASSIGNED | — | — | PENDING | Pending evidence + independent QA. |
+| P-06.05 | P-06 | UNASSIGNED | — | — | PENDING | Pending evidence + independent QA. |
+| P-07.01 | P-07 | UNASSIGNED | — | — | PENDING | Pending evidence + independent QA. |
+| P-07.02 | P-07 | UNASSIGNED | — | — | PENDING | Pending evidence + independent QA. |
+| P-07.03 | P-07 | UNASSIGNED | — | — | PENDING | Pending evidence + independent QA. |
+| P-07.04 | P-07 | UNASSIGNED | — | — | PENDING | Pending evidence + independent QA. |
+| P-07.05 | P-07 | UNASSIGNED | — | — | PENDING | Pending evidence + independent QA. |
+| P-08.01 | P-08 | UNASSIGNED | — | — | PENDING | Pending evidence + independent QA. |
+| P-08.02 | P-08 | UNASSIGNED | — | — | PENDING | Pending evidence + independent QA. |
+| P-08.03 | P-08 | UNASSIGNED | — | — | PENDING | Pending evidence + independent QA. |
+| P-08.04 | P-08 | UNASSIGNED | — | — | PENDING | Pending evidence + independent QA. |
+| P-08.05 | P-08 | UNASSIGNED | — | — | PENDING | Pending evidence + independent QA. |
+| P-09.01 | P-09 | UNASSIGNED | — | — | DEFERRED | No authorization; pending explicit owner approval. |
+| P-09.02 | P-09 | UNASSIGNED | — | — | DEFERRED | No authorization; pending explicit owner approval. |
+| P-09.03 | P-09 | UNASSIGNED | — | — | DEFERRED | No authorization; pending explicit owner approval. |
+
+**Per-task closeout record contract** (add detail directly to matching row or a scoped `## Evidence` subsection):
+`Task ID | starting SHA | commit(s) | final remote SHA | exact changed files | focused check(s) + results | CI link/ID | accepted/not-run gates | docs/tech-debt delta | risk/limitations | independent QA verdict + decision date`.
+
+**Discovered work:** use `P-XX.D1` etc., identify parent, minimum-safe containment, risk, why mandatory, which later tasks blocked. No scope expansion or new donor without owner approval.
+
+---
+
+## 7) VALIDATION GATES MATRIX (ADAPTIVE, NO THEATER)
+
+| Gate | Applies to | PASS requires | Initial status |
+|---|---|---|---|
+| G-DIST | All / release | Master plan **is tracked on PUBLIC development branch**; never enters `main` tree/history, npm/VSIX, installer target or normal release payload; clone/ZIP behavior accurately described; no secrets in branch plan | NOT_RUN |
+| G-BRANCH | All development | Correct PUBLIC feature-branch/base ancestry, fresh branch SHA, main untouched before merge, ownership and safe write/readback, no paid CI surprise | NOT_RUN |
+| G-AUTH | Modes/CLI/adapters | Read-only helper ≠ read-only executor; explicit authorization preserved; real STOP/Phase-0/scope still binding | NOT_RUN |
+| G-TURNS | Executor windows | TUR-1/2 + TUR-2/2, no third unapproved round, exact SHA/affected files/tests each; non-executor QA at window/required gate | NOT_RUN |
+| G-CONTEXT | Plans/memory/handoff | Navigation advisory; source current; owner/dirty/unpublished handoff honest, no imaginary distributed lease | NOT_RUN |
+| G-BASE | P-00 onward | Refreshed main and feature-branch SHAs; pre-existing failures and baseline tests distinguished | NOT_RUN |
+| G-IL | P-00 onward | IL-01..16 **and observed IL-17 Snapshot Lock** preserved pending harmonization; machine-enforceable subset honestly classified | NOT_RUN |
+| G-DEPTH | P-01..03 | Risk-adaptive completeness, DoR/DoD, bounded exceptions and justified N/A without heading-count theater | NOT_RUN |
+| G-TRACE | P-01..04 | Actual REQ→task→implementation→related tests→docs→release artifact where applicable | NOT_RUN |
+| G-LEGACY | P-02/05/07 | Existing workspaces, plans and installation method preserved | NOT_RUN |
+| G-EN-TR | Governance/template changes | Meaning parity across EN/TR and supported native adapters | NOT_RUN |
+| G-CLI | CLI/package changes | Legacy `verify --package/--target`, statuses and exit codes preserved; new commands tested | NOT_RUN |
+| G-VSCODE | Extension changes | Compiles; extension ID/Marketplace stay unchanged absent release approval | NOT_RUN |
+| G-REPRO | Package/extension tests | Lockfile clean-run reproducibility, source→npm pack/VSIX content evidence, flaky state not laundered | NOT_RUN |
+| G-EVID | P-04 onward | Real runner/CI/external evidence, origin ≠ verdict, NOT_RUN != PASS, historical != fresh | NOT_RUN |
+| G-TSL | Branch/merge/publish/deploy transitions | Conditional exact-SHA source/candidate/main/package/runtime observations; no live target => N/A; branch sync != public release | NOT_RUN |
+| G-DONOR | P-06 | Specific owner approval, immutable source SHA, source rights/licenses and isolated tests | NOT_RUN |
+| G-OFFLINE | All | No forced paid provider, external telemetry, account or cloud dependency | NOT_RUN |
+| G-RELEASE | P-08 | Independent branch QA, separate MERGE APPROVED, current-main readback/CI; npm/Marketplace/live have separate approvals and tests | NOT_RUN |
+| G-P-OMEGA | Phase/final/material event | Full scope/architecture/evidence/locks/docs/QA reconciliation | NOT_RUN |
+
+**Gate interpretation:** policy-only ≠ machine-enforced. `NOT_RUN` names missing prerequisite and enabling action; `N/A` names the reason that execution is irrelevant. Do not treat an advisory impact classifier, a green fixture or an old CI result as final user acceptance.
+
+---
+
+## 8) RISKS / DEPENDENCIES / MIGRATION CONSTRAINTS
+
+| Risk | Severity | Trigger | Containment |
+|---|---|---|---|
+| False plan completeness | Critical | Heading/checklist accepted without adequate semantics | Negative fixtures, decision-specific acceptance and honest machine-vs-policy separation |
+| Excess ceremony | High | Tiny project forced into enterprise template | Risk-aware short-complete fixtures, justified N/A, exceptions with owner/expiry |
+| Silent protection regression | Critical | Adaptive profile weakens scope/authorization/evidence | Preserve IL-01..16 **plus existing IL-17 Snapshot Lock**; source + EN/TR + native adapter regression |
+| Existing usage broken | High | npm CLI/VS Code ID/install workflow regressed | Locked clean checkout + source/packaged/VSIX parity, revert plan |
+| Master plan delivered to users | Critical | Branch-only plan appears in main history, npm/VSIX, installer output or release archive | Only source-only filtered main integration; actual pack/VSIX/installer/tree negative tests. Branch public exposure is explicitly accepted. |
+| Public feature-branch visibility | Accepted transparency risk | WIP code/commit log visible before main merge | Sanitize ALL branch files/messages/logs; user explicitly opted into public progress |
+| CI/cost surprise | High | Branch workflow/runner causes spend | Confirm settings/triggers; no paid CI or card changes; NOT_RUN when unavailable |
+| Branch/merge/package identity conflation | Critical | Branch QA PASS called released or main SHA inferred | Namespaced refs and receipts, explicit MERGE APPROVED, main/package readback |
+| Legacy TSL-01 literal copy | High | Library/CLI forced to have live server | Conditional tested target matrix; no target => N/A, no fictitious parity |
+| Reproducibility theater | High | Lockfile drift, stale VSIX/npm artifact or flaky test falsely PASS | Clean-environment and actual packaged-artifact checks |
+| Waiver abuse | High | Model marks security approval/real tests N/A | Owner-bound scoped exception/expiry, deny waiver of evidence truth/consent |
+| Untrusted memory | High | Old or source-free note treated as current authority | Source, age/conflict checks, quarantine and deterministic current truth |
+| Evidence laundering | Critical | Fixture/old recorded run called current live | Origin/verdict separation, readback, freshness, exact refs |
+| Provider/dependency capture | High | Donor forces AWS/GCP/DataHub/model/API | Concept-first optional plugins, license and cost gates |
+| Rights/license contamination | High | Personal repo includes third-party components/rights | Provenance, license and NOTICE review before donor-copy |
+| Multi-PC owner or stale-source collision | High | Agent writes from stale ref/dirty status | One writer, release receipt, **GitHub branch plan as shared source**, fresh SHA/CAS |
+| False independent QA | High | Same executor marks own code external PASS | Separate NON-EXECUTOR review; selftest is not independent QA |
+| Branding/publishing accidental | Medium | Repo visibility misunderstood as release approval | P-09 optional; main/Marketplace/npm separate explicit consent |
+
+**Tech debt:** report actual delta `0/+N/-N/N/A` with evidence and source impacts, never decorative zero. Do not create unapproved debt; risk-based exception if objectively needed, owner-bound and disclosed.
+
+**Release:** feature-branch commits are public development source, NOT public `main`, npm, Marketplace or live deployment. At P-08 propose tested version/merge method, get independent QA + explicit MERGE APPROVED, verify main exact SHA/readback; obtain separate approval for each package release, rename or deployment.
+
+---
+
+## 9) QA HANDOFF / PER-WINDOW EXECUTOR REPORT CONTRACT
+
+After `TUR-1/2` provide a short real change/evidence checkpoint; after `TUR-2/2` one consolidated two-round report:
+
+1. Current batch + exact task IDs per round, observed initial and final MAIN_BASE_SHA, feature-branch start/turn1/turn2 SHAs and complete commit ancestry.
+2. Complete changed-file set including renames/deletions, branch-only paths and tests; plan updates tracked on authorized branch only, no secrets; `main` remains unchanged.
+3. Per-task acceptance evidence, actual commands/runners/results/NOT_RUN, source/plan/gate provenance and status (selftest is not independent PASS).
+4. Branch exact-SHA CI if executed; otherwise NOT_RUN with reason (no branch workflow ≠ PASS). Dependency-lock/source/packaging checks if applicable.
+5. Material docs, EN/TR/adapter parity, donor/license/cost and actual debt delta, owner/next-window release record.
+6. Full same-scope defects and deferred cosmetic items; compact English self-contained next-window handoff after TUR-2/2, then STOP.
+
+**Independent QA:** use a different non-executor window; read exact branch ancestry since last independently verified SHA (none initially), compare main baseline, code/config/tests/docs/full changes, source-vs-package evidence, claims vs provenance, privacy and relevant runtime/CI truth. Report `P-XX.XX — PASS ✅` or `REPAIR ❌` per task; collect all reasonably discoverable same-scope issues and ONE consolidated repair prompt. Do not call self-review independent QA. Do not start a new phase without genuine phase-gate external QA. If TUR-2/2 depends on external approval after TUR-1/2, pause early and obtain that gate.
+
+Two repair loops, wrong SHA, leakage, role/permission confusion or degraded context => `YENİ AKTİF AJAN PENCERESİ AÇ`, with branch, exact prior QA verdict, next task, safe scope and tests. The owner may choose any executor/model between windows; one active overlap writer at a time.
+
+---
+
+## 10) OPERATOR FIRST-RUN INSTRUCTIONS — BRANCH IS THE MASTER PLAN
+
+1. **Do not manually transfer or reattach the plan.** At new executor/QA window read the exact `plans/PLAN_20261011_UAOS_ADAPTIVE_GOVERNANCE_EVOLUTION.md` from `evolution/adaptive-governance-20261212` and establish its blob/branch HEAD. Source of task truth lives **here**, not in memory or an old chat attachment. Owner approvals still have to be explicit and current.
+2. The branch was created from public main at `6b83b06212101c238ec28076a2ba7ae819f483f2`; setup commits initially installed an ignore rule and status pointer. v04 deliberately supersedes that ignore rule only on the development branch and tracks this plan. Refresh current branch HEAD, never assume past SHA current. No completed tasks or independent PASS by mere plan commit.
+3. Start the next executor with the current two-turn English handoff, read `main`, current branch, canonical EN/TR rules and this plan. **TUR-1/2:** P-00.01..02. **TUR-2/2:** P-00.03. Existing 2–3 cap remains until actual tested amendment. No writing `main`/npm/Marketplace.
+4. At each TUR refresh SHA and update **this same branch plan**: task ID/status/evidence/NOT_RUN, risk, dependencies and checkpoint; no copied official ledger. At TUR-2/2 provide a single consolidated report and compact new-window prompt, then STOP for separate QA.
+5. Independent QA checks exact branch code and task acceptance. Only that non-executor context may approve PASS; the authoring executor updates the branch plan with externally received verdict, evidence and exact QA reference, never self-approves.
+6. A second PC simply checks out the authorized feature branch (or reads it remotely) and verifies current source; coordinate one writer/owner release. Default source clones may fetch public branch history, which is accepted; normal main worktree and published installers must **not** contain the plan.
+7. At P-08 obtain explicit **MERGE APPROVED** for a **clean, filtered source-only integration to main**, excluding this plan and plan-bearing ancestry. Verify exact main history/tree, npm tarball, extension VSIX and installed workspace; separate consent for actual publishing. Retain branch plan as the permanent historical ledger.
+
+### 10.1 NEW-WINDOW EXECUTOR PROMPT — TWO-TURN BRANCH MASTER PLAN
+
+A fresh executor prompt should say: read the live **branch-tracked** plan first; no local attachment is required. Never promote a plan commit to task PASS or main release. Implement only specifically authorized P-00 scope; keep exact ID/QA and two-turn contracts.
+
+---
+
+## 11) TOKEN CHECKPOINT / HANDOFF
+
+```markdown
+## UAOS-EVO CHECKPOINT — BRANCH MASTER PLAN
+- Active phase/batch: P-00 / B-00A (P-00.01–P-00.03), all PENDING external QA
+- Master plan revision: v04 2026-12-12; tracked on feature branch, read exact blob/SHA each window
+- MAIN_BASE_SHA (observed): 6b83b06212101c238ec28076a2ba7ae819f483f2
+- FEATURE_BRANCH: evolution/adaptive-governance-20261212; refresh from GitHub, no fabricated HEAD
+- Last independently QA-VERIFIED SHA: NONE
+- TUR-1/2 planned: P-00.01–P-00.02; TUR-2/2 planned: P-00.03 (2–3 cap until formally reconciled)
+- Development tasks P-00.01–P-00.03: NOT STARTED/NOT independently accepted
+- Source inspections: npm package whitelist and installer enumeration omit root plans; actual pack/VSIX/install tests NOT_RUN
+- Additional discovered baseline discrepancy: root and en/tr AGENTS include IL-17 Snapshot Lock; donor rules enumerate 16. Reconcile without weakening protections.
+- Main/package/live publication: NOT AUTHORIZED; no release truth implied by public branch.
+- Plan visibility: owner approved public branch, never ship master plan to main, npm/VSIX or user workspaces.
+- Next action: only authorized B-00A in new two-turn executor window; non-executor independent QA after.
+- Forbidden: ordinary plan-bearing merge to main, release/publish, P-09 branding, unauthorized P-06 donor code, paid tools, credentials.
+```
+
+**Final boundary (revision v04):** Canonical development plan is versioned in public feature branch for ChatGPT/multi-PC continuity; it is **intentionally visible in branch history** but not a shipped artifact. Clean filtered main integration must exclude both the plan file and its ancestry. Existing users, all original donor locks plus observed IL-17, free/offline-first architecture, Phase-0 intent and non-executor QA remain protected.
