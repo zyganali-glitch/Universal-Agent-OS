@@ -79,7 +79,7 @@ Updating only the task table is insufficient; header, phase plan, backlog, reque
 - No `DONE` while mandatory gates are `FAIL` or `NOT_RUN`.
 - Triple-Sync Gate is mandatory for push/deploy/repo-sync scope.
 - Complete the largest safe contiguous authorized batch; stop at required round/approval boundaries.
-- The main agent executes normally 4-5 coherent tasks across two agreed rounds, at most 5 per batch and 3 per round.
+- The main agent executes normally 4-5 coherent tasks across owner/plan-agreed sequential rounds, at most 5 per batch and 3 per round.
 
 ## 11) Anti-Patterns
 - pretending to resume after reading only the latest user message
@@ -99,7 +99,7 @@ The purpose of `/continue` is not speed by shortcut. It is safe resumption witho
 
 ## Authorized execution and evidence boundary
 
-Apply the authorized safe batch contract in `AGENTS.md` and `AGENT_OS_RULES.md` (IL-01 through IL-17). Explicit authorized implementation is CODE-CHANGE; use the available permitted write tools after Phase-0, full child-plan readiness, snapshot and approvals. Read-only tools do not downgrade that role. Review/prompt-building remains non-mutating; STOP only the affected unsafe or blocked scope, respect required round/phase gates, and never claim DONE or independent QA without the required evidence.
+Apply the authorized safe batch contract in `AGENTS.md` and `AGENT_OS_RULES.md` (IL-01 through IL-17). Explicit authorized implementation is CODE-CHANGE; use the available permitted write tools after Phase-0, full child-plan readiness, snapshot and approvals. Read-only tools do not downgrade that role. Review/prompt-building remains non-mutating; STOP only the affected unsafe or blocked scope, respect required round/phase gates, and never claim DONE or independent QA without the required evidence. Integrate implementation, focused tests, architecture/regression review and scoped repairs throughout each authorized round. Independent QA is normally a full phase-closure review; perform it earlier for genuine security, authority, critical architecture, blocking dependency or explicitly required approval gates. Do not impose a separate independent QA pause after each task or round. Pending independent acceptance blocks dependent or unsafe work, not unaffected authorized tasks. Record NOT_RUN with the cause; do not repeat unchanged unavailable-environment checks without a changed prerequisite.
 
 
 ## Execution authority boundary

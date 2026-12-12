@@ -79,7 +79,7 @@ Sadece görev tablosunu güncellemek yetersizdir; header, faz planı, backlog, t
 - Zorunlu gate'ler `FAIL` veya `NOT_RUN` iken `DONE` yoktur.
 - Push/deploy/repo-sync kapsamında Triple-Sync Gate (Üçlü Senkron Kapısı) zorunludur.
 - Yetkili kapsamda en büyük güvenli ardışık paketi tamamla; zorunlu tur/onay sınırında dur.
-- Ana ajan iki mutabık turda normalde 4-5 uyumlu görevi, paket başına en fazla 5 ve tur başına en fazla 3 olacak şekilde yürütür.
+- Ana ajan sahibin ve planın belirlediği ardışık turlarda normalde 4-5 uyumlu görevi, paket başına en fazla 5 ve tur başına en fazla 3 olacak şekilde yürütür.
 
 ## 11) Anti-Pattern'ler (Kaçınılması Gerekenler)
 - Sadece en son kullanıcı mesajını okuduktan sonra devam ediyormuş gibi yapmak
@@ -99,7 +99,7 @@ Bu iş akışından sonra ajan şunları açıkça belirtebilmelidir:
 
 ## Yetkili icra ve kanıt sınırı
 
-`AGENTS.md` ve `AGENT_OS_RULES.md` içindeki yetkili güvenli paket sözleşmesini uygula (IL-01–IL-17). Açık yetkili uygulama KOD-DEGISIKLIGI modudur; Phase-0, eksiksiz alt plan hazırlığı, snapshot ve onaylar sağlandığında mevcut izinli yazma araçlarını kullan. Salt-okunur araçlar bu rolü değiştirmez. İnceleme/prompt üretimi değişiklik yapmaz; yalnız etkilenen güvensiz veya engelli kapsamda STOP uygula, gerekli tur/faz kapılarını koru, zorunlu kanıt olmadan DONE veya bağımsız QA iddiasında bulunma.
+`AGENTS.md` ve `AGENT_OS_RULES.md` içindeki yetkili güvenli paket sözleşmesini uygula (IL-01–IL-17). Açık yetkili uygulama KOD-DEGISIKLIGI modudur; Phase-0, eksiksiz alt plan hazırlığı, snapshot ve onaylar sağlandığında mevcut izinli yazma araçlarını kullan. Salt-okunur araçlar bu rolü değiştirmez. İnceleme/prompt üretimi değişiklik yapmaz; yalnız etkilenen güvensiz veya engelli kapsamda STOP uygula, gerekli tur/faz kapılarını koru, zorunlu kanıt olmadan DONE veya bağımsız QA iddiasında bulunma. Her yetkili turda uygulama, odaklı testler, mimari/regresyon incelemesi ve kapsam içi onarımları birlikte yürüt. Bağımsız QA normalde bütünsel faz kapanışında yapılır; gerçek güvenlik, yetki, kritik mimari, engelleyici bağımlılık veya açıkça zorunlu onay kapılarında daha erken uygulanır. Her görev veya turdan sonra ayrı bağımsız QA duruşu dayatma. Bekleyen bağımsız kabul, bağımlı veya güvensiz işi engeller; etkilenmeyen yetkili görevleri engellemez. NOT_RUN nedenini kaydet; önkoşul değişmedikçe aynı ortam engelli kontrolleri tekrarlama.
 
 
 ## İcra yetkisi sınırı
