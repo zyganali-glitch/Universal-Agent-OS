@@ -1,5 +1,6 @@
 const fs = require('fs');
 const path = require('path');
+const { inspectSurface, inspectContinue } = require('./surfaces');
 
 module.exports = function(args) {
   console.log('\n🔍 Universal Agent OS — Governance Gate Verification\n');
@@ -18,7 +19,7 @@ module.exports = function(args) {
   } else {
     // Auto-detect
     const pkgPath = path.join(process.cwd(), 'package.json');
-    if (fs.existsSync(pkgPath)) {
+    if (!inspectSurface(process.cwd(), 'package.json')) {
       try {
         const pkg = JSON.parse(fs.readFileSync(pkgPath, 'utf8'));
         if (pkg.name === 'universal-agent-os') {
@@ -43,66 +44,76 @@ module.exports = function(args) {
   let passed = 0;
   let failed = 0;
 
-  function check(filePath, label) {
-    const fullPath = mode === 'package' ? path.join(process.cwd(), filePath) : path.join(targetDir, filePath);
-    if (fs.existsSync(fullPath)) {
+  const root = mode === 'package' ? process.cwd() : targetDir;
+
+  function fail(label, detail) {
+    console.error(`  ❌ ${label} — ${detail}`);
+    failed++;
+  }
+
+  function check(filePath, label, kind = 'file') {
+    const problem = inspectSurface(root, filePath, kind);
+    if (problem) {
+      fail(label, `${problem}: ${filePath}`);
+    } else {
       console.log(`  ✅ ${label}`);
       passed++;
-    } else {
-      console.error(`  ❌ ${label} — MISSING: ${filePath}`);
-      failed++;
+    }
+  }
+
+  function readChecked(filePath, label) {
+    const problem = inspectSurface(root, filePath);
+    if (problem) {
+      fail(label, `${problem}: ${filePath}`);
+      return null;
+    }
+    try {
+      return fs.readFileSync(path.join(root, filePath), 'utf8');
+    } catch (error) {
+      fail(label, `UNAVAILABLE (${error.code || 'I/O error'}): ${filePath}`);
+      return null;
     }
   }
 
   function checkContains(filePath, needle, label) {
-    const fullPath = mode === 'package' ? path.join(process.cwd(), filePath) : path.join(targetDir, filePath);
-    if (fs.existsSync(fullPath)) {
-      const content = fs.readFileSync(fullPath, 'utf8');
-      if (content.includes(needle)) {
-        console.log(`  ✅ ${label} (contains '${needle}')`);
-        passed++;
-      } else {
-        console.error(`  ❌ ${label} — MISSING CONTENT: '${needle}' in ${filePath}`);
-        failed++;
-      }
+    const content = readChecked(filePath, label);
+    if (content === null) return;
+    if (content.includes(needle)) {
+      console.log(`  ✅ ${label} (contains '${needle}')`);
+      passed++;
     } else {
-      console.error(`  ❌ ${label} — MISSING FILE: ${filePath}`);
-      failed++;
+      fail(label, `MISSING CONTENT: '${needle}' in ${filePath}`);
     }
   }
 
   function checkNotContains(filePath, forbidden, label) {
-    const fullPath = mode === 'package' ? path.join(process.cwd(), filePath) : path.join(targetDir, filePath);
-    if (fs.existsSync(fullPath)) {
-      const content = fs.readFileSync(fullPath, 'utf8').toLowerCase();
-      if (!content.includes(forbidden.toLowerCase())) {
-        console.log(`  ✅ ${label} (clean of '${forbidden}')`);
-        passed++;
-      } else {
-        console.error(`  ❌ ${label} — FORBIDDEN CONTENT: '${forbidden}' found in ${filePath}`);
-        failed++;
-      }
+    const content = readChecked(filePath, label);
+    if (content === null) return;
+    if (!content.toLowerCase().includes(forbidden.toLowerCase())) {
+      console.log(`  ✅ ${label} (clean of '${forbidden}')`);
+      passed++;
     } else {
-      console.error(`  ❌ ${label} — MISSING FILE: ${filePath}`);
-      failed++;
+      fail(label, `FORBIDDEN CONTENT: '${forbidden}' found in ${filePath}`);
     }
   }
 
   function checkVersionSync() {
-    if (mode === 'package') {
-      const vPath = path.join(process.cwd(), 'VERSION');
-      const pPath = path.join(process.cwd(), 'package.json');
-      if (fs.existsSync(vPath) && fs.existsSync(pPath)) {
-        const vText = fs.readFileSync(vPath, 'utf8').trim();
-        const pkg = JSON.parse(fs.readFileSync(pPath, 'utf8'));
-        if (vText === pkg.version) {
-          console.log(`  ✅ VERSION matches package.json (${vText})`);
-          passed++;
-        } else {
-          console.error(`  ❌ VERSION mismatch: ${vText} vs ${pkg.version}`);
-          failed++;
-        }
-      }
+    const label = 'VERSION matches package.json';
+    const version = readChecked('VERSION', label);
+    const manifest = readChecked('package.json', label);
+    if (version === null || manifest === null) return;
+    let pkg;
+    try {
+      pkg = JSON.parse(manifest);
+    } catch (error) {
+      fail(label, 'INVALID JSON: package.json');
+      return;
+    }
+    if (pkg && typeof pkg.version === 'string' && version.trim() === pkg.version) {
+      console.log(`  ✅ ${label} (${version.trim()})`);
+      passed++;
+    } else {
+      fail(label, 'VERSION mismatch or invalid package version');
     }
   }
 
@@ -119,6 +130,8 @@ module.exports = function(args) {
     check('cli/index.js', 'cli/index.js');
     check('cli/init.js', 'cli/init.js');
     check('cli/verify.js', 'cli/verify.js');
+    check('cli/surfaces.js', 'cli/surfaces.js');
+    check('cli/status.js', 'cli/status.js');
     check('en/AGENTS.md', 'en/AGENTS.md');
     check('tr/AGENTS.md', 'tr/AGENTS.md');
     check('en/AGENT_OS_RULES.md', 'en/AGENT_OS_RULES.md');
@@ -133,7 +146,7 @@ module.exports = function(args) {
     check('tr/AGENT_ENVIRONMENT_AND_API.md', 'tr/AGENT_ENVIRONMENT_AND_API.md');
     check('en/AGENT_USER_PREFERENCES.md', 'en/AGENT_USER_PREFERENCES.md');
     check('tr/AGENT_USER_PREFERENCES.md', 'tr/AGENT_USER_PREFERENCES.md');
-    check('tests', 'tests/');
+    check('tests', 'tests/', 'directory');
     check('.github/workflows/agent-os-enforcer.yml', '.github/workflows/agent-os-enforcer.yml');
     check('extensions/vscode/package.json', 'extensions/vscode/package.json');
     check('extensions/vscode/src/extension.ts', 'extensions/vscode/src/extension.ts');
@@ -158,7 +171,7 @@ module.exports = function(args) {
     checkContains('extensions/vscode/package.json', 'agent-os.closureCheck', 'VS Code Closure Check command');
   } else {
     console.log('📋 Verifying Target Repository:');
-    console.log('  Structural presence only; does not establish Phase-0 agreement, IL-15 plan completeness, or independent QA.');
+    console.log('  Structural presence only (expected file/directory types; no nested links); does not establish Phase-0 agreement, IL-15 plan completeness, or independent QA.');
     check('AGENTS.md', 'Supreme Constitution (AGENTS.md)');
     check('AGENT_OS_RULES.md', 'Governance Rules');
     check('AGENT_OS_PLAN_TEMPLATE.md', 'Global Plan Template');
@@ -167,17 +180,15 @@ module.exports = function(args) {
     check('AGENT_ENVIRONMENT_AND_API.md', 'Environment & API');
     check('AGENT_USER_PREFERENCES.md', 'User Preferences');
     check('.agent/workflows/session-bootstrap.md', 'Session Bootstrap Workflow');
-    const localeWorkflow = ['continue.md', 'devam.md'].some(name =>
-      fs.existsSync(path.join(targetDir, '.agent', 'workflows', name)));
-    if (localeWorkflow) {
+    const workflowProblem = inspectContinue(targetDir);
+    if (!workflowProblem) {
       console.log('  ✅ Continue Workflow');
       passed++;
     } else {
-      console.error('  ❌ Continue Workflow — MISSING: .agent/workflows/continue.md or .agent/workflows/devam.md');
-      failed++;
+      fail('Continue Workflow', workflowProblem);
     }
-    check('plans', 'Plans directory');
-    check('plans/completed', 'Plans completed directory');
+    check('plans', 'Plans directory', 'directory');
+    check('plans/completed', 'Plans completed directory', 'directory');
   }
 
   console.log('\n' + '='.repeat(60));
@@ -185,10 +196,10 @@ module.exports = function(args) {
   console.log('='.repeat(60));
 
   if (failed > 0) {
-    console.error(`\n❌ GATE CHECK FAILED — ${failed} required surface(s) missing.\n`);
+    console.error(`\n❌ GATE CHECK FAILED — ${failed} required check(s) failed.\n`);
     process.exit(1);
   } else {
-    console.log(`\n✅ GATE CHECK PASSED — All required surfaces verified.\n`);
+    console.log(`\n✅ GATE CHECK PASSED — All required structural checks passed.\n`);
     process.exit(0);
   }
 };

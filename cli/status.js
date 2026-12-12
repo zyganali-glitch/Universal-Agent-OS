@@ -1,5 +1,6 @@
 const fs = require('fs');
 const path = require('path');
+const { inspectSurface, inspectContinue } = require('./surfaces');
 
 module.exports = function(args) {
   const targetDir = process.cwd();
@@ -31,75 +32,67 @@ module.exports = function(args) {
   let presentCount = 0;
   let missingCount = 0;
 
-  console.log('  Required Surfaces:');
+  console.log('  Required Surfaces (structural only):');
   for (const file of requiredFiles) {
-    const fullPath = path.join(targetDir, file.path);
-    if (fs.existsSync(fullPath)) {
+    const problem = inspectSurface(targetDir, file.path, file.path === 'plans' || file.path === 'plans/completed' ? 'directory' : 'file');
+    if (!problem) {
       console.log(`    [√] ${file.label}`);
       presentCount++;
     } else {
-      console.log(`    [✗] ${file.label} — MISSING: ${file.path}`);
+      console.log(`    [✗] ${file.label} — ${problem}: ${file.path}`);
       missingCount++;
     }
   }
 
   // Check for locale workflow (continue.md OR devam.md)
-  const hasContinueWorkflow = ['continue.md', 'devam.md'].some(function(name) {
-    return fs.existsSync(path.join(targetDir, '.agent', 'workflows', name));
-  });
-  if (hasContinueWorkflow) {
+  const workflowProblem = inspectContinue(targetDir);
+  if (!workflowProblem) {
     console.log(`    [√] Continue Workflow`);
     presentCount++;
   } else {
-    console.log(`    [✗] Continue Workflow — MISSING: .agent/workflows/continue.md or .agent/workflows/devam.md`);
+    console.log(`    [✗] Continue Workflow — ${workflowProblem}`);
     missingCount++;
   }
 
   console.log('\n  Optional Surfaces:');
   for (const file of optionalFiles) {
-    const fullPath = path.join(targetDir, file.path);
-    if (fs.existsSync(fullPath)) {
+    const problem = inspectSurface(targetDir, file.path);
+    if (!problem) {
       console.log(`    [√] ${file.label}`);
     } else {
-      console.log(`    [ ] ${file.label} (not present)`);
+      console.log(`    [ ] ${file.label} (${problem})`);
     }
   }
 
-  // Count plans
-  const plansDir = path.join(targetDir, 'plans');
-  const completedDir = path.join(plansDir, 'completed');
-  let activePlans = 0;
-  let completedPlans = 0;
-
-  if (fs.existsSync(plansDir)) {
+  // Only immediate regular Markdown files count. An unavailable directory is
+  // not evidence of an empty plan portfolio.
+  function countPlans(relative) {
+    const problem = inspectSurface(targetDir, relative, 'directory');
+    if (problem) return `UNKNOWN (${problem})`;
     try {
-      activePlans = fs.readdirSync(plansDir).filter(function(f) {
-        return f.endsWith('.md') && f !== 'completed';
-      }).length;
-    } catch (e) { /* ignore */ }
+      return fs.readdirSync(path.join(targetDir, relative), { withFileTypes: true })
+        .filter(entry => entry.isFile() && entry.name.endsWith('.md')).length;
+    } catch (error) {
+      return `UNKNOWN (${error.code || 'I/O error'})`;
+    }
   }
+  const activePlans = countPlans('plans');
+  const completedPlans = countPlans('plans/completed');
 
-  if (fs.existsSync(completedDir)) {
-    try {
-      completedPlans = fs.readdirSync(completedDir).filter(function(f) {
-        return f.endsWith('.md');
-      }).length;
-    } catch (e) { /* ignore */ }
-  }
-
-  // Detect mode
-  const isLegacy = fs.existsSync(path.join(targetDir, 'TECH_DEBT_AND_SECURITY.md'));
+  const quarantine = inspectSurface(targetDir, 'TECH_DEBT_AND_SECURITY.md');
+  const mode = !quarantine ? 'Legacy/Brownfield' : quarantine === 'MISSING'
+    ? 'Greenfield (no quarantine note found; original mode unknown)' : `Unknown (${quarantine})`;
 
   console.log('\n  Workspace Summary:');
-  console.log(`    Mode          : ${isLegacy ? 'Legacy/Brownfield' : 'Greenfield'}`);
+  console.log(`    Mode          : ${mode}`);
   console.log(`    Active Plans  : ${activePlans}`);
   console.log(`    Completed     : ${completedPlans}`);
 
   console.log('\n========================================');
   if (missingCount === 0) {
-    console.log(`  RESULT: All ${presentCount} required surfaces present.`);
+    console.log(`  RESULT: All ${presentCount} required surfaces structurally present.`);
   } else {
-    console.log(`  RESULT: ${presentCount} present, ${missingCount} missing.`);
+    console.log(`  RESULT: ${presentCount} present, ${missingCount} missing or invalid.`);
   }
   console.log('========================================\n');
 };

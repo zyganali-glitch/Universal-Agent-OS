@@ -1,7 +1,7 @@
 {
   "format": 1,
   "baseCommit": "6b83b06212101c238ec28076a2ba7ae819f483f2",
-  "observedSource": "d788589bfe0b8063ac03f977c3d432ee3efbab3d",
+  "observedSource": "825fb22d629540408a4f5c4900219ad4197961e7",
   "classification": "P-00 source-only rehearsal; NOT an approved production allowlist; regenerate at P-08",
   "allowed": [
     {
@@ -183,7 +183,7 @@
       "after": {
         "mode": "100644",
         "type": "blob",
-        "sha": "3b153d78a22c465b20de2e663ca315419e44c67f"
+        "sha": "ce732049d48dbc4848a5c968d37fd9c770ed06db"
       }
     },
     {
@@ -196,7 +196,7 @@
       "after": {
         "mode": "100644",
         "type": "blob",
-        "sha": "0a6a2a4ac592f9ba320126a24d43fe5ca15b8741"
+        "sha": "4203c6e6e0298cdf1ba29fe4ed4dbe3cb94f488c"
       }
     },
     {
@@ -222,7 +222,16 @@
       "after": {
         "mode": "100644",
         "type": "blob",
-        "sha": "5fe5c64f9c7a63ee70996b9f097129f4f6c33fd5"
+        "sha": "58d6d74a5a2b2d68689b834f8b919aaa062dac16"
+      }
+    },
+    {
+      "path": "cli/surfaces.js",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "d2072d5ac0507bff723f93088ee064150d30ada7"
       }
     },
     {
@@ -235,7 +244,7 @@
       "after": {
         "mode": "100644",
         "type": "blob",
-        "sha": "7a672bf07b7a9264f2833ff83635ad08fd8a0be4"
+        "sha": "5ca2fb488267b18f8b41de75f526bdb4c75ab3e9"
       }
     },
     {
@@ -248,7 +257,7 @@
       "after": {
         "mode": "100644",
         "type": "blob",
-        "sha": "eb99f93c02ab70396bee4731ce7372bc976529a1"
+        "sha": "77478b523a03ac76309340a58f59a6eca5f0bbc2"
       }
     },
     {
@@ -287,7 +296,7 @@
       "after": {
         "mode": "100644",
         "type": "blob",
-        "sha": "82a7ee9680d4c7f85ae1ea21e50f015fb8e79ac8"
+        "sha": "e44883e65e9209a72ff834e139bf6b6d7205ba84"
       }
     },
     {
@@ -704,6 +713,15 @@
         "mode": "100644",
         "type": "blob",
         "sha": "b13797c1a69c2ceaa19c67a79d52bcaf9032568c"
+      }
+    },
+    {
+      "path": "tests/cli-structural-safety.test.cjs",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "96ff988175cb002658f18ab866287f9144704c72"
       }
     },
     {
