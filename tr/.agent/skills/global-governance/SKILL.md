@@ -22,7 +22,7 @@ Bu pakette ilk referans `AGENT_OS_RULES.md` donor kaynagidir; skill onu daraltma
 3. Ilgili rule/workflow dosyalarini oku.
 4. Kok global plan sablonunu oku.
 5. Aktif plani bul veya yeni plan ac.
-6. Scope lock, allowlist ve denylist yaz.
+6. Yetkili planlama kapsamında scope lock, allowlist ve denylist yaz; aksi durumda dosya değiştirmeden önerileri bildir.
 7. Ana ajan / alt ajan rol matrisini belirle.
 8. `Plan -> Kanit -> Test` kapanis kilidini acik yaz.
 
@@ -74,3 +74,7 @@ Bu pakette ilk referans `AGENT_OS_RULES.md` donor kaynagidir; skill onu daraltma
 ## Yetkili icra ve kanıt sınırı
 
 `AGENTS.md` ve `AGENT_OS_RULES.md` içindeki yetkili güvenli paket sözleşmesini uygula (IL-01–IL-17). Açık yetkili uygulama KOD-DEGISIKLIGI modudur; Phase-0, eksiksiz alt plan hazırlığı, snapshot ve onaylar sağlandığında mevcut izinli yazma araçlarını kullan. Salt-okunur araçlar bu rolü değiştirmez. İnceleme/prompt üretimi değişiklik yapmaz; yalnız etkilenen güvensiz veya engelli kapsamda STOP uygula, gerekli tur/faz kapılarını koru, zorunlu kanıt olmadan DONE veya bağımsız QA iddiasında bulunma.
+
+
+## İcra yetkisi sınırı
+İlgili dilin yetkili güvenli paket sözleşmesini ve IL-01–IL-17 kilitlerini uygula. QA/İNCELEME ve prompt üretimi plan, hafıza ve adaptörler dahil değişiklik yapmaz. Phase-0 öncesi salt-okunur baseline ve mutabakat keşfi yapılabilir; yazma yetkisi vermez. Açık yetkili uygulama KOD-DEGISIKLIGI modudur; salt-okunur araç bu rolü değiştirmez ve yazma yetkisi vermez. İzinli yazma araçlarını yalnız onaylı kapsamda, Phase-0, eksiksiz hazırlanıp önceliklendirilmiş alt planlar (IL-15), geri yüklenebilir snapshot (IL-17) ve gerekli onaylardan sonra kullan. IL-14 incelemesi salt-okunurdur; yalnız mevcut kapsamlı yazma yetkisi ve bu önkoşullarla modernize et. Tek-yazar, zorunlu STOP ve bağımsız QA sınırlarını koru; etkilenmeyen yetkili işe devam et, NOT_RUN kaydet ve bağımsız kabulü kendin verme.

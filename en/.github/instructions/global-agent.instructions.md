@@ -32,18 +32,22 @@ It is intentionally richer than a shell checklist so the donor spine survives ac
 ## Copilot-specific discipline
 - Start with `MODE`, scope lock, allowlist/denylist, active plan, and first micro-phase.
 - In a new repo, align with the user before freezing the roadmap portfolio.
-- Write or harden the repo-root planning template before coding.
+- Prepare the repo-root planning template before coding; write it only with explicit scope authority. In review, inspect it without mutation.
 - Track discovered work explicitly instead of hiding it in prose.
 - Keep shared governance, plan, and config files single-writer.
 
 ## When live behavior contradicts a static PASS
 - reopen the task honestly
 - record discovered work in the plan
-- update task table, gates, risks, and handoff atomically
+- in authorized implementation, update task table, gates, risks, and handoff atomically
 
 ## Closure lock
 - No closure while a mandatory gate is `FAIL` or `NOT_RUN` without a documented exception.
 - Push/deploy/repo-sync work must obey Triple-Sync Lock.
-- Completed plans move to archive in the same closure edit.
+- In authorized closure, completed plans move to archive in the same closure edit.
 
 Authorized safe batch and execution boundary: follow `AGENTS.md` / `AGENT_OS_RULES.md`. Do not downgrade authorized code changes to review because a tool is read-only; preserve Phase-0, IL-15/17, single-writer ownership, required STOP, evidence and independent QA.
+
+
+## Execution authority boundary
+Follow the matching locale's authorized safe batch contract and IL-01 through IL-17. QA/REVIEW and prompt-building remain non-mutating, including plans, memory and adapters. Read-only baseline and alignment discovery is allowed before Phase-0; it grants no write authority. Explicit authorized implementation is CODE-CHANGE; a read-only tool does not downgrade that role or grant permission. Use permitted write tools only within the approved scope, after Phase-0, complete drafted and prioritized child plans (IL-15), recoverable snapshot (IL-17), and required approvals. IL-14 inspection is read-only; modernize only with existing scoped write authority and those prerequisites. Preserve single-writer, required STOP and independent QA boundaries; continue unaffected authorized work, record NOT_RUN, and never self-certify independent acceptance.

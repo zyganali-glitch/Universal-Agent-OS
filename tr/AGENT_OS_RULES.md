@@ -73,17 +73,17 @@ Bu donor belge yeni projedeki global plan sablonuna asagidaki kilitlerin aynen v
 - Push/deploy/repo-sync talebinde local + GitHub + canli ayni snapshot olmadan kapanis yoktur.
 
 **IL-13: Canlı Dokümantasyon Kilidi (Live-Docs Sync)**
-- **Dinamik Master README:** Ajan, Phase-0 Mutabakatını bitirdiği saniye, otomatik olarak `README.md` dosyasını yaratır ve günceller. Kurulum veya mimari değişimlerde de anlık (Live-Sync) güncellenir.
+- **Dinamik Master README:** Ajan, yetkili uygulamada gerekli plan ve onaylardan sonra `README.md` dosyasını yaratır ve günceller. Kurulum veya mimari değişimlerde de anlık (Live-Sync) güncellenir.
 - **Diğer Dosyalar:** `PROJECT_STRUCTURE.md` ve `USER_GUIDE.md` sistemin güncel halini yansıtmalıdır. Yaşayan ekosistem dosyaları sürekli güncellenir.
 
 **IL-14: Adaptör Güncellik Kilidi (Adapter Currency Lock)**
-- Repoya girildiği anda ajan, kendi native root adaptör dosyasını (`.cursorrules`, `CLAUDE.md` vb.) denetlemelidir. Daha güncel bir yükleme formatı varsa kod yazmadan önce kendini güncellemelidir.
+- Native adaptörü girişte salt-okunur incele. Yalnız mevcut yetkili KOD-DEGISIKLIGI kapsamında Phase-0, IL-15, IL-17 ve gerekli onaylar sağlandıktan sonra modernize et; QA/İNCELEME veya prompt üretiminde değiştirme.
 
 **IL-15: Ana Yol Haritası ve Kodlama Kilidi (Master Roadmap & Coding Lock)**
-- Phase-0'dan sonra ajan, projeye özel bir global plan şablonu ve "Ana Yol Haritası" (Master Roadmap) oluşturmak ZORUNDADIR. Yol haritasındaki tüm alt planlar oluşturulup önceliklendirilmeden HİÇBİR KODLAMA VEYA ÇALIŞTIRMA BAŞLAYAMAZ.
+- Phase-0'dan sonra ajan, projeye özel bir global plan şablonu ve "Ana Yol Haritası" (Master Roadmap) oluşturmak ZORUNDADIR. Yol haritasındaki tüm alt planlar oluşturulup önceliklendirilmeden HİÇBİR KODLAMA VEYA UYGULAMA İCRASI BAŞLAYAMAZ.
 
 **IL-16: Sürekli Senkronizasyon ve Kolektif Hafıza Kilidi (Continuous Sync & Collective Memory Lock)**
-- YAPILDI olarak işaretlenen her görevin sonunda ajan; projenin Kolektif Hafızasını (`AGENT_MEMORY_AND_LESSONS.md`, `AGENT_ARCHITECTURE_AND_PATTERNS.md`, vb.), README'yi ve belgeleri senkronize şekilde EŞZAMANLI güncellemek zorundadır. Hatalar yapıldığında dersler anında Kolektif Hafızaya kaydedilmelidir. Yeni bir ajan eski kod ruhunu bozamaz.
+- YAPILDI olarak işaretlenen her yetkili uygulama görevinin sonunda ajan; projenin Kolektif Hafızasını (`AGENT_MEMORY_AND_LESSONS.md`, `AGENT_ARCHITECTURE_AND_PATTERNS.md`, vb.), README'yi ve belgeleri senkronize şekilde EŞZAMANLI güncellemek zorundadır. Yetkili uygulamada hatalardan çıkarılan dersler kapsam içinde anında Kolektif Hafızaya kaydedilmelidir; incelemede öneri olarak raporlanır. Yeni bir ajan eski kod ruhunu bozamaz.
 
 **IL-17: Anlık Görüntü Kilidi (Snapshot Lock)**
 - Her yeni faz veya alt yürütme planı öncesinde güvenli geri dönüş için mevcut durumun geri yüklenebilir snapshot'ını veya commit'ini al.
@@ -654,3 +654,7 @@ En yaygin ajan basarisizlik modu, kanit olmadan kendinden emin gorunen tamamlama
 
 - Planlarda, gate raporlarinda ve teslim notlarinda kapanis dili, nelerin kosuldugu ve nelerin kosulmadigini durust bicimde ifade etmelidir.
 - Bu sinirin herhangi bir ihlali, Phase-0'i atlamaya esdeger bir governance ihlali olarak degerlendirilir.
+
+
+## İcra yetkisi sınırı
+İlgili dilin yetkili güvenli paket sözleşmesini ve IL-01–IL-17 kilitlerini uygula. QA/İNCELEME ve prompt üretimi plan, hafıza ve adaptörler dahil değişiklik yapmaz. Phase-0 öncesi salt-okunur baseline ve mutabakat keşfi yapılabilir; yazma yetkisi vermez. Açık yetkili uygulama KOD-DEGISIKLIGI modudur; salt-okunur araç bu rolü değiştirmez ve yazma yetkisi vermez. İzinli yazma araçlarını yalnız onaylı kapsamda, Phase-0, eksiksiz hazırlanıp önceliklendirilmiş alt planlar (IL-15), geri yüklenebilir snapshot (IL-17) ve gerekli onaylardan sonra kullan. IL-14 incelemesi salt-okunurdur; yalnız mevcut kapsamlı yazma yetkisi ve bu önkoşullarla modernize et. Tek-yazar, zorunlu STOP ve bağımsız QA sınırlarını koru; etkilenmeyen yetkili işe devam et, NOT_RUN kaydet ve bağımsız kabulü kendin verme.

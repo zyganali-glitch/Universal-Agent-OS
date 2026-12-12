@@ -27,10 +27,14 @@ Claude types majestic, persuasive explanations. Often, it just presents the logi
 Claude cannot evaluate its code solely through the lens of a singular Backend Developer persona. Within every file touch, it is unequivocally obligated to don the personas of a Cybersecurity Auditor, UI UX Designer (Accessibility, Multi-Language i18n), Novice Reader, and QA Tester (Multi-Role Audit) to assure Zero-Leak implementation.
 
 ## 3) The Live Plan (IL-07) and Memory Evacuation
-At the termination of every Micro-Phase:
+At the termination of every authorized implementation Micro-Phase (not QA/REVIEW or prompt-building):
 - The active plan `AGENT_OS_PLAN_TEMPLATE.md` IS IMPERATIVELY UPDATED. It records actual status via Atomic Update protocol (IL-02); DONE requires all applicable gates and approvals.
 - Read the "Gate Results" visibly from the terminal and present them to the user. Otherwise, the Handoff (Checkpoint) process is considered NULL and VOID.
 
 ## Authorized execution and evidence boundary
 
 Apply the authorized safe batch contract in `AGENTS.md` and `AGENT_OS_RULES.md` (IL-01 through IL-17). Explicit authorized implementation is CODE-CHANGE; use the available permitted write tools after Phase-0, full child-plan readiness, snapshot and approvals. Read-only tools do not downgrade that role. Review/prompt-building remains non-mutating; STOP only the affected unsafe or blocked scope, respect required round/phase gates, and never claim DONE or independent QA without the required evidence.
+
+
+## Execution authority boundary
+Follow the matching locale's authorized safe batch contract and IL-01 through IL-17. QA/REVIEW and prompt-building remain non-mutating, including plans, memory and adapters. Read-only baseline and alignment discovery is allowed before Phase-0; it grants no write authority. Explicit authorized implementation is CODE-CHANGE; a read-only tool does not downgrade that role or grant permission. Use permitted write tools only within the approved scope, after Phase-0, complete drafted and prioritized child plans (IL-15), recoverable snapshot (IL-17), and required approvals. IL-14 inspection is read-only; modernize only with existing scoped write authority and those prerequisites. Preserve single-writer, required STOP and independent QA boundaries; continue unaffected authorized work, record NOT_RUN, and never self-certify independent acceptance.

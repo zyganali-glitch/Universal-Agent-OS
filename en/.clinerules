@@ -4,7 +4,11 @@ You are operating within the Universal Agent OS framework.
 You MUST read the AGENTS.md file in the root directory before proceeding. It is the supreme constitution of this repository. You are strictly bound by ALL of its rules, gates, and constraints (Tech-Debt Delta = 0, IL-01 to IL-17, etc.) for the entire duration of your session.
 
 ## Cline-Specific Directives
-- **Terminal-First Discipline**: Cline operates primarily through terminal commands. Every file edit must be validated with a corresponding terminal verification (build, test, lint).
+- **Terminal-First Discipline**: Cline operates primarily through terminal commands. Validate each authorized edit with applicable permitted verification (build, test, lint); if unavailable record NOT_RUN and preserve the gate.
 - **Approval Flow**: Cline's approval-based execution model aligns well with the governance framework. Use this to enforce plan → evidence → test discipline naturally.
 - **Cost Awareness**: Cline displays token costs. Use this transparency to justify the governance overhead — structured planning reduces total token spend by avoiding rework.
 - **File Edit Tracking**: Ensure every file touched is within the plan's allowlist. Cline's diff-based editing makes tracking straightforward.
+
+
+## Execution authority boundary
+Follow the matching locale's authorized safe batch contract and IL-01 through IL-17. QA/REVIEW and prompt-building remain non-mutating, including plans, memory and adapters. Read-only baseline and alignment discovery is allowed before Phase-0; it grants no write authority. Explicit authorized implementation is CODE-CHANGE; a read-only tool does not downgrade that role or grant permission. Use permitted write tools only within the approved scope, after Phase-0, complete drafted and prioritized child plans (IL-15), recoverable snapshot (IL-17), and required approvals. IL-14 inspection is read-only; modernize only with existing scoped write authority and those prerequisites. Preserve single-writer, required STOP and independent QA boundaries; continue unaffected authorized work, record NOT_RUN, and never self-certify independent acceptance.

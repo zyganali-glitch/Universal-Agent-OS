@@ -31,7 +31,7 @@ Ajan aşağıdakilere benzer mantıklı soruları **KESİNLİKLE TEK TEK** yöne
 
 ### 3.2) Şablon ve Portföy Üretimi
 Kullanıcı mutabakatı onaylandıktan sonra ajanın teknik yapacağı işlem:
-1. Yanıtları derleyip kök dizindeki `AGENT_OS_PLAN_TEMPLATE.md` içine evrensel dil ve projeye uygun yeterli derinlikle sözleşme kuralları olarak yazar.
+1. Yetkili planlama kapsamında yanıtları derleyip kök dizindeki `AGENT_OS_PLAN_TEMPLATE.md` içine evrensel dil ve projeye uygun yeterli derinlikle sözleşme kuralları olarak yazar.
 2. Sadece bir devasa dosya değil, bağlam pencerelerine saygılı bir `master roadmap` ve duruma göre alt bileşenler (child execution) planlarından oluşan bir **plan portföyü** yaratır. 
 Üretime ancak gerekli TÜM alt planlar gereksinim, kapsam, bağımlılık, risk, onay, görev, kabul ölçütü ve test/kanıt stratejisiyle hazırlanıp önceliklendirildikten ve gerekli kullanıcı onayı alındıktan sonra başlanabilir (IL-15). Başlık listesi plan değildir. Devamda geçerli mevcut karar ve onayları yeniden kullan.
 
@@ -67,3 +67,7 @@ Bu workflow sözleşmesi, projesi ve gereksinimleri ne olursa olsun her ajanın 
 ## Yetkili icra ve kanıt sınırı
 
 `AGENTS.md` ve `AGENT_OS_RULES.md` içindeki yetkili güvenli paket sözleşmesini uygula (IL-01–IL-17). Açık yetkili uygulama KOD-DEGISIKLIGI modudur; Phase-0, eksiksiz alt plan hazırlığı, snapshot ve onaylar sağlandığında mevcut izinli yazma araçlarını kullan. Salt-okunur araçlar bu rolü değiştirmez. İnceleme/prompt üretimi değişiklik yapmaz; yalnız etkilenen güvensiz veya engelli kapsamda STOP uygula, gerekli tur/faz kapılarını koru, zorunlu kanıt olmadan DONE veya bağımsız QA iddiasında bulunma.
+
+
+## İcra yetkisi sınırı
+İlgili dilin yetkili güvenli paket sözleşmesini ve IL-01–IL-17 kilitlerini uygula. QA/İNCELEME ve prompt üretimi plan, hafıza ve adaptörler dahil değişiklik yapmaz. Phase-0 öncesi salt-okunur baseline ve mutabakat keşfi yapılabilir; yazma yetkisi vermez. Açık yetkili uygulama KOD-DEGISIKLIGI modudur; salt-okunur araç bu rolü değiştirmez ve yazma yetkisi vermez. İzinli yazma araçlarını yalnız onaylı kapsamda, Phase-0, eksiksiz hazırlanıp önceliklendirilmiş alt planlar (IL-15), geri yüklenebilir snapshot (IL-17) ve gerekli onaylardan sonra kullan. IL-14 incelemesi salt-okunurdur; yalnız mevcut kapsamlı yazma yetkisi ve bu önkoşullarla modernize et. Tek-yazar, zorunlu STOP ve bağımsız QA sınırlarını koru; etkilenmeyen yetkili işe devam et, NOT_RUN kaydet ve bağımsız kabulü kendin verme.

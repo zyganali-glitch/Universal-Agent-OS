@@ -25,7 +25,7 @@ The canonical donor source in this package is `AGENT_OS_RULES.md`; this rule tra
 
 ## Bootstrap Behavior
 - In a new or weak-governance repo, align with the user first.
-- Write or harden the repo-root planning template before implementation.
+- Prepare the repo-root planning template before implementation; write it only with explicit scope authority. In review, inspect it without mutation.
 - Create a master roadmap plus child execution plans before isolated coding.
 
 ## Global Plan Requirement
@@ -44,3 +44,7 @@ The canonical donor source in this package is `AGENT_OS_RULES.md`; this rule tra
 - Score
 
 Authorized safe batch and execution boundary: follow `AGENTS.md` / `AGENT_OS_RULES.md`. Do not downgrade authorized code changes to review because a tool is read-only; preserve Phase-0, IL-15/17, single-writer ownership, required STOP, evidence and independent QA.
+
+
+## Execution authority boundary
+Follow the matching locale's authorized safe batch contract and IL-01 through IL-17. QA/REVIEW and prompt-building remain non-mutating, including plans, memory and adapters. Read-only baseline and alignment discovery is allowed before Phase-0; it grants no write authority. Explicit authorized implementation is CODE-CHANGE; a read-only tool does not downgrade that role or grant permission. Use permitted write tools only within the approved scope, after Phase-0, complete drafted and prioritized child plans (IL-15), recoverable snapshot (IL-17), and required approvals. IL-14 inspection is read-only; modernize only with existing scoped write authority and those prerequisites. Preserve single-writer, required STOP and independent QA boundaries; continue unaffected authorized work, record NOT_RUN, and never self-certify independent acceptance.

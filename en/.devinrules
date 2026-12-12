@@ -8,3 +8,7 @@ You MUST read the AGENTS.md file in the root directory before proceeding. It is 
 - **Sandbox Awareness**: All file changes must be trackable and reversible. Avoid destructive commands (`rm -rf`, `git reset --hard`) without explicit user approval.
 - **Session Continuity**: If context is lost between sessions, re-read the Collective Memory files (4 Pillars) and the active plan's task ledger before resuming work.
 - **Evidence Trail**: Every autonomous action must produce auditable evidence. Log all terminal commands and their outputs.
+
+
+## Execution authority boundary
+Follow the matching locale's authorized safe batch contract and IL-01 through IL-17. QA/REVIEW and prompt-building remain non-mutating, including plans, memory and adapters. Read-only baseline and alignment discovery is allowed before Phase-0; it grants no write authority. Explicit authorized implementation is CODE-CHANGE; a read-only tool does not downgrade that role or grant permission. Use permitted write tools only within the approved scope, after Phase-0, complete drafted and prioritized child plans (IL-15), recoverable snapshot (IL-17), and required approvals. IL-14 inspection is read-only; modernize only with existing scoped write authority and those prerequisites. Preserve single-writer, required STOP and independent QA boundaries; continue unaffected authorized work, record NOT_RUN, and never self-certify independent acceptance.

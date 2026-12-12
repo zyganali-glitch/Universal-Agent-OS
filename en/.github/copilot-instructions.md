@@ -20,17 +20,17 @@ Its job is to keep Copilot from collapsing a strong governance system into shall
 ## Required workflow
 1. Start from `/AGENTS.md`, the root plan template, and the active plan in `/plans/`.
 2. Do not implement before the plan exists.
-3. Update header + phase plan + backlog + request table + task table + gates + risks + handoff/checkpoint atomically.
+3. During authorized implementation, update header + phase plan + backlog + request table + task table + gates + risks + handoff/checkpoint atomically.
 4. Stay inside the explicit allowlist.
 5. Record discovered work honestly.
-6. Archive completed plans into `/plans/completed/` in the same closure edit.
+6. During authorized closure, archive completed plans into `/plans/completed/` in the same closure edit.
 7. If the request includes push/deploy/repo-sync, enforce Triple-Sync Lock.
 8. Define the main-agent/subagent role matrix in the plan; if no real subagents exist, record `fallback-to-sequential`.
 
 ## Copilot execution discipline
 - State `MODE`, scope lock, allowlist/denylist, active micro-phase, and test/gate strategy up front.
 - In a new repo, align with the user before freezing the roadmap portfolio.
-- Write or harden the repo-root planning template before implementation.
+- Prepare the repo-root planning template before implementation; write it only with explicit scope authority. In review, inspect it without mutation.
 - Preserve the single-writer default on shared governance surfaces.
 
 ## Non-negotiables
@@ -58,3 +58,7 @@ Its job is to keep Copilot from collapsing a strong governance system into shall
 Add stats/export/narrative/card continuity gates when the target repo requires them.
 
 Authorized safe batch and execution boundary: follow `AGENTS.md` / `AGENT_OS_RULES.md`. Do not downgrade authorized code changes to review because a tool is read-only; preserve Phase-0, IL-15/17, single-writer ownership, required STOP, evidence and independent QA.
+
+
+## Execution authority boundary
+Follow the matching locale's authorized safe batch contract and IL-01 through IL-17. QA/REVIEW and prompt-building remain non-mutating, including plans, memory and adapters. Read-only baseline and alignment discovery is allowed before Phase-0; it grants no write authority. Explicit authorized implementation is CODE-CHANGE; a read-only tool does not downgrade that role or grant permission. Use permitted write tools only within the approved scope, after Phase-0, complete drafted and prioritized child plans (IL-15), recoverable snapshot (IL-17), and required approvals. IL-14 inspection is read-only; modernize only with existing scoped write authority and those prerequisites. Preserve single-writer, required STOP and independent QA boundaries; continue unaffected authorized work, record NOT_RUN, and never self-certify independent acceptance.

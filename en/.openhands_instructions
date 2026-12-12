@@ -7,4 +7,8 @@ You MUST read the AGENTS.md file in the root directory before proceeding. It is 
 - **Sandbox Safety**: OpenHands operates in a sandboxed environment. All governance file reads and writes must target the correct workspace paths.
 - **Browser-Based Verification**: Leverage OpenHands' browser capability for visual UI regression checks when applicable (No-UI-Regression Gate).
 - **Long-Running Task Discipline**: For extended autonomous sessions, checkpoint progress at regular intervals using the Handoff format (Section 8 of the Plan Template).
-- **Dependency Isolation**: OpenHands' containerized environment is ideal for dependency reproducibility. Always use lockfiles and clean-slate installs.
+- **Dependency Isolation**: OpenHands' containerized environment is ideal for dependency reproducibility. Use lockfiles and clean-slate installs only when authorized and safe; preserve user changes.
+
+
+## Execution authority boundary
+Follow the matching locale's authorized safe batch contract and IL-01 through IL-17. QA/REVIEW and prompt-building remain non-mutating, including plans, memory and adapters. Read-only baseline and alignment discovery is allowed before Phase-0; it grants no write authority. Explicit authorized implementation is CODE-CHANGE; a read-only tool does not downgrade that role or grant permission. Use permitted write tools only within the approved scope, after Phase-0, complete drafted and prioritized child plans (IL-15), recoverable snapshot (IL-17), and required approvals. IL-14 inspection is read-only; modernize only with existing scoped write authority and those prerequisites. Preserve single-writer, required STOP and independent QA boundaries; continue unaffected authorized work, record NOT_RUN, and never self-certify independent acceptance.

@@ -31,7 +31,7 @@ The agent MUST ask these coherent and logical questions **STRICTLY ONE BY ONE**.
 
 ### 3.2) Template and Portfolio Generation
 Once the user's agreement is confirmed, the agent takes these technical steps:
-1. Compiles the responses and writes them as universal, project-appropriate and sufficiently detailed contract rules into the root `AGENT_OS_PLAN_TEMPLATE.md`.
+1. In authorized planning scope, compiles the responses and writes them as universal, project-appropriate and sufficiently detailed contract rules into the root `AGENT_OS_PLAN_TEMPLATE.md`.
 2. Creates not just one gigantic file, but a context-respecting **plan portfolio** comprising a `master roadmap` and underlying `child execution` plans.
 Production (coding) can only begin after ALL necessary child plans are drafted with requirements, scope, dependencies, risks, approvals, tasks, acceptance criteria and test/evidence strategy, prioritized, and the required user approval obtained (IL-15). A title register is not a plan. Reuse valid existing decisions and approvals on resume.
 
@@ -67,3 +67,7 @@ This workflow contract uniquely ensures that, regardless of the project's scale 
 ## Authorized execution and evidence boundary
 
 Apply the authorized safe batch contract in `AGENTS.md` and `AGENT_OS_RULES.md` (IL-01 through IL-17). Explicit authorized implementation is CODE-CHANGE; use the available permitted write tools after Phase-0, full child-plan readiness, snapshot and approvals. Read-only tools do not downgrade that role. Review/prompt-building remains non-mutating; STOP only the affected unsafe or blocked scope, respect required round/phase gates, and never claim DONE or independent QA without the required evidence.
+
+
+## Execution authority boundary
+Follow the matching locale's authorized safe batch contract and IL-01 through IL-17. QA/REVIEW and prompt-building remain non-mutating, including plans, memory and adapters. Read-only baseline and alignment discovery is allowed before Phase-0; it grants no write authority. Explicit authorized implementation is CODE-CHANGE; a read-only tool does not downgrade that role or grant permission. Use permitted write tools only within the approved scope, after Phase-0, complete drafted and prioritized child plans (IL-15), recoverable snapshot (IL-17), and required approvals. IL-14 inspection is read-only; modernize only with existing scoped write authority and those prerequisites. Preserve single-writer, required STOP and independent QA boundaries; continue unaffected authorized work, record NOT_RUN, and never self-certify independent acceptance.

@@ -23,7 +23,7 @@ That convenience can tempt the agent to treat plan updates as secondary. This ru
 ## 3) Required Cursor Behavior
 - start with `MODE`, scope lock, allowlist/denylist, and the active micro-phase
 - in a new repo, align with the user first, then write or harden the repo-root planning template, then create the roadmap portfolio
-- do not edit code before a plan exists
+- do not edit code before all necessary child plans are drafted and prioritized and all applicable approvals and snapshot prerequisites are satisfied
 - preserve the single-writer rule on shared plan/config/template files
 - do not claim closure outside `Plan -> Evidence -> Test`
 
@@ -75,3 +75,7 @@ Under this rule, Cursor-based agent output should make it obvious:
 The goal of this rule is not to restrict Cursor. It is to stop fast edits from becoming ungoverned edits.
 
 Authorized safe batch and execution boundary: follow `AGENTS.md` / `AGENT_OS_RULES.md`. Do not downgrade authorized code changes to review because a tool is read-only; preserve Phase-0, IL-15/17, single-writer ownership, required STOP, evidence and independent QA.
+
+
+## Execution authority boundary
+Follow the matching locale's authorized safe batch contract and IL-01 through IL-17. QA/REVIEW and prompt-building remain non-mutating, including plans, memory and adapters. Read-only baseline and alignment discovery is allowed before Phase-0; it grants no write authority. Explicit authorized implementation is CODE-CHANGE; a read-only tool does not downgrade that role or grant permission. Use permitted write tools only within the approved scope, after Phase-0, complete drafted and prioritized child plans (IL-15), recoverable snapshot (IL-17), and required approvals. IL-14 inspection is read-only; modernize only with existing scoped write authority and those prerequisites. Preserve single-writer, required STOP and independent QA boundaries; continue unaffected authorized work, record NOT_RUN, and never self-certify independent acceptance.

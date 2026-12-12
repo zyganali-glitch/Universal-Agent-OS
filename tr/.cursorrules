@@ -6,5 +6,9 @@ Devam etmeden önce ana dizindeki AGENTS.md dosyasını OKUMALISINIZ. O dosya bu
 ## Cursor-Specific Directives
 - Cursor supports `.cursor/rules/` directory with `.mdc` files for scoped rules. After bootstrap, check if the locale pack includes `.cursor/rules/global-governance.mdc` and ensure it is active.
 - Leverage Cursor's codebase indexing to validate governance file presence before starting work.
-- Use Cursor's multi-file editing capabilities for atomic plan + code updates (IL-02).
+- In authorized CODE-CHANGE, use Cursor's multi-file editing capabilities for atomic plan + code updates (IL-02).
 - Guard against Cursor's tendency to auto-apply suggestions without plan alignment — every edit must trace back to the active plan's allowlist.
+
+
+## İcra yetkisi sınırı
+İlgili dilin yetkili güvenli paket sözleşmesini ve IL-01–IL-17 kilitlerini uygula. QA/İNCELEME ve prompt üretimi plan, hafıza ve adaptörler dahil değişiklik yapmaz. Phase-0 öncesi salt-okunur baseline ve mutabakat keşfi yapılabilir; yazma yetkisi vermez. Açık yetkili uygulama KOD-DEGISIKLIGI modudur; salt-okunur araç bu rolü değiştirmez ve yazma yetkisi vermez. İzinli yazma araçlarını yalnız onaylı kapsamda, Phase-0, eksiksiz hazırlanıp önceliklendirilmiş alt planlar (IL-15), geri yüklenebilir snapshot (IL-17) ve gerekli onaylardan sonra kullan. IL-14 incelemesi salt-okunurdur; yalnız mevcut kapsamlı yazma yetkisi ve bu önkoşullarla modernize et. Tek-yazar, zorunlu STOP ve bağımsız QA sınırlarını koru; etkilenmeyen yetkili işe devam et, NOT_RUN kaydet ve bağımsız kabulü kendin verme.

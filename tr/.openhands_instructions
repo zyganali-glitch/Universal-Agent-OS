@@ -7,4 +7,8 @@ Devam etmeden önce ana dizindeki AGENTS.md dosyasını OKUMALISINIZ. O dosya bu
 - **Sandbox Safety**: OpenHands operates in a sandboxed environment. All governance file reads and writes must target the correct workspace paths.
 - **Browser-Based Verification**: Leverage OpenHands' browser capability for visual UI regression checks when applicable (No-UI-Regression Gate).
 - **Long-Running Task Discipline**: For extended autonomous sessions, checkpoint progress at regular intervals using the Handoff format (Section 8 of the Plan Template).
-- **Dependency Isolation**: OpenHands' containerized environment is ideal for dependency reproducibility. Always use lockfiles and clean-slate installs.
+- **Dependency Isolation**: OpenHands' containerized environment is ideal for dependency reproducibility. Use lockfiles and clean-slate installs only when authorized and safe; preserve user changes.
+
+
+## İcra yetkisi sınırı
+İlgili dilin yetkili güvenli paket sözleşmesini ve IL-01–IL-17 kilitlerini uygula. QA/İNCELEME ve prompt üretimi plan, hafıza ve adaptörler dahil değişiklik yapmaz. Phase-0 öncesi salt-okunur baseline ve mutabakat keşfi yapılabilir; yazma yetkisi vermez. Açık yetkili uygulama KOD-DEGISIKLIGI modudur; salt-okunur araç bu rolü değiştirmez ve yazma yetkisi vermez. İzinli yazma araçlarını yalnız onaylı kapsamda, Phase-0, eksiksiz hazırlanıp önceliklendirilmiş alt planlar (IL-15), geri yüklenebilir snapshot (IL-17) ve gerekli onaylardan sonra kullan. IL-14 incelemesi salt-okunurdur; yalnız mevcut kapsamlı yazma yetkisi ve bu önkoşullarla modernize et. Tek-yazar, zorunlu STOP ve bağımsız QA sınırlarını koru; etkilenmeyen yetkili işe devam et, NOT_RUN kaydet ve bağımsız kabulü kendin verme.

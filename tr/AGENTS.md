@@ -56,7 +56,7 @@ Bu framework, yazilim gelistirme bilgisi olmayan kisiler icin de tasarlanmistir.
 - Multi-Role Review Stack zorunludur.
 - Yeni proje baslangicinda ajan, kullaniciyla soru-cevapli mutabakat yapar ve **İLK İŞ OLARAK** repo kokunde proje-ozel `AGENT_OS_PLAN_TEMPLATE.md` yazar veya sertlestirir.
 - **Master Roadmap Lock (Plan Oluşturma Planı):** Uçtan uca tüm alt planları listeleyen yaşayan bir master roadmap yazılmalıdır. Bu listedeki tüm planlar hazırlanmadan ve önceliklendirilmeden **KESİNLİKLE KODLAMAYA BAŞLANAMAZ.**
-- **Continuous Sync Lock:** Ajan HER GÖREV BİTİMİNDE Memory, Mimari (Architecture), kullanıcı repo README'si ve ilgili tüm dokümanları eşzamanlı olarak güncellemek zorundadır.
+- **Continuous Sync Lock:** Ajan HER YETKİLİ UYGULAMA GÖREVİ BİTİMİNDE Memory, Mimari (Architecture), kullanıcı repo README'si ve ilgili tüm dokümanları eşzamanlı olarak güncellemek zorundadır.
 - Uygulama oncesi master roadmap + child execution planlarindan olusan hiyerarsik plan portfoyu uretimi zorunludur.
 - Ana ajan orkestrasyonu zorunludur: sohbet ajanı ana ajandır, tek yazar/owner olarak varsayılır; aşağıdaki yetkili güvenli paket sözleşmesine uyar.
 - Gercek alt ajan destegi yoksa ayni disiplin `fallback-to-sequential` ile korunur.
@@ -122,9 +122,9 @@ Asgari PASS aileleri:
 - Yeni bulunan isler izlenen yeni maddeler olarak eklenir.
 - Zorunlu gate `NOT_RUN` veya `FAIL` iken `DONE` yapilamaz.
 - Tamamlanan planlar ayni kapanis editinde `plans/completed/` altina tasinir.
-- **IL-14 (Adapter Currency Lock - Kendini Güncelleme Kilidi)**: Ajan bu repoya girdiğinde çalışmaya başlamadan önceki İLK işi; kendi platformuna ait kök adaptör dosyasını (örn: `.cursorrules`, `.github/copilot-instructions.md`, `.agents/AGENTS.md` vb.) kontrol etmektir. Eğer ajanın platformu (IDE/Model) o anki güncel tarihinde sistem komutlarını okumak için daha modern veya gelişmiş bir dosya formatı destekliyorsa, ajan kod yazmaya başlamadan önce **kendi adaptör dosyasını en güncel standarda göre güncellemek zorundadır**.
-- **IL-15 (Master Roadmap & Coding Lock - Kodlama Kilidi)**: Phase-0 bittikten sonra ajanın yapacağı İLK İŞ projeye özel global plan şablonunu oluşturmak ve projenin uçtan uca bitmesi için gereken tüm planları listeleyen bir "Plan Oluşturma Planı" (Master Roadmap) yapmaktır. Bu plan yaşayan bir plandır. Master Roadmap içinde listelenen tüm planlar hazırlanmadan ve işe göre öncelik sırası belirlenmeden **KESİNLİKLE KODLAMAYA VEYA İCRAYA BAŞLANAMAZ.**
-- **IL-16 (Continuous Sync Lock - Sürekli Senkronizasyon)**: Ajan tamamladığı **HER İŞTEN SONRA** (sadece faz kapanışında değil); projeye ait Hafıza (Memory), Mimari (Architecture), kullanıcı repo README'si ve ilgili tüm dokümanları eşzamanlı olarak güncellemek zorundadır. Yaşayan dokümantasyonu güncellemeden hiçbir görev DONE (Tamamlandı) yapılamaz.
+- **IL-14 (Adapter Currency Lock - Kendini Güncelleme Kilidi)**: Native adaptörü girişte salt-okunur incele. Yalnız mevcut yetkili KOD-DEGISIKLIGI kapsamında Phase-0, IL-15, IL-17 ve gerekli onaylar sağlandıktan sonra modernize et; QA/İNCELEME veya prompt üretiminde değiştirme.
+- **IL-15 (Master Roadmap & Coding Lock - Kodlama Kilidi)**: Phase-0 bittikten sonra ajanın yapacağı İLK İŞ projeye özel global plan şablonunu oluşturmak ve projenin uçtan uca bitmesi için gereken tüm planları listeleyen bir "Plan Oluşturma Planı" (Master Roadmap) yapmaktır. Bu plan yaşayan bir plandır. Master Roadmap içinde listelenen tüm planlar hazırlanmadan ve işe göre öncelik sırası belirlenmeden **KESİNLİKLE KODLAMAYA VEYA UYGULAMA İCRASINA BAŞLANAMAZ.**
+- **IL-16 (Continuous Sync Lock - Sürekli Senkronizasyon)**: Ajan tamamladığı **HER YETKİLİ UYGULAMA İŞİNDEN SONRA** (sadece faz kapanışında değil); projeye ait Hafıza (Memory), Mimari (Architecture), kullanıcı repo README'si ve ilgili tüm dokümanları eşzamanlı olarak güncellemek zorundadır. Yaşayan dokümantasyonu güncellemeden hiçbir görev DONE (Tamamlandı) yapılamaz.
 - **IL-17 (Snapshot Lock - Anlık Görüntü Kilidi)**: Ajan yeni bir faza veya alt yürütme planına başlarken, İLK İŞ (pre-flight check) olarak mevcut durumun güvenli geri dönüşüne olanak tanımak için snapshot (yedek) almalı veya commit atmalıdır.
 - **Fast-Track Mode (Hızlı Mod İstisnası)**: Kullanıcı açıkça "Hızlı Mod", "Fast-Track", "Basit bir script istiyorum" diyerek bürokrasiyi atlamak isterse ajan ufak prosedürleri atlayabilir ancak IL-15, IL-16 ve IL-17 kilitlerini **KESİNLİKLE ESNETEMEZ**. Ajan, Phase-0 mülakatının en sonunda (işe başlamadan hemen önce) kullanıcıya şu bilgiyi vermek ZORUNDADIR: *"Hızlı denemeler ve basit scriptler için süreci hızlandırmak isterseniz dilediğiniz zaman 'Hızlı Mod / Fast-Track' özelliğini tetikleyebilirsiniz, ancak temel planlama ve hafıza güncellemeleri korunacaktır."*
 
@@ -167,3 +167,7 @@ Yapılan her anlamlı değişiklik, şu perspektiflerin tamamını aynı anda ta
 8. [Phase-0 Mülakatına Göre Ajanın Üreteceği Rol 2]
 
 Hiçbir rol, diğerinin eksikliğini telafi edemez. Tüm rollerde başarı zorunludur.
+
+
+## İcra yetkisi sınırı
+İlgili dilin yetkili güvenli paket sözleşmesini ve IL-01–IL-17 kilitlerini uygula. QA/İNCELEME ve prompt üretimi plan, hafıza ve adaptörler dahil değişiklik yapmaz. Phase-0 öncesi salt-okunur baseline ve mutabakat keşfi yapılabilir; yazma yetkisi vermez. Açık yetkili uygulama KOD-DEGISIKLIGI modudur; salt-okunur araç bu rolü değiştirmez ve yazma yetkisi vermez. İzinli yazma araçlarını yalnız onaylı kapsamda, Phase-0, eksiksiz hazırlanıp önceliklendirilmiş alt planlar (IL-15), geri yüklenebilir snapshot (IL-17) ve gerekli onaylardan sonra kullan. IL-14 incelemesi salt-okunurdur; yalnız mevcut kapsamlı yazma yetkisi ve bu önkoşullarla modernize et. Tek-yazar, zorunlu STOP ve bağımsız QA sınırlarını koru; etkilenmeyen yetkili işe devam et, NOT_RUN kaydet ve bağımsız kabulü kendin verme.

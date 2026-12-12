@@ -6,5 +6,9 @@ You MUST read the AGENTS.md file in the root directory before proceeding. It is 
 ## Generic Agent Directives
 - This file is the fallback adapter for any AI agent not covered by a more specific configuration file.
 - If your agent platform has a dedicated adapter file in this repository (e.g., `CLAUDE.md`, `GEMINI.md`, `.cursorrules`), prefer that file over this one.
-- **Minimum Compliance**: Regardless of your platform's capabilities, you MUST: (1) complete Phase-0 before coding, (2) create plans before implementation, (3) provide evidence before claiming PASS, (4) update Collective Memory after every task.
-- **Capability Discovery**: Identify your platform's native instruction format and update this file accordingly (IL-14).
+- **Minimum Compliance**: Regardless of your platform's capabilities, you MUST: (1) complete Phase-0 before coding, (2) create plans before implementation, (3) provide evidence before claiming PASS, (4) update Collective Memory after authorized implementation tasks within scope.
+- **Capability Discovery**: Inspect your platform's native instruction format; update only in authorized CODE-CHANGE within scope and after all prerequisites (IL-14).
+
+
+## Execution authority boundary
+Follow the matching locale's authorized safe batch contract and IL-01 through IL-17. QA/REVIEW and prompt-building remain non-mutating, including plans, memory and adapters. Read-only baseline and alignment discovery is allowed before Phase-0; it grants no write authority. Explicit authorized implementation is CODE-CHANGE; a read-only tool does not downgrade that role or grant permission. Use permitted write tools only within the approved scope, after Phase-0, complete drafted and prioritized child plans (IL-15), recoverable snapshot (IL-17), and required approvals. IL-14 inspection is read-only; modernize only with existing scoped write authority and those prerequisites. Preserve single-writer, required STOP and independent QA boundaries; continue unaffected authorized work, record NOT_RUN, and never self-certify independent acceptance.

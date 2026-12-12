@@ -20,7 +20,7 @@ Copilot hizli suggestion uretebildigi icin bu yuzeyin ana gorevi hizli ama plans
 ## Required Workflow
 1. `/AGENTS.md`, root plan template ve aktif planla basla.
 2. Plan yoksa implementasyona gecme.
-3. Header + faz plani + backlog + talep tablosu + gorev tablosu + gates + risks + handoff/checkpoint yuzeylerini atomik guncelle.
+3. Yetkili uygulamada header + faz plani + backlog + talep tablosu + gorev tablosu + gates + risks + handoff/checkpoint yuzeylerini atomik guncelle.
 4. Explicit allowlist disina cikma.
 5. Discovered work'u durustce planla.
 6. Tamamlanan planlari ayni closure editinde `/plans/completed/` altina tasi.
@@ -66,3 +66,7 @@ Hedef repo gerektiriyorsa stats/export/narrative/card continuity gate'leri de ek
 - selftest veya related test etkisini yok saymak
 
 Yetkili güvenli paket ve icra sınırı: `AGENTS.md` / `AGENT_OS_RULES.md` sözleşmesini uygula. Açık yetkili kod değişikliğini salt-okunur araç yüzünden incelemeye dönüştürme; Phase-0, IL-15/17, tek-yazar, zorunlu STOP, kanıt ve bağımsız QA gerekliliklerini koru.
+
+
+## İcra yetkisi sınırı
+İlgili dilin yetkili güvenli paket sözleşmesini ve IL-01–IL-17 kilitlerini uygula. QA/İNCELEME ve prompt üretimi plan, hafıza ve adaptörler dahil değişiklik yapmaz. Phase-0 öncesi salt-okunur baseline ve mutabakat keşfi yapılabilir; yazma yetkisi vermez. Açık yetkili uygulama KOD-DEGISIKLIGI modudur; salt-okunur araç bu rolü değiştirmez ve yazma yetkisi vermez. İzinli yazma araçlarını yalnız onaylı kapsamda, Phase-0, eksiksiz hazırlanıp önceliklendirilmiş alt planlar (IL-15), geri yüklenebilir snapshot (IL-17) ve gerekli onaylardan sonra kullan. IL-14 incelemesi salt-okunurdur; yalnız mevcut kapsamlı yazma yetkisi ve bu önkoşullarla modernize et. Tek-yazar, zorunlu STOP ve bağımsız QA sınırlarını koru; etkilenmeyen yetkili işe devam et, NOT_RUN kaydet ve bağımsız kabulü kendin verme.

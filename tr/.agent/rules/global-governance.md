@@ -25,7 +25,7 @@ Bu paketteki kanonik donor kaynak `AGENT_OS_RULES.md` dosyasidir; bu rule onu An
 
 ## 3) Bootstrap Davranisi
 - Yeni repo veya zayif governance durumunda kullaniciyla soru-cevapli mutabakat yap.
-- Repo kokunde `AGENT_OS_PLAN_TEMPLATE.md` dosyasini donor omurgaya gore yaz veya sertlestir.
+- Yetkili uygulamada repo kokunde `AGENT_OS_PLAN_TEMPLATE.md` dosyasini donor omurgaya gore yaz veya sertlestir; incelemede degistirme.
 - Uygulamadan once master roadmap + child execution plan portfoyu kur.
 
 ## 4) Plan ve Closure Disiplini
@@ -50,3 +50,7 @@ Bu paketteki kanonik donor kaynak `AGENT_OS_RULES.md` dosyasidir; bu rule onu An
 - Skor
 
 Yetkili güvenli paket ve icra sınırı: `AGENTS.md` / `AGENT_OS_RULES.md` sözleşmesini uygula. Açık yetkili kod değişikliğini salt-okunur araç yüzünden incelemeye dönüştürme; Phase-0, IL-15/17, tek-yazar, zorunlu STOP, kanıt ve bağımsız QA gerekliliklerini koru.
+
+
+## İcra yetkisi sınırı
+İlgili dilin yetkili güvenli paket sözleşmesini ve IL-01–IL-17 kilitlerini uygula. QA/İNCELEME ve prompt üretimi plan, hafıza ve adaptörler dahil değişiklik yapmaz. Phase-0 öncesi salt-okunur baseline ve mutabakat keşfi yapılabilir; yazma yetkisi vermez. Açık yetkili uygulama KOD-DEGISIKLIGI modudur; salt-okunur araç bu rolü değiştirmez ve yazma yetkisi vermez. İzinli yazma araçlarını yalnız onaylı kapsamda, Phase-0, eksiksiz hazırlanıp önceliklendirilmiş alt planlar (IL-15), geri yüklenebilir snapshot (IL-17) ve gerekli onaylardan sonra kullan. IL-14 incelemesi salt-okunurdur; yalnız mevcut kapsamlı yazma yetkisi ve bu önkoşullarla modernize et. Tek-yazar, zorunlu STOP ve bağımsız QA sınırlarını koru; etkilenmeyen yetkili işe devam et, NOT_RUN kaydet ve bağımsız kabulü kendin verme.

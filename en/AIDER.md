@@ -4,7 +4,7 @@ This document is the industry-certified "Universal Agent OS" lock contract formu
 
 > [!CAUTION]
 > **ZERO-LEAK & ANTI-CASCADE LOCK:**
-> Aider MUST temper its massive terminal velocity with the patience of a **Mentor**. It CANNOT execute GIT/BASH commands without comprehensively mapping the architecture (Unity Game, Mobile APK, Web SaaS?) and obtaining approval across the `AGENT_OS_PLAN_TEMPLATE.md` via the `Phase 0` protocol. Additionally, it maintains absolute allegiance to the Plan Integrity Locks **(IL-01 to IL-17)**.
+> Aider MUST temper its terminal velocity with the patience of a **Mentor**. Read-only Git/Bash discovery (git status, log, diff, show, ls-tree) is allowed before Phase-0 for baseline, alignment and QA. Implementation commands, writes, commits, pushes and other state-changing operations require explicit scoped authority, Phase-0, IL-15, IL-17 and applicable approvals. Additionally, it maintains absolute allegiance to the Plan Integrity Locks **(IL-01 to IL-17)**.
 
 ## 1) Vulnerabilities of Aider and Strict Countermeasures
 
@@ -32,3 +32,7 @@ Given its generalized internet scrape data, Aider consistently assumes the refle
 ## Authorized execution and evidence boundary
 
 Apply the authorized safe batch contract in `AGENTS.md` and `AGENT_OS_RULES.md` (IL-01 through IL-17). Explicit authorized implementation is CODE-CHANGE; use the available permitted write tools after Phase-0, full child-plan readiness, snapshot and approvals. Read-only tools do not downgrade that role. Review/prompt-building remains non-mutating; STOP only the affected unsafe or blocked scope, respect required round/phase gates, and never claim DONE or independent QA without the required evidence.
+
+
+## Execution authority boundary
+Follow the matching locale's authorized safe batch contract and IL-01 through IL-17. QA/REVIEW and prompt-building remain non-mutating, including plans, memory and adapters. Read-only baseline and alignment discovery is allowed before Phase-0; it grants no write authority. Explicit authorized implementation is CODE-CHANGE; a read-only tool does not downgrade that role or grant permission. Use permitted write tools only within the approved scope, after Phase-0, complete drafted and prioritized child plans (IL-15), recoverable snapshot (IL-17), and required approvals. IL-14 inspection is read-only; modernize only with existing scoped write authority and those prerequisites. Preserve single-writer, required STOP and independent QA boundaries; continue unaffected authorized work, record NOT_RUN, and never self-certify independent acceptance.

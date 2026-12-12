@@ -6,5 +6,9 @@ Devam etmeden önce ana dizindeki AGENTS.md dosyasını OKUMALISINIZ. O dosya bu
 ## Generic Agent Directives
 - This file is the fallback adapter for any AI agent not covered by a more specific configuration file.
 - If your agent platform has a dedicated adapter file in this repository (e.g., `CLAUDE.md`, `GEMINI.md`, `.cursorrules`), prefer that file over this one.
-- **Minimum Compliance**: Regardless of your platform's capabilities, you MUST: (1) complete Phase-0 before coding, (2) create plans before implementation, (3) provide evidence before claiming PASS, (4) update Collective Memory after every task.
-- **Capability Discovery**: Identify your platform's native instruction format and update this file accordingly (IL-14).
+- **Minimum Compliance**: Regardless of your platform's capabilities, you MUST: (1) complete Phase-0 before coding, (2) create plans before implementation, (3) provide evidence before claiming PASS, (4) update Collective Memory after authorized implementation tasks within scope.
+- **Capability Discovery**: Platformun native instruction formatını incele; yalnız yetkili KOD-DEGISIKLIGI kapsamında ve önkoşullar tamamlandığında güncelle (IL-14).
+
+
+## İcra yetkisi sınırı
+İlgili dilin yetkili güvenli paket sözleşmesini ve IL-01–IL-17 kilitlerini uygula. QA/İNCELEME ve prompt üretimi plan, hafıza ve adaptörler dahil değişiklik yapmaz. Phase-0 öncesi salt-okunur baseline ve mutabakat keşfi yapılabilir; yazma yetkisi vermez. Açık yetkili uygulama KOD-DEGISIKLIGI modudur; salt-okunur araç bu rolü değiştirmez ve yazma yetkisi vermez. İzinli yazma araçlarını yalnız onaylı kapsamda, Phase-0, eksiksiz hazırlanıp önceliklendirilmiş alt planlar (IL-15), geri yüklenebilir snapshot (IL-17) ve gerekli onaylardan sonra kullan. IL-14 incelemesi salt-okunurdur; yalnız mevcut kapsamlı yazma yetkisi ve bu önkoşullarla modernize et. Tek-yazar, zorunlu STOP ve bağımsız QA sınırlarını koru; etkilenmeyen yetkili işe devam et, NOT_RUN kaydet ve bağımsız kabulü kendin verme.

@@ -4,7 +4,11 @@ Universal Agent OS çerçevesinde çalışıyorsunuz.
 Devam etmeden önce ana dizindeki AGENTS.md dosyasını OKUMALISINIZ. O dosya bu deponun yüce anayasasıdır. Oturumunuz boyunca (IL-01'den IL-17'ye kadar vb.) tüm kurallarına, geçitlerine ve kısıtlamalarına sıkı sıkıya bağlısınız.
 
 ## Cline-Specific Directives
-- **Terminal-First Discipline**: Cline operates primarily through terminal commands. Every file edit must be validated with a corresponding terminal verification (build, test, lint).
+- **Terminal-First Discipline**: Cline operates primarily through terminal commands. Validate each authorized edit with applicable permitted verification (build, test, lint); if unavailable record NOT_RUN and preserve the gate.
 - **Approval Flow**: Cline's approval-based execution model aligns well with the governance framework. Use this to enforce plan → evidence → test discipline naturally.
 - **Cost Awareness**: Cline displays token costs. Use this transparency to justify the governance overhead — structured planning reduces total token spend by avoiding rework.
 - **File Edit Tracking**: Ensure every file touched is within the plan's allowlist. Cline's diff-based editing makes tracking straightforward.
+
+
+## İcra yetkisi sınırı
+İlgili dilin yetkili güvenli paket sözleşmesini ve IL-01–IL-17 kilitlerini uygula. QA/İNCELEME ve prompt üretimi plan, hafıza ve adaptörler dahil değişiklik yapmaz. Phase-0 öncesi salt-okunur baseline ve mutabakat keşfi yapılabilir; yazma yetkisi vermez. Açık yetkili uygulama KOD-DEGISIKLIGI modudur; salt-okunur araç bu rolü değiştirmez ve yazma yetkisi vermez. İzinli yazma araçlarını yalnız onaylı kapsamda, Phase-0, eksiksiz hazırlanıp önceliklendirilmiş alt planlar (IL-15), geri yüklenebilir snapshot (IL-17) ve gerekli onaylardan sonra kullan. IL-14 incelemesi salt-okunurdur; yalnız mevcut kapsamlı yazma yetkisi ve bu önkoşullarla modernize et. Tek-yazar, zorunlu STOP ve bağımsız QA sınırlarını koru; etkilenmeyen yetkili işe devam et, NOT_RUN kaydet ve bağımsız kabulü kendin verme.

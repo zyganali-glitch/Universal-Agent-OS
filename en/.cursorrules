@@ -6,5 +6,9 @@ You MUST read the AGENTS.md file in the root directory before proceeding. It is 
 ## Cursor-Specific Directives
 - Cursor supports `.cursor/rules/` directory with `.mdc` files for scoped rules. After bootstrap, check if the locale pack includes `.cursor/rules/global-governance.mdc` and ensure it is active.
 - Leverage Cursor's codebase indexing to validate governance file presence before starting work.
-- Use Cursor's multi-file editing capabilities for atomic plan + code updates (IL-02).
+- In authorized CODE-CHANGE, use Cursor's multi-file editing capabilities for atomic plan + code updates (IL-02).
 - Guard against Cursor's tendency to auto-apply suggestions without plan alignment — every edit must trace back to the active plan's allowlist.
+
+
+## Execution authority boundary
+Follow the matching locale's authorized safe batch contract and IL-01 through IL-17. QA/REVIEW and prompt-building remain non-mutating, including plans, memory and adapters. Read-only baseline and alignment discovery is allowed before Phase-0; it grants no write authority. Explicit authorized implementation is CODE-CHANGE; a read-only tool does not downgrade that role or grant permission. Use permitted write tools only within the approved scope, after Phase-0, complete drafted and prioritized child plans (IL-15), recoverable snapshot (IL-17), and required approvals. IL-14 inspection is read-only; modernize only with existing scoped write authority and those prerequisites. Preserve single-writer, required STOP and independent QA boundaries; continue unaffected authorized work, record NOT_RUN, and never self-certify independent acceptance.

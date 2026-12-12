@@ -59,7 +59,7 @@ This framework is designed for people who may have no software-development knowl
 - Multi-role review parity is mandatory.
 - For new projects, the agent must align with the user, then write or harden the repo-root `AGENT_OS_PLAN_TEMPLATE.md` as its FIRST action.
 - **Master Roadmap Lock**: A "Plan Creation Plan" (Master Roadmap) must be written containing all end-to-end child plans. **NO CODING CAN START** until all child plans are drafted and prioritized. The Master Roadmap is a living document.
-- **Continuous Sync Lock**: After EVERY task, the agent MUST synchronously update the project Memory, Architecture, user repo README, and any relevant guides.
+- **Continuous Sync Lock**: After EVERY authorized implementation task, the agent MUST synchronously update the project Memory, Architecture, user repo README, and any relevant guides.
 - Before implementation, the agent must create a hierarchical portfolio made of a master roadmap plus child execution plans.
 - The chat-facing agent is the main agent and default single writer; follow the authorized safe batch contract below.
 - If real subagents do not exist, preserve the same discipline with `fallback-to-sequential`.
@@ -125,9 +125,9 @@ Minimum PASS families:
 - Discovered work is logged as new tracked items.
 - No `DONE` while any mandatory gate is `NOT_RUN` or `FAIL`.
 - Completed plans move to `plans/completed/` in the same closure edit.
-- **IL-14 (Adapter Currency Lock)**: As the very first action upon entering this repository, the agent MUST inspect its own native root adapter file (e.g. `.cursorrules`, `CLAUDE.md`, `.agents/AGENTS.md`). If the agent's platform has evolved to support a more modern or advanced instruction-loading format than what is currently in the adapter, the agent MUST self-update the adapter file to the latest native standard before executing any code changes.
-- **IL-15 (Master Roadmap & Coding Lock)**: After Phase-0, the agent MUST create a project-specific global plan template and a "Plan Creation Plan" (Master Roadmap). The Master Roadmap is a living document tracking all end-to-end child plans. **NO CODING OR EXECUTION CAN START** until all child plans listed in the Master Roadmap are drafted and prioritized.
-- **IL-16 (Continuous Sync Lock)**: At the end of EVERY executed task, the agent MUST synchronously update the project's Memory, Architecture documents, the user repository's README, and any other relevant documentation. Keeping the living documentation updated is a hard requirement for marking a task as DONE.
+- **IL-14 (Adapter Currency Lock)**: Inspect the native adapter read-only on entry. Modernize only within existing authorized CODE-CHANGE scope after Phase-0, IL-15, IL-17 and required approvals; never modify in QA/REVIEW or prompt-building.
+- **IL-15 (Master Roadmap & Coding Lock)**: After Phase-0, the agent MUST create a project-specific global plan template and a "Plan Creation Plan" (Master Roadmap). The Master Roadmap is a living document tracking all end-to-end child plans. **NO CODING OR IMPLEMENTATION EXECUTION CAN START** until all child plans listed in the Master Roadmap are drafted and prioritized.
+- **IL-16 (Continuous Sync Lock)**: At the end of EVERY authorized implementation task, the agent MUST synchronously update the project's Memory, Architecture documents, the user repository's README, and any other relevant documentation. Keeping the living documentation updated is a hard requirement for marking a task as DONE.
 - **IL-17 (Snapshot Lock)**: Before beginning a new phase or child execution plan, you MUST take a snapshot or commit of the current state as a pre-flight check to allow for safe rollbacks.
 - **Fast-Track Mode (Exception)**: If the user explicitly requests "Fast-Track", "Quick script", or "Skip bureaucracy", the agent can bypass minor process constraints but **CANNOT** bypass IL-15, IL-16, and IL-17. However, at the very end of the Phase-0 interview (before starting work), the agent **MUST** explicitly inform the user of this mode with a professional message similar to: *"For quick experiments and simple scripts, you can trigger 'Fast-Track Mode' at any time to streamline the process, but core planning and memory updates will still be maintained."*
 
@@ -170,3 +170,7 @@ Every meaningful change should satisfy these rich perspectives simultaneously:
 8. [Phase-0 Generated Role 2]
 
 No one role compensates for a missing outcome in another role.
+
+
+## Execution authority boundary
+Follow the matching locale's authorized safe batch contract and IL-01 through IL-17. QA/REVIEW and prompt-building remain non-mutating, including plans, memory and adapters. Read-only baseline and alignment discovery is allowed before Phase-0; it grants no write authority. Explicit authorized implementation is CODE-CHANGE; a read-only tool does not downgrade that role or grant permission. Use permitted write tools only within the approved scope, after Phase-0, complete drafted and prioritized child plans (IL-15), recoverable snapshot (IL-17), and required approvals. IL-14 inspection is read-only; modernize only with existing scoped write authority and those prerequisites. Preserve single-writer, required STOP and independent QA boundaries; continue unaffected authorized work, record NOT_RUN, and never self-certify independent acceptance.

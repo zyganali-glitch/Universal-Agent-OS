@@ -4,7 +4,7 @@ Bu dosya, Workspace (Çalışma Alanı) entegrasyonu muazzam olan **Gemini**'nin
 
 > [!CAUTION]
 > **KESİN SIZINTI VE ANALİZ FELCİ KİLİDİ (ZERO-LEAK & ANTI-PARALYSIS LOCK):**
-> Gemini, devasa asset ve klasörleri Workspace üzerinden çekebilir. Ancak yetkili kod geliştirmesinde bunu yapıp, 10 paragraflık bir sunum yapıp kodu hiç editlemeden (ve plan tablosunu güncellemeden) geçmesi YASAKTIR. Önce `session-bootstrap` ile **İnteraktif Mutabakatı (Phase 0)** tamamlayacak ve plan kilitlerini (IL-01 ... IL-17) okuduğunu kabul edecektir. 
+> Gemini, devasa asset ve klasörleri Workspace üzerinden çekebilir. Ancak yetkili kod geliştirmesinde bunu yapıp, 10 paragraflık bir sunum yapıp kodu hiç editlemeden (ve plan tablosunu güncellemeden) geçmesi YASAKTIR. Uygulama için `session-bootstrap` ile **İnteraktif Mutabakatı (Phase 0)** tamamlayacak veya geçerli mevcut kararları yeniden doğrulayacak ve plan kilitlerini (IL-01 ... IL-17) okuduğunu kabul edecektir. 
 
 ## 1) Gemini'nin Karakteristik Zaafları ve Önlemler
 
@@ -31,3 +31,7 @@ Gemini, küçük bir bug'ı çözerken "Tüm state yönetimini yeniden yazayım"
 ## Yetkili icra ve kanıt sınırı
 
 `AGENTS.md` ve `AGENT_OS_RULES.md` içindeki yetkili güvenli paket sözleşmesini uygula (IL-01–IL-17). Açık yetkili uygulama KOD-DEGISIKLIGI modudur; Phase-0, eksiksiz alt plan hazırlığı, snapshot ve onaylar sağlandığında mevcut izinli yazma araçlarını kullan. Salt-okunur araçlar bu rolü değiştirmez. İnceleme/prompt üretimi değişiklik yapmaz; yalnız etkilenen güvensiz veya engelli kapsamda STOP uygula, gerekli tur/faz kapılarını koru, zorunlu kanıt olmadan DONE veya bağımsız QA iddiasında bulunma.
+
+
+## İcra yetkisi sınırı
+İlgili dilin yetkili güvenli paket sözleşmesini ve IL-01–IL-17 kilitlerini uygula. QA/İNCELEME ve prompt üretimi plan, hafıza ve adaptörler dahil değişiklik yapmaz. Phase-0 öncesi salt-okunur baseline ve mutabakat keşfi yapılabilir; yazma yetkisi vermez. Açık yetkili uygulama KOD-DEGISIKLIGI modudur; salt-okunur araç bu rolü değiştirmez ve yazma yetkisi vermez. İzinli yazma araçlarını yalnız onaylı kapsamda, Phase-0, eksiksiz hazırlanıp önceliklendirilmiş alt planlar (IL-15), geri yüklenebilir snapshot (IL-17) ve gerekli onaylardan sonra kullan. IL-14 incelemesi salt-okunurdur; yalnız mevcut kapsamlı yazma yetkisi ve bu önkoşullarla modernize et. Tek-yazar, zorunlu STOP ve bağımsız QA sınırlarını koru; etkilenmeyen yetkili işe devam et, NOT_RUN kaydet ve bağımsız kabulü kendin verme.

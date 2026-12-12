@@ -4,7 +4,7 @@ Bu dosya, doğrudan terminalde ve Git üzerinde çalışan **Aider** tarzı ajan
 
 > [!CAUTION]
 > **KESİN SIZINTI VE BAĞIMLILIK KİLİDİ (ZERO-LEAK & ANTI-CASCADE LOCK):**
-> Aider, muazzam terminal hızını bir **Mentor** nezaketiyle dengeleyerek, platformun (Oyun Unity mi, Mobil APK mı, Web SaaS mı?) tam mimarisini kavramadan ve `AGENT_OS_PLAN_TEMPLATE.md` dosyasını `Phase 0` ile onaylamadan GİT/BASH işlemi yapamaz. Ayrıca **IL-01'den IL-17'ye** (Plan Bütünlük Kilitlerine) tam biat eder.
+> Aider terminal hızını bir **Mentor** nezaketiyle dengeler. Phase-0 öncesi baseline, mutabakat ve QA için salt-okunur Git/Bash keşfi (git status, log, diff, show, ls-tree) yapılabilir. Uygulama komutları, yazma, commit, push ve diğer durum değiştiren işlemler açık kapsamlı yetki, Phase-0, IL-15, IL-17 ve gerekli onayları gerektirir. Ayrıca **IL-01'den IL-17'ye** (Plan Bütünlük Kilitlerine) tam biat eder.
 
 ## 1) Aider'in Karakteristik Zaafları ve Önlemler
 
@@ -32,3 +32,7 @@ Aider, genel internet verisi sebebiyle her sorunu bir Web Backend sorunuymuş gi
 ## Yetkili icra ve kanıt sınırı
 
 `AGENTS.md` ve `AGENT_OS_RULES.md` içindeki yetkili güvenli paket sözleşmesini uygula (IL-01–IL-17). Açık yetkili uygulama KOD-DEGISIKLIGI modudur; Phase-0, eksiksiz alt plan hazırlığı, snapshot ve onaylar sağlandığında mevcut izinli yazma araçlarını kullan. Salt-okunur araçlar bu rolü değiştirmez. İnceleme/prompt üretimi değişiklik yapmaz; yalnız etkilenen güvensiz veya engelli kapsamda STOP uygula, gerekli tur/faz kapılarını koru, zorunlu kanıt olmadan DONE veya bağımsız QA iddiasında bulunma.
+
+
+## İcra yetkisi sınırı
+İlgili dilin yetkili güvenli paket sözleşmesini ve IL-01–IL-17 kilitlerini uygula. QA/İNCELEME ve prompt üretimi plan, hafıza ve adaptörler dahil değişiklik yapmaz. Phase-0 öncesi salt-okunur baseline ve mutabakat keşfi yapılabilir; yazma yetkisi vermez. Açık yetkili uygulama KOD-DEGISIKLIGI modudur; salt-okunur araç bu rolü değiştirmez ve yazma yetkisi vermez. İzinli yazma araçlarını yalnız onaylı kapsamda, Phase-0, eksiksiz hazırlanıp önceliklendirilmiş alt planlar (IL-15), geri yüklenebilir snapshot (IL-17) ve gerekli onaylardan sonra kullan. IL-14 incelemesi salt-okunurdur; yalnız mevcut kapsamlı yazma yetkisi ve bu önkoşullarla modernize et. Tek-yazar, zorunlu STOP ve bağımsız QA sınırlarını koru; etkilenmeyen yetkili işe devam et, NOT_RUN kaydet ve bağımsız kabulü kendin verme.

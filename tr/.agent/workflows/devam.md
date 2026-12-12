@@ -20,7 +20,7 @@ Bunları sırayla oku:
 Plan seçimi kesin bir sıra izler:
 1. Kullanıcı belirli bir plan adı verdiyse, onu aç.
 2. Aksi takdirde `plans/` altındaki aktif planı seç.
-3. Aktif bir plan yoksa, kök şablondan yeni bir tane oluştur.
+3. Aktif bir plan yoksa kök şablondan yeni plan önerisi hazırla; yalnız açık kapsamlı yazma yetkisi ile dosyaya işle.
 4. `plans/completed/` dizinini sadece geçmiş referansı için kullan.
 
 ## 3) Aktif Adımı Bul
@@ -43,7 +43,7 @@ Bunun yerine:
 - Yeni talebi mevcut backlog'a (bekleyen işler listesine) birleştir.
 - Görevleri bağımlılık ve riske göre sırala.
 - Paylaşılan dosyalarda güvensiz çoklu yazarlı genişlemeyi reddet.
-- Gerçeklik görevi genişlettiğinde yeni keşfedilmiş iş satırları aç.
+- Yetkili uygulamada gerçeklik görevi genişlettiğinde yeni keşfedilmiş iş satırları aç; aksi durumda raporla.
 
 ## 6) Ana Ajan ve Destekleyici Roller
 Devam ederken rol modelini yeniden onayla:
@@ -71,7 +71,7 @@ Devam etmek (Resume) bootstrap (başlangıç) mantığını atlamaz.
 - Sonraki kapanış kanıtı hedefi
 
 ## 9) Devir (Handoff) ve Checkpoint Görevi
-Yeniden başlatılan her oturum güncellenmiş devir ve checkpoint alanlarıyla bitmelidir.
+Yeniden başlatılan her yetkili uygulama oturumu güncellenmiş devir ve checkpoint alanlarıyla bitmelidir. QA/İNCELEME veya prompt üretiminde bulguları dosya değiştirmeden raporla.
 Sadece görev tablosunu güncellemek yetersizdir; header, faz planı, backlog, talep, gate, risk ve handoff yüzeyleri birlikte hareket eder.
 
 ## 10) Kapanış Kuralları
@@ -100,3 +100,7 @@ Bu iş akışından sonra ajan şunları açıkça belirtebilmelidir:
 ## Yetkili icra ve kanıt sınırı
 
 `AGENTS.md` ve `AGENT_OS_RULES.md` içindeki yetkili güvenli paket sözleşmesini uygula (IL-01–IL-17). Açık yetkili uygulama KOD-DEGISIKLIGI modudur; Phase-0, eksiksiz alt plan hazırlığı, snapshot ve onaylar sağlandığında mevcut izinli yazma araçlarını kullan. Salt-okunur araçlar bu rolü değiştirmez. İnceleme/prompt üretimi değişiklik yapmaz; yalnız etkilenen güvensiz veya engelli kapsamda STOP uygula, gerekli tur/faz kapılarını koru, zorunlu kanıt olmadan DONE veya bağımsız QA iddiasında bulunma.
+
+
+## İcra yetkisi sınırı
+İlgili dilin yetkili güvenli paket sözleşmesini ve IL-01–IL-17 kilitlerini uygula. QA/İNCELEME ve prompt üretimi plan, hafıza ve adaptörler dahil değişiklik yapmaz. Phase-0 öncesi salt-okunur baseline ve mutabakat keşfi yapılabilir; yazma yetkisi vermez. Açık yetkili uygulama KOD-DEGISIKLIGI modudur; salt-okunur araç bu rolü değiştirmez ve yazma yetkisi vermez. İzinli yazma araçlarını yalnız onaylı kapsamda, Phase-0, eksiksiz hazırlanıp önceliklendirilmiş alt planlar (IL-15), geri yüklenebilir snapshot (IL-17) ve gerekli onaylardan sonra kullan. IL-14 incelemesi salt-okunurdur; yalnız mevcut kapsamlı yazma yetkisi ve bu önkoşullarla modernize et. Tek-yazar, zorunlu STOP ve bağımsız QA sınırlarını koru; etkilenmeyen yetkili işe devam et, NOT_RUN kaydet ve bağımsız kabulü kendin verme.

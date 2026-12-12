@@ -20,7 +20,7 @@ Read these in order:
 Plan selection follows a strict order:
 1. If the user named a specific plan, open it.
 2. Otherwise select the active plan under `plans/`.
-3. If no active plan exists, create one from the root template.
+3. If no active plan exists, prepare a proposed plan from the root template; write only with explicit scoped authority.
 4. Use `plans/completed/` only for historical reference.
 
 ## 3) Find the Active Step
@@ -40,10 +40,10 @@ Before doing implementation again, re-check:
 ## 5) Request Intake and Dependency Order
 Resume never means following the last message blindly.
 Instead:
-- merge the new request into the existing backlog
+- in authorized implementation, merge the new request into the existing backlog
 - rank tasks by dependency and risk
 - reject unsafe multi-writer expansion on shared files
-- open new discovered-work rows when reality widened the task
+- in authorized implementation, open new discovered-work rows when reality widened the task; otherwise report them
 
 ## 6) Main-Agent and Supporting Roles
 Reconfirm the role model on resume:
@@ -71,7 +71,7 @@ Before implementation, restate:
 - next closure proof target
 
 ## 9) Handoff and Checkpoint Duty
-Every resumed session must end with updated handoff and checkpoint fields.
+Every resumed authorized implementation session must end with updated handoff and checkpoint fields. In QA/REVIEW or prompt-building, report findings without modifying files.
 Updating only the task table is insufficient; header, phase plan, backlog, request, gate, risk, and handoff surfaces move together.
 
 ## 10) Closure Rules
@@ -100,3 +100,7 @@ The purpose of `/continue` is not speed by shortcut. It is safe resumption witho
 ## Authorized execution and evidence boundary
 
 Apply the authorized safe batch contract in `AGENTS.md` and `AGENT_OS_RULES.md` (IL-01 through IL-17). Explicit authorized implementation is CODE-CHANGE; use the available permitted write tools after Phase-0, full child-plan readiness, snapshot and approvals. Read-only tools do not downgrade that role. Review/prompt-building remains non-mutating; STOP only the affected unsafe or blocked scope, respect required round/phase gates, and never claim DONE or independent QA without the required evidence.
+
+
+## Execution authority boundary
+Follow the matching locale's authorized safe batch contract and IL-01 through IL-17. QA/REVIEW and prompt-building remain non-mutating, including plans, memory and adapters. Read-only baseline and alignment discovery is allowed before Phase-0; it grants no write authority. Explicit authorized implementation is CODE-CHANGE; a read-only tool does not downgrade that role or grant permission. Use permitted write tools only within the approved scope, after Phase-0, complete drafted and prioritized child plans (IL-15), recoverable snapshot (IL-17), and required approvals. IL-14 inspection is read-only; modernize only with existing scoped write authority and those prerequisites. Preserve single-writer, required STOP and independent QA boundaries; continue unaffected authorized work, record NOT_RUN, and never self-certify independent acceptance.

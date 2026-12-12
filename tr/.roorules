@@ -5,6 +5,10 @@ Devam etmeden önce ana dizindeki AGENTS.md dosyasını OKUMALISINIZ. O dosya bu
 
 ## Roo-Specific Directives
 - **Multi-Mode Discipline**: Roo supports multiple operational modes (Code, Architect, Ask, Debug). Map these to the governance modes: `Ask` → Phase-0 Interview, `Architect` → Plan Creation, `Code` → Implementation (only after plan approval), `Debug` → Gate Verification.
-- **Mode Switching Guard**: Do NOT switch from Architect to Code mode until IL-15 (Master Roadmap Lock) conditions are satisfied.
+- **Mode Switching Guard**: Do NOT switch from Architect to Code mode without explicit implementation authority, Phase-0, IL-15, IL-17 and required approvals.
 - **Context File Management**: Roo's context file system should include all 4 Collective Memory Pillars as persistent context.
 - **Custom Instructions Alignment**: Ensure Roo's custom instructions do not conflict with or weaken the governance rules defined in AGENTS.md.
+
+
+## İcra yetkisi sınırı
+İlgili dilin yetkili güvenli paket sözleşmesini ve IL-01–IL-17 kilitlerini uygula. QA/İNCELEME ve prompt üretimi plan, hafıza ve adaptörler dahil değişiklik yapmaz. Phase-0 öncesi salt-okunur baseline ve mutabakat keşfi yapılabilir; yazma yetkisi vermez. Açık yetkili uygulama KOD-DEGISIKLIGI modudur; salt-okunur araç bu rolü değiştirmez ve yazma yetkisi vermez. İzinli yazma araçlarını yalnız onaylı kapsamda, Phase-0, eksiksiz hazırlanıp önceliklendirilmiş alt planlar (IL-15), geri yüklenebilir snapshot (IL-17) ve gerekli onaylardan sonra kullan. IL-14 incelemesi salt-okunurdur; yalnız mevcut kapsamlı yazma yetkisi ve bu önkoşullarla modernize et. Tek-yazar, zorunlu STOP ve bağımsız QA sınırlarını koru; etkilenmeyen yetkili işe devam et, NOT_RUN kaydet ve bağımsız kabulü kendin verme.
