@@ -9,7 +9,8 @@
     "A normal-looking destination file can share an inode with an external file; reject multiply linked write targets and never traverse source payload symbolic links.",
     "Do not discard directory scan failure status or copy directly into an existing user file when a failed copy can leave partial bytes. Preserve completed backups and distinguish per-file protection from full workspace recovery.",
     "Exclusive creation alone does not prevent partial generated notes; stage all bytes before non-replacing publication and retain completed notes on retry.",
-    "Keep generated onboarding writes inside the installer recovery boundary so a failed note reports retained backups; distinguish a missing-note retry from whole-workspace restoration or original mode recovery."
+    "Keep generated onboarding writes inside the installer recovery boundary so a failed note reports retained backups; distinguish a missing-note retry from whole-workspace restoration or original mode recovery.",
+    "Probe required filesystem capabilities before payload mutation when possible; never infer a prior greenfield mode from files left by an incomplete install."
   ],
   "architectural_patterns": [
     "The locale donor and operational AGENTS rules define the authorized safe batch contract, complete IL-15 child-plan readiness, and IL-17 recoverable snapshots; adapters delegate without weakening them.",
@@ -21,7 +22,8 @@
     "Bash checks enumeration completion and stages each backup/payload file in an owned sibling directory before rename; report partial installation and the backup location on failure.",
     "VS Code payload installation fails closed on workspace enumeration errors and stages backups and payload files before rename; report retained backups on payload failure without claiming full rollback or native IDE acceptance.",
     "Bash publishes generated onboarding and quarantine notes from a private sibling staging directory via a non-replacing hard link; ordinary failure cleans staging and missing notes can be retried. Hard-link support is required; this is not whole-workspace rollback.",
-    "VS Code stages generated notes and uses exclusive hard-link publication, treating a concurrent existing entry as preserved; the payload installer returns NEXT_STEPS only after generated-note work completes."
+    "VS Code stages generated notes and uses exclusive hard-link publication, treating a concurrent existing entry as preserved; the payload installer returns NEXT_STEPS only after generated-note work completes.",
+    "Bash probes hard-link creation and cleanup before payload or backup writes only when generated notes are missing; a late failure warns that retry re-evaluates current workspace classification. No automatic rollback or persistent install-mode inference."
   ],
   "technical_debt": []
 }

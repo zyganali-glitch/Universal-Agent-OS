@@ -323,6 +323,28 @@ if [ "$LEGACY_MODE" -eq 1 ]; then
     assert_destination "$TARGET_DIR/.agentos-backups" directory
 fi
 
+# Probe the workspace filesystem only when a generated note is missing.
+# Do not create a real note, backup, or payload until the probe succeeds.
+preflight_generated_notes() (
+    local next="$TARGET_DIR/NEXT_STEPS.md" debt="$TARGET_DIR/TECH_DEBT_AND_SECURITY.md" stage
+    if { [ -e "$next" ] || [ -L "$next" ]; } &&
+       { [ "$LEGACY_MODE" -ne 1 ] || [ -e "$debt" ] || [ -L "$debt" ]; }; then
+        exit 0
+    fi
+    stage="$(mktemp -d "$TARGET_DIR/.agentos-stage-XXXXXXXX")" || exit 1
+    trap 'rm -f -- "$stage/probe" "$stage/link"; rmdir -- "$stage"' EXIT
+    : > "$stage/probe" || exit 1
+    ln -- "$stage/probe" "$stage/link" || exit 1
+    rm -f -- "$stage/probe" "$stage/link" || exit 1
+    rmdir -- "$stage" || exit 1
+    trap - EXIT
+)
+
+if ! preflight_generated_notes; then
+    echo "ERROR: Generated-note hard-link preflight failed; no payload or collision backup was written." >&2
+    exit 1
+fi
+
 report_install_failure() {
     local status=$?
     if [ "$status" -ne 0 ]; then
@@ -331,6 +353,7 @@ report_install_failure() {
             printf 'Collision backups retained at: %s\n' "$BACKUP_ROOT" >&2
         fi
         echo "Use the pre-install workspace snapshot for full recovery." >&2
+        echo "A retry re-evaluates the current workspace; the original install classification is not guaranteed." >&2
     fi
 }
 trap report_install_failure EXIT
