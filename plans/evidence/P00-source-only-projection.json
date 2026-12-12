@@ -1,7 +1,7 @@
 {
   "format": 1,
   "baseCommit": "6b83b06212101c238ec28076a2ba7ae819f483f2",
-  "observedSource": "82e4b5b0d0cebb747e3944944be88dd690ac7f99",
+  "observedSource": "d788589bfe0b8063ac03f977c3d432ee3efbab3d",
   "classification": "P-00 source-only rehearsal; NOT an approved production allowlist; regenerate at P-08",
   "allowed": [
     {
@@ -183,7 +183,7 @@
       "after": {
         "mode": "100644",
         "type": "blob",
-        "sha": "70e6338b3251be3c93007f872857ae90c010dd05"
+        "sha": "3b153d78a22c465b20de2e663ca315419e44c67f"
       }
     },
     {
@@ -196,7 +196,7 @@
       "after": {
         "mode": "100644",
         "type": "blob",
-        "sha": "aa086781a7fed6c3f7ae7da084adaeab7bbc41db"
+        "sha": "0a6a2a4ac592f9ba320126a24d43fe5ca15b8741"
       }
     },
     {
@@ -248,7 +248,7 @@
       "after": {
         "mode": "100644",
         "type": "blob",
-        "sha": "d237fefbf157829819b6c2444536c1a16e6535b9"
+        "sha": "eb99f93c02ab70396bee4731ce7372bc976529a1"
       }
     },
     {
@@ -287,7 +287,7 @@
       "after": {
         "mode": "100644",
         "type": "blob",
-        "sha": "3c7c06885510d9e7ef1dc61dcb57fb70b9b8c644"
+        "sha": "82a7ee9680d4c7f85ae1ea21e50f015fb8e79ac8"
       }
     },
     {
@@ -703,7 +703,7 @@
       "after": {
         "mode": "100644",
         "type": "blob",
-        "sha": "e870b9ae7172f3da25cad5d8d98dd7f2ee4e562f"
+        "sha": "b13797c1a69c2ceaa19c67a79d52bcaf9032568c"
       }
     },
     {
@@ -767,6 +767,15 @@
         "mode": "100644",
         "type": "blob",
         "sha": "f9b9409ec163e4665b9cab02a08f58c8ae5b23f8"
+      }
+    },
+    {
+      "path": "tests/test_bash_snapshot_safety.py",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "c78b69f8cf31c3db2664c12cefee042753773632"
       }
     },
     {

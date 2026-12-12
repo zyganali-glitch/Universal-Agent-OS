@@ -10,7 +10,8 @@
     "Do not discard directory scan failure status or copy directly into an existing user file when a failed copy can leave partial bytes. Preserve completed backups and distinguish per-file protection from full workspace recovery.",
     "Exclusive creation alone does not prevent partial generated notes; stage all bytes before non-replacing publication and retain completed notes on retry.",
     "Keep generated onboarding writes inside the installer recovery boundary so a failed note reports retained backups; distinguish a missing-note retry from whole-workspace restoration or original mode recovery.",
-    "Probe required filesystem capabilities before payload mutation when possible; never infer a prior greenfield mode from files left by an incomplete install."
+    "Probe required filesystem capabilities before payload mutation when possible; never infer a prior greenfield mode from files left by an incomplete install.",
+    "Never silently turn a failed or truncated onboarding inventory into evidence of an empty workspace; compare ignored names exactly and distinguish descriptive inventory from a recoverable snapshot."
   ],
   "architectural_patterns": [
     "The locale donor and operational AGENTS rules define the authorized safe batch contract, complete IL-15 child-plan readiness, and IL-17 recoverable snapshots; adapters delegate without weakening them.",
@@ -24,7 +25,8 @@
     "Bash publishes generated onboarding and quarantine notes from a private sibling staging directory via a non-replacing hard link; ordinary failure cleans staging and missing notes can be retried. Hard-link support is required; this is not whole-workspace rollback.",
     "VS Code stages generated notes and uses exclusive hard-link publication, treating a concurrent existing entry as preserved; the payload installer returns NEXT_STEPS only after generated-note work completes.",
     "Bash probes hard-link creation and cleanup before payload or backup writes only when generated notes are missing; a late failure warns that retry re-evaluates current workspace classification. No automatic rollback or persistent install-mode inference.",
-    "VS Code now mirrors Bash early hard-link preflight for missing generated notes; retry re-evaluates current workspace and preserves existing notes and collision backup bytes without inferring the original installation mode."
+    "VS Code now mirrors Bash early hard-link preflight for missing generated notes; retry re-evaluates current workspace and preserves existing notes and collision backup bytes without inferring the original installation mode.",
+    "Bash uses checked per-directory NUL scans, bounded recursive inventory and explicit display limits; preserve an existing quarantine entry without rescanning it for regeneration."
   ],
   "technical_debt": []
 }

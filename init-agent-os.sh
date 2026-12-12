@@ -16,7 +16,6 @@ LANG_CHOICE="${2:-en}"
 LEGACY_FLAG="${3:-}"
 LOCALE="$LANG_CHOICE"
 
-CLEAN_FOLDER_IGNORES=" .git .vscode .idea .DS_Store Thumbs.db node_modules .agentos-backups "
 SHARED_DIRECTORIES=( ".agent" ".github" ".gitlab" "agents" "docs" "examples" "mcp-server" "skills" )
 SHARED_FILES=(
   "CHANGELOG.md"
@@ -61,6 +60,13 @@ if [ ! -d "$OS_SOURCE" ]; then
     exit 1
 fi
 
+is_ignored_entry() {
+    case "$1" in
+        .git|.vscode|.idea|.DS_Store|Thumbs.db|node_modules|.agentos-backups) return 0 ;;
+        *) return 1 ;;
+    esac
+}
+
 detect_legacy_target() (
     local listing entry base
     listing="$(mktemp)" || exit 1
@@ -71,7 +77,7 @@ detect_legacy_target() (
         # TMPDIR may be the workspace itself; ignore only this owned scan file.
         if [ "$entry" -ef "$listing" ]; then continue; fi
         base="${entry##*/}"
-        if [[ "$CLEAN_FOLDER_IGNORES" != *" $base "* ]]; then
+        if ! is_ignored_entry "$base"; then
             echo 1
             return
         fi
@@ -79,25 +85,62 @@ detect_legacy_target() (
     echo 0
 )
 
-workspace_snapshot() {
-    local target="$1"
-    local entries
-    entries="$(find "$target" -mindepth 1 -maxdepth 1 -printf '%f\n' 2>/dev/null | sort | grep -vxE '(\.git|\.vscode|\.idea|\.DS_Store|Thumbs.db|node_modules|\.agentos-backups)' || true)"
-    local entry_count
-    entry_count="$(printf '%s\n' "$entries" | sed '/^$/d' | wc -l | tr -d ' ')"
-    local file_count
-    file_count="$(find "$target" -path "$target/.git" -prune -o -path "$target/node_modules" -prune -o -type f -print 2>/dev/null | head -n 2000 | wc -l | tr -d ' ')"
-    local dir_count
-    dir_count="$(find "$target" -path "$target/.git" -prune -o -path "$target/node_modules" -prune -o -type d -print 2>/dev/null | head -n 2000 | wc -l | tr -d ' ')"
+workspace_snapshot() (
+    local target="$1" listing dir entry base index marker
+    local entry_count=0 file_count=0 dir_count=0 other_count=0 visited=0 truncated=0
+    local pending=("$target") entries=()
+    listing="$(mktemp)" || exit 1
+    trap 'rm -f -- "$listing"' EXIT
+    # Enumerate one directory at a time, checking the scan before using its output.
+    # Keep the top-level count complete, but bound the recursive inventory.
+    while [ "${#pending[@]}" -gt 0 ]; do
+        if [ "$visited" -ge 2000 ]; then truncated=1; break; fi
+        index=$((${#pending[@]} - 1))
+        dir="${pending[$index]}"
+        unset 'pending[index]'
+        find "$dir" -mindepth 1 -maxdepth 1 -print0 > "$listing" || exit 1
+        while IFS= read -r -d '' entry; do
+            if [ "$entry" -ef "$listing" ]; then continue; fi
+            base="${entry##*/}"
+            if is_ignored_entry "$base"; then continue; fi
+            if [ "$dir" = "$target" ]; then
+                entry_count=$((entry_count + 1))
+                if [ "${#entries[@]}" -lt 30 ]; then entries+=("$base"); fi
+            fi
+            if [ "$visited" -ge 2000 ]; then
+                truncated=1
+                if [ "$dir" != "$target" ]; then break; fi
+                continue
+            fi
+            visited=$((visited + 1))
+            if [ -L "$entry" ]; then
+                other_count=$((other_count + 1))
+            elif [ -d "$entry" ]; then
+                dir_count=$((dir_count + 1))
+                pending+=("$entry")
+            elif [ -f "$entry" ]; then
+                file_count=$((file_count + 1))
+            else
+                other_count=$((other_count + 1))
+            fi
+        done < "$listing"
+    done
+    rm -f -- "$listing" || exit 1
+    trap - EXIT
 
     echo "## Existing Project Snapshot"
     echo "- Existing top-level entries: $entry_count"
     echo "- Estimated files scanned: $file_count"
     echo "- Estimated directories scanned: $dir_count"
+    echo "- Other entries scanned: $other_count"
+    if [ "$truncated" -eq 1 ]; then
+        echo "- Scan note: entry limit (2000) reached; some entries or descendants may not have been checked."
+    fi
     echo ""
     echo "### Top-Level Entries"
-    if [ -n "$entries" ]; then
-        printf '%s\n' "$entries" | head -n 30 | sed 's/^/- /'
+    if [ "$entry_count" -gt 0 ]; then
+        printf -- '- %q\n' "${entries[@]}"
+        if [ "$entry_count" -gt 30 ]; then echo "- Listing limited to 30 entries."; fi
     else
         echo "- No existing project files detected."
     fi
@@ -113,7 +156,7 @@ workspace_snapshot() {
     if [ "$found_marker" -eq 0 ]; then
         echo "- No common project markers detected."
     fi
-}
+)
 
 # Publish generated notes only after all bytes have been written. Linking into
 # the parent directory uses the same basename and fails if that entry exists.
@@ -138,7 +181,7 @@ write_next_steps() {
 
     local mode_line="This folder was treated as a clean greenfield install."
     if [ "$is_legacy" -eq 1 ]; then
-        mode_line="Existing files were detected, so Legacy/Brownfield mode is active."
+        mode_line="Legacy/Brownfield mode was selected or detected."
     fi
 
     create_generated_file "$next_steps" << EOF
@@ -172,7 +215,10 @@ EOF
 if [ "$LEGACY_FLAG" = "--legacy" ]; then
     LEGACY_MODE=1
 else
-    LEGACY_MODE="$(detect_legacy_target)"
+    if ! LEGACY_MODE="$(detect_legacy_target)"; then
+        echo "ERROR: Workspace classification scan failed; no payload or collision backup was written." >&2
+        exit 1
+    fi
 fi
 
 BACKUP_ROOT=""
@@ -356,11 +402,16 @@ report_install_failure() {
         echo "A retry re-evaluates the current workspace; the original install classification is not guaranteed." >&2
     fi
 }
-trap report_install_failure EXIT
-
 WORKSPACE_SNAPSHOT=""
+if [ "$LEGACY_MODE" -eq 1 ] && [ ! -e "$TARGET_DIR/TECH_DEBT_AND_SECURITY.md" ] && [ ! -L "$TARGET_DIR/TECH_DEBT_AND_SECURITY.md" ]; then
+    if ! WORKSPACE_SNAPSHOT="$(workspace_snapshot "$TARGET_DIR")"; then
+        echo "ERROR: Workspace snapshot failed; no payload or collision backup was written." >&2
+        exit 1
+    fi
+fi
+
+trap report_install_failure EXIT
 if [ "$LEGACY_MODE" -eq 1 ]; then
-    WORKSPACE_SNAPSHOT="$(workspace_snapshot "$TARGET_DIR")"
     local_backup_parent="$TARGET_DIR/.agentos-backups"
     if [ -L "$local_backup_parent" ]; then
         echo "ERROR: Backup directory must not be a symbolic link." >&2
@@ -393,7 +444,7 @@ ${WORKSPACE_SNAPSHOT}
 
 ## Onboarding Notes
 - Onboarded by Bash bootstrap.
-- Existing files were detected before Agent OS installation.
+- Legacy/Brownfield mode was selected or detected before Agent OS installation.
 - Any overwritten governance/adapter file collisions were backed up under .agentos-backups/.
 
 ## Known Legacy Systems
