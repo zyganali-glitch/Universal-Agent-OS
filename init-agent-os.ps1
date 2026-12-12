@@ -119,6 +119,24 @@ $markers
 "@
 }
 
+function New-AgentOsFileIfMissing {
+    param([string]$Path, [string]$Content)
+
+    # Preserve any existing entry, including a dangling link; CreateNew never truncates.
+    if (Get-Item -LiteralPath $Path -Force -ErrorAction SilentlyContinue) {
+        return
+    }
+    $stream = [System.IO.File]::Open($Path, [System.IO.FileMode]::CreateNew, [System.IO.FileAccess]::Write, [System.IO.FileShare]::None)
+    try {
+        $encoding = New-Object System.Text.UTF8Encoding($false)
+        $bytes = $encoding.GetBytes($Content + [System.Environment]::NewLine)
+        $stream.Write($bytes, 0, $bytes.Length)
+    }
+    finally {
+        $stream.Dispose()
+    }
+}
+
 function New-AgentOsNextSteps {
     param(
         [string]$RootPath,
@@ -164,7 +182,7 @@ I have an idea. Help me turn it into a project.
 Open the VS Code Command Palette and type "Agent OS:" to use these commands when the extension is installed.
 "@
 
-    Set-Content -Path $nextStepsPath -Value $content -Encoding UTF8
+    New-AgentOsFileIfMissing -Path $nextStepsPath -Content $content
 }
 
 function Get-AgentOsRelativePath {
@@ -220,7 +238,10 @@ function Backup-AgentOsCollision {
     if (-not (Test-Path -LiteralPath $backupDir)) {
         New-Item -Path $backupDir -ItemType Directory -Force | Out-Null
     }
-    Copy-Item -LiteralPath $Destination -Destination $backupPath -Force
+    # Keep the first pre-install bytes, not an intermediate shared payload.
+    if (-not (Get-Item -LiteralPath $backupPath -Force -ErrorAction SilentlyContinue)) {
+        [System.IO.File]::Copy($Destination, $backupPath, $false)
+    }
 }
 
 function Copy-AgentOsItem {
@@ -229,7 +250,8 @@ function Copy-AgentOsItem {
         [string]$Destination,
         [string]$RootPath,
         [bool]$IsLegacy,
-        [string]$BackupRoot
+        [string]$BackupRoot,
+        [string]$PreferredLocaleDir
     )
 
     if (-not (Test-Path -LiteralPath $Source)) {
@@ -247,9 +269,18 @@ function Copy-AgentOsItem {
                 -Destination (Join-Path $Destination $_.Name) `
                 -RootPath $RootPath `
                 -IsLegacy $IsLegacy `
-                -BackupRoot $BackupRoot
+                -BackupRoot $BackupRoot `
+                -PreferredLocaleDir $PreferredLocaleDir
         }
         return
+    }
+
+    # A localized file wins over its shared counterpart without a second write.
+    if ($PreferredLocaleDir) {
+        $relative = Get-AgentOsRelativePath -RootPath $RootPath -Destination $Destination
+        if (Test-Path -LiteralPath (Join-Path $PreferredLocaleDir $relative) -PathType Leaf) {
+            return
+        }
     }
 
     $finalDestination = Get-AgentOsDestination -RootPath $RootPath -Destination $Destination -IsLegacy $IsLegacy
@@ -283,17 +314,25 @@ $IsLegacy = $Legacy -or (Test-LegacyTarget -Path $TargetDir)
 $WorkspaceSnapshot = Get-AgentOsWorkspaceSnapshot -Path $TargetDir
 $BackupRoot = ""
 if ($IsLegacy) {
-    $BackupRoot = Join-Path $TargetDir (Join-Path ".agentos-backups" (Get-Date -Format "yyyyMMdd-HHmmss"))
+    $backupParent = Join-Path $TargetDir ".agentos-backups"
+    $existingParent = Get-Item -LiteralPath $backupParent -Force -ErrorAction SilentlyContinue
+    if ($existingParent -and ($existingParent.Attributes -band [System.IO.FileAttributes]::ReparsePoint)) {
+        throw "Backup directory must not be a symbolic link or junction."
+    }
+    New-Item -Path $backupParent -ItemType Directory -Force | Out-Null
+    $backupName = (Get-Date -Format "yyyyMMdd-HHmmss") + "-" + [Guid]::NewGuid().ToString("N")
+    $BackupRoot = Join-Path $backupParent $backupName
+    New-Item -Path $BackupRoot -ItemType Directory | Out-Null
 }
 
 Write-Host "Copying shared Agent OS runtime files..."
 try {
     foreach ($folder in $SharedDirectories) {
-        Copy-AgentOsItem -Source (Join-Path $SourceDir $folder) -Destination (Join-Path $TargetDir $folder) -RootPath $TargetDir -IsLegacy $IsLegacy -BackupRoot $BackupRoot
+        Copy-AgentOsItem -Source (Join-Path $SourceDir $folder) -Destination (Join-Path $TargetDir $folder) -RootPath $TargetDir -IsLegacy $IsLegacy -BackupRoot $BackupRoot -PreferredLocaleDir $OsSource
     }
 
     foreach ($file in $SharedFiles) {
-        Copy-AgentOsItem -Source (Join-Path $SourceDir $file) -Destination (Join-Path $TargetDir $file) -RootPath $TargetDir -IsLegacy $IsLegacy -BackupRoot $BackupRoot
+        Copy-AgentOsItem -Source (Join-Path $SourceDir $file) -Destination (Join-Path $TargetDir $file) -RootPath $TargetDir -IsLegacy $IsLegacy -BackupRoot $BackupRoot -PreferredLocaleDir $OsSource
     }
 }
 catch {
@@ -347,7 +386,7 @@ $(Format-AgentOsWorkspaceSnapshot -Snapshot $WorkspaceSnapshot)
 "@
 
     if (-not (Test-Path -LiteralPath $TechDebtFile)) {
-        Set-Content -Path $TechDebtFile -Value $LegacyContent -Encoding UTF8
+        New-AgentOsFileIfMissing -Path $TechDebtFile -Content $LegacyContent
     }
     Write-Host "   -> Legacy quarantine is active."
 }

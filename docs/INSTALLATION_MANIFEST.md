@@ -52,7 +52,9 @@ In that mode:
 
 - `TECH_DEBT_AND_SECURITY.md` is created when missing.
 - `TECH_DEBT_AND_SECURITY.md` includes an initial top-level folder summary and detected project markers.
-- overwritten file collisions are backed up under `.agentos-backups/`.
+- overwritten file collisions are backed up under a new, unique subdirectory of `.agentos-backups/` for each brownfield install. A locale file takes precedence over its shared counterpart without replacing the original backup with an intermediate payload.
+- existing `NEXT_STEPS.md` and `TECH_DEBT_AND_SECURITY.md` entries are not truncated by helper generation; new helpers use exclusive creation.
+- restore overwritten files from the selected run's backup using their relative paths. This is a collision backup, not an automatic transactional rollback or a complete workspace snapshot. Preserve a separate recoverable workspace snapshot before installation.
 - an existing user `README.md` is preserved; the Agent OS readme is installed as `AGENT_OS_README.md`.
 - old code is quarantined conceptually; new work must follow Agent OS governance.
 
@@ -73,3 +75,9 @@ This keeps user workspaces usable while still installing the complete runtime go
 `agent-os verify --target [dir]` accepts `.agent/workflows/continue.md` or `.agent/workflows/devam.md`, matching CLI status and the IDE presence check. It is not semantic plan validation or independent QA. Run `verify --package` from a full source checkout, not a normal npm installation. Artifact and actual installed-workspace checks are separate evidence.
 
 `agent-os verify --target [dir]`, CLI status ve IDE varlık kontrolü gibi `continue.md` veya `devam.md` dosyasını kabul eder. Bu, anlamsal plan doğrulaması veya bağımsız QA değildir. `verify --package` normal npm kurulumunda değil, tam kaynak deposunda çalıştırılır. Paket ve gerçek kurulu çalışma alanı kontrolleri ayrı kanıtlardır.
+
+### Brownfield backup safety / Mevcut proje yedek güvenliği
+
+Each installation uses an isolated backup directory. Original overwritten files are saved once per run; locale precedence does not replace them with shared intermediate content. Existing helper notes are preserved. Symbolic links at the backup parent are rejected. Verify a restore before relying on it; collision backups do not remove newly installed files or replace a full workspace snapshot.
+
+Her kurulum ayrı bir yedek dizini kullanır. Üzerine yazılan özgün dosyalar her kurulumda bir kez saklanır; yerel dil önceliği bu yedekleri ortak ara içerikle değiştirmez. Mevcut yardımcı notlar korunur. Yedek ana dizinindeki sembolik bağlantılar reddedilir. Yedeğe güvenmeden önce geri yüklemeyi doğrulayın; çakışma yedekleri yeni kurulan dosyaları kaldırmaz ve tam çalışma alanı anlık görüntüsünün yerini tutmaz.

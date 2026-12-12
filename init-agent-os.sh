@@ -112,7 +112,7 @@ write_next_steps() {
     local target="$1"
     local is_legacy="$2"
     local next_steps="$target/NEXT_STEPS.md"
-    if [ -f "$next_steps" ]; then
+    if [ -e "$next_steps" ] || [ -L "$next_steps" ]; then
         return
     fi
 
@@ -121,7 +121,7 @@ write_next_steps() {
         mode_line="Existing files were detected, so Legacy/Brownfield mode is active."
     fi
 
-    cat > "$next_steps" << EOF
+    (set -o noclobber; cat > "$next_steps" << EOF
 # Agent OS Next Steps
 
 Universal Agent OS has been installed in this workspace.
@@ -147,6 +147,7 @@ I have an idea. Help me turn it into a project.
 
 Open the VS Code Command Palette and type "Agent OS:" to use these commands when the extension is installed.
 EOF
+    )
 }
 
 LEGACY_MODE=0
@@ -157,8 +158,14 @@ fi
 BACKUP_ROOT=""
 WORKSPACE_SNAPSHOT=""
 if [ "$LEGACY_MODE" -eq 1 ]; then
-    BACKUP_ROOT="$TARGET_DIR/.agentos-backups/$(date +%Y%m%d-%H%M%S)"
     WORKSPACE_SNAPSHOT="$(workspace_snapshot "$TARGET_DIR")"
+    local_backup_parent="$TARGET_DIR/.agentos-backups"
+    if [ -L "$local_backup_parent" ]; then
+        echo "ERROR: Backup directory must not be a symbolic link." >&2
+        exit 1
+    fi
+    mkdir -p "$local_backup_parent"
+    BACKUP_ROOT="$(mktemp -d "$local_backup_parent/$(date +%Y%m%d-%H%M%S)-XXXXXXXX")"
 fi
 
 resolve_destination() {
@@ -182,13 +189,21 @@ backup_collision() {
     local relative="${dest#"$TARGET_DIR"/}"
     local backup_path="$BACKUP_ROOT/$relative"
     mkdir -p "$(dirname "$backup_path")"
-    cp -f "$dest" "$backup_path"
+    # Never replace the pre-install bytes with an intermediate payload.
+    if [ ! -e "$backup_path" ] && [ ! -L "$backup_path" ]; then
+        cp -p "$dest" "$backup_path"
+    fi
 }
 
 copy_file() {
     local src="$1"
     local dest="$2"
     local final_dest
+    local relative="${dest#"$TARGET_DIR"/}"
+    # A localized file wins over its shared counterpart without a second write.
+    if [[ "$src" != "$OS_SOURCE/"* ]] && [ -f "$OS_SOURCE/$relative" ]; then
+        return
+    fi
     final_dest="$(resolve_destination "$dest")"
     mkdir -p "$(dirname "$final_dest")"
     backup_collision "$final_dest"
@@ -238,8 +253,8 @@ mkdir -p "$TARGET_DIR/plans/completed"
 if [ "$LEGACY_MODE" -eq 1 ]; then
     echo "Applying Legacy/Brownfield Quarantine..."
     TECH_DEBT_FILE="$TARGET_DIR/TECH_DEBT_AND_SECURITY.md"
-    if [ ! -f "$TECH_DEBT_FILE" ]; then
-        cat << EOF > "$TECH_DEBT_FILE"
+    if [ ! -e "$TECH_DEBT_FILE" ] && [ ! -L "$TECH_DEBT_FILE" ]; then
+        (set -o noclobber; cat << EOF > "$TECH_DEBT_FILE"
 # Legacy Quarantine & Tech Debt
 
 > [!WARNING]
@@ -257,6 +272,7 @@ ${WORKSPACE_SNAPSHOT}
 ## Known Legacy Systems
 (Agent: Run a full project scan to populate this section with existing architectural patterns and debt.)
 EOF
+        )
     fi
     echo "   -> Legacy quarantine is active."
 fi

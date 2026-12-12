@@ -162,6 +162,16 @@ function isLegacyWorkspace(rootPath: string) {
     }
 }
 
+function writeGeneratedFileIfMissing(filePath: string, content: string) {
+    try {
+        fs.writeFileSync(filePath, content, { encoding: 'utf8', flag: 'wx' });
+    } catch (error) {
+        if ((error as NodeJS.ErrnoException).code !== 'EEXIST') {
+            throw error;
+        }
+    }
+}
+
 function createNextSteps(rootPath: string, locale: string, isLegacy: boolean) {
     const nextStepsPath = path.join(rootPath, 'NEXT_STEPS.md');
     if (fs.existsSync(nextStepsPath)) {
@@ -222,7 +232,7 @@ ${isLegacy ? '- Existing files were detected, so Legacy/Brownfield mode is activ
 Open the VS Code Command Palette and type \`Agent OS:\` to use these commands.
 `;
 
-    fs.writeFileSync(nextStepsPath, content, 'utf8');
+    writeGeneratedFileIfMissing(nextStepsPath, content);
     return nextStepsPath;
 }
 
@@ -246,7 +256,10 @@ function backupExistingFile(rootPath: string, dest: string, backupRoot: string |
     const relativePath = path.relative(rootPath, dest);
     const backupPath = path.join(backupRoot, relativePath);
     ensureDirectoryForFile(backupPath);
-    fs.copyFileSync(dest, backupPath);
+    // Preserve the first pre-install bytes, never an intermediate payload.
+    if (!fs.existsSync(backupPath)) {
+        fs.copyFileSync(dest, backupPath, fs.constants.COPYFILE_EXCL);
+    }
 }
 
 function resolveCollisionDestination(rootPath: string, dest: string, isLegacy: boolean) {
@@ -262,7 +275,7 @@ function resolveCollisionDestination(rootPath: string, dest: string, isLegacy: b
     return dest;
 }
 
-function copyRecursiveSync(src: string, dest: string, rootPath: string, isLegacy: boolean, backupRoot?: string) {
+function copyRecursiveSync(src: string, dest: string, rootPath: string, isLegacy: boolean, backupRoot?: string, preferredLocaleDir?: string) {
     if (!fs.existsSync(src)) {
         return;
     }
@@ -279,12 +292,18 @@ function copyRecursiveSync(src: string, dest: string, rootPath: string, isLegacy
                 path.join(dest, childItemName),
                 rootPath,
                 isLegacy,
-                backupRoot
+                backupRoot,
+                preferredLocaleDir
             );
         });
         return;
     }
 
+    // A localized file wins over its shared counterpart without a second write.
+    const preferred = preferredLocaleDir && path.join(preferredLocaleDir, path.relative(rootPath, dest));
+    if (preferred && fs.existsSync(preferred) && fs.statSync(preferred).isFile()) {
+        return;
+    }
     const finalDest = resolveCollisionDestination(rootPath, dest, isLegacy);
     ensureDirectoryForFile(finalDest);
     backupExistingFile(rootPath, finalDest, backupRoot);
@@ -314,13 +333,23 @@ ${formatWorkspaceSnapshot(snapshot)}
 ## Known Legacy Systems
 (Agent: Run a full project scan to populate this section with existing architectural patterns and debt.)
 `;
-    fs.writeFileSync(techDebtFile, legacyContent, 'utf8');
+    writeGeneratedFileIfMissing(techDebtFile, legacyContent);
 }
 
 function installAgentOSPayload(tempDir: string, rootPath: string, locale: string, isLegacy: boolean, snapshot: ReturnType<typeof collectWorkspaceSnapshot>) {
-    const backupRoot = isLegacy
-        ? path.join(rootPath, '.agentos-backups', safeTimestamp())
-        : undefined;
+    const localeDir = path.join(tempDir, locale);
+    if (!fs.existsSync(localeDir)) {
+        throw new Error(`Locale directory '${locale}' not found in the repository.`);
+    }
+    let backupRoot: string | undefined;
+    if (isLegacy) {
+        const backupParent = path.join(rootPath, '.agentos-backups');
+        if (fs.lstatSync(backupParent, { throwIfNoEntry: false })?.isSymbolicLink()) {
+            throw new Error('Backup directory must not be a symbolic link.');
+        }
+        fs.mkdirSync(backupParent, { recursive: true });
+        backupRoot = fs.mkdtempSync(path.join(backupParent, `${safeTimestamp()}-`));
+    }
 
     SHARED_DIRECTORIES.forEach((folder) => {
         copyRecursiveSync(
@@ -328,7 +357,8 @@ function installAgentOSPayload(tempDir: string, rootPath: string, locale: string
             path.join(rootPath, folder),
             rootPath,
             isLegacy,
-            backupRoot
+            backupRoot,
+            localeDir
         );
     });
 
@@ -338,14 +368,10 @@ function installAgentOSPayload(tempDir: string, rootPath: string, locale: string
             path.join(rootPath, fileName),
             rootPath,
             isLegacy,
-            backupRoot
+            backupRoot,
+            localeDir
         );
     });
-
-    const localeDir = path.join(tempDir, locale);
-    if (!fs.existsSync(localeDir)) {
-        throw new Error(`Locale directory '${locale}' not found in the repository.`);
-    }
 
     copyRecursiveSync(localeDir, rootPath, rootPath, isLegacy, backupRoot);
 
@@ -531,7 +557,9 @@ export function activate(context: vscode.ExtensionContext) {
                                 vscode.commands.executeCommand('agent-os.verifyGovernance');
                             }
                         });
-                        openMarkdownFile(nextStepsPath);
+                        if (fs.lstatSync(nextStepsPath, { throwIfNoEntry: false })?.isFile()) {
+                            openMarkdownFile(nextStepsPath);
+                        }
                         resolve();
                     } catch (e: any) {
                         vscode.window.showErrorMessage(`Error configuring workspace: ${e.message}`);

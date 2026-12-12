@@ -139,3 +139,7 @@ This prevents the common failure mode where an agent claims completion without e
 Universal Agent OS governs coding-agent work; it is not a hosted agent execution service. Preserve Phase-0, complete proportionate child planning, rollback, locale parity, free local/offline adoption and provider independence. Distinguish policy, source tests, runtime tests, independent acceptance and release readback.
 
 Universal Agent OS kodlama ajanı çalışmalarını yönetir; barındırılan bir ajan icra servisi değildir. Phase-0, orantılı ve eksiksiz alt planlama, geri dönüş, dil eşliği, ücretsiz yerel/offline benimseme ve sağlayıcı bağımsızlığı korunur. Politika, kaynak testleri, çalışma zamanı testleri, bağımsız kabul ve dağıtım readback kanıtları ayrı tutulur.
+
+### Brownfield installer collision safety
+
+The Bash, PowerShell and VS Code installers allocate an isolated backup root per legacy install, save pre-install collision bytes once and prefer localized files over overlapping shared payloads before writing. Generated onboarding helpers use create-only semantics. Backup-parent links are rejected. Collision restore is separate from whole-workspace rollback; the owner must keep a recoverable pre-install snapshot. No additional service or runtime dependency is introduced.
