@@ -167,3 +167,40 @@ def test_native_installer_process_safety():
         pytest.skip('NOT_RUN: node runtime unavailable')
     result = subprocess.run([node, '--test', str(ROOT / 'tests/installer-process-safety.test.cjs')], capture_output=True, timeout=120)
     assert result.returncode == 0, result.stdout + result.stderr
+
+
+@pytest.mark.parametrize('kind', ['leaf-link', 'dangling-leaf', 'directory-link', 'plans-link', 'file-as-directory', 'directory-as-file'])
+def test_conflict_preflight_preserves_workspace(install, tmp_path, kind):
+    target = tmp_path / 'workspace'
+    outside = tmp_path / 'outside'
+    outside.mkdir()
+    write(outside, 'sentinel', b'outside original')
+    write(target, 'AGENTS.md', b'user original')
+    try:
+        if kind == 'leaf-link':
+            (target / 'AGENTS.md').unlink()
+            (target / 'AGENTS.md').symlink_to(outside / 'sentinel')
+        elif kind == 'dangling-leaf':
+            (target / 'AGENTS.md').unlink()
+            (target / 'AGENTS.md').symlink_to(outside / 'missing')
+        elif kind == 'directory-link':
+            (target / '.github').symlink_to(outside, target_is_directory=True)
+        elif kind == 'plans-link':
+            (target / 'plans').symlink_to(outside, target_is_directory=True)
+        elif kind == 'file-as-directory':
+            write(target, '.github', b'user file')
+        else:
+            (target / 'AGENTS.md').unlink()
+            write(target, 'AGENTS.md/sentinel', b'user directory contents')
+    except (OSError, NotImplementedError):
+        pytest.skip('NOT_RUN: filesystem link creation unavailable')
+
+    def snapshot(root):
+        return {p.relative_to(root).as_posix(): ('link', os.readlink(p)) if p.is_symlink()
+                else ('dir',) if p.is_dir() else ('file', p.read_bytes())
+                for p in root.rglob('*')}
+
+    before, external = snapshot(target), snapshot(outside)
+    install(target, 'tr', expected=False)
+    assert snapshot(target) == before
+    assert snapshot(outside) == external

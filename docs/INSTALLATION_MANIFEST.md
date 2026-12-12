@@ -87,3 +87,9 @@ Her kurulum ayrı bir yedek dizini kullanır. Üzerine yazılan özgün dosyalar
 CLI bootstrap and VS Code Git clone pass arguments directly to the executable, without shell interpolation. The VS Code initializer clones into a unique OS temporary directory and cleans only its own directory on success or failure; existing workspace `.agentos-temp` entries are preserved. Default remote branch selection is unchanged. Cleanup failure is reported as a warning.
 
 CLI bootstrap ve VS Code Git clone argümanları kabuk yorumlaması olmadan doğrudan çalıştırılabilir dosyaya iletir. VS Code benzersiz bir işletim sistemi geçici dizinine klonlar ve başarılı veya başarısız sonuçta yalnız kendi dizinini temizler; çalışma alanındaki mevcut `.agentos-temp` korunur. Varsayılan uzak dal seçimi değişmez. Temizleme başarısızlığı uyarı olarak bildirilir.
+
+### Destination preflight / Hedef ön kontrolü
+
+Before creating a backup or copying the runtime payload, installers check intended destination paths and ancestors, including `plans/completed`, for symbolic links and file/directory type conflicts (PowerShell also rejects reparse points/junctions). A conflict stops installation before payload writes. Existing helper notes remain untouched. This check is not a transactional rollback, nor a guarantee against concurrent path changes, hard links or I/O failures after preflight.
+
+Kurulum araçları yedek oluşturmadan veya içerik kopyalamadan önce `plans/completed` dahil hedef yolları ve üst dizinleri sembolik bağlantı ve dosya/dizin türü çakışmalarına karşı kontrol eder (PowerShell reparse point/junction girdilerini de reddeder). Çakışma kurulumun içerik yazmadan durmasını sağlar. Mevcut yardımcı notlara dokunulmaz. Bu ön kontrol işlemsel geri alma değildir; eşzamanlı yol değişiklikleri, hard link veya ön kontrol sonrası G/Ç hataları için garanti vermez.

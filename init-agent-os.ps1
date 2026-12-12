@@ -244,6 +244,26 @@ function Backup-AgentOsCollision {
     }
 }
 
+# Reject links, junctions and type conflicts before copying or creating backups.
+function Assert-AgentOsDestination {
+    param([string]$RootPath, [string]$Destination, [bool]$Directory)
+
+    $root = [System.IO.Path]::GetFullPath($RootPath).TrimEnd([System.IO.Path]::DirectorySeparatorChar, [System.IO.Path]::AltDirectorySeparatorChar)
+    $prefix = $root + [System.IO.Path]::DirectorySeparatorChar
+    $probe = [System.IO.Path]::GetFullPath($Destination)
+    while (-not $probe.TrimEnd([System.IO.Path]::DirectorySeparatorChar, [System.IO.Path]::AltDirectorySeparatorChar).Equals($root, [System.StringComparison]::OrdinalIgnoreCase)) {
+        if (-not $probe.StartsWith($prefix, [System.StringComparison]::OrdinalIgnoreCase)) {
+            throw "Destination escapes workspace: $probe"
+        }
+        $entry = Get-Item -LiteralPath $probe -Force -ErrorAction SilentlyContinue
+        if ($entry -and (($entry.Attributes -band [System.IO.FileAttributes]::ReparsePoint) -or ($Directory -and -not $entry.PSIsContainer) -or (-not $Directory -and ($entry.PSIsContainer -or -not ($entry -is [System.IO.FileInfo]))))) {
+            throw "Unsafe destination or type conflict: $probe"
+        }
+        $probe = [System.IO.Path]::GetDirectoryName($probe)
+        $Directory = $true
+    }
+}
+
 function Copy-AgentOsItem {
     param(
         [string]$Source,
@@ -251,7 +271,8 @@ function Copy-AgentOsItem {
         [string]$RootPath,
         [bool]$IsLegacy,
         [string]$BackupRoot,
-        [string]$PreferredLocaleDir
+        [string]$PreferredLocaleDir,
+        [bool]$Preflight = $false
     )
 
     if (-not (Test-Path -LiteralPath $Source)) {
@@ -259,7 +280,8 @@ function Copy-AgentOsItem {
     }
 
     if (Test-Path -LiteralPath $Source -PathType Container) {
-        if (-not (Test-Path -LiteralPath $Destination)) {
+        Assert-AgentOsDestination -RootPath $RootPath -Destination $Destination -Directory $true
+        if (-not $Preflight -and -not (Test-Path -LiteralPath $Destination)) {
             New-Item -Path $Destination -ItemType Directory -Force | Out-Null
         }
 
@@ -270,7 +292,8 @@ function Copy-AgentOsItem {
                 -RootPath $RootPath `
                 -IsLegacy $IsLegacy `
                 -BackupRoot $BackupRoot `
-                -PreferredLocaleDir $PreferredLocaleDir
+                -PreferredLocaleDir $PreferredLocaleDir `
+                -Preflight $Preflight
         }
         return
     }
@@ -284,6 +307,8 @@ function Copy-AgentOsItem {
     }
 
     $finalDestination = Get-AgentOsDestination -RootPath $RootPath -Destination $Destination -IsLegacy $IsLegacy
+    Assert-AgentOsDestination -RootPath $RootPath -Destination $finalDestination -Directory $false
+    if ($Preflight) { return }
     $destinationDir = Split-Path -Parent $finalDestination
     if (-not (Test-Path -LiteralPath $destinationDir)) {
         New-Item -Path $destinationDir -ItemType Directory -Force | Out-Null
@@ -302,6 +327,8 @@ if (-not (Test-Path -Path $TargetDir -PathType Container)) {
     exit 1
 }
 
+$TargetDir = (Resolve-Path -LiteralPath $TargetDir).ProviderPath
+
 Write-Host "Loading '$Locale' locale pack..."
 
 $OsSource = Join-Path $SourceDir $Locale
@@ -311,6 +338,18 @@ if (-not (Test-Path -Path $OsSource -PathType Container)) {
 }
 
 $IsLegacy = $Legacy -or (Test-LegacyTarget -Path $TargetDir)
+Write-Host "Checking installation destinations..."
+foreach ($folder in $SharedDirectories) {
+    Copy-AgentOsItem -Source (Join-Path $SourceDir $folder) -Destination (Join-Path $TargetDir $folder) -RootPath $TargetDir -IsLegacy $IsLegacy -PreferredLocaleDir $OsSource -Preflight $true
+}
+foreach ($file in $SharedFiles) {
+    Copy-AgentOsItem -Source (Join-Path $SourceDir $file) -Destination (Join-Path $TargetDir $file) -RootPath $TargetDir -IsLegacy $IsLegacy -PreferredLocaleDir $OsSource -Preflight $true
+}
+Copy-AgentOsItem -Source $OsSource -Destination $TargetDir -RootPath $TargetDir -IsLegacy $IsLegacy -Preflight $true
+Assert-AgentOsDestination -RootPath $TargetDir -Destination (Join-Path $TargetDir "plans/completed") -Directory $true
+if ($IsLegacy) {
+    Assert-AgentOsDestination -RootPath $TargetDir -Destination (Join-Path $TargetDir ".agentos-backups") -Directory $true
+}
 $WorkspaceSnapshot = Get-AgentOsWorkspaceSnapshot -Path $TargetDir
 $BackupRoot = ""
 if ($IsLegacy) {

@@ -125,6 +125,7 @@ This repository is a fully operational and packaged governance framework.
 - Existing projects are detected before copying begins, so clean folders are not incorrectly marked as legacy.
 - Existing project collisions are backed up once per install in unique `.agentos-backups/` subdirectories; localized payload precedence preserves the pre-install bytes. Existing `NEXT_STEPS.md` and quarantine notes are not truncated. Keep a separate workspace snapshot for full rollback.
 - Installer subprocess arguments are passed literally; VS Code uses its own unique OS temporary clone directory without deleting an existing workspace `.agentos-temp`.
+- Installers preflight payload destinations and planning directories for existing symbolic links and file/directory conflicts before writing. Keep a separate recoverable snapshot for full rollback.
 - Existing user `README.md` files are preserved; Agent OS documentation is installed as `AGENT_OS_README.md` when needed.
 - `Agent OS: Verify Governance Gate` verifies required workspace files locally instead of depending on unpublished npm CLI availability.
 

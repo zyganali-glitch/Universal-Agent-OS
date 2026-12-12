@@ -51,6 +51,8 @@ if [[ "$LOCALE" != "en" && "$LOCALE" != "tr" ]]; then
     exit 1
 fi
 
+TARGET_DIR="$(cd -- "$TARGET_DIR" && pwd -P)"
+
 echo "Loading '$LOCALE' locale pack..."
 
 OS_SOURCE="$SOURCE_DIR/$LOCALE"
@@ -156,17 +158,7 @@ if [ "$LEGACY_FLAG" = "--legacy" ] || is_legacy_target; then
 fi
 
 BACKUP_ROOT=""
-WORKSPACE_SNAPSHOT=""
-if [ "$LEGACY_MODE" -eq 1 ]; then
-    WORKSPACE_SNAPSHOT="$(workspace_snapshot "$TARGET_DIR")"
-    local_backup_parent="$TARGET_DIR/.agentos-backups"
-    if [ -L "$local_backup_parent" ]; then
-        echo "ERROR: Backup directory must not be a symbolic link." >&2
-        exit 1
-    fi
-    mkdir -p "$local_backup_parent"
-    BACKUP_ROOT="$(mktemp -d "$local_backup_parent/$(date +%Y%m%d-%H%M%S)-XXXXXXXX")"
-fi
+PREFLIGHT_ONLY=1
 
 resolve_destination() {
     local dest="$1"
@@ -178,6 +170,23 @@ resolve_destination() {
         fi
     fi
     echo "$dest"
+}
+
+# Reject unsafe destination entries before any payload or backup is written.
+assert_destination() {
+    local probe="$1" kind="$2"
+    while [ "$probe" != "$TARGET_DIR" ]; do
+        if [[ "$probe" != "$TARGET_DIR/"* ]]; then
+            echo "ERROR: Destination escapes workspace: $probe" >&2
+            exit 1
+        fi
+        if [ -L "$probe" ] || { [ -e "$probe" ] && { { [ "$kind" = directory ] && [ ! -d "$probe" ]; } || { [ "$kind" = file ] && [ ! -f "$probe" ]; }; }; }; then
+            echo "ERROR: Unsafe destination or type conflict: $probe" >&2
+            exit 1
+        fi
+        probe="$(dirname -- "$probe")"
+        kind=directory
+    done
 }
 
 backup_collision() {
@@ -205,6 +214,8 @@ copy_file() {
         return
     fi
     final_dest="$(resolve_destination "$dest")"
+    assert_destination "$final_dest" file
+    if [ "$PREFLIGHT_ONLY" -eq 1 ]; then return; fi
     mkdir -p "$(dirname "$final_dest")"
     backup_collision "$final_dest"
     cp -f "$src" "$final_dest"
@@ -223,29 +234,52 @@ copy_tree() {
         return
     fi
 
-    mkdir -p "$dest"
+    assert_destination "$dest" directory
+    if [ "$PREFLIGHT_ONLY" -eq 0 ]; then mkdir -p "$dest"; fi
     while IFS= read -r -d '' item; do
         local relative="${item#"$src"/}"
         local target="$dest/$relative"
         if [ -d "$item" ]; then
-            mkdir -p "$target"
+            assert_destination "$target" directory
+            if [ "$PREFLIGHT_ONLY" -eq 0 ]; then mkdir -p "$target"; fi
         else
             copy_file "$item" "$target"
         fi
     done < <(find "$src" -mindepth 1 -print0)
 }
 
-echo "Copying shared Agent OS runtime files..."
-for folder in "${SHARED_DIRECTORIES[@]}"; do
-    copy_tree "$SOURCE_DIR/$folder" "$TARGET_DIR/$folder"
-done
+copy_payload() {
+    for folder in "${SHARED_DIRECTORIES[@]}"; do
+        copy_tree "$SOURCE_DIR/$folder" "$TARGET_DIR/$folder"
+    done
+    for file in "${SHARED_FILES[@]}"; do
+        copy_tree "$SOURCE_DIR/$file" "$TARGET_DIR/$file"
+    done
+    copy_tree "$OS_SOURCE" "$TARGET_DIR"
+}
 
-for file in "${SHARED_FILES[@]}"; do
-    copy_tree "$SOURCE_DIR/$file" "$TARGET_DIR/$file"
-done
+echo "Checking installation destinations..."
+copy_payload
+assert_destination "$TARGET_DIR/plans/completed" directory
+if [ "$LEGACY_MODE" -eq 1 ]; then
+    assert_destination "$TARGET_DIR/.agentos-backups" directory
+fi
 
-echo "Copying localized Agent OS files..."
-copy_tree "$OS_SOURCE" "$TARGET_DIR"
+WORKSPACE_SNAPSHOT=""
+if [ "$LEGACY_MODE" -eq 1 ]; then
+    WORKSPACE_SNAPSHOT="$(workspace_snapshot "$TARGET_DIR")"
+    local_backup_parent="$TARGET_DIR/.agentos-backups"
+    if [ -L "$local_backup_parent" ]; then
+        echo "ERROR: Backup directory must not be a symbolic link." >&2
+        exit 1
+    fi
+    mkdir -p "$local_backup_parent"
+    BACKUP_ROOT="$(mktemp -d "$local_backup_parent/$(date +%Y%m%d-%H%M%S)-XXXXXXXX")"
+fi
+
+PREFLIGHT_ONLY=0
+echo "Copying shared and localized Agent OS runtime files..."
+copy_payload
 
 echo "Creating planning directory and archive..."
 mkdir -p "$TARGET_DIR/plans/completed"

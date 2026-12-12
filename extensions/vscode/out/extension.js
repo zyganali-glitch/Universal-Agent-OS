@@ -250,17 +250,34 @@ function resolveCollisionDestination(rootPath, dest, isLegacy) {
     }
     return dest;
 }
-function copyRecursiveSync(src, dest, rootPath, isLegacy, backupRoot, preferredLocaleDir) {
+// Reject links and file/directory conflicts on every write path, including ancestors.
+function assertDestination(rootPath, dest, directory) {
+    const relative = path.relative(rootPath, dest);
+    if (path.isAbsolute(relative) || relative === '..' || relative.startsWith(`..${path.sep}`)) {
+        throw new Error(`Destination escapes workspace: ${dest}`);
+    }
+    let probe = dest;
+    while (path.relative(rootPath, probe) !== '') {
+        const stats = fs.lstatSync(probe, { throwIfNoEntry: false });
+        if (stats && (stats.isSymbolicLink() || (directory ? !stats.isDirectory() : !stats.isFile()))) {
+            throw new Error(`Unsafe destination or type conflict: ${probe}`);
+        }
+        probe = path.dirname(probe);
+        directory = true;
+    }
+}
+function copyRecursiveSync(src, dest, rootPath, isLegacy, backupRoot, preferredLocaleDir, preflight = false) {
     if (!fs.existsSync(src)) {
         return;
     }
     const stats = fs.statSync(src);
     if (stats.isDirectory()) {
-        if (!fs.existsSync(dest)) {
+        assertDestination(rootPath, dest, true);
+        if (!preflight && !fs.existsSync(dest)) {
             fs.mkdirSync(dest, { recursive: true });
         }
         fs.readdirSync(src).forEach((childItemName) => {
-            copyRecursiveSync(path.join(src, childItemName), path.join(dest, childItemName), rootPath, isLegacy, backupRoot, preferredLocaleDir);
+            copyRecursiveSync(path.join(src, childItemName), path.join(dest, childItemName), rootPath, isLegacy, backupRoot, preferredLocaleDir, preflight);
         });
         return;
     }
@@ -270,6 +287,9 @@ function copyRecursiveSync(src, dest, rootPath, isLegacy, backupRoot, preferredL
         return;
     }
     const finalDest = resolveCollisionDestination(rootPath, dest, isLegacy);
+    assertDestination(rootPath, finalDest, false);
+    if (preflight)
+        return;
     ensureDirectoryForFile(finalDest);
     backupExistingFile(rootPath, finalDest, backupRoot);
     fs.copyFileSync(src, finalDest);
@@ -304,6 +324,20 @@ function installAgentOSPayload(tempDir, rootPath, locale, isLegacy, snapshot) {
         throw new Error(`Locale directory '${locale}' not found in the repository.`);
     }
     let backupRoot;
+    const copyPayload = (preflight) => {
+        SHARED_DIRECTORIES.forEach((folder) => {
+            copyRecursiveSync(path.join(tempDir, folder), path.join(rootPath, folder), rootPath, isLegacy, backupRoot, localeDir, preflight);
+        });
+        SHARED_FILES.forEach((fileName) => {
+            copyRecursiveSync(path.join(tempDir, fileName), path.join(rootPath, fileName), rootPath, isLegacy, backupRoot, localeDir, preflight);
+        });
+        copyRecursiveSync(localeDir, rootPath, rootPath, isLegacy, backupRoot, undefined, preflight);
+    };
+    copyPayload(true);
+    assertDestination(rootPath, path.join(rootPath, 'plans', 'completed'), true);
+    if (isLegacy) {
+        assertDestination(rootPath, path.join(rootPath, '.agentos-backups'), true);
+    }
     if (isLegacy) {
         const backupParent = path.join(rootPath, '.agentos-backups');
         if (fs.lstatSync(backupParent, { throwIfNoEntry: false })?.isSymbolicLink()) {
@@ -312,13 +346,7 @@ function installAgentOSPayload(tempDir, rootPath, locale, isLegacy, snapshot) {
         fs.mkdirSync(backupParent, { recursive: true });
         backupRoot = fs.mkdtempSync(path.join(backupParent, `${safeTimestamp()}-`));
     }
-    SHARED_DIRECTORIES.forEach((folder) => {
-        copyRecursiveSync(path.join(tempDir, folder), path.join(rootPath, folder), rootPath, isLegacy, backupRoot, localeDir);
-    });
-    SHARED_FILES.forEach((fileName) => {
-        copyRecursiveSync(path.join(tempDir, fileName), path.join(rootPath, fileName), rootPath, isLegacy, backupRoot, localeDir);
-    });
-    copyRecursiveSync(localeDir, rootPath, rootPath, isLegacy, backupRoot);
+    copyPayload(false);
     const completedPlansDir = path.join(rootPath, 'plans', 'completed');
     if (!fs.existsSync(completedPlansDir)) {
         fs.mkdirSync(completedPlansDir, { recursive: true });
