@@ -1,7 +1,7 @@
 {
   "format": 1,
   "baseCommit": "6b83b06212101c238ec28076a2ba7ae819f483f2",
-  "observedSource": "65ca5852a95eba52802136fd78d9fbb1185c4a9d",
+  "observedSource": "fe912d0fda23a011be22e676afd1c39fa3c63c5f",
   "classification": "P-00 source-only rehearsal; NOT an approved production allowlist; regenerate at P-08",
   "allowed": [
     {
@@ -183,7 +183,7 @@
       "after": {
         "mode": "100644",
         "type": "blob",
-        "sha": "e3740119ff5e58fd5b477659485910911c9af39d"
+        "sha": "4ac8da136980f6751858baf4df3d8b6bd3fd019c"
       }
     },
     {
@@ -196,7 +196,7 @@
       "after": {
         "mode": "100644",
         "type": "blob",
-        "sha": "e7f8e752b4dfff11aadc017f09c45f07a12668f3"
+        "sha": "c41f254d86b4bebaf836b9bd36e333dece8bce2a"
       }
     },
     {
@@ -248,7 +248,7 @@
       "after": {
         "mode": "100644",
         "type": "blob",
-        "sha": "798bc64220be58c7d8dafe409f6e7eb55c2b431e"
+        "sha": "416d9647f2c5ad79fc21efa5e19a7ae2c90967a8"
       }
     },
     {
@@ -287,7 +287,7 @@
       "after": {
         "mode": "100644",
         "type": "blob",
-        "sha": "de99b7cb600a78372863cf2055ac00bff36b3870"
+        "sha": "a59a3392714d7a80cd6010dce7a697bf41875bed"
       }
     },
     {
@@ -638,7 +638,7 @@
       "after": {
         "mode": "100644",
         "type": "blob",
-        "sha": "18519ffc7c978e0b5dc6f463582f6ef5bcc03eef"
+        "sha": "170635a68520eec32c477b3b0814c2d07d438f15"
       }
     },
     {
@@ -651,7 +651,7 @@
       "after": {
         "mode": "100644",
         "type": "blob",
-        "sha": "d10d0cbbfd1e5d229e027c3413e0a3cf486e49be"
+        "sha": "ab3034aee9c65948c991840e715d66ff0f91c95e"
       }
     },
     {
@@ -677,7 +677,7 @@
       "after": {
         "mode": "100644",
         "type": "blob",
-        "sha": "2c1b82d05cf3e1f99e629cb88cddbff686bef562"
+        "sha": "910155bc9c4a7fc4d131410643daac5037d147d7"
       }
     },
     {
@@ -784,7 +784,7 @@
       "after": {
         "mode": "100644",
         "type": "blob",
-        "sha": "b0a1183679e7f75f246a387b1350057306544ff9"
+        "sha": "8d90227c3cea082463c72d2c7d0684b3aaef8e9c"
       }
     },
     {

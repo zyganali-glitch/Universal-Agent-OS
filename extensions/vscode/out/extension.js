@@ -144,13 +144,23 @@ function isLegacyWorkspace(rootPath) {
     return fs.readdirSync(rootPath).some((entry) => !CLEAN_FOLDER_IGNORES.has(entry));
 }
 function writeGeneratedFileIfMissing(filePath, content) {
+    if (fs.lstatSync(filePath, { throwIfNoEntry: false }))
+        return;
+    const stage = fs.mkdtempSync(path.join(path.dirname(filePath), '.agentos-stage-'));
+    const stagedFile = path.join(stage, 'payload');
     try {
-        fs.writeFileSync(filePath, content, { encoding: 'utf8', flag: 'wx' });
-    }
-    catch (error) {
-        if (error.code !== 'EEXIST') {
-            throw error;
+        fs.writeFileSync(stagedFile, content, { encoding: 'utf8', flag: 'wx' });
+        // Publish completed bytes without replacing an entry created in the meantime.
+        try {
+            fs.linkSync(stagedFile, filePath);
         }
+        catch (error) {
+            if (error.code !== 'EEXIST')
+                throw error;
+        }
+    }
+    finally {
+        fs.rmSync(stage, { recursive: true, force: true });
     }
 }
 function createNextSteps(rootPath, locale, isLegacy) {
@@ -379,6 +389,7 @@ function installAgentOSPayload(tempDir, rootPath, locale, isLegacy, snapshot) {
         if (isLegacy) {
             createLegacyQuarantine(rootPath, 'VS Code extension', snapshot);
         }
+        return createNextSteps(rootPath, locale, isLegacy);
     }
     catch (error) {
         const detail = error instanceof Error ? error.message : String(error);
@@ -524,8 +535,7 @@ function activate(context) {
                     }
                     try {
                         progress.report({ message: `Configuring workspace (${locale})...` });
-                        installAgentOSPayload(tempDir, rootPath, locale, isLegacy, workspaceSnapshot);
-                        const nextStepsPath = createNextSteps(rootPath, locale, isLegacy);
+                        const nextStepsPath = installAgentOSPayload(tempDir, rootPath, locale, isLegacy, workspaceSnapshot);
                         const legacyNote = isLegacy ? ' Existing project mode enabled; collisions were backed up.' : '';
                         vscode.window.showInformationMessage(`Universal Agent OS (${locale}) initialized in this workspace.${legacyNote}`, 'Start Phase-0', 'Verify').then((action) => {
                             if (action === 'Start Phase-0') {

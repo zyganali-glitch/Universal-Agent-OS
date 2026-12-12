@@ -161,12 +161,19 @@ function isLegacyWorkspace(rootPath: string) {
 }
 
 function writeGeneratedFileIfMissing(filePath: string, content: string) {
+    if (fs.lstatSync(filePath, { throwIfNoEntry: false })) return;
+    const stage = fs.mkdtempSync(path.join(path.dirname(filePath), '.agentos-stage-'));
+    const stagedFile = path.join(stage, 'payload');
     try {
-        fs.writeFileSync(filePath, content, { encoding: 'utf8', flag: 'wx' });
-    } catch (error) {
-        if ((error as NodeJS.ErrnoException).code !== 'EEXIST') {
-            throw error;
+        fs.writeFileSync(stagedFile, content, { encoding: 'utf8', flag: 'wx' });
+        // Publish completed bytes without replacing an entry created in the meantime.
+        try {
+            fs.linkSync(stagedFile, filePath);
+        } catch (error) {
+            if ((error as NodeJS.ErrnoException).code !== 'EEXIST') throw error;
         }
+    } finally {
+        fs.rmSync(stage, { recursive: true, force: true });
     }
 }
 
@@ -441,6 +448,7 @@ function installAgentOSPayload(tempDir: string, rootPath: string, locale: string
         if (isLegacy) {
             createLegacyQuarantine(rootPath, 'VS Code extension', snapshot);
         }
+        return createNextSteps(rootPath, locale, isLegacy);
     } catch (error) {
         const detail = error instanceof Error ? error.message : String(error);
         const recovery = backupRoot ? ` Collision backups retained at: ${backupRoot}.` : '';
@@ -606,8 +614,7 @@ export function activate(context: vscode.ExtensionContext) {
                     
                     try {
                         progress.report({ message: `Configuring workspace (${locale})...` });
-                        installAgentOSPayload(tempDir, rootPath, locale, isLegacy, workspaceSnapshot);
-                        const nextStepsPath = createNextSteps(rootPath, locale, isLegacy);
+                        const nextStepsPath = installAgentOSPayload(tempDir, rootPath, locale, isLegacy, workspaceSnapshot);
 
                         const legacyNote = isLegacy ? ' Existing project mode enabled; collisions were backed up.' : '';
                         vscode.window.showInformationMessage(

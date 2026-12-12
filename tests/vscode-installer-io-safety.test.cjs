@@ -120,3 +120,81 @@ for (const locale of ['en', 'tr']) test(`${locale} success preserves user notes 
     assert.equal(fs.readFileSync(path.join(f.target, 'NEXT_STEPS.md'), 'utf8'), 'user notes');
     f.noStages();
 });
+
+// Exercise generated notes through the real payload installer, including the
+// old caller contract so baseline failures are observable before the repair.
+function generatedFixture(t, locale, legacy, note, fault) {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'uaos-notes-'));
+    t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+    const source = path.join(root, 'source');
+    const target = path.join(root, 'workspace');
+    fs.mkdirSync(path.join(source, locale), { recursive: true });
+    fs.mkdirSync(target);
+    fs.writeFileSync(path.join(source, locale, 'AGENTS.md'), 'new rules');
+    if (legacy) fs.writeFileSync(path.join(target, 'AGENTS.md'), 'original rules');
+    const file = path.join(target, note);
+    let activeFault = fault;
+    const injected = Object.create(fs);
+    injected.writeFileSync = (dest, data, ...args) => {
+        const title = note === 'NEXT_STEPS.md' ? '# Agent OS Next Steps' : '# Legacy Quarantine & Tech Debt';
+        if (activeFault === 'write' && String(data).startsWith(title)) {
+            fs.writeFileSync(dest, 'partial bytes', ...args);
+            throw new Error('injected note write failure');
+        }
+        return fs.writeFileSync(dest, data, ...args);
+    };
+    injected.linkSync = (src, dest) => {
+        if (dest === file && activeFault === 'publish') throw new Error('injected note publication failure');
+        if (dest === file && activeFault === 'collision') fs.writeFileSync(dest, 'concurrent note', { flag: 'wx' });
+        return fs.linkSync(src, dest);
+    };
+    const api = vm.runInNewContext(fragment + '\n({installAgentOSPayload, createNextSteps})', {
+        fs: injected, path, SHARED_DIRECTORIES: [], SHARED_FILES: [],
+        safeTimestamp: () => 'fixed', formatWorkspaceSnapshot: () => 'fixture snapshot', Error
+    });
+    const run = () => api.installAgentOSPayload(source, target, locale, legacy, {}) ?? api.createNextSteps(target, locale, legacy);
+    const retry = () => { activeFault = ''; return run(); };
+    const noStages = () => assert.ok(!fs.readdirSync(target, { recursive: true }).some(name => name.includes('.agentos-stage-')));
+    return { target, file, run, retry, noStages };
+}
+
+for (const locale of ['en', 'tr']) {
+    for (const [legacy, note] of [[false, 'NEXT_STEPS.md'], [true, 'NEXT_STEPS.md'], [true, 'TECH_DEBT_AND_SECURITY.md']]) {
+        for (const fault of ['write', 'publish']) test(`${locale} ${legacy ? 'legacy' : 'greenfield'} ${note} ${fault} failure and retry`, t => {
+            const f = generatedFixture(t, locale, legacy, note, fault);
+            assert.throws(f.run, error => {
+                assert.match(error.message, /earlier changes may remain/);
+                if (legacy) {
+                    const root = error.message.match(/Collision backups retained at: (.*?)\. Use the pre-install/)[1];
+                    assert.equal(fs.readFileSync(path.join(root, 'AGENTS.md'), 'utf8'), 'original rules');
+                }
+                return true;
+            });
+            assert.equal(fs.existsSync(f.file), false);
+            f.noStages();
+            const quarantine = path.join(f.target, 'TECH_DEBT_AND_SECURITY.md');
+            const completed = legacy && note === 'NEXT_STEPS.md' ? fs.readFileSync(quarantine) : null;
+            assert.equal(f.retry(), path.join(f.target, 'NEXT_STEPS.md'));
+            assert.match(fs.readFileSync(f.file, 'utf8'), note === 'NEXT_STEPS.md' ? /Phase-0/ : /fixture snapshot/);
+            if (completed) assert.deepEqual(fs.readFileSync(quarantine), completed);
+            f.noStages();
+        });
+    }
+    test(`${locale} generated note concurrent publication preserves winner`, t => {
+        const f = generatedFixture(t, locale, true, 'NEXT_STEPS.md', 'collision');
+        assert.equal(f.run(), f.file);
+        assert.equal(fs.readFileSync(f.file, 'utf8'), 'concurrent note');
+        f.noStages();
+    });
+}
+
+for (const kind of ['directory', 'dangling-link']) test(`existing generated note ${kind} is preserved`, t => {
+    const f = generatedFixture(t, 'en', true, 'NEXT_STEPS.md', '');
+    if (kind === 'directory') fs.mkdirSync(f.file);
+    else fs.symlinkSync(path.join(f.target, 'missing'), f.file);
+    assert.equal(f.run(), f.file);
+    if (kind === 'directory') assert.ok(fs.lstatSync(f.file).isDirectory());
+    else assert.ok(fs.lstatSync(f.file).isSymbolicLink());
+    assert.equal(fs.existsSync(path.join(f.target, 'missing')), false);
+    f.noStages();
+});
