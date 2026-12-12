@@ -1,7 +1,7 @@
 {
   "format": 1,
   "baseCommit": "6b83b06212101c238ec28076a2ba7ae819f483f2",
-  "observedSource": "825fb22d629540408a4f5c4900219ad4197961e7",
+  "observedSource": "013f13a9deb3a4ac3fba51edd6a406f5d2536288",
   "classification": "P-00 source-only rehearsal; NOT an approved production allowlist; regenerate at P-08",
   "allowed": [
     {
@@ -183,7 +183,7 @@
       "after": {
         "mode": "100644",
         "type": "blob",
-        "sha": "ce732049d48dbc4848a5c968d37fd9c770ed06db"
+        "sha": "cdd6e0a65001d3ebc59b60941eacabd0176281fa"
       }
     },
     {
@@ -196,7 +196,7 @@
       "after": {
         "mode": "100644",
         "type": "blob",
-        "sha": "4203c6e6e0298cdf1ba29fe4ed4dbe3cb94f488c"
+        "sha": "edf2b4cc9d06a413e5ff561009cfa6cc0bf99f64"
       }
     },
     {
@@ -257,7 +257,7 @@
       "after": {
         "mode": "100644",
         "type": "blob",
-        "sha": "77478b523a03ac76309340a58f59a6eca5f0bbc2"
+        "sha": "dade9cef05ba109a95111ee791b56a4531f43068"
       }
     },
     {
@@ -296,7 +296,7 @@
       "after": {
         "mode": "100644",
         "type": "blob",
-        "sha": "e44883e65e9209a72ff834e139bf6b6d7205ba84"
+        "sha": "e2bd1214fcce4dc15c0660180ef565c88d86bfd3"
       }
     },
     {
@@ -638,6 +638,19 @@
       }
     },
     {
+      "path": "extensions/vscode/README.md",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "dc09f42c1fcb15854970b22b90a20e7778e40ea3"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "ac5d2f7321aa62c056f1fb3926ca27f39892df8a"
+      }
+    },
+    {
       "path": "extensions/vscode/out/extension.js",
       "before": {
         "mode": "100644",
@@ -647,7 +660,7 @@
       "after": {
         "mode": "100644",
         "type": "blob",
-        "sha": "343ab342eec85a53854be07fd2fa40fc58fc53fc"
+        "sha": "7539f21aab253384b215d676bd4496f13f456557"
       }
     },
     {
@@ -660,7 +673,7 @@
       "after": {
         "mode": "100644",
         "type": "blob",
-        "sha": "9ecde4659e02c7405ee75a49f3e06a3e6582b470"
+        "sha": "7a370051397ca7209dba07a738033af560f8c686"
       }
     },
     {
@@ -686,7 +699,7 @@
       "after": {
         "mode": "100644",
         "type": "blob",
-        "sha": "882179789660e1594163122022c9e55238bdbb3d"
+        "sha": "62677ed65a569849c9979e1552c991869301a1bf"
       }
     },
     {
@@ -830,6 +843,15 @@
         "mode": "100644",
         "type": "blob",
         "sha": "8676a78e45dea9c33efacd00463761665e997cde"
+      }
+    },
+    {
+      "path": "tests/vscode-workspace-inspection.test.cjs",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "43bede6e80784cd2c4ed29ad53384a7ce4ba3628"
       }
     },
     {

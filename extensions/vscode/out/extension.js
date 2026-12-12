@@ -65,72 +65,70 @@ function safeTimestamp() {
     return new Date().toISOString().replace(/[:.]/g, '-');
 }
 function collectWorkspaceSnapshot(rootPath) {
-    const topLevelEntries = fs.readdirSync(rootPath)
-        .filter((entry) => !CLEAN_FOLDER_IGNORES.has(entry))
-        .sort();
-    const markers = [
-        'package.json',
-        'pyproject.toml',
-        'requirements.txt',
-        'Cargo.toml',
-        'go.mod',
-        'pom.xml',
-        'build.gradle',
-        'composer.json',
-        'Gemfile',
-        'src',
-        'app',
-        'pages',
-        'public',
-        'README.md'
-    ].filter((marker) => fs.existsSync(path.join(rootPath, marker)));
+    const readEntries = (dirPath) => fs.readdirSync(dirPath, { withFileTypes: true })
+        .filter(entry => !CLEAN_FOLDER_IGNORES.has(entry.name));
+    const rootEntries = readEntries(rootPath);
+    const topLevelEntries = rootEntries.map(entry => entry.name).sort();
+    const directoryMarkers = new Set(['src', 'app', 'pages', 'public']);
+    const fileMarkers = new Set(['package.json', 'pyproject.toml', 'requirements.txt', 'Cargo.toml',
+        'go.mod', 'pom.xml', 'build.gradle', 'composer.json', 'Gemfile', 'README.md']);
+    const markers = rootEntries.filter(entry => (entry.isDirectory() && directoryMarkers.has(entry.name)) ||
+        (entry.isFile() && fileMarkers.has(entry.name))).map(entry => entry.name).sort();
     let fileCount = 0;
     let directoryCount = 0;
+    let otherCount = 0;
+    let truncated = false;
     const visitLimit = 2000;
-    const visit = (dirPath) => {
-        if ((fileCount + directoryCount) >= visitLimit) {
-            return;
-        }
-        for (const entry of fs.readdirSync(dirPath, { withFileTypes: true })) {
-            if (CLEAN_FOLDER_IGNORES.has(entry.name)) {
-                continue;
+    const pending = [];
+    let entries = rootEntries;
+    let dirPath = rootPath;
+    // Iterative traversal avoids recursion depth limits; only regular directories are visited.
+    scan: while (true) {
+        for (const entry of entries) {
+            if (fileCount + directoryCount + otherCount === visitLimit) {
+                truncated = true;
+                break scan;
             }
-            const entryPath = path.join(dirPath, entry.name);
             if (entry.isDirectory()) {
                 directoryCount++;
-                visit(entryPath);
+                pending.push(path.join(dirPath, entry.name));
             }
-            else {
+            else if (entry.isFile()) {
                 fileCount++;
             }
-            if ((fileCount + directoryCount) >= visitLimit) {
-                return;
+            else {
+                otherCount++;
             }
         }
-    };
-    visit(rootPath);
-    return {
-        topLevelEntries,
-        markers,
-        fileCount,
-        directoryCount,
-        truncated: (fileCount + directoryCount) >= visitLimit
-    };
+        const next = pending.pop();
+        if (next === undefined)
+            break;
+        dirPath = next;
+        entries = readEntries(dirPath); // Propagate scan failures; do not publish partial inventory.
+    }
+    return { topLevelEntries, markers, fileCount, directoryCount, otherCount, truncated };
 }
 function formatWorkspaceSnapshot(snapshot) {
+    // Escape controls and Markdown punctuation so a filename cannot become a new report line or link.
+    const displayName = (name) => JSON.stringify(name)
+        .replace(/[\u007f-\u009f\u2028-\u202e\u2066-\u2069]/g, ch => `\\u${ch.charCodeAt(0).toString(16).padStart(4, '0')}`)
+        .replace(/[\\`*_{}\[\]()<>!#|]/g, '\\$&');
     const topLevel = snapshot.topLevelEntries.length > 0
-        ? snapshot.topLevelEntries.slice(0, 30).map((entry) => `- ${entry}`).join('\n')
+        ? snapshot.topLevelEntries.slice(0, 30).map(entry => `- ${displayName(entry)}`).join('\n')
         : '- No existing project files detected.';
     const markers = snapshot.markers.length > 0
-        ? snapshot.markers.map((entry) => `- ${entry}`).join('\n')
+        ? snapshot.markers.map(entry => `- ${entry}`).join('\n')
         : '- No common project markers detected.';
     const truncatedNote = snapshot.truncated
-        ? '\n- Scan note: large repository; counts were capped for install-time safety.'
+        ? '\n- Scan note: inventory capped at 2,000 entries; counts are partial.'
         : '';
+    const displayNote = snapshot.topLevelEntries.length > 30 ? '\n- Display note: showing the first 30 top-level names.' : '';
     return `## Existing Project Snapshot
+- Inventory only; not a recoverable workspace backup.
 - Existing top-level entries: ${snapshot.topLevelEntries.length}
-- Estimated files scanned: ${snapshot.fileCount}
-- Estimated directories scanned: ${snapshot.directoryCount}${truncatedNote}
+- Regular files scanned: ${snapshot.fileCount}
+- Directories scanned: ${snapshot.directoryCount}
+- Other entries scanned (including symbolic links): ${snapshot.otherCount}${truncatedNote}${displayNote}
 
 ### Top-Level Entries
 ${topLevel}
@@ -330,9 +328,10 @@ function copyRecursiveSync(src, dest, rootPath, isLegacy, backupRoot, preferredL
 }
 function createLegacyQuarantine(rootPath, onboardedBy, snapshot) {
     const techDebtFile = path.join(rootPath, 'TECH_DEBT_AND_SECURITY.md');
-    if (fs.existsSync(techDebtFile)) {
+    if (fs.lstatSync(techDebtFile, { throwIfNoEntry: false }))
         return;
-    }
+    if (!snapshot)
+        throw new Error('Quarantine entry disappeared after preflight; retry with a fresh inventory.');
     const legacyContent = `# Legacy Quarantine & Tech Debt
 
 > [!WARNING]
@@ -367,6 +366,9 @@ function installAgentOSPayload(tempDir, rootPath, locale, isLegacy, snapshot) {
         });
         copyRecursiveSync(localeDir, rootPath, rootPath, isLegacy, backupRoot, undefined, preflight);
     };
+    if (isLegacy && !snapshot && !fs.lstatSync(path.join(rootPath, 'TECH_DEBT_AND_SECURITY.md'), { throwIfNoEntry: false })) {
+        throw new Error('Quarantine entry disappeared after preflight; retry with a fresh inventory.');
+    }
     copyPayload(true);
     assertDestination(rootPath, path.join(rootPath, 'plans', 'completed'), true);
     if (isLegacy) {
@@ -416,43 +418,80 @@ function installAgentOSPayload(tempDir, rootPath, locale, isLegacy, snapshot) {
         throw new Error(`${detail}. Installation did not complete; earlier changes may remain.${recovery} Use the pre-install workspace snapshot for full recovery. A retry re-evaluates the current workspace; the original install classification is not guaranteed.`);
     }
 }
-function verifyTargetWorkspace(rootPath) {
-    const missing = TARGET_REQUIRED_FILES.filter((relativePath) => {
-        return !fs.existsSync(path.join(rootPath, relativePath));
-    });
-    const localeWorkflow = ['.agent/workflows/continue.md', '.agent/workflows/devam.md'].some((relativePath) => {
-        return fs.existsSync(path.join(rootPath, relativePath));
-    });
-    if (!localeWorkflow) {
-        missing.push('.agent/workflows/continue.md or .agent/workflows/devam.md');
+// Match CLI fixed-path structural checks. The caller selects the workspace root;
+// this is not a concurrent filesystem mutation guard or semantic plan validation.
+function inspectSurface(rootPath, relativePath, kind = 'file') {
+    const parts = relativePath.split('/');
+    let current = rootPath;
+    for (let i = 0; i < parts.length; i++) {
+        current = path.join(current, parts[i]);
+        let stat;
+        try {
+            stat = fs.lstatSync(current);
+        }
+        catch (error) {
+            const code = error.code;
+            return code === 'ENOENT' ? 'MISSING' : `UNAVAILABLE (${code || 'I/O error'})`;
+        }
+        const expected = i === parts.length - 1 ? kind : 'directory';
+        if (stat.isSymbolicLink() || !(expected === 'directory' ? stat.isDirectory() : stat.isFile())) {
+            return `INVALID (expected ${expected}: ${parts.slice(0, i + 1).join('/')})`;
+        }
     }
-    return missing;
+    return null;
 }
-function buildStatusReport(rootPath, missing) {
-    const requiredStatus = TARGET_REQUIRED_FILES
-        .map((relativePath) => {
-        const exists = fs.existsSync(path.join(rootPath, relativePath));
-        return `- ${exists ? '[x]' : '[ ]'} ${relativePath}`;
-    })
-        .join('\n');
+function inspectRequiredSurfaces(rootPath) {
+    const results = TARGET_REQUIRED_FILES.map(relativePath => ({
+        relativePath,
+        problem: inspectSurface(rootPath, relativePath, relativePath === 'plans' || relativePath === 'plans/completed' ? 'directory' : 'file')
+    }));
+    const workflows = ['.agent/workflows/continue.md', '.agent/workflows/devam.md'];
+    const problems = workflows.map(name => inspectSurface(rootPath, name));
+    results.push({ relativePath: workflows.join(' or '), problem: problems.includes(null) ? null
+            : workflows.map((name, i) => `${name}: ${problems[i]}`).join('; ') });
+    return results;
+}
+function verifyTargetWorkspace(rootPath) {
+    return inspectRequiredSurfaces(rootPath).filter(result => result.problem)
+        .map(result => `${result.relativePath}: ${result.problem}`);
+}
+function buildStatusReport(rootPath) {
+    const required = inspectRequiredSurfaces(rootPath);
+    const row = (relativePath, problem) => `- ${problem ? '[ ]' : '[x]'} ${relativePath}${problem ? ` — ${problem}` : ''}`;
+    const requiredStatus = required.map(result => row(result.relativePath, result.problem)).join('\n');
     const optionalStatus = [
         'NEXT_STEPS.md',
         'TECH_DEBT_AND_SECURITY.md',
+        'BUSINESS_MODEL.md',
         'docs/REAL_WORLD_SCENARIOS.md',
         'docs/GOVERNANCE_PROFILES.md',
         'docs/SLASH_COMMANDS.md'
-    ].map((relativePath) => {
-        const exists = fs.existsSync(path.join(rootPath, relativePath));
-        return `- ${exists ? '[x]' : '[ ]'} ${relativePath}`;
-    }).join('\n');
-    const gateStatus = missing.length === 0
-        ? 'PASS - required Agent OS workspace files are present.'
-        : `FAIL - missing: ${missing.join(', ')}`;
+    ].map(relativePath => row(relativePath, inspectSurface(rootPath, relativePath))).join('\n');
+    const countPlans = (relativePath) => {
+        const problem = inspectSurface(rootPath, relativePath, 'directory');
+        if (problem)
+            return `UNKNOWN (${problem})`;
+        try {
+            return fs.readdirSync(path.join(rootPath, relativePath), { withFileTypes: true })
+                .filter(entry => entry.isFile() && entry.name.endsWith('.md')).length;
+        }
+        catch (error) {
+            return `UNKNOWN (${error.code || 'I/O error'})`;
+        }
+    };
+    const quarantine = inspectSurface(rootPath, 'TECH_DEBT_AND_SECURITY.md');
+    const mode = !quarantine ? 'Legacy/Brownfield' : quarantine === 'MISSING'
+        ? 'Greenfield (no quarantine note found; original mode unknown)' : `Unknown (${quarantine})`;
+    const failed = required.filter(result => result.problem).length;
+    const gateStatus = failed === 0 ? 'PASS - all 11 required surfaces structurally present.'
+        : `FAIL - ${failed} required surface(s) missing, invalid or unavailable.`;
     return `# Agent OS Status
 
 ## Gate
 
 ${gateStatus}
+
+Structural presence only; not Phase-0 agreement, IL-15 plan completeness, or independent QA.
 
 ## Required Surfaces
 
@@ -461,6 +500,12 @@ ${requiredStatus}
 ## Helpful Optional Surfaces
 
 ${optionalStatus}
+
+## Workspace Summary
+
+- Mode: ${mode}
+- Active plans: ${countPlans('plans')}
+- Completed plans: ${countPlans('plans/completed')}
 `;
 }
 async function copyChatCommand(commandText, label) {
@@ -480,17 +525,17 @@ function activate(context) {
             return;
         }
         const rootPath = workspaceFolders[0].uri.fsPath;
-        const agentsExists = fs.existsSync(path.join(rootPath, 'AGENTS.md'));
-        if (agentsExists) {
+        const agentsProblem = inspectSurface(rootPath, 'AGENTS.md');
+        if (agentsProblem !== 'MISSING') {
             const missing = verifyTargetWorkspace(rootPath);
             if (missing.length > 0) {
                 statusBarItem.text = '$(shield) Agent OS: Incomplete';
-                statusBarItem.tooltip = 'Missing required surfaces. Click to view status.';
+                statusBarItem.tooltip = 'Missing, invalid or unavailable required surfaces. Click to view status.';
                 statusBarItem.command = 'agent-os.showStatus';
             }
             else {
                 statusBarItem.text = '$(shield) Agent OS: Active';
-                statusBarItem.tooltip = 'Verify Governance Gate';
+                statusBarItem.tooltip = 'Required surfaces structurally present; verify again on demand.';
                 statusBarItem.command = 'agent-os.verifyGovernance';
             }
         }
@@ -503,8 +548,9 @@ function activate(context) {
     updateStatusBar();
     statusBarItem.show();
     context.subscriptions.push(statusBarItem);
-    // Watch for AGENTS.md creation/deletion to update status bar
-    const agentsWatcher = vscode.workspace.createFileSystemWatcher('**/AGENTS.md');
+    // Refresh when required surface names are created or deleted, not only AGENTS.md.
+    const names = [...new Set([...TARGET_REQUIRED_FILES.map(name => path.basename(name)), 'continue.md', 'devam.md', '.agent', 'workflows'])];
+    const agentsWatcher = vscode.workspace.createFileSystemWatcher(`**/{${names.join(',')}}`);
     agentsWatcher.onDidCreate(() => updateStatusBar());
     agentsWatcher.onDidDelete(() => updateStatusBar());
     context.subscriptions.push(agentsWatcher);
@@ -522,8 +568,19 @@ function activate(context) {
             return; // User cancelled
         }
         const locale = localeSelection.id;
-        const isLegacy = isLegacyWorkspace(rootPath);
-        const workspaceSnapshot = collectWorkspaceSnapshot(rootPath);
+        let isLegacy;
+        let workspaceSnapshot;
+        try {
+            isLegacy = isLegacyWorkspace(rootPath);
+            if (isLegacy && !fs.lstatSync(path.join(rootPath, 'TECH_DEBT_AND_SECURITY.md'), { throwIfNoEntry: false })) {
+                workspaceSnapshot = collectWorkspaceSnapshot(rootPath);
+            }
+        }
+        catch (error) {
+            const detail = error instanceof Error ? error.message : String(error);
+            vscode.window.showErrorMessage(`Workspace inventory failed; no installation changes were made: ${detail}`);
+            return;
+        }
         vscode.window.withProgress({
             location: vscode.ProgressLocation.Notification,
             title: "Universal Agent OS",
@@ -555,6 +612,7 @@ function activate(context) {
                     try {
                         progress.report({ message: `Configuring workspace (${locale})...` });
                         const nextStepsPath = installAgentOSPayload(tempDir, rootPath, locale, isLegacy, workspaceSnapshot);
+                        updateStatusBar();
                         const legacyNote = isLegacy ? ' Existing project mode enabled; collisions were backed up.' : '';
                         vscode.window.showInformationMessage(`Universal Agent OS (${locale}) initialized in this workspace.${legacyNote}`, 'Start Phase-0', 'Verify').then((action) => {
                             if (action === 'Start Phase-0') {
@@ -590,10 +648,9 @@ function activate(context) {
             return;
         }
         const cwd = workspaceFolders[0].uri.fsPath;
-        const missing = verifyTargetWorkspace(cwd);
-        const statusPath = path.join(cwd, 'AGENT_OS_STATUS.md');
-        fs.writeFileSync(statusPath, buildStatusReport(cwd, missing), 'utf8');
-        await openMarkdownFile(statusPath);
+        // An untitled report never overwrites a user-owned file or follows a status-file link.
+        const document = await vscode.workspace.openTextDocument({ language: 'markdown', content: buildStatusReport(cwd) });
+        await vscode.window.showTextDocument(document, { preview: false });
     });
     let closureCheck = vscode.commands.registerCommand('agent-os.closureCheck', async () => {
         await copyChatCommand(CHAT_COMMANDS.closureCheck, 'Closure Check');
@@ -629,10 +686,10 @@ function activate(context) {
         const cwd = workspaceFolders[0].uri.fsPath;
         const missing = verifyTargetWorkspace(cwd);
         if (missing.length > 0) {
-            vscode.window.showErrorMessage(`Agent OS governance check failed. Missing: ${missing.join(', ')}`);
+            vscode.window.showErrorMessage(`Agent OS structural check failed: ${missing.join(', ')}`);
             return;
         }
-        vscode.window.showInformationMessage('Agent OS governance check passed. Required workspace files are present.');
+        vscode.window.showInformationMessage('Agent OS structural check passed. Required surfaces are present; this is not Phase-0, plan completeness or independent QA.');
     });
     const collection = vscode.languages.createDiagnosticCollection('agentOS');
     vscode.workspace.onDidSaveTextDocument(document => {

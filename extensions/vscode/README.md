@@ -12,7 +12,7 @@ This is the official Enterprise IDE extension for the **Universal Agent OS**, a 
 
 ## What's New in v1.4.4 (Guided Workflows)
 - **Next Steps File**: Init now creates and opens `NEXT_STEPS.md` so beginners immediately know what to do after installation.
-- **Brownfield Snapshot**: Existing projects receive an initial top-level folder summary inside `TECH_DEBT_AND_SECURITY.md`.
+- **Brownfield Snapshot**: When the quarantine note is missing, existing projects receive a typed, non-link-following inventory with explicit 2,000-entry traversal and 30-name display limits. Scan errors stop initialization before writes; existing quarantine entries are preserved. This is not a recoverable backup.
 - **Command Palette Shortcuts**: Added Fast-Track, Status, and Closure Check commands for common governance workflows.
 
 ## What's New in v1.4.3 (Install Integrity)
@@ -35,7 +35,7 @@ This is the official Enterprise IDE extension for the **Universal Agent OS**, a 
 - **Start Phase-0 Interview**: Instantly trigger the Phase-0 onboarding interview directly from the Command Palette.
 - **Verify Governance Gate**: Click the Status Bar icon or use the Command Palette to run verification checks inside VS Code.
 - **Fast-Track Prompt**: Copy the Fast-Track chat prompt from the Command Palette.
-- **Show Status**: Create and open `AGENT_OS_STATUS.md` with required surface checks.
+- **Show Status**: Open an untitled Markdown report with structural checks, plan counts and explicit diagnostics. No workspace file is written; use Save As if needed.
 - **Closure Check Prompt**: Copy the closure checklist prompt before calling work done.
 - **Anti-Monolith Warning**: Monitors file sizes and warns you if your files exceed the configured line limit.
 - **Zero-Zombie-Code Policy**: Highlights `// TODO` and `// FIXME` comments to ensure they are tracked.
