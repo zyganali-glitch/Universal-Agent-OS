@@ -156,11 +156,8 @@ ${markers}
 }
 
 function isLegacyWorkspace(rootPath: string) {
-    try {
-        return fs.readdirSync(rootPath).some((entry) => !CLEAN_FOLDER_IGNORES.has(entry));
-    } catch {
-        return false;
-    }
+    // An unreadable workspace must not be classified as greenfield.
+    return fs.readdirSync(rootPath).some((entry) => !CLEAN_FOLDER_IGNORES.has(entry));
 }
 
 function writeGeneratedFileIfMissing(filePath: string, content: string) {
@@ -249,6 +246,29 @@ function ensureDirectoryForFile(filePath: string) {
     }
 }
 
+// Stage each file beside its destination; a failed copy never publishes partial bytes.
+function copyFileSafely(rootPath: string, src: string, dest: string, backup = false) {
+    assertDestination(rootPath, dest, false);
+    const previous = fs.lstatSync(dest, { throwIfNoEntry: false });
+    if (previous) {
+        if (backup) throw new Error(`Backup already exists: ${dest}`);
+        fs.accessSync(dest, fs.constants.W_OK);
+    }
+    const stage = fs.mkdtempSync(path.join(path.dirname(dest), '.agentos-stage-'));
+    const stagedFile = path.join(stage, 'payload');
+    try {
+        fs.copyFileSync(src, stagedFile, fs.constants.COPYFILE_EXCL);
+        if (previous) fs.chmodSync(stagedFile, previous.mode & 0o777);
+        assertDestination(rootPath, dest, false);
+        if (backup && fs.lstatSync(dest, { throwIfNoEntry: false })) {
+            throw new Error(`Backup already exists: ${dest}`);
+        }
+        fs.renameSync(stagedFile, dest);
+    } finally {
+        fs.rmSync(stage, { recursive: true, force: true });
+    }
+}
+
 function backupExistingFile(rootPath: string, dest: string, backupRoot: string | undefined) {
     if (!backupRoot || !fs.existsSync(dest) || !fs.statSync(dest).isFile()) {
         return;
@@ -259,7 +279,7 @@ function backupExistingFile(rootPath: string, dest: string, backupRoot: string |
     ensureDirectoryForFile(backupPath);
     // Preserve the first pre-install bytes, never an intermediate payload.
     if (!fs.existsSync(backupPath)) {
-        fs.copyFileSync(dest, backupPath, fs.constants.COPYFILE_EXCL);
+        copyFileSafely(rootPath, dest, backupPath, true);
     }
 }
 
@@ -332,7 +352,7 @@ function copyRecursiveSync(src: string, dest: string, rootPath: string, isLegacy
     if (preflight) return;
     ensureDirectoryForFile(finalDest);
     backupExistingFile(rootPath, finalDest, backupRoot);
-    fs.copyFileSync(src, finalDest);
+    copyFileSafely(rootPath, src, finalDest);
 }
 
 function createLegacyQuarantine(rootPath: string, onboardedBy: string, snapshot: ReturnType<typeof collectWorkspaceSnapshot>) {
@@ -410,15 +430,21 @@ function installAgentOSPayload(tempDir: string, rootPath: string, locale: string
         backupRoot = fs.mkdtempSync(path.join(backupParent, `${safeTimestamp()}-`));
     }
 
-    copyPayload(false);
+    try {
+        copyPayload(false);
 
-    const completedPlansDir = path.join(rootPath, 'plans', 'completed');
-    if (!fs.existsSync(completedPlansDir)) {
-        fs.mkdirSync(completedPlansDir, { recursive: true });
-    }
+        const completedPlansDir = path.join(rootPath, 'plans', 'completed');
+        if (!fs.existsSync(completedPlansDir)) {
+            fs.mkdirSync(completedPlansDir, { recursive: true });
+        }
 
-    if (isLegacy) {
-        createLegacyQuarantine(rootPath, 'VS Code extension', snapshot);
+        if (isLegacy) {
+            createLegacyQuarantine(rootPath, 'VS Code extension', snapshot);
+        }
+    } catch (error) {
+        const detail = error instanceof Error ? error.message : String(error);
+        const recovery = backupRoot ? ` Collision backups retained at: ${backupRoot}.` : '';
+        throw new Error(`${detail}. Installation did not complete; earlier changes may remain.${recovery} Use the pre-install workspace snapshot for full recovery.`);
     }
 }
 

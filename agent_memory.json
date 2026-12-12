@@ -16,7 +16,8 @@
     "Bootstrap subprocesses use direct executable argument arrays; the IDE clone owns a unique OS temporary directory and cleans only that directory.",
     "Use the same copy traversal for read-only destination preflight and installation. Existing path checks are not transactional rollback or protection against concurrent filesystem mutation.",
     "Validate ordinary source entries as well as destination ancestors/types/link counts in the installer preflight; retain platform-specific link verification and snapshot recovery.",
-    "Bash checks enumeration completion and stages each backup/payload file in an owned sibling directory before rename; report partial installation and the backup location on failure."
+    "Bash checks enumeration completion and stages each backup/payload file in an owned sibling directory before rename; report partial installation and the backup location on failure.",
+    "VS Code payload installation fails closed on workspace enumeration errors and stages backups and payload files before rename; report retained backups on payload failure without claiming full rollback or native IDE acceptance."
   ],
   "technical_debt": []
 }

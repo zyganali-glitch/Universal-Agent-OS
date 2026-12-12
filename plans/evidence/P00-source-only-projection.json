@@ -1,7 +1,7 @@
 {
   "format": 1,
   "baseCommit": "6b83b06212101c238ec28076a2ba7ae819f483f2",
-  "observedSource": "842e633673cbde1baf58d58893b769f81f786e63",
+  "observedSource": "4e06ba1f7284c7fe0f0e38957b6fc0c2724aefde",
   "classification": "P-00 source-only rehearsal; NOT an approved production allowlist; regenerate at P-08",
   "allowed": [
     {
@@ -183,7 +183,7 @@
       "after": {
         "mode": "100644",
         "type": "blob",
-        "sha": "75346d2eab3037bd834f2f9169f29d3549c77118"
+        "sha": "498eeb38e9bca21b7415994ea2f05b9d1a0369e8"
       }
     },
     {
@@ -196,7 +196,7 @@
       "after": {
         "mode": "100644",
         "type": "blob",
-        "sha": "d84c74a4260706d3fa67ca0dc596eff02a5f36a1"
+        "sha": "790585285eacfa16bbfe3119626a89377d1a4824"
       }
     },
     {
@@ -248,7 +248,7 @@
       "after": {
         "mode": "100644",
         "type": "blob",
-        "sha": "d2d8c71a060b25f9dd8f4c50f61a398ff0a0e61d"
+        "sha": "d58754362c5453f60708efedfd5bc31d1dfbac7e"
       }
     },
     {
@@ -287,7 +287,7 @@
       "after": {
         "mode": "100644",
         "type": "blob",
-        "sha": "37c5aa9b378848d3d0aa9f45fe617768bb712d94"
+        "sha": "16eb5cc87fe6c1656c7a5ba31e435a145361cc11"
       }
     },
     {
@@ -638,7 +638,7 @@
       "after": {
         "mode": "100644",
         "type": "blob",
-        "sha": "6bf6748b5bdc3ab8c2e312f271e01d7d459c0a2a"
+        "sha": "18519ffc7c978e0b5dc6f463582f6ef5bcc03eef"
       }
     },
     {
@@ -651,7 +651,7 @@
       "after": {
         "mode": "100644",
         "type": "blob",
-        "sha": "84ebf34918e4dfb4c1ed43ccce212fc7f0cd215b"
+        "sha": "d10d0cbbfd1e5d229e027c3413e0a3cf486e49be"
       }
     },
     {
@@ -677,7 +677,7 @@
       "after": {
         "mode": "100644",
         "type": "blob",
-        "sha": "d930d7fda378d7fea02640de941c68e209391662"
+        "sha": "2c1b82d05cf3e1f99e629cb88cddbff686bef562"
       }
     },
     {
@@ -743,15 +743,6 @@
       }
     },
     {
-      "path": "tests/test_governance_batch_policy.py",
-      "before": null,
-      "after": {
-        "mode": "100644",
-        "type": "blob",
-        "sha": "915be85d31d29d795e4ee06c100158eef80c0529"
-      }
-    },
-    {
       "path": "tests/test_bash_installer_io_safety.py",
       "before": null,
       "after": {
@@ -761,12 +752,30 @@
       }
     },
     {
+      "path": "tests/test_governance_batch_policy.py",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "915be85d31d29d795e4ee06c100158eef80c0529"
+      }
+    },
+    {
       "path": "tests/test_installer_collision_safety.py",
       "before": null,
       "after": {
         "mode": "100644",
         "type": "blob",
-        "sha": "c03c1ae089de5cd3cd4bcf96ccbd8dbeb0f08823"
+        "sha": "2e5f18bd26bc4722e3b654b6832206fa2a0da1ee"
+      }
+    },
+    {
+      "path": "tests/vscode-installer-io-safety.test.cjs",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "b0a1183679e7f75f246a387b1350057306544ff9"
       }
     },
     {

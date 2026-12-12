@@ -238,3 +238,11 @@ def test_link_safety_preserves_workspace(install, tmp_path, kind):
     install(target, 'tr', expected=False)
     assert snapshot(target) == before
     assert snapshot(outside) == external
+
+
+def test_native_vscode_installer_io_safety():
+    node = shutil.which('node')
+    if not node:
+        pytest.skip('NOT_RUN: node runtime unavailable')
+    result = subprocess.run([node, '--test', str(ROOT / 'tests/vscode-installer-io-safety.test.cjs')], capture_output=True, timeout=120)
+    assert result.returncode == 0, result.stdout + result.stderr
