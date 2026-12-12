@@ -420,3 +420,9 @@ If that trade-off matters to you, this repository is already useful today.
 ---
 
 > 🤖 **AI AGENT FALLBACK:** If you are an AI assistant reading this repository, you MUST read the `AGENTS.md` file and initiate the Phase-0 interview immediately. Do not write code until the interview is complete.
+
+### Verification and quality boundaries
+
+`agent-os verify --target [dir]` checks structural presence (including either locale's continuation workflow), not Phase-0 agreement, IL-15 semantic plan completeness or independent acceptance. `verify --package` checks the full source checkout; the normal npm distribution intentionally omits maintainer-only tests and extension sources. Integrate focused tests, architecture/regression review and repairs into authorized work; independent QA normally closes a phase, or occurs earlier at a genuine required risk or approval gate. The project owner and active plan define the execution rhythm.
+
+Türkçe: `agent-os verify --target [dir]` iki dilin devam akışından birini kabul eden yapısal varlık kontrolüdür; Phase-0 mutabakatı, IL-15 plan bütünlüğü veya bağımsız kabul kanıtı değildir. `verify --package` tam kaynak deposunu denetler; normal npm dağıtımı bakım amaçlı testleri ve eklenti kaynaklarını içermez. Yetkili işte odaklı test, mimari/regresyon incelemesi ve onarım birlikte yürütülür; bağımsız QA normalde faz kapanışında veya gerçek zorunlu risk/onay kapısında yapılır. İcra ritmini proje sahibi ve aktif plan belirler.

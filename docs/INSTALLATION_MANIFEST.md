@@ -67,3 +67,9 @@ The installer does not copy source-package development surfaces that are only ne
 - `node_modules/`
 
 This keeps user workspaces usable while still installing the complete runtime governance system.
+
+## Structural verification / Yapısal doğrulama
+
+`agent-os verify --target [dir]` accepts `.agent/workflows/continue.md` or `.agent/workflows/devam.md`, matching CLI status and the IDE presence check. It is not semantic plan validation or independent QA. Run `verify --package` from a full source checkout, not a normal npm installation. Artifact and actual installed-workspace checks are separate evidence.
+
+`agent-os verify --target [dir]`, CLI status ve IDE varlık kontrolü gibi `continue.md` veya `devam.md` dosyasını kabul eder. Bu, anlamsal plan doğrulaması veya bağımsız QA değildir. `verify --package` normal npm kurulumunda değil, tam kaynak deposunda çalıştırılır. Paket ve gerçek kurulu çalışma alanı kontrolleri ayrı kanıtlardır.

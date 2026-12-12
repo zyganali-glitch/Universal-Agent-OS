@@ -1,0 +1,131 @@
+"""Native baseline; no publication, network installs or user workspace changes."""
+import json
+import os
+import shutil
+import subprocess
+import tarfile
+import zipfile
+
+import pytest
+
+
+def run(args, cwd, expected=0):
+    result = subprocess.run([str(arg) for arg in args], cwd=cwd,
+                            capture_output=True, text=True, encoding="utf-8",
+                            errors="replace", timeout=120)
+    assert result.returncode == expected, result.stdout + result.stderr
+    return result.stdout
+
+
+def require_tool(name):
+    tool = shutil.which(name)
+    if not tool:
+        pytest.skip(f"NOT_RUN: {name} unavailable")
+    return tool
+
+
+def development_markers(root):
+    candidates = list((root / "plans").glob("PLAN_*UAOS_ADAPTIVE_GOVERNANCE_EVOLUTION.md"))
+    names = [p.name for p in candidates] + ["UAOS_EVOLUTION_STATUS.md"]
+    fingerprints = [p.read_bytes().splitlines()[0] for p in candidates]
+    return names, fingerprints
+
+
+def assert_no_development_content(root, entries):
+    names, fingerprints = development_markers(root)
+    for name, data in entries:
+        assert not any(marker in name for marker in names), name
+        assert not any(marker in data for marker in fingerprints), name
+
+
+def workspace_entries(workspace):
+    for p in workspace.rglob("*"):
+        if p.is_file() and not p.is_symlink():
+            yield p.relative_to(workspace).as_posix(), p.read_bytes()
+
+
+@pytest.mark.parametrize("locale", ["en", "tr"])
+@pytest.mark.parametrize("legacy", [False, True])
+def test_native_cli_workspace(root_dir, tmp_path, locale, legacy):
+    node = require_tool("node")
+    require_tool("powershell" if os.name == "nt" else "bash")
+    if legacy:
+        (tmp_path / "README.md").write_text("original readme", encoding="utf-8")
+        (tmp_path / "AGENTS.md").write_text("original rules", encoding="utf-8")
+        (tmp_path / "app.txt").write_text("original code", encoding="utf-8")
+    cli = [node, root_dir / "cli" / "index.js"]
+    run(cli + ["init", "--locale", locale] + (["--legacy"] if legacy else []), tmp_path)
+    workflow = "devam.md" if locale == "tr" else "continue.md"
+    assert (tmp_path / ".agent" / "workflows" / workflow).is_file()
+    assert "Structural presence only" in run(cli + ["verify", "--target", tmp_path], tmp_path)
+    assert ("Legacy/Brownfield" if legacy else "Greenfield") in run(cli + ["status"], tmp_path)
+    assert_no_development_content(root_dir, workspace_entries(tmp_path))
+    if legacy:
+        assert (tmp_path / "README.md").read_text(encoding="utf-8") == "original readme"
+        assert (tmp_path / "app.txt").read_text(encoding="utf-8") == "original code"
+        assert any(p.read_text(encoding="utf-8") == "original rules"
+                   for p in (tmp_path / ".agentos-backups").rglob("AGENTS.md"))
+    # A present but empty plan is not an IL-15 or Phase-0 acceptance proof.
+    (tmp_path / "AGENT_OS_PLAN_TEMPLATE.md").write_text("", encoding="utf-8")
+    assert "Structural presence only" in run(cli + ["verify", "--target"], tmp_path)
+    (tmp_path / ".agent" / "workflows" / workflow).unlink()
+    run(cli + ["verify", "--target"], tmp_path, expected=1)
+
+
+def test_source_and_extension_lock(root_dir):
+    node = require_tool("node")
+    run([node, root_dir / "cli" / "index.js", "verify", "--package"], root_dir)
+    ext = root_dir / "extensions" / "vscode"
+    manifest = json.loads((ext / "package.json").read_text(encoding="utf-8"))
+    lock = json.loads((ext / "package-lock.json").read_text(encoding="utf-8"))
+    assert manifest["version"] == lock["version"] == lock["packages"][""]["version"]
+    for key in ("dependencies", "devDependencies", "engines"):
+        assert manifest[key] == lock["packages"][""][key]
+    for entry in ("src/extension.ts", manifest["main"]):
+        assert (ext / entry).is_file()
+    for entry in ("src/extension.ts", "out/extension.js"):
+        content = (ext / entry).read_text(encoding="utf-8")
+        assert "git clone --depth 1" in content
+        assert "continue.md" in content and "devam.md" in content
+
+
+def test_npm_artifact_and_offline_install(root_dir, tmp_path):
+    npm = require_tool("npm")
+    node = require_tool("node")
+    require_tool("powershell" if os.name == "nt" else "bash")
+    dry = json.loads(run([npm, "pack", "--dry-run", "--json", "--ignore-scripts",
+                          "--offline"], root_dir))
+    assert_no_development_content(root_dir, ((f["path"], b"") for f in dry[0]["files"]))
+    packed = json.loads(run([npm, "pack", "--json", "--ignore-scripts",
+                             "--offline", "--pack-destination", tmp_path], root_dir))
+    archive = tmp_path / packed[0]["filename"]
+    with tarfile.open(archive, "r:gz") as tar:
+        members = [m for m in tar.getmembers() if m.isfile()]
+        assert_no_development_content(root_dir, ((m.name, tar.extractfile(m).read()) for m in members))
+        assert {m.name.removeprefix("package/") for m in members} == {f["path"] for f in dry[0]["files"]}
+    prefix = tmp_path / "installed"
+    prefix.mkdir()
+    run([npm, "install", "--offline", "--ignore-scripts", "--no-audit", "--no-fund",
+         "--prefix", prefix, archive], prefix)
+    cli = prefix / "node_modules" / "universal-agent-os" / "cli" / "index.js"
+    for locale in ("en", "tr"):
+        workspace = tmp_path / ("workspace-" + locale)
+        workspace.mkdir()
+        run([node, cli, "init", "--locale", locale], workspace)
+        run([node, cli, "verify", "--target"], workspace)
+        assert_no_development_content(root_dir, workspace_entries(workspace))
+
+
+def test_candidate_vsix(root_dir):
+    candidate = os.environ.get("UAOS_TEST_VSIX")
+    if not candidate:
+        pytest.skip("NOT_RUN: supply an actual locally built candidate VSIX via UAOS_TEST_VSIX")
+    ext = root_dir / "extensions" / "vscode"
+    manifest = json.loads((ext / "package.json").read_text(encoding="utf-8"))
+    with zipfile.ZipFile(candidate) as archive:
+        files = [i.filename for i in archive.infolist() if not i.is_dir()]
+        assert_no_development_content(root_dir, ((name, archive.read(name)) for name in files))
+        packaged = json.loads(archive.read("extension/package.json"))
+        assert packaged["version"] == manifest["version"]
+        assert archive.read("extension/out/extension.js") == (ext / "out/extension.js").read_bytes()
+        assert not any(name.endswith(".vsix") for name in files)

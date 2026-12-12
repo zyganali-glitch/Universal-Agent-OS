@@ -51,7 +51,7 @@ module.exports = function(args) {
     console.log(`    [√] Continue Workflow`);
     presentCount++;
   } else {
-    console.log(`    [✗] Continue Workflow — MISSING: .agent/workflows/continue.md`);
+    console.log(`    [✗] Continue Workflow — MISSING: .agent/workflows/continue.md or .agent/workflows/devam.md`);
     missingCount++;
   }
 

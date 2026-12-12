@@ -1,7 +1,7 @@
 # UNIVERSAL AGENT OS — ADAPTIVE GOVERNANCE EVOLUTION
 ## PUBLIC DEVELOPMENT-BRANCH MASTER ROADMAP + LIVE TASK LEDGER
 
-> **Status:** `2026-12-12 / P-00 B-00B AUTHORIZED / TUR-1/2 IN_PROGRESS — INDEPENDENT PHASE QA PENDING`
+> **Status:** `2026-12-12 / P-00 B-00B TUR-1/2 CANDIDATE / P-00.04 IN_PROGRESS — INDEPENDENT PHASE QA PENDING`
 > **Revision:** `v06 — B-00A two-turn candidate: source boundary, IL-17 registry, complete IL-15 planning and bounded execution; external QA pending` (exact original 2026-10-11 task IDs and order preserved; no task promoted to PASS).
 > **Plan ID:** `UAOS-EVO-20261011`
 > **Plan file:** `plans/PLAN_20261011_UAOS_ADAPTIVE_GOVERNANCE_EVOLUTION.md`
@@ -394,7 +394,7 @@ Suggested coherent batches, **not automatic authorization to jump phase gates**;
 | Batch | Exact contiguous tasks | Independent QA boundary / notes | Status |
 |---|---|---|---|
 | B-00A | P-00.01 → P-00.03 | TUR-1/2 = P-00.01–02; TUR-2/2 = P-00.03; both candidates recorded; consolidated same-scope repair candidate in §11.3; independent re-QA remains open, consolidated at P-00 closure unless an earlier genuine gate requires it. | REPAIR |
-| B-00B | P-00.04 → P-00.05 | Baseline TUR-1/2 authorized; freeze TUR-2/2 pending; independent P-00 gate. | IN_PROGRESS |
+| B-00B | P-00.04 → P-00.05 | Baseline TUR-1/2 source candidate delivered; freeze TUR-2/2 pending; independent P-00 gate. | IN_PROGRESS |
 | B-01 | P-01.01 → P-01.05 | 5 contract/spec tasks, inspect together. | PENDING |
 | B-02 | P-02.01 → P-02.05 | 5 generation/compatibility tasks. | PENDING |
 | B-03 | P-03.01 → P-03.05 | 5 auditor/negative tests tasks. | PENDING |
@@ -418,7 +418,7 @@ Maintain updates here **on the authorized development branch**. Public `plans/UA
 | P-00.01 | P-00 | ChatGPT/GitHub | 2026-12-12 +03:00 | — | REPAIR | Fresh SHA/tree/blob, ancestry, source inventory and permission/CI observations in §11.3; clean worktree and full native execution NOT_RUN; re-QA pending. |
 | P-00.02 | P-00 | ChatGPT/GitHub | 2026-12-12 +03:00 | — | PASS | Owner-provided independent QA PASS at task source/branch isolation level only; 15 source cases rechecked; runtime/release gates remain NOT_RUN. §11.3. |
 | P-00.03 | P-00 | ChatGPT/GitHub | 2026-12-12 +03:00 | — | REPAIR | Consolidated adapter-authority repair candidate, 19 core + 8 prior adapter + 11 authority cases, 55 source surfaces checked; native execution/loading NOT_RUN; independent re-QA pending. §11.3. |
-| P-00.04 | P-00 | ChatGPT/GitHub | 2026-12-12 +03:00 | read current remote HEAD | IN_PROGRESS | TUR-1/2 authorized; native and independent acceptance open. |
+| P-00.04 | P-00 | ChatGPT/GitHub | 2026-12-12 +03:00 | read current remote HEAD | IN_PROGRESS | TUR-1/2 source/fixture tests and repairs §11.5; native and independent acceptance open. |
 | P-00.05 | P-00 | UNASSIGNED | — | — | PENDING | Pending evidence + independent QA. |
 | P-01.01 | P-01 | UNASSIGNED | — | — | PENDING | Pending evidence + independent QA. |
 | P-01.02 | P-01 | UNASSIGNED | — | — | PENDING | Pending evidence + independent QA. |
@@ -577,7 +577,7 @@ A fresh executor prompt must be written in Turkish and should say: read the live
 - Legacy cap and IL-17 registry mismatch reconciled in P-00.03 candidate; 16 old registry entries unchanged on all six checked donor/template surfaces; source tests do not prove native loading.
 - Main/package/live publication: NOT AUTHORIZED; no release truth implied by public branch.
 - Plan visibility: owner approved public branch, never ship master plan to main, npm/VSIX or user workspaces.
-- Next action: complete TUR-1/2 P-00.04, then await DEVAM for TUR-2/2 P-00.05; carry open technical dependencies and native evidence gaps. Independent P-00 closure remains required. No next-phase authorization.
+- Next action: TUR-1/2 candidate delivered; await DEVAM for TUR-2/2 P-00.05; carry open technical dependencies and native evidence gaps. Independent P-00 closure remains required. No next-phase authorization.
 - Forbidden: ordinary plan-bearing merge to main, release/publish, P-09 branding, unauthorized P-06 donor code, paid tools, credentials.
 ```
 
@@ -619,3 +619,11 @@ A fresh executor prompt must be written in Turkish and should say: read the live
 ### 11.4 B-00B TUR-1/2 — methodology checkpoint — 2026-12-12
 
 - Owner decision §0.2D implemented; this checkpoint is NOT a development round by itself. Start HEAD `cff9c9d776626bb38affe28ee9ad97437d087ac8`, tree `e5319a164695d1eb89082197bec002dcfa705933`, main `6b83b06212101c238ec28076a2ba7ae819f483f2`; development ahead 9, behind 0, common base main, 75 changed paths. Existing commit is recoverable snapshot; local clean worktree unavailable. EN/TR generic governance, example and resume/skill surfaces preserve IL-01–17 and owner-defined cadence, integrate phase-level QA. Shipped memory templates remain project-neutral. Core source policy fixtures 22/22 (19 prior + 3 new) executed via connector JavaScript runtime on same candidate texts in preceding staging attempt; native Node/full checkout NOT_RUN; no independent acceptance. Changed paths: `AGENTS.md`, `en/AGENTS.md`, `tr/AGENTS.md`, `en/AGENT_OS_RULES.md`, `tr/AGENT_OS_RULES.md`, `en/AGENT_OS_PLAN_TEMPLATE.md`, `tr/AGENT_OS_PLAN_TEMPLATE.md`, `examples/minimal-saas/AGENTS.md`, `examples/minimal-saas/AGENT_OS_RULES.md`, `examples/minimal-saas/AGENT_OS_PLAN_TEMPLATE.md`, `en/.agent/workflows/continue.md`, `tr/.agent/workflows/devam.md`, `en/.agent/skills/global-governance/SKILL.md`, `tr/.agent/skills/global-governance/SKILL.md`, `tests/governance-batch-policy.test.cjs`, `plans/PLAN_20261011_UAOS_ADAPTIVE_GOVERNANCE_EVOLUTION.md`. P-00.04 real baseline and regression work follows within TUR-1/2. No main/release write.
+
+
+### 11.5 B-00B TUR-1/2 — P-00.04 integrated baseline candidate — 2026-12-12
+
+- Methodology commit `0bb06a89767a44b403e159a5c5f70ea8ad2ca749` read back with tree `da48c9c06baa89ca750a724688b44c2510fe88c9` and parent `cff9c9d776626bb38affe28ee9ad97437d087ac8`. Core candidate 22/22 source policy scenarios from §11.4. P-00.04 scoped work: CLI target verify now accepts EN continue.md or TR devam.md matching status and IDE; explicitly reports structural-only evidence. Status missing-workflow message lists both. Extension lockfile root metadata aligned to manifest 1.4.7; all dependency records and integrity unchanged. EN/TR installation documentation updated. No runtime VS Code change, release bump or binary re-labeling.
+- Executed 15/15 existing distribution source/fixture cases in connector JS runtime using exact pinned sources and proposed tracked file set. Executed 7/7 CLI verify/status source scenarios against simulated filesystem/process: old TR fails, corrected EN/TR pass, missing workflow fails, semantic limitation message, status consistency and both missing workflow names. Source simulation is NOT native Node or installed workspace acceptance. Prior adapter and authority cases retained; not rerun in this checkpoint. No independent QA claim.
+- Added `tests/test_product_baseline.py` for native CLI EN/TR greenfield/brownfield, source verify and lock checks, actual npm pack dry-run + tarball + offline install, VSIX fingerprint/manifest/compiled-output inspection. Test infrastructure added, native execution NOT_RUN: direct GitHub DNS unavailable; Node 22.16.0/npm 10.9.2 present but full checkout unavailable; PowerShell/VSCE unavailable. Actual native CLI/Bash/PowerShell, npm pack/install, extension npm ci/compile/VSIX, native IDE/adapter loading, exact candidate CI and full main history scan remain NOT_RUN. Current tracked 1.4.6 VSIX is not a 1.4.7 candidate; source and compiled JS observe remote default branch clone, actual IDE clone/ref selection NOT_RUN. Presence-only intentionally not semantic validation.
+- Open brownfield risks from source inspection: generated NEXT_STEPS.md can be overwritten without collision backup; second-resolution backup directory naming can collide on quick repeat. Full repeated-install/rollback and source-to-dist/native behavior remain open. No unsupported source-map or installer edits. P-00.01/03 remain REPAIR, P-00.02 historical source-scope PASS preserved; P-00.04 IN_PROGRESS and P-00.05 PENDING. Changed paths (7): `docs/INSTALLATION_MANIFEST.md`, `README.md`, `extensions/vscode/package-lock.json`, `cli/verify.js`, `cli/status.js`, `tests/test_product_baseline.py`, `plans/PLAN_20261011_UAOS_ADAPTIVE_GOVERNANCE_EVOLUTION.md`. Methodology and baseline commits together comprise TUR-1/2; no separate administrative QA stop. Main/release unchanged by this work. Await DEVAM for P-00.05 without entering P-01.

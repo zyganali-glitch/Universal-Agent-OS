@@ -158,6 +158,7 @@ module.exports = function(args) {
     checkContains('extensions/vscode/package.json', 'agent-os.closureCheck', 'VS Code Closure Check command');
   } else {
     console.log('📋 Verifying Target Repository:');
+    console.log('  Structural presence only; does not establish Phase-0 agreement, IL-15 plan completeness, or independent QA.');
     check('AGENTS.md', 'Supreme Constitution (AGENTS.md)');
     check('AGENT_OS_RULES.md', 'Governance Rules');
     check('AGENT_OS_PLAN_TEMPLATE.md', 'Global Plan Template');
@@ -166,7 +167,15 @@ module.exports = function(args) {
     check('AGENT_ENVIRONMENT_AND_API.md', 'Environment & API');
     check('AGENT_USER_PREFERENCES.md', 'User Preferences');
     check('.agent/workflows/session-bootstrap.md', 'Session Bootstrap Workflow');
-    check('.agent/workflows/continue.md', 'Continue Workflow');
+    const localeWorkflow = ['continue.md', 'devam.md'].some(name =>
+      fs.existsSync(path.join(targetDir, '.agent', 'workflows', name)));
+    if (localeWorkflow) {
+      console.log('  ✅ Continue Workflow');
+      passed++;
+    } else {
+      console.error('  ❌ Continue Workflow — MISSING: .agent/workflows/continue.md or .agent/workflows/devam.md');
+      failed++;
+    }
     check('plans', 'Plans directory');
     check('plans/completed', 'Plans completed directory');
   }
