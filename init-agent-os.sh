@@ -61,18 +61,23 @@ if [ ! -d "$OS_SOURCE" ]; then
     exit 1
 fi
 
-is_legacy_target() {
-    local found=1
+detect_legacy_target() (
+    local listing entry base
+    listing="$(mktemp)" || exit 1
+    trap 'rm -f -- "$listing"' EXIT
+    # A failed scan must not classify an existing project as greenfield.
+    find "$TARGET_DIR" -mindepth 1 -maxdepth 1 -print0 > "$listing" || exit 1
     while IFS= read -r -d '' entry; do
-        local base
-        base="$(basename "$entry")"
+        # TMPDIR may be the workspace itself; ignore only this owned scan file.
+        if [ "$entry" -ef "$listing" ]; then continue; fi
+        base="${entry##*/}"
         if [[ "$CLEAN_FOLDER_IGNORES" != *" $base "* ]]; then
-            found=0
-            break
+            echo 1
+            return
         fi
-    done < <(find "$TARGET_DIR" -mindepth 1 -maxdepth 1 -print0)
-    return "$found"
-}
+    done < "$listing"
+    echo 0
+)
 
 workspace_snapshot() {
     local target="$1"
@@ -152,9 +157,10 @@ EOF
     )
 }
 
-LEGACY_MODE=0
-if [ "$LEGACY_FLAG" = "--legacy" ] || is_legacy_target; then
+if [ "$LEGACY_FLAG" = "--legacy" ]; then
     LEGACY_MODE=1
+else
+    LEGACY_MODE="$(detect_legacy_target)"
 fi
 
 BACKUP_ROOT=""
@@ -197,6 +203,23 @@ assert_destination() {
     done
 }
 
+# Copy into a private sibling directory before replacing a destination. A
+# failed copy must leave the old destination (or absence of one) intact.
+atomic_copy() (
+    local src="$1" dest="$2" kind="$3" stage
+    stage="$(mktemp -d "$(dirname -- "$dest")/.agentos-stage-XXXXXXXX")"
+    trap 'rm -f -- "$stage/payload"; rmdir -- "$stage"' EXIT
+    if [ "$kind" = backup ]; then
+        cp -p -- "$src" "$stage/payload"
+    else
+        # Preserve existing ordinary file metadata as with an in-place copy.
+        if [ -f "$dest" ]; then cp -p -- "$dest" "$stage/payload"; fi
+        cp -f -- "$src" "$stage/payload"
+    fi
+    assert_destination "$dest" file
+    mv -f -- "$stage/payload" "$dest"
+)
+
 backup_collision() {
     local dest="$1"
     if [ "$LEGACY_MODE" -ne 1 ] || [ -z "$BACKUP_ROOT" ] || [ ! -f "$dest" ]; then
@@ -208,7 +231,7 @@ backup_collision() {
     mkdir -p "$(dirname "$backup_path")"
     # Never replace the pre-install bytes with an intermediate payload.
     if [ ! -e "$backup_path" ] && [ ! -L "$backup_path" ]; then
-        cp -p "$dest" "$backup_path"
+        atomic_copy "$dest" "$backup_path" backup
     fi
 }
 
@@ -226,7 +249,7 @@ copy_file() {
     if [ "$PREFLIGHT_ONLY" -eq 1 ]; then return; fi
     mkdir -p "$(dirname "$final_dest")"
     backup_collision "$final_dest"
-    cp -f "$src" "$final_dest"
+    atomic_copy "$src" "$final_dest" payload
 }
 
 # Never follow links or read special files from an installation payload.
@@ -237,9 +260,10 @@ assert_source() {
     fi
 }
 
-copy_tree() {
+copy_tree() (
     local src="$1"
     local dest="$2"
+    local listing item
 
     assert_source "$src"
     if [ ! -e "$src" ]; then
@@ -251,6 +275,10 @@ copy_tree() {
         return
     fi
 
+    # Check the complete traversal result before processing any entries.
+    listing="$(mktemp)"
+    trap 'rm -f -- "$listing"' EXIT
+    find "$src" -mindepth 1 -print0 > "$listing"
     assert_destination "$dest" directory
     if [ "$PREFLIGHT_ONLY" -eq 0 ]; then mkdir -p "$dest"; fi
     while IFS= read -r -d '' item; do
@@ -263,8 +291,8 @@ copy_tree() {
         else
             copy_file "$item" "$target"
         fi
-    done < <(find "$src" -mindepth 1 -print0)
-}
+    done < "$listing"
+)
 
 copy_payload() {
     for folder in "${SHARED_DIRECTORIES[@]}"; do
@@ -282,6 +310,18 @@ assert_destination "$TARGET_DIR/plans/completed" directory
 if [ "$LEGACY_MODE" -eq 1 ]; then
     assert_destination "$TARGET_DIR/.agentos-backups" directory
 fi
+
+report_install_failure() {
+    local status=$?
+    if [ "$status" -ne 0 ]; then
+        echo "ERROR: Installation did not complete; earlier changes may remain." >&2
+        if [ -n "$BACKUP_ROOT" ]; then
+            printf 'Collision backups retained at: %s\n' "$BACKUP_ROOT" >&2
+        fi
+        echo "Use the pre-install workspace snapshot for full recovery." >&2
+    fi
+}
+trap report_install_failure EXIT
 
 WORKSPACE_SNAPSHOT=""
 if [ "$LEGACY_MODE" -eq 1 ]; then

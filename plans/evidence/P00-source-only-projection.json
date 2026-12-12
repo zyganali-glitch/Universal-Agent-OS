@@ -1,7 +1,7 @@
 {
   "format": 1,
   "baseCommit": "6b83b06212101c238ec28076a2ba7ae819f483f2",
-  "observedSource": "0bad46fc98b3cc4930c603ae375b0782f2150a1c",
+  "observedSource": "842e633673cbde1baf58d58893b769f81f786e63",
   "classification": "P-00 source-only rehearsal; NOT an approved production allowlist; regenerate at P-08",
   "allowed": [
     {
@@ -183,7 +183,7 @@
       "after": {
         "mode": "100644",
         "type": "blob",
-        "sha": "70fda9feb596b5665325e6bd57ad7b5be36ff519"
+        "sha": "75346d2eab3037bd834f2f9169f29d3549c77118"
       }
     },
     {
@@ -196,7 +196,7 @@
       "after": {
         "mode": "100644",
         "type": "blob",
-        "sha": "cc7f9b5f77fea8d3d0fccae4d8185b3de4e8364a"
+        "sha": "d84c74a4260706d3fa67ca0dc596eff02a5f36a1"
       }
     },
     {
@@ -248,7 +248,7 @@
       "after": {
         "mode": "100644",
         "type": "blob",
-        "sha": "714c27c31ce4df428cb30d4be729b9c5109cf2b9"
+        "sha": "d2d8c71a060b25f9dd8f4c50f61a398ff0a0e61d"
       }
     },
     {
@@ -287,7 +287,7 @@
       "after": {
         "mode": "100644",
         "type": "blob",
-        "sha": "aea8d3d525fffd4397ac6b56e48a10b6763d720f"
+        "sha": "37c5aa9b378848d3d0aa9f45fe617768bb712d94"
       }
     },
     {
@@ -703,7 +703,7 @@
       "after": {
         "mode": "100644",
         "type": "blob",
-        "sha": "f3e3f18a96959cda04bb2f2663e159e36f096ff5"
+        "sha": "8d4134ec4dde02cfa8ba69cf5dbc50c269dd812c"
       }
     },
     {
@@ -749,6 +749,15 @@
         "mode": "100644",
         "type": "blob",
         "sha": "915be85d31d29d795e4ee06c100158eef80c0529"
+      }
+    },
+    {
+      "path": "tests/test_bash_installer_io_safety.py",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "9aa4182f515b0cf8cb86a9f03e8f7b0abbabd3da"
       }
     },
     {

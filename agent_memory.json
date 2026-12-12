@@ -6,7 +6,8 @@
     "Never overwrite an original collision backup with intermediate installer content or reuse a timestamp-only backup directory; preserve existing generated helper notes.",
     "Never treat a fixed workspace directory as installer-owned temporary storage or interpolate a filesystem path into a shell command.",
     "Check every intended installer destination and its ancestors for existing link/type conflicts before the first payload or backup write; a failed preflight must leave the workspace intact.",
-    "A normal-looking destination file can share an inode with an external file; reject multiply linked write targets and never traverse source payload symbolic links."
+    "A normal-looking destination file can share an inode with an external file; reject multiply linked write targets and never traverse source payload symbolic links.",
+    "Do not discard directory scan failure status or copy directly into an existing user file when a failed copy can leave partial bytes. Preserve completed backups and distinguish per-file protection from full workspace recovery."
   ],
   "architectural_patterns": [
     "The locale donor and operational AGENTS rules define the authorized safe batch contract, complete IL-15 child-plan readiness, and IL-17 recoverable snapshots; adapters delegate without weakening them.",
@@ -14,7 +15,8 @@
     "Brownfield installers isolate each backup run, give locale files precedence before copying, and create onboarding helpers exclusively. Collision backup is not a full workspace transaction.",
     "Bootstrap subprocesses use direct executable argument arrays; the IDE clone owns a unique OS temporary directory and cleans only that directory.",
     "Use the same copy traversal for read-only destination preflight and installation. Existing path checks are not transactional rollback or protection against concurrent filesystem mutation.",
-    "Validate ordinary source entries as well as destination ancestors/types/link counts in the installer preflight; retain platform-specific link verification and snapshot recovery."
+    "Validate ordinary source entries as well as destination ancestors/types/link counts in the installer preflight; retain platform-specific link verification and snapshot recovery.",
+    "Bash checks enumeration completion and stages each backup/payload file in an owned sibling directory before rename; report partial installation and the backup location on failure."
   ],
   "technical_debt": []
 }
