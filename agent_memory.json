@@ -7,7 +7,8 @@
     "Never treat a fixed workspace directory as installer-owned temporary storage or interpolate a filesystem path into a shell command.",
     "Check every intended installer destination and its ancestors for existing link/type conflicts before the first payload or backup write; a failed preflight must leave the workspace intact.",
     "A normal-looking destination file can share an inode with an external file; reject multiply linked write targets and never traverse source payload symbolic links.",
-    "Do not discard directory scan failure status or copy directly into an existing user file when a failed copy can leave partial bytes. Preserve completed backups and distinguish per-file protection from full workspace recovery."
+    "Do not discard directory scan failure status or copy directly into an existing user file when a failed copy can leave partial bytes. Preserve completed backups and distinguish per-file protection from full workspace recovery.",
+    "Exclusive creation alone does not prevent partial generated notes; stage all bytes before non-replacing publication and retain completed notes on retry."
   ],
   "architectural_patterns": [
     "The locale donor and operational AGENTS rules define the authorized safe batch contract, complete IL-15 child-plan readiness, and IL-17 recoverable snapshots; adapters delegate without weakening them.",
@@ -17,7 +18,8 @@
     "Use the same copy traversal for read-only destination preflight and installation. Existing path checks are not transactional rollback or protection against concurrent filesystem mutation.",
     "Validate ordinary source entries as well as destination ancestors/types/link counts in the installer preflight; retain platform-specific link verification and snapshot recovery.",
     "Bash checks enumeration completion and stages each backup/payload file in an owned sibling directory before rename; report partial installation and the backup location on failure.",
-    "VS Code payload installation fails closed on workspace enumeration errors and stages backups and payload files before rename; report retained backups on payload failure without claiming full rollback or native IDE acceptance."
+    "VS Code payload installation fails closed on workspace enumeration errors and stages backups and payload files before rename; report retained backups on payload failure without claiming full rollback or native IDE acceptance.",
+    "Bash publishes generated onboarding and quarantine notes from a private sibling staging directory via a non-replacing hard link; ordinary failure cleans staging and missing notes can be retried. Hard-link support is required; this is not whole-workspace rollback."
   ],
   "technical_debt": []
 }

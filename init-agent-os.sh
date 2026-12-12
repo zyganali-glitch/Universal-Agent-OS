@@ -115,6 +115,19 @@ workspace_snapshot() {
     fi
 }
 
+# Publish generated notes only after all bytes have been written. Linking into
+# the parent directory uses the same basename and fails if that entry exists.
+create_generated_file() (
+    local dest="$1" parent stage base
+    parent="$(dirname -- "$dest")"
+    base="${dest##*/}"
+    stage="$(mktemp -d "$parent/.agentos-stage-XXXXXXXX")" || exit 1
+    trap 'rm -f -- "$stage/$base"; rmdir -- "$stage"' EXIT
+    cat > "$stage/$base" || exit 1
+    ln -- "$stage/$base" "$parent/" || exit 1
+    exit 0
+)
+
 write_next_steps() {
     local target="$1"
     local is_legacy="$2"
@@ -128,7 +141,7 @@ write_next_steps() {
         mode_line="Existing files were detected, so Legacy/Brownfield mode is active."
     fi
 
-    (set -o noclobber; cat > "$next_steps" << EOF
+    create_generated_file "$next_steps" << EOF
 # Agent OS Next Steps
 
 Universal Agent OS has been installed in this workspace.
@@ -154,7 +167,6 @@ I have an idea. Help me turn it into a project.
 
 Open the VS Code Command Palette and type "Agent OS:" to use these commands when the extension is installed.
 EOF
-    )
 }
 
 if [ "$LEGACY_FLAG" = "--legacy" ]; then
@@ -346,7 +358,7 @@ if [ "$LEGACY_MODE" -eq 1 ]; then
     echo "Applying Legacy/Brownfield Quarantine..."
     TECH_DEBT_FILE="$TARGET_DIR/TECH_DEBT_AND_SECURITY.md"
     if [ ! -e "$TECH_DEBT_FILE" ] && [ ! -L "$TECH_DEBT_FILE" ]; then
-        (set -o noclobber; cat << EOF > "$TECH_DEBT_FILE"
+        create_generated_file "$TECH_DEBT_FILE" << EOF
 # Legacy Quarantine & Tech Debt
 
 > [!WARNING]
@@ -364,7 +376,6 @@ ${WORKSPACE_SNAPSHOT}
 ## Known Legacy Systems
 (Agent: Run a full project scan to populate this section with existing architectural patterns and debt.)
 EOF
-        )
     fi
     echo "   -> Legacy quarantine is active."
 fi
