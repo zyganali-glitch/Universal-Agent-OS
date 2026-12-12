@@ -1,7 +1,7 @@
 {
   "format": 1,
   "baseCommit": "6b83b06212101c238ec28076a2ba7ae819f483f2",
-  "observedSource": "70d63a83dcaa438aee5934ae0ed61e5b6fe88455",
+  "observedSource": "d0398ad6f5bb720402fdb8bec4d8dcdd9f77f38e",
   "classification": "P-00 source-only rehearsal; NOT an approved production allowlist; regenerate at P-08",
   "allowed": [
     {
@@ -183,7 +183,7 @@
       "after": {
         "mode": "100644",
         "type": "blob",
-        "sha": "b3168f936d0b81748b76b7fc0be8bcf2ad794401"
+        "sha": "d90ff31725b6f1b3997a5a260bcd6cd41f23f352"
       }
     },
     {
@@ -196,7 +196,20 @@
       "after": {
         "mode": "100644",
         "type": "blob",
-        "sha": "1f8b3b930f86ec4f842fe99f62bcdd1e774c38d2"
+        "sha": "f6c315e528c0904fd2e159a532adc0661a103ae7"
+      }
+    },
+    {
+      "path": "cli/init.js",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "ba53b2bd0d3b0ea6888e7ecaa6cee2bd064832eb"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "9a11255d0ed58b12325ee3cd0b9ff12ce8683f09"
       }
     },
     {
@@ -235,7 +248,7 @@
       "after": {
         "mode": "100644",
         "type": "blob",
-        "sha": "70ef7547fa41107c0d888e4b3c71e66c0113ac40"
+        "sha": "bf0b9ddec8aff5726776497aeb9c49ad1d22b612"
       }
     },
     {
@@ -274,7 +287,7 @@
       "after": {
         "mode": "100644",
         "type": "blob",
-        "sha": "3f34603c38e573a759e4afdb0926fb365a33580b"
+        "sha": "85d80c24a52744bf16b30ed293ea5aacd9896c85"
       }
     },
     {
@@ -616,6 +629,32 @@
       }
     },
     {
+      "path": "extensions/vscode/out/extension.js",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "71487ba9134d2233b601df9baefe253b7996679c"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "f2d7c2e0f0e5e95bc63b9c888ab84b6af5349fbd"
+      }
+    },
+    {
+      "path": "extensions/vscode/out/extension.js.map",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "b1f9847d2875d53997f533ee18334c29adb00abc"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "1fde1d1d54d7bad3abe90804457d4cb868dac4bd"
+      }
+    },
+    {
       "path": "extensions/vscode/package-lock.json",
       "before": {
         "mode": "100644",
@@ -626,6 +665,45 @@
         "mode": "100644",
         "type": "blob",
         "sha": "9ef609d26deead7c0f536d33c4ba858d5a3b34bb"
+      }
+    },
+    {
+      "path": "extensions/vscode/src/extension.ts",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "98b7fdfbfe62c26ccc2492349e8589fb99f9ce30"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "2c2a451c584b0500d0437080b32f3afb5072199f"
+      }
+    },
+    {
+      "path": "init-agent-os.ps1",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "c458d3e2bb3632c73dd9a439257b1c843c0bfc99"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "b98d5b796f70dae0c990905ce81ad4ccb6efc4cf"
+      }
+    },
+    {
+      "path": "init-agent-os.sh",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "c628c50f5d5def5daf74f5d0f4baa6cfa5f54b52"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "238d594c277dfc79aa3d05302ca6b083f1232f44"
       }
     },
     {
@@ -656,12 +734,30 @@
       }
     },
     {
+      "path": "tests/installer-process-safety.test.cjs",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "d42413dec16665d815e6a8c49cf7f7266b11ccfc"
+      }
+    },
+    {
       "path": "tests/test_governance_batch_policy.py",
       "before": null,
       "after": {
         "mode": "100644",
         "type": "blob",
         "sha": "915be85d31d29d795e4ee06c100158eef80c0529"
+      }
+    },
+    {
+      "path": "tests/test_installer_collision_safety.py",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "92363326e94baa1cc39e16440b986a6829619ce9"
       }
     },
     {

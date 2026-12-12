@@ -3,12 +3,14 @@
   "collective_lessons": [
     "Do not confuse a bounded authorized task batch with concurrent writers or a read-only helper with a read-only executor; keep actual evidence and independent QA distinct.",
     "Integrate focused tests and scoped repairs into authorized work; pending independent acceptance cannot block unaffected authorized tasks. Environment-blocked checks remain NOT_RUN until prerequisites change.",
-    "Never overwrite an original collision backup with intermediate installer content or reuse a timestamp-only backup directory; preserve existing generated helper notes."
+    "Never overwrite an original collision backup with intermediate installer content or reuse a timestamp-only backup directory; preserve existing generated helper notes.",
+    "Never treat a fixed workspace directory as installer-owned temporary storage or interpolate a filesystem path into a shell command."
   ],
   "architectural_patterns": [
     "The locale donor and operational AGENTS rules define the authorized safe batch contract, complete IL-15 child-plan readiness, and IL-17 recoverable snapshots; adapters delegate without weakening them.",
     "Independent QA normally closes the full phase, earlier at genuine required risk or approval gates. The owner and active plan determine execution cadence; source, artifact, installed runtime and publication evidence are distinct.",
-    "Brownfield installers isolate each backup run, give locale files precedence before copying, and create onboarding helpers exclusively. Collision backup is not a full workspace transaction."
+    "Brownfield installers isolate each backup run, give locale files precedence before copying, and create onboarding helpers exclusively. Collision backup is not a full workspace transaction.",
+    "Bootstrap subprocesses use direct executable argument arrays; the IDE clone owns a unique OS temporary directory and cleans only that directory."
   ],
   "technical_debt": []
 }

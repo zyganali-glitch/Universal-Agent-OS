@@ -4,6 +4,7 @@ exports.activate = activate;
 exports.deactivate = deactivate;
 const vscode = require("vscode");
 const child_process_1 = require("child_process");
+const os = require("os");
 const fs = require("fs");
 const path = require("path");
 const REPOSITORY_URL = 'https://github.com/zyganali-glitch/Universal-Agent-OS.git';
@@ -441,25 +442,31 @@ function activate(context) {
         }, async (progress) => {
             return new Promise((resolve, reject) => {
                 progress.report({ message: "Downloading Universal Agent OS from GitHub..." });
-                const tempDir = path.join(rootPath, '.agentos-temp');
-                fs.rmSync(tempDir, { recursive: true, force: true });
-                // Fetch the repo securely
-                const gitCommand = `git clone --depth 1 ${REPOSITORY_URL} "${tempDir}"`;
-                (0, child_process_1.exec)(gitCommand, { cwd: rootPath }, (error) => {
+                // Own a fresh temporary directory outside the user's workspace.
+                // Keep the existing default-branch git clone --depth 1 behavior.
+                const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), 'agentos-'));
+                const cleanup = () => {
+                    try {
+                        fs.rmSync(tempDir, { recursive: true, force: true });
+                    }
+                    catch (cleanupError) {
+                        vscode.window.showWarningMessage(`Could not remove Agent OS temporary directory: ${cleanupError.message}`);
+                    }
+                };
+                (0, child_process_1.execFile)('git', ['clone', '--depth', '1', REPOSITORY_URL, tempDir], { cwd: rootPath }, (error) => {
                     if (error) {
                         const gitHelp = error.message.includes('not recognized') || error.message.includes('not found')
                             ? ' Git does not appear to be installed. Please install Git from https://git-scm.com and try again, or download the ZIP from https://github.com/zyganali-glitch/Universal-Agent-OS and extract it manually.'
                             : ' Please check your internet connection and try again, or download the ZIP from https://github.com/zyganali-glitch/Universal-Agent-OS and extract it manually.';
                         vscode.window.showErrorMessage(`Failed to fetch Agent OS: ${error.message}.${gitHelp}`);
-                        reject();
+                        cleanup();
+                        reject(error);
                         return;
                     }
                     try {
                         progress.report({ message: `Configuring workspace (${locale})...` });
                         installAgentOSPayload(tempDir, rootPath, locale, isLegacy, workspaceSnapshot);
                         const nextStepsPath = createNextSteps(rootPath, locale, isLegacy);
-                        // Clean up temporary clone
-                        fs.rmSync(tempDir, { recursive: true, force: true });
                         const legacyNote = isLegacy ? ' Existing project mode enabled; collisions were backed up.' : '';
                         vscode.window.showInformationMessage(`Universal Agent OS (${locale}) initialized in this workspace.${legacyNote}`, 'Start Phase-0', 'Verify').then((action) => {
                             if (action === 'Start Phase-0') {
@@ -476,7 +483,10 @@ function activate(context) {
                     }
                     catch (e) {
                         vscode.window.showErrorMessage(`Error configuring workspace: ${e.message}`);
-                        reject();
+                        reject(e);
+                    }
+                    finally {
+                        cleanup();
                     }
                 });
             });

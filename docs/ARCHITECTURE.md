@@ -143,3 +143,5 @@ Universal Agent OS kodlama ajanı çalışmalarını yönetir; barındırılan b
 ### Brownfield installer collision safety
 
 The Bash, PowerShell and VS Code installers allocate an isolated backup root per legacy install, save pre-install collision bytes once and prefer localized files over overlapping shared payloads before writing. Generated onboarding helpers use create-only semantics. Backup-parent links are rejected. Collision restore is separate from whole-workspace rollback; the owner must keep a recoverable pre-install snapshot. No additional service or runtime dependency is introduced.
+
+Installer subprocesses use explicit argument arrays instead of shell-composed paths. The IDE clone owns a unique OS temporary directory, cleaned on success or error, and never deletes a pre-existing workspace `.agentos-temp` directory. The existing remote default-branch behavior is preserved; local source/IDE host acceptance remains distinct from remote clone behavior.

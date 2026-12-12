@@ -81,3 +81,9 @@ This keeps user workspaces usable while still installing the complete runtime go
 Each installation uses an isolated backup directory. Original overwritten files are saved once per run; locale precedence does not replace them with shared intermediate content. Existing helper notes are preserved. Symbolic links at the backup parent are rejected. Verify a restore before relying on it; collision backups do not remove newly installed files or replace a full workspace snapshot.
 
 Her kurulum ayrı bir yedek dizini kullanır. Üzerine yazılan özgün dosyalar her kurulumda bir kez saklanır; yerel dil önceliği bu yedekleri ortak ara içerikle değiştirmez. Mevcut yardımcı notlar korunur. Yedek ana dizinindeki sembolik bağlantılar reddedilir. Yedeğe güvenmeden önce geri yüklemeyi doğrulayın; çakışma yedekleri yeni kurulan dosyaları kaldırmaz ve tam çalışma alanı anlık görüntüsünün yerini tutmaz.
+
+### Installer process safety / Kurulum işlem güvenliği
+
+CLI bootstrap and VS Code Git clone pass arguments directly to the executable, without shell interpolation. The VS Code initializer clones into a unique OS temporary directory and cleans only its own directory on success or failure; existing workspace `.agentos-temp` entries are preserved. Default remote branch selection is unchanged. Cleanup failure is reported as a warning.
+
+CLI bootstrap ve VS Code Git clone argümanları kabuk yorumlaması olmadan doğrudan çalıştırılabilir dosyaya iletir. VS Code benzersiz bir işletim sistemi geçici dizinine klonlar ve başarılı veya başarısız sonuçta yalnız kendi dizinini temizler; çalışma alanındaki mevcut `.agentos-temp` korunur. Varsayılan uzak dal seçimi değişmez. Temizleme başarısızlığı uyarı olarak bildirilir.

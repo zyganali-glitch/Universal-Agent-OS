@@ -1,6 +1,5 @@
-const fs = require('fs');
 const path = require('path');
-const { execSync } = require('child_process');
+const { execFileSync } = require('child_process');
 
 function parseLocale(args) {
   if (args.includes('--tr')) return 'tr';
@@ -22,15 +21,14 @@ function parseLocale(args) {
 module.exports = function(args) {
   console.log("Initializing Universal Agent OS governance framework...");
   const locale = parseLocale(args);
-  const legacyFlag = args.includes('--legacy') ? '-Legacy' : '';
-  const bashLegacyFlag = args.includes('--legacy') ? '--legacy' : '';
+  const legacy = args.includes('--legacy');
 
   try {
     const scriptPath = path.join(__dirname, '..', 'init-agent-os.ps1');
     if (process.platform === 'win32') {
-      execSync(`powershell -ExecutionPolicy Bypass -File "${scriptPath}" -TargetDir . -Locale ${locale} ${legacyFlag}`, { stdio: 'inherit' });
+      execFileSync('powershell', ['-ExecutionPolicy', 'Bypass', '-File', scriptPath, '-TargetDir', '.', '-Locale', locale, ...(legacy ? ['-Legacy'] : [])], { stdio: 'inherit' });
     } else {
-      execSync(`bash "${path.join(__dirname, '..', 'init-agent-os.sh')}" . ${locale} ${bashLegacyFlag}`, { stdio: 'inherit' });
+      execFileSync('bash', [path.join(__dirname, '..', 'init-agent-os.sh'), '.', locale, ...(legacy ? ['--legacy'] : [])], { stdio: 'inherit' });
     }
     console.log("Initialization complete!");
   } catch (err) {

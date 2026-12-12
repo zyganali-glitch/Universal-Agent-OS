@@ -159,3 +159,11 @@ def test_backup_parent_link_rejected(install, tmp_path):
     install(target, 'en', expected=False)
     assert read(target, 'AGENTS.md') == b'user rules'
     assert not list(outside.iterdir())
+
+
+def test_native_installer_process_safety():
+    node = shutil.which('node')
+    if not node:
+        pytest.skip('NOT_RUN: node runtime unavailable')
+    result = subprocess.run([node, '--test', str(ROOT / 'tests/installer-process-safety.test.cjs')], capture_output=True, timeout=120)
+    assert result.returncode == 0, result.stdout + result.stderr

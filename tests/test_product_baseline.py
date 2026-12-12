@@ -85,7 +85,8 @@ def test_source_and_extension_lock(root_dir):
         assert (ext / entry).is_file()
     for entry in ("src/extension.ts", "out/extension.js"):
         content = (ext / entry).read_text(encoding="utf-8")
-        assert "git clone --depth 1" in content
+        assert "execFile" in content and "['clone', '--depth', '1', REPOSITORY_URL, tempDir]" in content
+        assert "mkdtempSync" in content
         assert "continue.md" in content and "devam.md" in content
 
 
@@ -103,11 +104,18 @@ def test_npm_artifact_and_offline_install(root_dir, tmp_path):
         members = [m for m in tar.getmembers() if m.isfile()]
         assert_no_development_content(root_dir, ((m.name, tar.extractfile(m).read()) for m in members))
         assert {m.name.removeprefix("package/") for m in members} == {f["path"] for f in dry[0]["files"]}
+        for member in members:
+            rel = member.name.removeprefix("package/")
+            assert tar.extractfile(member).read() == (root_dir / rel).read_bytes(), rel
     prefix = tmp_path / "installed"
     prefix.mkdir()
     run([npm, "install", "--offline", "--ignore-scripts", "--no-audit", "--no-fund",
          "--prefix", prefix, archive], prefix)
-    cli = prefix / "node_modules" / "universal-agent-os" / "cli" / "index.js"
+    installed = prefix / "node_modules" / "universal-agent-os"
+    for item in dry[0]["files"]:
+        rel = item["path"]
+        assert (installed / rel).read_bytes() == (root_dir / rel).read_bytes(), rel
+    cli = installed / "cli" / "index.js"
     for locale in ("en", "tr"):
         workspace = tmp_path / ("workspace-" + locale)
         workspace.mkdir()
@@ -128,4 +136,6 @@ def test_candidate_vsix(root_dir):
         packaged = json.loads(archive.read("extension/package.json"))
         assert packaged["version"] == manifest["version"]
         assert archive.read("extension/out/extension.js") == (ext / "out/extension.js").read_bytes()
+        for key in ("name", "main", "engines", "contributes", "activationEvents"):
+            assert packaged[key] == manifest[key], key
         assert not any(name.endswith(".vsix") for name in files)
