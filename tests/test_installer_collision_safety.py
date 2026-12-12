@@ -204,3 +204,37 @@ def test_conflict_preflight_preserves_workspace(install, tmp_path, kind):
     install(target, 'tr', expected=False)
     assert snapshot(target) == before
     assert snapshot(outside) == external
+
+
+@pytest.mark.parametrize('kind', ['hardlink', 'redirected-hardlink', 'source-link', 'source-directory-link', 'source-dangling-link'])
+def test_link_safety_preserves_workspace(install, tmp_path, kind):
+    target = tmp_path / 'workspace'
+    outside = tmp_path / 'outside'
+    source = tmp_path / 'payload'
+    write(outside, 'sentinel', b'outside original')
+    write(target, 'AGENTS.md', b'user original')
+    try:
+        if kind == 'hardlink':
+            (target / 'AGENTS.md').unlink()
+            os.link(outside / 'sentinel', target / 'AGENTS.md')
+        elif kind == 'redirected-hardlink':
+            write(target, 'README.md', b'user readme')
+            os.link(outside / 'sentinel', target / 'AGENT_OS_README.md')
+        elif kind == 'source-link':
+            (source / 'tr/secret.md').symlink_to(outside / 'sentinel')
+        elif kind == 'source-directory-link':
+            (source / 'tr/foreign').symlink_to(outside, target_is_directory=True)
+        else:
+            (source / 'tr/missing').symlink_to(outside / 'missing')
+    except (OSError, NotImplementedError):
+        pytest.skip('NOT_RUN: filesystem link creation unavailable')
+
+    def snapshot(root):
+        return {p.relative_to(root).as_posix(): ('link', os.readlink(p)) if p.is_symlink()
+                else ('dir',) if p.is_dir() else ('file', p.read_bytes(), p.stat().st_nlink)
+                for p in root.rglob('*')}
+
+    before, external = snapshot(target), snapshot(outside)
+    install(target, 'tr', expected=False)
+    assert snapshot(target) == before
+    assert snapshot(outside) == external

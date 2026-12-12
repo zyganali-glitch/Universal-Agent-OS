@@ -184,6 +184,14 @@ assert_destination() {
             echo "ERROR: Unsafe destination or type conflict: $probe" >&2
             exit 1
         fi
+        if [ "$kind" = file ] && [ -f "$probe" ]; then
+            local linked
+            linked="$(find "$probe" -maxdepth 0 -links +1 -print)"
+            if [ -n "$linked" ]; then
+                echo "ERROR: Destination has multiple hard links: $probe" >&2
+                exit 1
+            fi
+        fi
         probe="$(dirname -- "$probe")"
         kind=directory
     done
@@ -221,10 +229,19 @@ copy_file() {
     cp -f "$src" "$final_dest"
 }
 
+# Never follow links or read special files from an installation payload.
+assert_source() {
+    if [ -L "$1" ] || { [ -e "$1" ] && [ ! -f "$1" ] && [ ! -d "$1" ]; }; then
+        echo "ERROR: Unsafe payload entry: $1" >&2
+        exit 1
+    fi
+}
+
 copy_tree() {
     local src="$1"
     local dest="$2"
 
+    assert_source "$src"
     if [ ! -e "$src" ]; then
         return
     fi
@@ -237,6 +254,7 @@ copy_tree() {
     assert_destination "$dest" directory
     if [ "$PREFLIGHT_ONLY" -eq 0 ]; then mkdir -p "$dest"; fi
     while IFS= read -r -d '' item; do
+        assert_source "$item"
         local relative="${item#"$src"/}"
         local target="$dest/$relative"
         if [ -d "$item" ]; then

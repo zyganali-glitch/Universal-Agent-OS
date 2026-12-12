@@ -259,6 +259,9 @@ function Assert-AgentOsDestination {
         if ($entry -and (($entry.Attributes -band [System.IO.FileAttributes]::ReparsePoint) -or ($Directory -and -not $entry.PSIsContainer) -or (-not $Directory -and ($entry.PSIsContainer -or -not ($entry -is [System.IO.FileInfo]))))) {
             throw "Unsafe destination or type conflict: $probe"
         }
+        if ($entry -and -not $Directory -and $entry.LinkType -eq "HardLink") {
+            throw "Destination has multiple hard links: $probe"
+        }
         $probe = [System.IO.Path]::GetDirectoryName($probe)
         $Directory = $true
     }
@@ -275,11 +278,20 @@ function Copy-AgentOsItem {
         [bool]$Preflight = $false
     )
 
-    if (-not (Test-Path -LiteralPath $Source)) {
-        return
+    $sourceEntry = Get-Item -LiteralPath $Source -Force -ErrorAction SilentlyContinue
+    if (-not $sourceEntry) {
+        # Missing optional sources are allowed, but dangling links are not.
+        $parent = Split-Path -Parent $Source
+        $leaf = Split-Path -Leaf $Source
+        $sourceEntry = Get-ChildItem -LiteralPath $parent -Force -ErrorAction SilentlyContinue |
+            Where-Object { $_.Name -eq $leaf } | Select-Object -First 1
+        if (-not $sourceEntry) { return }
+    }
+    if (($sourceEntry.Attributes -band [System.IO.FileAttributes]::ReparsePoint) -or (-not $sourceEntry.PSIsContainer -and -not ($sourceEntry -is [System.IO.FileInfo]))) {
+        throw "Unsafe payload entry: $Source"
     }
 
-    if (Test-Path -LiteralPath $Source -PathType Container) {
+    if ($sourceEntry.PSIsContainer) {
         Assert-AgentOsDestination -RootPath $RootPath -Destination $Destination -Directory $true
         if (-not $Preflight -and -not (Test-Path -LiteralPath $Destination)) {
             New-Item -Path $Destination -ItemType Directory -Force | Out-Null

@@ -259,7 +259,7 @@ function assertDestination(rootPath, dest, directory) {
     let probe = dest;
     while (path.relative(rootPath, probe) !== '') {
         const stats = fs.lstatSync(probe, { throwIfNoEntry: false });
-        if (stats && (stats.isSymbolicLink() || (directory ? !stats.isDirectory() : !stats.isFile()))) {
+        if (stats && (stats.isSymbolicLink() || (directory ? !stats.isDirectory() : !stats.isFile() || stats.nlink > 1))) {
             throw new Error(`Unsafe destination or type conflict: ${probe}`);
         }
         probe = path.dirname(probe);
@@ -267,10 +267,13 @@ function assertDestination(rootPath, dest, directory) {
     }
 }
 function copyRecursiveSync(src, dest, rootPath, isLegacy, backupRoot, preferredLocaleDir, preflight = false) {
-    if (!fs.existsSync(src)) {
+    const stats = fs.lstatSync(src, { throwIfNoEntry: false });
+    if (!stats) {
         return;
     }
-    const stats = fs.statSync(src);
+    if (stats.isSymbolicLink() || (!stats.isFile() && !stats.isDirectory())) {
+        throw new Error(`Unsafe payload entry: ${src}`);
+    }
     if (stats.isDirectory()) {
         assertDestination(rootPath, dest, true);
         if (!preflight && !fs.existsSync(dest)) {

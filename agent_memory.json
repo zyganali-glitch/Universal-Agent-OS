@@ -5,14 +5,16 @@
     "Integrate focused tests and scoped repairs into authorized work; pending independent acceptance cannot block unaffected authorized tasks. Environment-blocked checks remain NOT_RUN until prerequisites change.",
     "Never overwrite an original collision backup with intermediate installer content or reuse a timestamp-only backup directory; preserve existing generated helper notes.",
     "Never treat a fixed workspace directory as installer-owned temporary storage or interpolate a filesystem path into a shell command.",
-    "Check every intended installer destination and its ancestors for existing link/type conflicts before the first payload or backup write; a failed preflight must leave the workspace intact."
+    "Check every intended installer destination and its ancestors for existing link/type conflicts before the first payload or backup write; a failed preflight must leave the workspace intact.",
+    "A normal-looking destination file can share an inode with an external file; reject multiply linked write targets and never traverse source payload symbolic links."
   ],
   "architectural_patterns": [
     "The locale donor and operational AGENTS rules define the authorized safe batch contract, complete IL-15 child-plan readiness, and IL-17 recoverable snapshots; adapters delegate without weakening them.",
     "Independent QA normally closes the full phase, earlier at genuine required risk or approval gates. The owner and active plan determine execution cadence; source, artifact, installed runtime and publication evidence are distinct.",
     "Brownfield installers isolate each backup run, give locale files precedence before copying, and create onboarding helpers exclusively. Collision backup is not a full workspace transaction.",
     "Bootstrap subprocesses use direct executable argument arrays; the IDE clone owns a unique OS temporary directory and cleans only that directory.",
-    "Use the same copy traversal for read-only destination preflight and installation. Existing path checks are not transactional rollback or protection against concurrent filesystem mutation."
+    "Use the same copy traversal for read-only destination preflight and installation. Existing path checks are not transactional rollback or protection against concurrent filesystem mutation.",
+    "Validate ordinary source entries as well as destination ancestors/types/link counts in the installer preflight; retain platform-specific link verification and snapshot recovery."
   ],
   "technical_debt": []
 }
