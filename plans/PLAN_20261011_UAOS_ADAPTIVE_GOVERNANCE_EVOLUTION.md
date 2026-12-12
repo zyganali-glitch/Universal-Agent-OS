@@ -1,7 +1,7 @@
 # UNIVERSAL AGENT OS — ADAPTIVE GOVERNANCE EVOLUTION
 ## PUBLIC DEVELOPMENT-BRANCH MASTER ROADMAP + LIVE TASK LEDGER
 
-> **Status:** `2026-12-12 / P-00 B-00B TUR-1/2 CANDIDATE / P-00.04 IN_PROGRESS — INDEPENDENT PHASE QA PENDING`
+> **Status:** `2026-12-12 / P-00 B-00B TWO-ROUND CANDIDATE / P-00.04–05 IN_PROGRESS — PHASE CLOSURE NOT READY`
 > **Revision:** `v06 — B-00A two-turn candidate: source boundary, IL-17 registry, complete IL-15 planning and bounded execution; external QA pending` (exact original 2026-10-11 task IDs and order preserved; no task promoted to PASS).
 > **Plan ID:** `UAOS-EVO-20261011`
 > **Plan file:** `plans/PLAN_20261011_UAOS_ADAPTIVE_GOVERNANCE_EVOLUTION.md`
@@ -173,7 +173,7 @@ Owner decision, 2026-12-12, replacing earlier single-turn/private-staging assump
 
 ## 1) PHASE-0 CONSENSUS / UNIVERSAL SCOPE LOCK
 
-**The user has already established these decisions; do not re-ask answered interview questions.** The 2026-12-12 owner update explicitly authorized **creation of the public feature branch and a sanitized tracking file**; setup/ignore commit was made. No P-00 code task has been independently QA-approved and no main/packaging publication is authorized. If a genuinely blocking new decision emerges, ask only that one question.
+**The user has already established these decisions; do not re-ask answered interview questions.** The 2026-12-12 owner update explicitly authorized **creation of the public feature branch and a sanitized tracking file**; setup/ignore commit was made. P-00.02 has prior independent task-level source/branch acceptance only; other P-00 tasks and holistic phase QA remain open. No main/packaging publication is authorized. If a genuinely blocking new decision emerges, ask only that one question.
 
 | Phase-0 variable | Locked decision |
 |---|---|
@@ -255,9 +255,9 @@ Every microtask must be recorded as `PENDING | IN_PROGRESS | SELFTEST_PASS_AWAIT
 | **P-00.02** | Set up branch-tracked plan, release-payload exclusion and rollback-safe multi-PC handoff | Verify plan lives at exact branch `plans/` path; obsolete `.gitignore` block removed only on branch; independent `main` tree/ancestry unchanged; classify plain clone vs main ZIP vs npm/VSIX/installer; define clean filtered main-integration and release-negative-tests; preserve source history and one-writer branch CAS. Admin setup is NOT whole-task QA PASS. | PASS |
 | **P-00.03** | Reconcile legacy 2–3 task cap, IL-17 and safe-batch policy | Testable canonical+EN/TR+adapter reconciliation: 2–3 cap → bounded 4–5 tasks across TWO turns, preserve 16 donor locks **plus observed IL-17 Snapshot Lock** and explicit provenance/priority; cannot silently renumber/drop protections. Verify execution authorization vs read-only tools; negative tests and compatibility. | REPAIR |
 | **P-00.04** | Characterize existing CLI/VS Code install, Fast-Track, plan and target verification behavior | Golden reproducible greenfield/brownfield EN/TR and CLI/IDE fixtures; source→npm pack/VSIX→installed workspace negative proof **the branch master plan is absent**; assert VS Code clone/ref selection, `main` Git history boundary and false completeness of presence-only `verify --target`; clean-lock reproducibility. Review-only vs authorized code-change distinction. | IN_PROGRESS |
-| **P-00.05** | Freeze product/non-goals, public progress and release boundaries | Public branch-tracked plan as task SSOT; optional status pointer as projection; user-install exclusion, **filtered source-only main integration**, branch/main/npm/VSIX distinct truth, source/rights/security checks, P-01 detail, owner-approved merge/release gates; no promised privacy from full Git clone. | PENDING |
+| **P-00.05** | Freeze product/non-goals, public progress and release boundaries | Public branch-tracked plan as task SSOT; optional status pointer as projection; user-install exclusion, **filtered source-only main integration**, branch/main/npm/VSIX distinct truth, source/rights/security checks, P-01 detail, owner-approved merge/release gates; no promised privacy from full Git clone. | IN_PROGRESS |
 
-**P-00 Gate:** branch master plan readable and versioned, **not** in main or normal user distributions; first real npm/VSIX/installer checks completed or explicitly NOT_RUN pending P-00.04; IL-17 mismatch recorded and reconciled safely; two-turn policy independently reviewed; `main` unchanged.
+**P-00 Gate:** branch master plan readable and versioned, **not** in main or normal user distributions; first real npm/VSIX/installer checks completed or explicitly NOT_RUN as an open gap, never a substitute for required acceptance; IL-17 mismatch recorded and reconciled safely; integrated QA and bounded execution policy independently reviewed; `main` unchanged.
 
 ### P-01 — ADAPTIVE PLAN SPECIFICATION (MODEL-NEUTRAL)
 
@@ -394,7 +394,7 @@ Suggested coherent batches, **not automatic authorization to jump phase gates**;
 | Batch | Exact contiguous tasks | Independent QA boundary / notes | Status |
 |---|---|---|---|
 | B-00A | P-00.01 → P-00.03 | TUR-1/2 = P-00.01–02; TUR-2/2 = P-00.03; both candidates recorded; consolidated same-scope repair candidate in §11.3; independent re-QA remains open, consolidated at P-00 closure unless an earlier genuine gate requires it. | REPAIR |
-| B-00B | P-00.04 → P-00.05 | Baseline TUR-1/2 source candidate delivered; freeze TUR-2/2 pending; independent P-00 gate. | IN_PROGRESS |
+| B-00B | P-00.04 → P-00.05 | Both round candidates delivered; scope freeze and source-only rehearsal §11.6; native/rollback gaps and independent P-00 gate open. | IN_PROGRESS |
 | B-01 | P-01.01 → P-01.05 | 5 contract/spec tasks, inspect together. | PENDING |
 | B-02 | P-02.01 → P-02.05 | 5 generation/compatibility tasks. | PENDING |
 | B-03 | P-03.01 → P-03.05 | 5 auditor/negative tests tasks. | PENDING |
@@ -419,7 +419,7 @@ Maintain updates here **on the authorized development branch**. Public `plans/UA
 | P-00.02 | P-00 | ChatGPT/GitHub | 2026-12-12 +03:00 | — | PASS | Owner-provided independent QA PASS at task source/branch isolation level only; 15 source cases rechecked; runtime/release gates remain NOT_RUN. §11.3. |
 | P-00.03 | P-00 | ChatGPT/GitHub | 2026-12-12 +03:00 | — | REPAIR | Consolidated adapter-authority repair candidate, 19 core + 8 prior adapter + 11 authority cases, 55 source surfaces checked; native execution/loading NOT_RUN; independent re-QA pending. §11.3. |
 | P-00.04 | P-00 | ChatGPT/GitHub | 2026-12-12 +03:00 | read current remote HEAD | IN_PROGRESS | TUR-1/2 source/fixture tests and repairs §11.5; native and independent acceptance open. |
-| P-00.05 | P-00 | UNASSIGNED | — | — | PENDING | Pending evidence + independent QA. |
+| P-00.05 | P-00 | ChatGPT/GitHub | 2026-12-12 +03:00 | — | IN_PROGRESS | Scope and source-only projection candidate §11.6; required native/distribution/rollback and independent closure evidence open. |
 | P-01.01 | P-01 | UNASSIGNED | — | — | PENDING | Pending evidence + independent QA. |
 | P-01.02 | P-01 | UNASSIGNED | — | — | PENDING | Pending evidence + independent QA. |
 | P-01.03 | P-01 | UNASSIGNED | — | — | PENDING | Pending evidence + independent QA. |
@@ -566,18 +566,18 @@ A fresh executor prompt must be written in Turkish and should say: read the live
 
 ```markdown
 ## UAOS-EVO CHECKPOINT — BRANCH MASTER PLAN
-- Active phase/batch: P-00 / B-00B IN_PROGRESS; P-00.01 and P-00.03 REPAIR with consolidated repair candidate; P-00.02 independent task-level PASS per owner-provided QA; P-00.04 IN_PROGRESS; P-00.05 PENDING; independent phase QA pending.
+- Active phase/batch: P-00 / B-00B IN_PROGRESS; P-00.01 and P-00.03 REPAIR with consolidated repair candidate; P-00.02 independent task-level PASS per owner-provided QA; P-00.04 and P-00.05 IN_PROGRESS; both rounds delivered; phase closure not ready; independent QA pending.
 - Master plan revision: v06 (fixed for routine updates); tracked on feature branch, read exact blob/SHA each window. All execution, independent QA, repair and next-window handoff prompts: Turkish.
 - MAIN_BASE_SHA (observed): 6b83b06212101c238ec28076a2ba7ae819f483f2
 - FEATURE_BRANCH: evolution/adaptive-governance-20261212; refresh from GitHub, no fabricated HEAD
 - Last independently QA-VERIFIED SHA: NONE
-- Window start: f0fab9ca0af59069ac81086cc5d175d5adf96f8e; TUR-1/2 candidate: 9e2f67bab9e820954bfb2567055bd1a15ef443f8; TUR-2/2 candidate: read the current remote HEAD (this plan is in that commit).
+- Window start: cff9c9d776626bb38affe28ee9ad97437d087ac8; TUR-1/2 candidate: 70d63a83dcaa438aee5934ae0ed61e5b6fe88455; TUR-2/2 candidate: read current remote HEAD (this plan is in that commit).
 - P-00.01/P-00.03: consolidated repair candidate evidence in §11.3; P-00.02 source/branch isolation PASS only; unresolved checks NOT_RUN; no holistic independent acceptance.
 - Source inspections: npm package whitelist and installer enumeration omit root plans; actual pack/VSIX/install tests NOT_RUN
 - Legacy cap and IL-17 registry mismatch reconciled in P-00.03 candidate; 16 old registry entries unchanged on all six checked donor/template surfaces; source tests do not prove native loading.
 - Main/package/live publication: NOT AUTHORIZED; no release truth implied by public branch.
 - Plan visibility: owner approved public branch, never ship master plan to main, npm/VSIX or user workspaces.
-- Next action: TUR-1/2 candidate delivered; await DEVAM for TUR-2/2 P-00.05; carry open technical dependencies and native evidence gaps. Independent P-00 closure remains required. No next-phase authorization.
+- Next action: next owner-authorized two-round same-scope repair/native evidence window: P-00.01/03/04 then P-00.04/05, including brownfield loss/rollback and actual package/IDE checks; independent full P-00 phase QA when ready. No P-01 authorization.
 - Forbidden: ordinary plan-bearing merge to main, release/publish, P-09 branding, unauthorized P-06 donor code, paid tools, credentials.
 ```
 
@@ -627,3 +627,26 @@ A fresh executor prompt must be written in Turkish and should say: read the live
 - Executed 15/15 existing distribution source/fixture cases in connector JS runtime using exact pinned sources and proposed tracked file set. Executed 7/7 CLI verify/status source scenarios against simulated filesystem/process: old TR fails, corrected EN/TR pass, missing workflow fails, semantic limitation message, status consistency and both missing workflow names. Source simulation is NOT native Node or installed workspace acceptance. Prior adapter and authority cases retained; not rerun in this checkpoint. No independent QA claim.
 - Added `tests/test_product_baseline.py` for native CLI EN/TR greenfield/brownfield, source verify and lock checks, actual npm pack dry-run + tarball + offline install, VSIX fingerprint/manifest/compiled-output inspection. Test infrastructure added, native execution NOT_RUN: direct GitHub DNS unavailable; Node 22.16.0/npm 10.9.2 present but full checkout unavailable; PowerShell/VSCE unavailable. Actual native CLI/Bash/PowerShell, npm pack/install, extension npm ci/compile/VSIX, native IDE/adapter loading, exact candidate CI and full main history scan remain NOT_RUN. Current tracked 1.4.6 VSIX is not a 1.4.7 candidate; source and compiled JS observe remote default branch clone, actual IDE clone/ref selection NOT_RUN. Presence-only intentionally not semantic validation.
 - Open brownfield risks from source inspection: generated NEXT_STEPS.md can be overwritten without collision backup; second-resolution backup directory naming can collide on quick repeat. Full repeated-install/rollback and source-to-dist/native behavior remain open. No unsupported source-map or installer edits. P-00.01/03 remain REPAIR, P-00.02 historical source-scope PASS preserved; P-00.04 IN_PROGRESS and P-00.05 PENDING. Changed paths (7): `docs/INSTALLATION_MANIFEST.md`, `README.md`, `extensions/vscode/package-lock.json`, `cli/verify.js`, `cli/status.js`, `tests/test_product_baseline.py`, `plans/PLAN_20261011_UAOS_ADAPTIVE_GOVERNANCE_EVOLUTION.md`. Methodology and baseline commits together comprise TUR-1/2; no separate administrative QA stop. Main/release unchanged by this work. Await DEVAM for P-00.05 without entering P-01.
+
+
+### 11.6 B-00B TUR-2/2 — P-00.05 scope freeze and source-only integration rehearsal — 2026-12-12
+
+**Frozen product contract (candidate, no release authority):** §1 remains authoritative. UAOS is a provider-neutral governance framework, not an agent runtime, orchestration SaaS, paid API gateway or donor-product clone. Preserve all 17 locks, Phase-0 agreement, IL-15 complete drafted/prioritized child plans, IL-17 recoverable snapshots, brownfield zero-loss behavior, EN/TR, current CLI/npm/VS Code/install/upgrade/adapters, offline/free use and MIT rights. Adaptive planning changes depth, not mandatory completeness or evidence. No telemetry, paid services, forced API, model lock-in, automatic publish or brand change. Scope changes require owner decision in this plan. Source policy, deterministic checks, advisory analysis and actual external integration stay separate. Branch status pointer is a projection only.
+
+**Source-only integration / rollback contract:** current main `6b83b06212101c238ec28076a2ba7ae819f483f2`, tree `ac63074bd7dfbf402ebfe939114737cd848f722b`; TUR-2 start `70d63a83dcaa438aee5934ae0ed61e5b6fe88455`, tree `41214da5c5790be66b007852da189f9e038851a2`; common base main, ahead 11, behind 0, 80 changed paths. Public branch objects may be fetched by full clone. Exact current main tree contains neither plan nor status pointer. Main-history path queries for exact plan, plans/status and historical docs/status returned zero commits (narrow path check, NOT full history content scan). At P-08 regenerate explicit per-path before/after SHA+mode allowlist against fresh main and tested branch; independent QA inspects rights, secrets, content, source/dist and excluded history. Only after MERGE APPROVED create a clean source-only commit with exactly current main as parent, no merge/cherry-pick or plan-bearing ancestry. Verify complete projected tree and single parent, non-force CAS and exact readback. Drift, extra path, leaked plan/fingerprint or unexpected parent => STOP affected integration. No integration commit created here. Rollback via a new reviewed inverse source-only commit from current main, preserving unrelated changes; no force/reset. Installer acceptance requires recoverable snapshots, collision backups, original user files and verified restore/reinstall. Releases require separate explicit consent after exact-main artifact tests, published version/manifest/checksum/installed payload verification; rollback/republication separately authorized. Do not rename stale VSIX or imply release from source version.
+
+**Executable read-only rehearsal:** `plans/evidence/verify-source-only-integration.cjs` and `plans/evidence/P00-source-only-projection.json` are branch-only evidence, not a second task ledger or shipped product. Manifest pins 74 eligible source paths; 7 excluded paths (branch-specific .gitignore, plan/status, branch-only boundary tests and these evidence files); 1 held for review (native baseline test contains branch-specific markers and needs production-safe review). Unchanged main files preserved. Proposed delta 82 paths; projected tree 153 entries. Executed actual metadata projection and 12/12 positive/adversarial cases in connector JS runtime using remote tree identities and proposed new source blobs; rejects wholesale branch tree, extra paths, stale blob/mode, duplicate classification, plan promotion and wrong/multiple parents. Not an integration commit or native Git execution. Local read-only command: node plans/evidence/verify-source-only-integration.cjs plans/evidence/P00-source-only-projection.json <exact-main-SHA> <exact-development-SHA> [exact-integration-SHA]. Regenerate and independently approve at P-08; no production write authority. All 74 eligible pre-round changed text blobs scanned for five plan identity markers and common credential patterns, zero matches; three modified eligible files rechecked for plan markers. Limited pattern inspection, not comprehensive security/rights clearance. LICENSE/LICENSING remain MIT; no donor code, dependency or license change this round.
+
+**P-01 prerequisite detail (planning only; IDs and acceptance criteria in §3 unchanged):**
+
+| Existing ID | Required design/test handoff | Dependencies and risk |
+|---|---|---|
+| P-01.01 | Portable versioned schema, vocabulary, legacy migration/error fixtures; identity/scope/decisions/requirements/tasks/gates/evidence/risks/links. | P-00 independent acceptance; no silent migration. |
+| P-01.02 | Explainable features/risk inputs, four contrasting fixtures, conditional gates and trust/data-egress boundaries. | P-01.01 vocabulary; no confidence-based risk facts or paid/vendor dependence. |
+| P-01.03 | Conditional DoR/DoD, reasoned N/A and approval-bound waivers; missing-risk and short-complete fixtures. | P-01.01/02; factual truth, consent and mandatory gates cannot be waived. |
+| P-01.04 | Phase-0 decision/question evidence, reuse decisions, minimal consequential follow-ups, optional source map; novice/brownfield fixtures. | P-01.01–03; no invented consent or repeated interview; proportional accessibility. |
+| P-01.05 | Stable bidirectional requirement/task/implementation/test/docs/artifact trace; orphan/missing evidence negatives. | P-01.01–04; no false publication or fabricated evidence. |
+
+Before P-01 implementation independently close P-00, obtain owner authorization, verify all necessary child plans across roadmap drafted and prioritized at sufficient depth under IL-15, and snapshot source. This table refines existing P-01 scope but does not certify all child-plan readiness or start P-01. Later tasks and P-01 Gate unchanged.
+
+**Round evidence and remaining gaps:** README and architecture corrected stale cadence/IL-14 documentation; generic collective memory updated without branch details. No installer/CLI behavior or compiled VS Code files changed in TUR-2. P-00.01/03 retain REPAIR; P-00.02 historical source-scope PASS; P-00.04/05 IN_PROGRESS. Native full checkout, all native tests including npm/VSIX/install, Windows/PowerShell, IDE adapter loading, clean-lock compile, tracked stale VSIX, full historical fingerprint/security/license audit and repeated brownfield collision/rollback repair remain open. Known NEXT_STEPS overwrite and timestamp collision across installer surfaces need coherent source+compiled+native repair; do not claim zero-loss. P-00 closure NOT READY; next two-round window must use a capable native executor (or GitHub+verified local execution) and consolidate same-scope repairs/evidence. No futile DNS retry. No P-01 or main/release write. Independent QA not performed by executor. Combined TUR-1/2 and TUR-2/2: 44/44 earlier source fixtures + 12/12 projection cases, distinct suites, not native acceptance. Initial projection script evaluation failed due to shebang in JS function evaluation; corrected and reran, no ref write from failed attempt.

@@ -1,0 +1,966 @@
+{
+  "format": 1,
+  "baseCommit": "6b83b06212101c238ec28076a2ba7ae819f483f2",
+  "observedSource": "70d63a83dcaa438aee5934ae0ed61e5b6fe88455",
+  "classification": "P-00 source-only rehearsal; NOT an approved production allowlist; regenerate at P-08",
+  "allowed": [
+    {
+      "path": ".agentrules",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "954188d9e484ed396d0ba57558cc4e54e1f08650"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "1f426b519d2480ea57ea9f628306764fb7b3323f"
+      }
+    },
+    {
+      "path": ".agents/AGENTS.md",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "6f28ccff5d730ad46bd4669b80bdfbf78e2837f9"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "ffc79c37aa10ffccd612480dd8c46a3df35ed00c"
+      }
+    },
+    {
+      "path": ".clinerules",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "5e1db6f66f6740b9a5a707250de7d4c080575031"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "79799cdb2d243dcc8092ee32e51eb74cd1051d9c"
+      }
+    },
+    {
+      "path": ".cursorrules",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "42718517462d2527573d1ba22dc79657f15d2a64"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "7caa3b0c16ed660aef4496ea5f6bb150ed838c46"
+      }
+    },
+    {
+      "path": ".devinrules",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "1c4eb62b1db68ca0e75d38db7e3d2e40fab44ee3"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "c613b8cdbb2f674398220c49fadb78708131e58f"
+      }
+    },
+    {
+      "path": ".github/copilot-instructions.md",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "bfea8209c9b5cacab0fe5e7582c2ddf52160dcbb"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "c33d9db389a818998df1392dbb39db627b8f91c0"
+      }
+    },
+    {
+      "path": ".openhands_instructions",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "b100a1df1b7f3e224549e460068bd4a66dd792cc"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "5a7cd72c0299594090d6a280fde671860195ef29"
+      }
+    },
+    {
+      "path": ".roorules",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "38682281a74529dc621e8ccd6e85b40139496c30"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "17572e25b5eceb6af1e8543fd4796744ecfdc84a"
+      }
+    },
+    {
+      "path": ".windsurfrules",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "0d0f227702729c335979215ee37c21faecb5be41"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "b7c554f97e61cdbe547b22dccb671ae879c63486"
+      }
+    },
+    {
+      "path": "AGENTS.md",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "9389e89da17072041422a894b28c898cac4cb216"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "497e81cfeae0edb23ca744be6a71150315435ef2"
+      }
+    },
+    {
+      "path": "AIDER.md",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "51019cffdf9ec2da239c690609fa51bdb8036850"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "d3cbf3636554b3d0a2383ce450d0719ecdfd0cac"
+      }
+    },
+    {
+      "path": "CLAUDE.md",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "97a546e21c6bfe6f144f21829c2045bddb1b91fe"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "44ba815499ec1ae1330d18482af949539415a9fd"
+      }
+    },
+    {
+      "path": "GEMINI.md",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "62e3862193bdfacc4f2f205c52bac3354ed50068"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "64c2a75feb0493051c5c05856bb0b24b359aa99d"
+      }
+    },
+    {
+      "path": "README.md",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "f0db88f1ae7e4fb1207430716c2f276cee2b01fd"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "b3168f936d0b81748b76b7fc0be8bcf2ad794401"
+      }
+    },
+    {
+      "path": "agent_memory.json",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "d6b48b086c4bbcb88f88bd6a57829764220452a7"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "1f8b3b930f86ec4f842fe99f62bcdd1e774c38d2"
+      }
+    },
+    {
+      "path": "cli/status.js",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "c7c71543dfa4befd12466e6c2d2d19790c023897"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "5fe5c64f9c7a63ee70996b9f097129f4f6c33fd5"
+      }
+    },
+    {
+      "path": "cli/verify.js",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "c686fefc271fad5562b2c1534e5639e232709a1f"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "7a672bf07b7a9264f2833ff83635ad08fd8a0be4"
+      }
+    },
+    {
+      "path": "docs/ARCHITECTURE.md",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "735e0f5cea2f330f3e9d72d409356119e2fe183c"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "70ef7547fa41107c0d888e4b3c71e66c0113ac40"
+      }
+    },
+    {
+      "path": "docs/BROWNFIELD_ADOPTION_PLAYBOOK.md",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "98413016d22a5818de4532b4a205e8a78f2877d2"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "8985515c0ce18de7c8bc5da845afe1c55832c6e9"
+      }
+    },
+    {
+      "path": "docs/GOVERNANCE_PROFILES.md",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "56884a670317c72c8a66979ca49e95c2487c5f94"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "6c6ea903b7a9106d8905c0d3939aabf2798ad53a"
+      }
+    },
+    {
+      "path": "docs/INSTALLATION_MANIFEST.md",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "6cd01a150cf23d7694da5fa7291c9c3610a1e6ab"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "3f34603c38e573a759e4afdb0926fb365a33580b"
+      }
+    },
+    {
+      "path": "docs/REAL_WORLD_SCENARIOS.md",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "ee37bc88497595c9f62c5881cadf4ef4d3a797e9"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "e453087443a929034feee13c68ff6fb3011c816f"
+      }
+    },
+    {
+      "path": "en/.agent/rules/global-governance.md",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "e640314a86e3088643172dd31b08e18dfb6369d5"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "76a8ec81d81a483b3dfd33b33336ca6d8ef9fe89"
+      }
+    },
+    {
+      "path": "en/.agent/skills/global-governance/SKILL.md",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "0091bb931301ff9fd530879ae6bfb2f31cf9d564"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "3a57e034cb659d51e3a2ee5f679cb4b176cca97f"
+      }
+    },
+    {
+      "path": "en/.agent/workflows/continue.md",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "6743a54e7e0d5a60e710e28e2138235eb2603c52"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "22ad3900c24fe5104b2c90e2afb074ed54259ee1"
+      }
+    },
+    {
+      "path": "en/.agent/workflows/session-bootstrap.md",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "4d649349a83298d25f8a085f14826237b99ea92e"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "bc56967d2294736a789e53bc76bdd2b61b78dea8"
+      }
+    },
+    {
+      "path": "en/.agentrules",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "75415d67ad88011a86b95c190b8c6fc89ec3002e"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "e58f0c81637c6c670508e112aff44155177582c7"
+      }
+    },
+    {
+      "path": "en/.clinerules",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "93ec4d4840d32f3d286572ed01298b55bbd3a037"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "4c9af119bbc10086cbf48e5c200759c77f616b80"
+      }
+    },
+    {
+      "path": "en/.codex/AGENTS.md",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "c184b6b61da7ca0efecb67a8c87f17f4c07b87f4"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "a4b5795f12c55b4e07a1fa1e5e23adc93bd4b9bc"
+      }
+    },
+    {
+      "path": "en/.cursor/rules/global-governance.mdc",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "de5a29b1de71a24dc44e170b83ca6889c037f832"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "ab7cfe70715dd677bb2e4095ff78cbebc45985d2"
+      }
+    },
+    {
+      "path": "en/.cursorrules",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "eb7af5633779a56f2de5533a15941aa01b32e21b"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "b16b49acb7a2bbab158a028060eed0fb00daf8c0"
+      }
+    },
+    {
+      "path": "en/.devinrules",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "2ba4a6053fb71895bc7b4585f956395bd9a24b2c"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "2b985d139fc6328a5061ac484554f4a81e9b01b3"
+      }
+    },
+    {
+      "path": "en/.github/copilot-instructions.md",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "458ff8fe8e63547a3e19a2bb2b24f8b47d0a6ff7"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "6b4b9331b59d66c4f53a69be7d67397ca13e00cf"
+      }
+    },
+    {
+      "path": "en/.github/instructions/global-agent.instructions.md",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "986be93dff5de93024b45e51a041b199b110894e"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "4020046340cdde55e9ad80969f39a9b79b899c2b"
+      }
+    },
+    {
+      "path": "en/.openhands_instructions",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "32c0df1611c6a34737fa68001c7b31586260a8ae"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "d75ac6f7a33c0bb204574af5d394f2d955179a78"
+      }
+    },
+    {
+      "path": "en/.roorules",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "d01cc22dbfd2dcfceec31bc98e82db7b34ac155c"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "82a43b0a0ab676c16488e342c79e990460163957"
+      }
+    },
+    {
+      "path": "en/.windsurfrules",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "aac8cdb7edf99e49e957163919d5b50bd6ac4b03"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "a2b0ce8ba13d57a0c71dd28255f767429749465d"
+      }
+    },
+    {
+      "path": "en/AGENTS.md",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "c1ddb4d138440befdbb72bdbb4466dba4962488f"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "cdb2bcb21f4d68d1a546f2bf4d466fc99db14646"
+      }
+    },
+    {
+      "path": "en/AGENT_OS_PLAN_TEMPLATE.md",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "68ef864c151513bfe6ef6ea860c08b435118bee1"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "765e2ec187f931751c406f91d5480699d23717a3"
+      }
+    },
+    {
+      "path": "en/AGENT_OS_RULES.md",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "a4cc9aa5869db31a6a94bd8a7c297868579e861d"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "adc667a1004156e0894a891e7b242561fedecf16"
+      }
+    },
+    {
+      "path": "en/AIDER.md",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "32599909d787eefced3aa3706f630a50d7bf8101"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "4bcebd60b0a8261596275281fc335d701f297e9c"
+      }
+    },
+    {
+      "path": "en/CLAUDE.md",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "493beeaa14312bec841c8bdd6b50096bc129d69a"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "a82ab411ed8dac650fc56c4076c42c3a4e363c31"
+      }
+    },
+    {
+      "path": "en/GEMINI.md",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "2053eac54768d7e7d876036143413a6740328596"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "337050271b7082e320155be7bbb5017dc0af7614"
+      }
+    },
+    {
+      "path": "en/README.md",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "04fd6d927108d9066bbc7c399b1bb43f50207c0c"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "381e4933200019c2beafaa2dbb722555fb240171"
+      }
+    },
+    {
+      "path": "examples/minimal-saas/AGENTS.md",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "01de1cc14a7d9ba4ad47323f78ffef3523ed63fd"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "eb7da90bf6c2a7b5a40d6b5075f10269e7a22dbc"
+      }
+    },
+    {
+      "path": "examples/minimal-saas/AGENT_OS_PLAN_TEMPLATE.md",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "68ef864c151513bfe6ef6ea860c08b435118bee1"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "765e2ec187f931751c406f91d5480699d23717a3"
+      }
+    },
+    {
+      "path": "examples/minimal-saas/AGENT_OS_RULES.md",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "a4cc9aa5869db31a6a94bd8a7c297868579e861d"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "adc667a1004156e0894a891e7b242561fedecf16"
+      }
+    },
+    {
+      "path": "extensions/vscode/package-lock.json",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "b7873f1928aa6a36770de9b1a48893698ec4c581"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "9ef609d26deead7c0f536d33c4ba858d5a3b34bb"
+      }
+    },
+    {
+      "path": "tests/governance-adapter-authority.test.cjs",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "dd7d9683c762defa7d387345ae87c04cab23ae8b"
+      }
+    },
+    {
+      "path": "tests/governance-adapter-policy.test.cjs",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "89d61190bd4290e884b6d2990a0ae6cbb33a12f4"
+      }
+    },
+    {
+      "path": "tests/governance-batch-policy.test.cjs",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "1d8051d7500571dbba2b03a18b55c68f96c84f28"
+      }
+    },
+    {
+      "path": "tests/test_governance_batch_policy.py",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "915be85d31d29d795e4ee06c100158eef80c0529"
+      }
+    },
+    {
+      "path": "tr/.agent/rules/global-governance.md",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "62091027be04e6b0b986552fb8c8d2f4e0b5c308"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "7c244daa5ce24c18e7e367371f4c42dec5f8e46f"
+      }
+    },
+    {
+      "path": "tr/.agent/skills/global-governance/SKILL.md",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "62d43dee12d8bdba01081ba63399474641c0f921"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "a29c1b515d84b19a679b69fa7085e822faf0088e"
+      }
+    },
+    {
+      "path": "tr/.agent/workflows/devam.md",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "a58b9cd85fb58c9809a2467862a22e2f62c6d4a5"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "fedeb8f7fc7524ae159ef79d8b624caf47166b24"
+      }
+    },
+    {
+      "path": "tr/.agent/workflows/session-bootstrap.md",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "13b5608f04e48825710b1a12515aef51431d5c5e"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "2d151c82b99608e09c4707b4a4b6d060ad8da6dc"
+      }
+    },
+    {
+      "path": "tr/.agentrules",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "f56402f61d78c0062066c175b7383b8a0f78e571"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "4f0a823aabd819a40203f2016fcb78f5e1b7a328"
+      }
+    },
+    {
+      "path": "tr/.clinerules",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "44cdc55211e0eb9ef9fc150287122995b16ecfef"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "b10cb2f9d48d1cb086fff95cc5cbacfff79ecd99"
+      }
+    },
+    {
+      "path": "tr/.codex/AGENTS.md",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "d7bb9638899c4ef3867d2831f932284006e81ce5"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "0293fd652e1cf86221f9881a940b0b275122b863"
+      }
+    },
+    {
+      "path": "tr/.cursor/rules/global-governance.mdc",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "a59e18550dae068ef660ae16ad824fb65226ed87"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "ccea1394b71cea70511bd568ce5134f1641a7142"
+      }
+    },
+    {
+      "path": "tr/.cursorrules",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "56ddae655dd7b3f2739a177402734a0f5fcf6196"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "7d4a650637159d614422c54f255a15aa40315546"
+      }
+    },
+    {
+      "path": "tr/.devinrules",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "43ca147962ef0668429b6a82d160e79a4dd11a01"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "bb38d74db1117d0d0859789dea6da7fd0ed08067"
+      }
+    },
+    {
+      "path": "tr/.github/copilot-instructions.md",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "728f826067f3c2682529c33dce5e9bc23a837f73"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "fca7bff8568d915a73c387385276eaf9ba799d9e"
+      }
+    },
+    {
+      "path": "tr/.github/instructions/global-agent.instructions.md",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "b49821f5f734be2ef67e8462c45e2ff7394fb866"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "6b772774261d4bae6cfa542ec3640881b92ba42f"
+      }
+    },
+    {
+      "path": "tr/.openhands_instructions",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "a975e92889016720c2941517e33c9b8146c3249f"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "81618089fe0b7fac76a3b8c4048c2bb1dedfca72"
+      }
+    },
+    {
+      "path": "tr/.roorules",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "e148413644289c507085f3687f883619d1c7579c"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "a7d75f34101fbaffb4df2d9805f94052c9ccd375"
+      }
+    },
+    {
+      "path": "tr/.windsurfrules",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "9404067e3a6cb207d6ee405727c4b6df446d3f7d"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "8d5db53ddb8c1dbadf38833ef42c6def0441a580"
+      }
+    },
+    {
+      "path": "tr/AGENTS.md",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "062bb42250b29b69966a46ab376c1fd4e2a131e5"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "ffc8aa2efc4d350574e247abf6be20b56a528a89"
+      }
+    },
+    {
+      "path": "tr/AGENT_OS_PLAN_TEMPLATE.md",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "b096c808ca5172d11a2f25516436ffacad4386e5"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "7f76b46f88d6ee45f99b615f4b69b4ff8ccb6683"
+      }
+    },
+    {
+      "path": "tr/AGENT_OS_RULES.md",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "bd65640ed503b91ff7daca8d8ff70d717c83cc8f"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "e4aa80f9383bc291af0964fe9843ab64ed1fcc72"
+      }
+    },
+    {
+      "path": "tr/AIDER.md",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "dc355983a2c1f0268f0aedf7151b47de80cd273f"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "2533bf7c841e1615889bf7473749475da869ccac"
+      }
+    },
+    {
+      "path": "tr/CLAUDE.md",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "43df59d13570fafdd73118f7b7d23997fe50f193"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "0942173f347ec03f2f94ab66b04c696d17c55d49"
+      }
+    },
+    {
+      "path": "tr/GEMINI.md",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "1ff991c31d50d9f299dfcb8fed3b4c896e090b92"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "2e202fee54514271d36fe12ce45b04c5b1eaea2b"
+      }
+    },
+    {
+      "path": "tr/README.md",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "e241db10d592f2e166429e6f514dd402a8a5f355"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "72d7019cc5fc43e6d8dcb46b9370cb8d54d5386f"
+      }
+    }
+  ],
+  "excluded": [
+    ".gitignore",
+    "plans/PLAN_20261011_UAOS_ADAPTIVE_GOVERNANCE_EVOLUTION.md",
+    "plans/UAOS_EVOLUTION_STATUS.md",
+    "tests/development-plan-isolation.test.cjs",
+    "tests/test_development_plan_isolation.py",
+    "plans/evidence/verify-source-only-integration.cjs",
+    "plans/evidence/P00-source-only-projection.json"
+  ],
+  "review": [
+    "tests/test_product_baseline.py"
+  ]
+}

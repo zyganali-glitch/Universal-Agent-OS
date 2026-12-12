@@ -142,11 +142,11 @@ It adds friction early so that agent-built repos are less chaotic later. The goa
 
 - A required **Phase-0 interview** before any implementation
 - A repo-root **planning template** instead of improvised task tracking
-- **IL-14 (Adapter Currency Lock):** Agents self-update their native configurations to the latest standards
+- **IL-14 (Adapter Currency Lock):** Agents inspect native configurations read-only and modernize only within authorized CODE-CHANGE after Phase-0, IL-15, IL-17 and required approvals
 - **IL-15 (Master Roadmap Lock):** Agents cannot write code until a master roadmap and ALL child plans are drafted and prioritized
 - **IL-16 (Continuous Sync Lock):** Documentation (Memory, Architecture, README) is synchronized autonomously after every task
 - **IL-17 (Snapshot Lock):** Recoverable snapshot or commit before each new phase or child execution plan
-- **Authorized safe batches:** Normally 4-5 coherent tasks across two agreed rounds (maximum 5 per batch, 3 per round); smaller scope is valid. Explicit implementation stays productive, review stays non-mutating, and real STOP, evidence and independent QA requirements remain binding.
+- **Authorized safe batches:** Normally 4-5 coherent tasks across owner/plan-agreed sequential rounds (default two; maximum 5 per batch, 3 per round); smaller or single-round scope is valid. Explicit implementation stays productive, review stays non-mutating, and real STOP, evidence and independent QA requirements remain binding.
 - Explicit **discovered-work tracking** instead of hidden scope drift
 - **Evidence-first closure** instead of narrative-only "done" claims
 - **Fast-Track Mode:** A bypass for simple prototype scripts, explicitly triggered by the user to avoid heavy bureaucracy when not needed

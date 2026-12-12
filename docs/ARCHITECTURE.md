@@ -121,7 +121,7 @@ This layer is advisory. It may add examples, recommended gates, and profile guid
 
 ## Authorized execution and integrity locks
 
-The EN/TR donor registry and operational AGENTS files preserve IL-01 through IL-17. Phase-0 and IL-15 require the project-specific template, master roadmap and all necessary child plans drafted and prioritized at sufficient depth before coding. IL-17 requires a recoverable snapshot before a new phase or child plan. The default authorized safe batch is 4-5 coherent same-phase tasks across two agreed sequential rounds, at most 5 per batch and 3 per round; a smaller batch is valid. Single-writer ownership, actual tests, per-task evidence, STOP boundaries and independent QA where required are unchanged. Read-only tooling does not downgrade authorized execution. These are governance contracts, not claims of runtime enforcement by the CLI or IDE.
+The EN/TR donor registry and operational AGENTS files preserve IL-01 through IL-17. Phase-0 and IL-15 require the project-specific template, master roadmap and all necessary child plans drafted and prioritized at sufficient depth before coding. IL-17 requires a recoverable snapshot before a new phase or child plan. The default authorized safe batch is 4-5 coherent same-phase tasks across owner/plan-agreed sequential rounds (default two), at most 5 per batch and 3 per round; a smaller or single-round batch is valid. Single-writer ownership, actual tests, per-task evidence and genuine STOP boundaries are unchanged. Integrate architecture/regression review and scoped repairs into each round; independent QA normally occurs at phase closure or an earlier genuine security, authority, architecture, dependency or approval gate. Never stop unaffected authorized work merely for pending independent acceptance. Read-only tooling does not downgrade authorized execution. These are governance contracts, not claims of runtime enforcement by the CLI or IDE.
 
 ## Honesty Boundary
 
@@ -133,3 +133,9 @@ This package enforces an explicit honesty boundary:
 - The Evidence Manifest (`docs/EVIDENCE_MANIFEST_TEMPLATE.md`) formalizes this discipline.
 
 This prevents the common failure mode where an agent claims completion without evidence.
+
+### Scope and evidence / Kapsam ve kanıt
+
+Universal Agent OS governs coding-agent work; it is not a hosted agent execution service. Preserve Phase-0, complete proportionate child planning, rollback, locale parity, free local/offline adoption and provider independence. Distinguish policy, source tests, runtime tests, independent acceptance and release readback.
+
+Universal Agent OS kodlama ajanı çalışmalarını yönetir; barındırılan bir ajan icra servisi değildir. Phase-0, orantılı ve eksiksiz alt planlama, geri dönüş, dil eşliği, ücretsiz yerel/offline benimseme ve sağlayıcı bağımsızlığı korunur. Politika, kaynak testleri, çalışma zamanı testleri, bağımsız kabul ve dağıtım readback kanıtları ayrı tutulur.
