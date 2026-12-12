@@ -372,6 +372,25 @@ function installAgentOSPayload(tempDir, rootPath, locale, isLegacy, snapshot) {
     if (isLegacy) {
         assertDestination(rootPath, path.join(rootPath, '.agentos-backups'), true);
     }
+    // Probe only when a new generated note needs non-replacing publication.
+    const noteMissing = (name) => !fs.lstatSync(path.join(rootPath, name), { throwIfNoEntry: false });
+    if (noteMissing('NEXT_STEPS.md') || (isLegacy && noteMissing('TECH_DEBT_AND_SECURITY.md'))) {
+        try {
+            const stage = fs.mkdtempSync(path.join(rootPath, '.agentos-stage-'));
+            try {
+                const probe = path.join(stage, 'probe');
+                fs.writeFileSync(probe, '', { flag: 'wx' });
+                fs.linkSync(probe, path.join(stage, 'link'));
+            }
+            finally {
+                fs.rmSync(stage, { recursive: true, force: true });
+            }
+        }
+        catch (error) {
+            const detail = error instanceof Error ? error.message : String(error);
+            throw new Error(`Generated-note hard-link preflight failed; no payload or collision backup was written: ${detail}`);
+        }
+    }
     if (isLegacy) {
         const backupParent = path.join(rootPath, '.agentos-backups');
         if (fs.lstatSync(backupParent, { throwIfNoEntry: false })?.isSymbolicLink()) {
@@ -394,7 +413,7 @@ function installAgentOSPayload(tempDir, rootPath, locale, isLegacy, snapshot) {
     catch (error) {
         const detail = error instanceof Error ? error.message : String(error);
         const recovery = backupRoot ? ` Collision backups retained at: ${backupRoot}.` : '';
-        throw new Error(`${detail}. Installation did not complete; earlier changes may remain.${recovery} Use the pre-install workspace snapshot for full recovery.`);
+        throw new Error(`${detail}. Installation did not complete; earlier changes may remain.${recovery} Use the pre-install workspace snapshot for full recovery. A retry re-evaluates the current workspace; the original install classification is not guaranteed.`);
     }
 }
 function verifyTargetWorkspace(rootPath) {

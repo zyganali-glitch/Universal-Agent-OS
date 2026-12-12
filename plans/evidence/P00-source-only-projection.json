@@ -1,7 +1,7 @@
 {
   "format": 1,
   "baseCommit": "6b83b06212101c238ec28076a2ba7ae819f483f2",
-  "observedSource": "ceaf00ed37bd36fe86cec4dcfdc3e4dc1b7a2ef2",
+  "observedSource": "82e4b5b0d0cebb747e3944944be88dd690ac7f99",
   "classification": "P-00 source-only rehearsal; NOT an approved production allowlist; regenerate at P-08",
   "allowed": [
     {
@@ -183,7 +183,7 @@
       "after": {
         "mode": "100644",
         "type": "blob",
-        "sha": "1cf395b3d6e8b4cfe107498303cfb082a5442161"
+        "sha": "70e6338b3251be3c93007f872857ae90c010dd05"
       }
     },
     {
@@ -196,7 +196,7 @@
       "after": {
         "mode": "100644",
         "type": "blob",
-        "sha": "e1a4faaa19687ab2c5a491452fca4fb37c0de211"
+        "sha": "aa086781a7fed6c3f7ae7da084adaeab7bbc41db"
       }
     },
     {
@@ -248,7 +248,7 @@
       "after": {
         "mode": "100644",
         "type": "blob",
-        "sha": "2e9c8a8580a5b8224d2c84fd681832e2e7fe7953"
+        "sha": "d237fefbf157829819b6c2444536c1a16e6535b9"
       }
     },
     {
@@ -287,7 +287,7 @@
       "after": {
         "mode": "100644",
         "type": "blob",
-        "sha": "fbd469e43fe7c3d6bd11819d4c69f240fe5240a5"
+        "sha": "3c7c06885510d9e7ef1dc61dcb57fb70b9b8c644"
       }
     },
     {
@@ -638,7 +638,7 @@
       "after": {
         "mode": "100644",
         "type": "blob",
-        "sha": "170635a68520eec32c477b3b0814c2d07d438f15"
+        "sha": "343ab342eec85a53854be07fd2fa40fc58fc53fc"
       }
     },
     {
@@ -651,7 +651,7 @@
       "after": {
         "mode": "100644",
         "type": "blob",
-        "sha": "ab3034aee9c65948c991840e715d66ff0f91c95e"
+        "sha": "9ecde4659e02c7405ee75a49f3e06a3e6582b470"
       }
     },
     {
@@ -677,7 +677,7 @@
       "after": {
         "mode": "100644",
         "type": "blob",
-        "sha": "910155bc9c4a7fc4d131410643daac5037d147d7"
+        "sha": "882179789660e1594163122022c9e55238bdbb3d"
       }
     },
     {
@@ -794,6 +794,15 @@
         "mode": "100644",
         "type": "blob",
         "sha": "8d90227c3cea082463c72d2c7d0684b3aaef8e9c"
+      }
+    },
+    {
+      "path": "tests/vscode-installer-retry-safety.test.cjs",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "8676a78e45dea9c33efacd00463761665e997cde"
       }
     },
     {
