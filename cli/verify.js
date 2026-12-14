@@ -98,23 +98,64 @@ module.exports = function(args) {
     }
   }
 
-  function checkVersionSync() {
+  function readManifest(filePath) {
+    const label = `${filePath} JSON object`;
+    const content = readChecked(filePath, label);
+    if (content === null) return null;
+    let manifest;
+    try {
+      manifest = JSON.parse(content);
+    } catch (error) {
+      fail(label, `INVALID JSON: ${filePath}`);
+      return null;
+    }
+    if (!manifest || typeof manifest !== 'object' || Array.isArray(manifest)) {
+      fail(label, `INVALID JSON OBJECT: ${filePath}`);
+      return null;
+    }
+    return manifest;
+  }
+
+  function checkVersionSync(pkg) {
     const label = 'VERSION matches package.json';
     const version = readChecked('VERSION', label);
-    const manifest = readChecked('package.json', label);
-    if (version === null || manifest === null) return;
-    let pkg;
-    try {
-      pkg = JSON.parse(manifest);
-    } catch (error) {
-      fail(label, 'INVALID JSON: package.json');
-      return;
-    }
-    if (pkg && typeof pkg.version === 'string' && version.trim() === pkg.version) {
+    if (version === null || pkg === null) return;
+    if (typeof pkg.version === 'string' && version.trim() === pkg.version) {
       console.log(`  ✅ ${label} (${version.trim()})`);
       passed++;
     } else {
       fail(label, 'VERSION mismatch or invalid package version');
+    }
+  }
+
+  function checkLicense(pkg) {
+    const label = 'package.json MIT License';
+    if (pkg === null) return;
+    if (pkg.license === 'MIT') {
+      console.log(`  ✅ ${label}`);
+      passed++;
+    } else {
+      fail(label, 'Expected top-level license string MIT');
+    }
+  }
+
+  function checkExtensionCommands(manifest) {
+    if (manifest === null) return;
+    const commands = manifest.contributes?.commands;
+    const required = [
+      ['agent-os.fastTrack', 'VS Code Fast-Track command'],
+      ['agent-os.showStatus', 'VS Code Status command'],
+      ['agent-os.closureCheck', 'VS Code Closure Check command']
+    ];
+    for (const [id, label] of required) {
+      const matches = Array.isArray(commands) ? commands.filter(entry =>
+        entry && typeof entry === 'object' && !Array.isArray(entry) && entry.command === id) : [];
+      if (matches.length === 1 && typeof matches[0].title === 'string' && matches[0].title.trim()) {
+        console.log(`  ✅ ${label}`);
+        passed++;
+      } else {
+        fail(label, `Expected exactly one contributes.commands declaration for ${id} with a nonempty string title`);
+      }
     }
   }
 
@@ -158,8 +199,9 @@ module.exports = function(args) {
     check('walkthrough.md', 'walkthrough.md');
     check('docs/INSTALLATION_MANIFEST.md', 'docs/INSTALLATION_MANIFEST.md');
     check('docs/REAL_WORLD_SCENARIOS.md', 'docs/REAL_WORLD_SCENARIOS.md');
-    checkVersionSync();
-    checkContains('package.json', '"license": "MIT"', 'package.json MIT License');
+    const pkg = readManifest('package.json');
+    checkVersionSync(pkg);
+    checkLicense(pkg);
     checkNotContains('LICENSING.md', 'no redistribution', 'LICENSING.md clean restriction');
     checkNotContains('LICENSING.md', 'commercial license required', 'LICENSING.md clean restriction');
     checkContains('README.md', 'What is new in the Core Package', 'README.md Core Package status section exists');
@@ -167,9 +209,7 @@ module.exports = function(args) {
     checkContains('docs/INSTALLATION_MANIFEST.md', 'VS Code Extension And Bootstrap Installs', 'INSTALLATION_MANIFEST.md install contract');
     checkContains('docs/REAL_WORLD_SCENARIOS.md', 'Scenario Matrix', 'REAL_WORLD_SCENARIOS.md scenario matrix');
     checkContains('extensions/vscode/src/extension.ts', 'NEXT_STEPS.md', 'VS Code NEXT_STEPS.md generation');
-    checkContains('extensions/vscode/package.json', 'agent-os.fastTrack', 'VS Code Fast-Track command');
-    checkContains('extensions/vscode/package.json', 'agent-os.showStatus', 'VS Code Status command');
-    checkContains('extensions/vscode/package.json', 'agent-os.closureCheck', 'VS Code Closure Check command');
+    checkExtensionCommands(readManifest('extensions/vscode/package.json'));
   } else {
     console.log('📋 Verifying Target Repository:');
     console.log('  Structural presence only (expected file/directory types; no nested links); does not establish Phase-0 agreement, IL-15 plan completeness, or independent QA.');

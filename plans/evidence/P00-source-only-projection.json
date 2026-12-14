@@ -1,7 +1,7 @@
 {
   "format": 1,
   "baseCommit": "6b83b06212101c238ec28076a2ba7ae819f483f2",
-  "observedSource": "5ad58f11c92f3626189a4ab5bd8e5ea8a69012b1",
+  "observedSource": "84df6f2effa65dd3e13b738b69baa2f9b49af2f0",
   "classification": "P-00 source-only rehearsal; NOT an approved production allowlist; regenerate at P-08",
   "allowed": [
     {
@@ -183,7 +183,7 @@
       "after": {
         "mode": "100644",
         "type": "blob",
-        "sha": "31fda4afbfa41c571d8e7ec227fb685eb7e84ca7"
+        "sha": "6baa3a697a0e93f2d5b68e76c3f3ae2ed934ebbb"
       }
     },
     {
@@ -196,7 +196,7 @@
       "after": {
         "mode": "100644",
         "type": "blob",
-        "sha": "3daa7ba7301f5773686db258df9cae042d00bf64"
+        "sha": "bf0406f07bf654475991453fd89f1e23ed5b8115"
       }
     },
     {
@@ -257,7 +257,7 @@
       "after": {
         "mode": "100644",
         "type": "blob",
-        "sha": "ced407adc0b4804df89d2f6e040da44427d1984c"
+        "sha": "0a5ceebf7d223bc7ac82178530dca35c1c9feecb"
       }
     },
     {
@@ -270,7 +270,7 @@
       "after": {
         "mode": "100644",
         "type": "blob",
-        "sha": "c0ea8441ae7401a1148d6b640c93ed5e6631a739"
+        "sha": "1cbd032070bd9bcbbce9d1b4a16cf1dbb7d27f89"
       }
     },
     {
@@ -309,7 +309,7 @@
       "after": {
         "mode": "100644",
         "type": "blob",
-        "sha": "b5e83932dc667dd9cd64479a5deb17204ddd9935"
+        "sha": "ecf61b6e864b9eca6de0177bb755fe7b532e85a0"
       }
     },
     {
@@ -777,12 +777,21 @@
       }
     },
     {
+      "path": "tests/cli-package-manifest.test.cjs",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "1fdbf4a8979065b88b65d10599496e644ee41321"
+      }
+    },
+    {
       "path": "tests/cli-structural-safety.test.cjs",
       "before": null,
       "after": {
         "mode": "100644",
         "type": "blob",
-        "sha": "96ff988175cb002658f18ab866287f9144704c72"
+        "sha": "cf12b07f37d7d51468090266c399c7560dcdff4b"
       }
     },
     {

@@ -158,7 +158,8 @@ test('complete source-shaped fixture still passes package mode', t => {
   write('docs/INSTALLATION_MANIFEST.md', 'VS Code Extension And Bootstrap Installs');
   write('docs/REAL_WORLD_SCENARIOS.md', 'Scenario Matrix');
   write('extensions/vscode/src/extension.ts', 'NEXT_STEPS.md');
-  write('extensions/vscode/package.json', 'agent-os.fastTrack agent-os.showStatus agent-os.closureCheck');
+  write('extensions/vscode/package.json', JSON.stringify({ contributes: { commands:
+    ['agent-os.fastTrack', 'agent-os.showStatus', 'agent-os.closureCheck'].map(command => ({ command, title: command })) } }));
   const v = run(root, 'verify', ['--package']);
   assert.equal(v.code, 0, v.text);
   assert.match(v.text, /GATE CHECK PASSED/);
