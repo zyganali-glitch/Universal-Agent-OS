@@ -1,6 +1,7 @@
 const fs = require('fs');
 const path = require('path');
 const { inspectSurface, inspectContinue } = require('./surfaces');
+const { sourceEntries } = require('./payload');
 
 module.exports = function(args) {
   console.log('\n🔍 Universal Agent OS — Governance Gate Verification\n');
@@ -44,6 +45,7 @@ module.exports = function(args) {
 
   let passed = 0;
   let failed = 0;
+  const checkedPaths = new Set();
 
   const root = mode === 'package' ? process.cwd() : targetDir;
 
@@ -53,6 +55,7 @@ module.exports = function(args) {
   }
 
   function check(filePath, label, kind = 'file') {
+    checkedPaths.add(filePath);
     const problem = inspectSurface(root, filePath, kind);
     if (problem) {
       fail(label, `${problem}: ${filePath}`);
@@ -173,6 +176,7 @@ module.exports = function(args) {
     check('cli/init.js', 'cli/init.js');
     check('cli/verify.js', 'cli/verify.js');
     check('cli/surfaces.js', 'cli/surfaces.js');
+    check('cli/payload.js', 'cli/payload.js');
     check('cli/status.js', 'cli/status.js');
     check('en/AGENTS.md', 'en/AGENTS.md');
     check('tr/AGENTS.md', 'tr/AGENTS.md');
@@ -199,6 +203,9 @@ module.exports = function(args) {
     check('walkthrough.md', 'walkthrough.md');
     check('docs/INSTALLATION_MANIFEST.md', 'docs/INSTALLATION_MANIFEST.md');
     check('docs/REAL_WORLD_SCENARIOS.md', 'docs/REAL_WORLD_SCENARIOS.md');
+    for (const [relative, kind] of new Map([...sourceEntries('en'), ...sourceEntries('tr')])) {
+      if (!checkedPaths.has(relative)) check(relative, relative, kind);
+    }
     const pkg = readManifest('package.json');
     checkVersionSync(pkg);
     checkLicense(pkg);

@@ -19,6 +19,14 @@ function fixture(t) {
     fs.mkdirSync(path.dirname(dest), { recursive: true });
     fs.writeFileSync(dest, content);
   };
+  const { sourceEntries } = require(path.resolve(cli, 'payload.js'));
+  for (const locale of ['en', 'tr']) {
+    for (const [relative, kind] of sourceEntries(locale)) {
+      if (kind === 'directory') fs.mkdirSync(path.join(root, relative), { recursive: true });
+      else write(relative);
+    }
+  }
+  write('cli/payload.js');
   for (const file of ['LICENSE', 'LICENSING.md', 'CHANGELOG.md', 'init-agent-os.sh',
     'init-agent-os.ps1', 'cli/index.js', 'cli/init.js', 'cli/verify.js', 'cli/status.js', 'cli/surfaces.js',
     '.github/workflows/agent-os-enforcer.yml', '.github/workflows/agent-compliance-check.yml',

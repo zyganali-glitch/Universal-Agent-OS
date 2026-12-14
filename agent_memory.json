@@ -44,7 +44,8 @@
     "Package verification parses the two manifests as JSON objects, checks the core top-level MIT license and VERSION, and requires unique exact VS Code command declarations with nonempty string titles; full schema, runtime and artifact acceptance remain separate.",
     "Bash preflights a normal locale AGENTS.md and rejects source/payload targets while preserving local node_modules installs; physical literal root resolution and sentinel/parameter-expansion path handling preserve trailing newlines and distinct collision backups.",
     "Bash validates existing shared root types, shared/locale type compatibility and reserved locale top-level paths during read-only preflight, preserving disjoint local npm packages and same-kind locale precedence; full payload identity and cross-installer parity remain separate.",
-    "VS Code resolves physical source/target roots, validates EN/TR locale identity, declared shared root kinds and combined mapping conflicts, and rejects reserved locale paths and source overlap before the existing destination and generated-note preflights. Optional shared roots and normal overlays remain supported; full artifact/native host acceptance is separate."
+    "VS Code resolves physical source/target roots, validates EN/TR locale identity, declared shared root kinds and combined mapping conflicts, and rejects reserved locale paths and source overlap before the existing destination and generated-note preflights. Optional shared roots and normal overlays remain supported; full artifact/native host acceptance is separate.",
+    "CLI init requires the fixed selected-locale and shared runtime source contract before invocation and checks installed structures after successful process exit; package verify checks both locales using the same inventory. Target verify/status compatibility, README/helper preservation, reduced standalone installer behavior and native/artifact acceptance remain distinct."
   ],
   "technical_debt": []
 }

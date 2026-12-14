@@ -22,7 +22,17 @@ test('CLI uses literal script paths, not shell substitution', {
         const target = path.join(tmp, 'workspace');
         fs.mkdirSync(target);
         fs.mkdirSync(path.join(source, 'cli'), { recursive: true });
-        fs.copyFileSync(path.join(root, 'cli/init.js'), path.join(source, 'cli/init.js'));
+        for (const module of ['init.js', 'surfaces.js', 'payload.js']) {
+            fs.copyFileSync(path.join(root, 'cli', module), path.join(source, 'cli', module));
+        }
+        const { sourceEntries } = require(path.join(root, 'cli/payload.js'));
+        for (const locale of ['en', 'tr']) {
+            for (const [relative, kind] of sourceEntries(locale)) {
+                const dest = path.join(source, relative);
+                if (kind === 'directory') fs.mkdirSync(dest, { recursive: true });
+                else put(dest, 'fixture');
+            }
+        }
         fs.copyFileSync(path.join(root, 'init-agent-os.sh'), path.join(source, 'init-agent-os.sh'));
         for (const locale of ['en', 'tr']) put(path.join(source, locale, 'AGENTS.md'), locale);
         for (const locale of ['en', 'tr']) {

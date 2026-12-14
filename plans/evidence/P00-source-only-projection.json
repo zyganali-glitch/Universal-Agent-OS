@@ -1,7 +1,7 @@
 {
   "format": 1,
   "baseCommit": "6b83b06212101c238ec28076a2ba7ae819f483f2",
-  "observedSource": "7d6e0c11ac43f0411f672407d0f74fd12600c8bb",
+  "observedSource": "f287c64136a70de46d473d02fbb41b510f98db9c",
   "classification": "P-00 source-only rehearsal; NOT an approved production allowlist; regenerate at P-08",
   "allowed": [
     {
@@ -183,7 +183,7 @@
       "after": {
         "mode": "100644",
         "type": "blob",
-        "sha": "f19e7e16f325a8fcc267efd8b229d76a348717c1"
+        "sha": "508e5d50c77115408387e9683c678d1b4f1f72de"
       }
     },
     {
@@ -196,7 +196,7 @@
       "after": {
         "mode": "100644",
         "type": "blob",
-        "sha": "fb90ee6b2af06378d7eb66f4d846f60aa52676cf"
+        "sha": "3101e85c2c229910d378f0d3a7301b99f15acb56"
       }
     },
     {
@@ -222,7 +222,16 @@
       "after": {
         "mode": "100644",
         "type": "blob",
-        "sha": "7f8f5ed6600549495d4a3661b40fc3b0d4ef76d9"
+        "sha": "8c5f00b97dbd4e4e9018a85bc318eb635fd06c27"
+      }
+    },
+    {
+      "path": "cli/payload.js",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "f4ca60db363aed20af223623a211a2dd59252b50"
       }
     },
     {
@@ -257,7 +266,7 @@
       "after": {
         "mode": "100644",
         "type": "blob",
-        "sha": "0a5ceebf7d223bc7ac82178530dca35c1c9feecb"
+        "sha": "231d7b35bf20419d1e6a22196aa34439efcb4dab"
       }
     },
     {
@@ -270,7 +279,7 @@
       "after": {
         "mode": "100644",
         "type": "blob",
-        "sha": "bda5390b3a7feeacc4f8dbf4687e6d5d027466d4"
+        "sha": "e2e6e096b731feec0f72cec43b776090e06439c3"
       }
     },
     {
@@ -309,7 +318,7 @@
       "after": {
         "mode": "100644",
         "type": "blob",
-        "sha": "1c657bc8cb95d757a0fd06923fb51266bdc95f2a"
+        "sha": "913b20bace42ef34d2299e3cfdc2f87f4401c5af"
       }
     },
     {
@@ -773,7 +782,7 @@
       "after": {
         "mode": "100644",
         "type": "blob",
-        "sha": "71850bc5d9f0e3af0613bc3a785772739d242896"
+        "sha": "aaafdcb55abe91b76e151929733fc4f3bbcda3c7"
       }
     },
     {
@@ -782,7 +791,16 @@
       "after": {
         "mode": "100644",
         "type": "blob",
-        "sha": "1fdbf4a8979065b88b65d10599496e644ee41321"
+        "sha": "c29e25416630516226041b36e8b21f477462434c"
+      }
+    },
+    {
+      "path": "tests/cli-payload-contract.test.cjs",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "7e718bed79e3db6380418f03c4f1654e72ea19f8"
       }
     },
     {
@@ -791,7 +809,7 @@
       "after": {
         "mode": "100644",
         "type": "blob",
-        "sha": "cf12b07f37d7d51468090266c399c7560dcdff4b"
+        "sha": "33e9568f9d3ce9d925237f559e6622ed0a0890a7"
       }
     },
     {
@@ -827,7 +845,7 @@
       "after": {
         "mode": "100644",
         "type": "blob",
-        "sha": "d42413dec16665d815e6a8c49cf7f7266b11ccfc"
+        "sha": "6e31fe4e258af5144b96ad8bfd78427da8625527"
       }
     },
     {

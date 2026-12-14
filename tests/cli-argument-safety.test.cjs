@@ -24,6 +24,19 @@ function fixture(t, locale = 'en') {
   write(`.agent/workflows/${locale === 'tr' ? 'devam' : 'continue'}.md`);
   fs.mkdirSync(path.join(target, 'plans/completed'), { recursive: true });
   fs.cpSync(cli, path.join(source, 'cli'), { recursive: true });
+  const { sourceEntries, installedEntries } = require(path.resolve(cli, 'payload.js'));
+  for (const lang of ['en', 'tr']) {
+    for (const [base, entries] of [[source, sourceEntries(lang)], [target, installedEntries(lang)]]) {
+      for (const [relative, kind] of entries) {
+        const dest = path.join(base, relative);
+        if (kind === 'directory') fs.mkdirSync(dest, { recursive: true });
+        else if (!fs.existsSync(dest)) {
+          fs.mkdirSync(path.dirname(dest), { recursive: true });
+          fs.writeFileSync(dest, 'fixture');
+        }
+      }
+    }
+  }
   fs.writeFileSync(path.join(source, 'init-agent-os.sh'), 'printf "%s\\n" "$@" > invocation.txt\n');
   fs.writeFileSync(path.join(source, 'init-agent-os.ps1'), "Set-Content -Path invocation.txt -Value invoked\n");
   function run(args, cwd = target) {
