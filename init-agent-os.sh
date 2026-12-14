@@ -363,6 +363,47 @@ assert_source() {
     fi
 }
 
+# Shared roots may be absent in reduced payloads, but a present root must
+# match its declared kind. Never reinterpret a shared file as a subtree.
+assert_source_kind() {
+    local src="$1" kind="$2"
+    assert_source "$src"
+    if [ ! -e "$src" ]; then return; fi
+    if { [ "$kind" = directory ] && [ ! -d "$src" ]; } ||
+       { [ "$kind" = file ] && [ ! -f "$src" ]; }; then
+        echo "ERROR: Unexpected payload root type: $src (expected $kind)" >&2
+        exit 1
+    fi
+}
+
+# Validate the combined shared/locale mapping before the first copy. A
+# destination that contains the installer source must never be traversed as
+# an output subtree; a disjoint local node_modules package remains valid.
+assert_payload_mapping() {
+    local src="$1" dest="$2" relative counterpart
+    if [ "$src" = "$OS_SOURCE" ]; then return; fi
+    if [[ "$SOURCE_DIR" == "$dest" || "$SOURCE_DIR" == "$dest/"* ]]; then
+        echo "ERROR: Destination overlaps installer source: $dest" >&2
+        exit 1
+    fi
+    relative="${dest#"$TARGET_DIR"/}"
+    if [[ "$src" == "$OS_SOURCE/"* ]]; then
+        case "${relative%%/*}" in
+            plans|.git|node_modules|extensions|tests|.agentos-backups|NEXT_STEPS.md|TECH_DEBT_AND_SECURITY.md|AGENT_OS_README.md)
+                echo "ERROR: Reserved locale payload entry: $relative" >&2
+                exit 1 ;;
+        esac
+    else
+        counterpart="$OS_SOURCE/$relative"
+        assert_source "$counterpart"
+        if [ -e "$counterpart" ] && { { [ -d "$src" ] && ! [ -d "$counterpart" ]; } ||
+                                       { [ -f "$src" ] && ! [ -f "$counterpart" ]; }; }; then
+            echo "ERROR: Shared/locale payload type conflict: $relative" >&2
+            exit 1
+        fi
+    fi
+}
+
 copy_tree() (
     local src="$1"
     local dest="$2"
@@ -373,6 +414,7 @@ copy_tree() (
         return
     fi
 
+    assert_payload_mapping "$src" "$dest"
     if [ -f "$src" ]; then
         copy_file "$src" "$dest"
         return
@@ -388,6 +430,7 @@ copy_tree() (
         assert_source "$item"
         local relative="${item#"$src"/}"
         local target="$dest/$relative"
+        assert_payload_mapping "$item" "$target"
         if [ -d "$item" ]; then
             assert_destination "$target" directory
             if [ "$PREFLIGHT_ONLY" -eq 0 ]; then mkdir -p "$target"; fi
@@ -399,9 +442,11 @@ copy_tree() (
 
 copy_payload() {
     for folder in "${SHARED_DIRECTORIES[@]}"; do
+        assert_source_kind "$SOURCE_DIR/$folder" directory
         copy_tree "$SOURCE_DIR/$folder" "$TARGET_DIR/$folder"
     done
     for file in "${SHARED_FILES[@]}"; do
+        assert_source_kind "$SOURCE_DIR/$file" file
         copy_tree "$SOURCE_DIR/$file" "$TARGET_DIR/$file"
     done
     copy_tree "$OS_SOURCE" "$TARGET_DIR"
