@@ -13,6 +13,9 @@ The interview persists state to a JSON file so it survives session restarts.
 """
 import argparse
 import json
+import os
+import stat
+import tempfile
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -87,13 +90,77 @@ class Phase0Error(RuntimeError):
     pass
 
 
+def checked_entry(path: Path, *, directory=False):
+    """Inspect without following existing links; missing is distinct from invalid."""
+    try:
+        info = path.lstat()
+    except FileNotFoundError:
+        return None
+    reparse = getattr(info, "st_file_attributes", 0) & getattr(stat, "FILE_ATTRIBUTE_REPARSE_POINT", 0)
+    valid = stat.S_ISDIR(info.st_mode) if directory else stat.S_ISREG(info.st_mode) and info.st_nlink == 1
+    if reparse or not valid:
+        raise Phase0Error(f"Unsafe Phase-0 path: {path}")
+    return info
+
+
+def state_entry(path: Path):
+    if checked_entry(path.parent, directory=True) is None:
+        return None
+    return checked_entry(path)
+
+
 def load_json(path: Path):
-    return json.loads(path.read_text(encoding="utf-8"))
+    if state_entry(path) is None:
+        raise Phase0Error("Phase-0 has not started.")
+    state = json.loads(path.read_text(encoding="utf-8"))
+    if not isinstance(state, dict):
+        raise Phase0Error("Invalid Phase-0 state.")
+    index = state.get("current_question_index")
+    answers = state.get("answers")
+    status = state.get("status")
+    if (type(index) is not int or not isinstance(answers, dict)
+            or not isinstance(state.get("started_at"), str)
+            or not ((status == "IN_PROGRESS" and 0 <= index < len(QUESTIONS))
+                    or (status == "PHASE0_COMPLETE" and index == len(QUESTIONS)
+                        and isinstance(state.get("completed_at"), str)))
+            or any(not isinstance(answers.get(q["id"]), str) or not answers[q["id"]].strip()
+                   for q in QUESTIONS[:index])):
+        raise Phase0Error("Invalid Phase-0 state.")
+    return state
 
 
-def save_json(path: Path, payload):
-    ARTIFACT_DIR.mkdir(exist_ok=True)
-    path.write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8")
+def save_json(path: Path, payload, *, create=False):
+    # Serialize before touching the filesystem; never truncate the live state.
+    data = json.dumps(payload, indent=2, ensure_ascii=False).encode("utf-8")
+    previous = state_entry(path)
+    if create and previous is not None:
+        raise Phase0Error("Phase-0 state already exists.")
+    if not create and previous is None:
+        raise Phase0Error("Phase-0 has not started.")
+    if checked_entry(path.parent, directory=True) is None:
+        path.parent.mkdir(exist_ok=True)
+    checked_entry(path.parent, directory=True)
+    with tempfile.TemporaryDirectory(prefix=".phase0-", dir=path.parent) as staging:
+        staged = Path(staging) / "state.json"
+        with staged.open("xb") as stream:
+            if stream.write(data) != len(data):
+                raise Phase0Error("Incomplete Phase-0 state write.")
+            stream.flush()
+            os.fsync(stream.fileno())
+        if previous is not None:
+            staged.chmod(stat.S_IMODE(previous.st_mode))
+        current = state_entry(path)
+        if create:
+            if current is not None:
+                raise Phase0Error("Phase-0 state already exists.")
+            # Publish completed bytes without replacing any existing entry.
+            os.link(staged, path)
+        else:
+            if current is None or not os.path.samestat(previous, current):
+                raise Phase0Error("Phase-0 state changed before publication.")
+            os.replace(staged, path)
+    # Ordinary single-writer failure protection, not a concurrent transaction
+    # or crash-durability/metadata/automatic rollback guarantee.
 
 
 def question_payload(index: int):
@@ -107,7 +174,7 @@ def question_payload(index: int):
 
 
 def start():
-    if PHASE0_STATE_PATH.exists():
+    if state_entry(PHASE0_STATE_PATH) is not None:
         state = load_json(PHASE0_STATE_PATH)
         if state.get("status") == "PHASE0_COMPLETE":
             return {
@@ -123,14 +190,14 @@ def start():
         "current_question_index": 0,
         "answers": {},
     }
-    save_json(PHASE0_STATE_PATH, state)
+    save_json(PHASE0_STATE_PATH, state, create=True)
     return question_payload(0)
 
 
 def answer(value: str):
-    if not value.strip():
+    if not isinstance(value, str) or not value.strip():
         raise Phase0Error("The answer cannot be empty.")
-    if not PHASE0_STATE_PATH.exists():
+    if state_entry(PHASE0_STATE_PATH) is None:
         raise Phase0Error("Phase-0 has not started.")
 
     state = load_json(PHASE0_STATE_PATH)
@@ -166,7 +233,7 @@ def answer(value: str):
 
 
 def status():
-    if not PHASE0_STATE_PATH.exists():
+    if state_entry(PHASE0_STATE_PATH) is None:
         return {"phase0_status": "NOT_STARTED"}
     return load_json(PHASE0_STATE_PATH)
 
@@ -191,7 +258,7 @@ def main():
         else:
             result = status()
         print(json.dumps(result, indent=2, ensure_ascii=False))
-    except Phase0Error as exc:
+    except (Phase0Error, OSError, ValueError) as exc:
         print(
             json.dumps(
                 {"success": False, "error": str(exc)},

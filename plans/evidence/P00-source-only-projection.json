@@ -1,7 +1,7 @@
 {
   "format": 1,
   "baseCommit": "6b83b06212101c238ec28076a2ba7ae819f483f2",
-  "observedSource": "105cd4b4e78fb8445850e40f7f95188fcb6962a2",
+  "observedSource": "814eaa64f1ae45b803153605815f1df0a0a83d7e",
   "classification": "P-00 source-only rehearsal; NOT an approved production allowlist; regenerate at P-08",
   "allowed": [
     {
@@ -183,7 +183,7 @@
       "after": {
         "mode": "100644",
         "type": "blob",
-        "sha": "045f73e7b12be29fc93fc065a65affdc889f118c"
+        "sha": "a3080eba9676d5338decde4fe8fa580a0c518e9a"
       }
     },
     {
@@ -196,7 +196,7 @@
       "after": {
         "mode": "100644",
         "type": "blob",
-        "sha": "e30094d33fdfd28e89991f4388ce419a05018977"
+        "sha": "32bcc8cb0228c9bff1d2b4453b6e3b56768802ef"
       }
     },
     {
@@ -257,7 +257,7 @@
       "after": {
         "mode": "100644",
         "type": "blob",
-        "sha": "e9a250789a2b8eb0569718a10ecd0df77903e8f2"
+        "sha": "11546169ddde79881ef820e30463ee7722f24b23"
       }
     },
     {
@@ -296,7 +296,7 @@
       "after": {
         "mode": "100644",
         "type": "blob",
-        "sha": "ca5bec2d4c55a9a46371f1b9118c19b8053461ba"
+        "sha": "1f380d402ed0138baad135e271444e4732fc8c84"
       }
     },
     {
@@ -638,6 +638,32 @@
       }
     },
     {
+      "path": "examples/phase0-interview/README.md",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "8f1954809bc787ca1abb3045d58b23eb696d5c5f"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "078fc164709608f20b95fa4bbc8c1966313e61f1"
+      }
+    },
+    {
+      "path": "examples/phase0-interview/phase0_interview.py",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "c66337faf8ef80a44d1d151e157dfd7148e2b82d"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "9883adef121bd967444dc6676537f198b793b43d"
+      }
+    },
+    {
       "path": "extensions/vscode/README.md",
       "before": {
         "mode": "100644",
@@ -647,7 +673,7 @@
       "after": {
         "mode": "100644",
         "type": "blob",
-        "sha": "dd3e7040aac124518843a34a4dd6a505772e10f7"
+        "sha": "360233ccea2a5ac1134d97e5639df6c09b207264"
       }
     },
     {
@@ -825,6 +851,15 @@
         "mode": "100644",
         "type": "blob",
         "sha": "2e5f18bd26bc4722e3b654b6832206fa2a0da1ee"
+      }
+    },
+    {
+      "path": "tests/test_phase0_state_safety.py",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "9f8f14a05376493bef66c3536685cc13b8e7363f"
       }
     },
     {
