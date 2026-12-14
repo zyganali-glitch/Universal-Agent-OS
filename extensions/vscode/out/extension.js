@@ -161,7 +161,7 @@ function writeGeneratedFileIfMissing(filePath, content) {
         fs.rmSync(stage, { recursive: true, force: true });
     }
 }
-function createNextSteps(rootPath, locale, isLegacy) {
+function createNextSteps(rootPath, locale, isLegacy, fullPayload = false) {
     const nextStepsPath = path.join(rootPath, 'NEXT_STEPS.md');
     if (fs.existsSync(nextStepsPath)) {
         return nextStepsPath;
@@ -169,7 +169,7 @@ function createNextSteps(rootPath, locale, isLegacy) {
     const isTurkish = locale === 'tr';
     const content = isTurkish ? `# Agent OS Next Steps
 
-Universal Agent OS bu klasore kuruldu.
+${fullPayload ? 'Universal Agent OS zorunlu kurulum yapisi bu klasorde dogrulandi.' : 'Azaltilmis Agent OS payload kopyalandi; tam kurulum dogrulanmadi.'}
 
 ## 1. Ajanla basla
 
@@ -194,7 +194,7 @@ ${isLegacy ? '- Bu klasorde mevcut dosyalar bulundugu icin Legacy/Brownfield mod
 VS Code komut paletinde \`Agent OS:\` yazarak bu komutlara ulasabilirsin.
 ` : `# Agent OS Next Steps
 
-Universal Agent OS has been installed in this workspace.
+${fullPayload ? 'Universal Agent OS required installation structure has been verified in this workspace.' : 'Reduced Agent OS payload copied; full installation has not been verified.'}
 
 ## 1. Start with your agent
 
@@ -412,11 +412,55 @@ function validatePayloadMapping(tempDir, rootPath, locale) {
         walk(path.join(localeDir, name), name, true);
     return { source, target, localeDir };
 }
-function installAgentOSPayload(tempDir, rootPath, locale, isLegacy, snapshot) {
+// Mirror the CLI fixed runtime inventory; the IDE copies both bootstrap scripts.
+// This is structural presence, not source authentication or byte provenance.
+function runtimePayloadContract(source, target, locale, isLegacy) {
+    const localeFiles = [
+        'AGENTS.md', 'AGENT_OS_RULES.md', 'AGENT_OS_PLAN_TEMPLATE.md',
+        'AGENT_MEMORY_AND_LESSONS.md', 'AGENT_ARCHITECTURE_AND_PATTERNS.md',
+        'AGENT_ENVIRONMENT_AND_API.md', 'AGENT_USER_PREFERENCES.md', 'README.md',
+        'CLAUDE.md', 'GEMINI.md', 'AIDER.md', '.agentrules', '.aider.conf.yml',
+        '.clinerules', '.cursorrules', '.devinrules', '.openhands_instructions',
+        '.roorules', '.windsurfrules', '.codex/AGENTS.md',
+        '.cursor/rules/global-governance.mdc', '.github/copilot-instructions.md',
+        '.github/instructions/global-agent.instructions.md',
+        '.agent/rules/global-governance.md', '.agent/skills/global-governance/SKILL.md',
+        '.agent/workflows/session-bootstrap.md',
+        `.agent/workflows/${locale === 'tr' ? 'devam' : 'continue'}.md`
+    ];
+    const sharedFiles = [...SHARED_FILES,
+        'docs/ARCHITECTURE.md', 'docs/INSTALLATION_MANIFEST.md',
+        'docs/REAL_WORLD_SCENARIOS.md', 'docs/GOVERNANCE_PROFILES.md',
+        'docs/BROWNFIELD_ADOPTION_PLAYBOOK.md', 'docs/EVIDENCE_MANIFEST_TEMPLATE.md',
+        'examples/phase0-interview/phase0_interview.py', 'skills/agent-os-memory/SKILL.md',
+        'mcp-server/index.js', 'mcp-server/package.json',
+        '.github/workflows/agent-os-enforcer.yml', '.github/workflows/agent-compliance-check.yml',
+        '.gitlab/duo/agent-os-flow.yaml', 'agents/universal-agent-os.yml'
+    ];
+    const shared = [
+        ...SHARED_DIRECTORIES.map((name) => [name, 'directory']),
+        ...sharedFiles.map((name) => [name, 'file'])
+    ];
+    const sourceEntries = [...localeFiles.map((name) => [`${locale}/${name}`, 'file']), ...shared];
+    const strict = ['package.json', 'cli', '.git'].some(name => !!fs.lstatSync(path.join(source, name), { throwIfNoEntry: false }));
+    const problems = sourceEntries.map(([name, kind]) => ({ name, problem: inspectSurface(source, name, kind) }))
+        .filter(entry => entry.problem !== null);
+    if (problems.some(entry => entry.problem !== 'MISSING') || (strict && problems.length)) {
+        throw new Error(`Incomplete or invalid source payload; no payload or collision backup was written: ${problems.map(entry => `${entry.name}: ${entry.problem}`).join('; ')}`);
+    }
+    const fullPayload = problems.length === 0;
+    // Fix the README destination before copying; an owner README may be preserved.
+    const readme = path.relative(target, resolveCollisionDestination(target, path.join(target, 'README.md'), isLegacy));
+    const installed = [...localeFiles.map((name) => [name === 'README.md' ? readme : name, 'file']),
+        ...shared, ['plans', 'directory'], ['plans/completed', 'directory']];
+    return { fullPayload, installed };
+}
+function installAgentOSPayload(tempDir, rootPath, locale, isLegacy, snapshot, report) {
     const validated = validatePayloadMapping(tempDir, rootPath, locale);
     tempDir = validated.source;
     rootPath = validated.target;
     const localeDir = validated.localeDir;
+    const contract = runtimePayloadContract(tempDir, rootPath, locale, isLegacy);
     let backupRoot;
     const copyPayload = (preflight) => {
         SHARED_DIRECTORIES.forEach((folder) => {
@@ -468,10 +512,20 @@ function installAgentOSPayload(tempDir, rootPath, locale, isLegacy, snapshot) {
         if (!fs.existsSync(completedPlansDir)) {
             fs.mkdirSync(completedPlansDir, { recursive: true });
         }
+        if (contract.fullPayload) {
+            const remaining = contract.installed.flatMap(([name, kind]) => {
+                const problem = inspectSurface(rootPath, name, kind);
+                return problem ? [`${name}: ${problem}`] : [];
+            });
+            if (remaining.length)
+                throw new Error(`Required installed workspace structure is incomplete or invalid: ${remaining.join('; ')}`);
+        }
         if (isLegacy) {
             createLegacyQuarantine(rootPath, 'VS Code extension', snapshot);
         }
-        return createNextSteps(rootPath, locale, isLegacy);
+        const nextStepsPath = createNextSteps(rootPath, locale, isLegacy, contract.fullPayload);
+        report?.(contract.fullPayload);
+        return nextStepsPath;
     }
     catch (error) {
         const detail = error instanceof Error ? error.message : String(error);
@@ -672,10 +726,12 @@ function activate(context) {
                     }
                     try {
                         progress.report({ message: `Configuring workspace (${locale})...` });
-                        const nextStepsPath = installAgentOSPayload(tempDir, rootPath, locale, isLegacy, workspaceSnapshot);
+                        let fullPayload = false;
+                        const nextStepsPath = installAgentOSPayload(tempDir, rootPath, locale, isLegacy, workspaceSnapshot, verified => { fullPayload = verified; });
                         updateStatusBar();
                         const legacyNote = isLegacy ? ' Existing project mode enabled; collisions were backed up.' : '';
-                        vscode.window.showInformationMessage(`Universal Agent OS (${locale}) initialized in this workspace.${legacyNote}`, 'Start Phase-0', 'Verify').then((action) => {
+                        vscode.window.showInformationMessage(fullPayload ? `Universal Agent OS (${locale}) installed (required structure verified).${legacyNote}`
+                            : `Reduced Agent OS (${locale}) payload copied; full installation not verified.${legacyNote}`, 'Start Phase-0', 'Verify').then((action) => {
                             if (action === 'Start Phase-0') {
                                 vscode.commands.executeCommand('agent-os.startPhase0');
                             }

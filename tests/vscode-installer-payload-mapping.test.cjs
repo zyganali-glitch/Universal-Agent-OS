@@ -9,7 +9,7 @@ const vm = require('node:vm');
 // Actual compiled installer functions, real filesystem; not a live VS Code host.
 const code = fs.readFileSync(process.env.UAOS_TEST_VSCODE || path.join(__dirname, '../extensions/vscode/out/extension.js'), 'utf8');
 const start = code.indexOf('function isLegacyWorkspace(');
-const end = code.indexOf('// Match CLI fixed-path structural checks.', start);
+const end = code.indexOf('function verifyTargetWorkspace(', start);
 assert.ok(start >= 0 && end > start, 'installer fragment missing');
 const fragment = code.slice(start, end);
 const dirs = ['.agent', '.github', '.gitlab', 'agents', 'docs', 'examples', 'mcp-server', 'skills'];
