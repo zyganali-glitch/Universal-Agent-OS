@@ -1,7 +1,7 @@
 {
   "format": 1,
   "baseCommit": "6b83b06212101c238ec28076a2ba7ae819f483f2",
-  "observedSource": "013f13a9deb3a4ac3fba51edd6a406f5d2536288",
+  "observedSource": "105cd4b4e78fb8445850e40f7f95188fcb6962a2",
   "classification": "P-00 source-only rehearsal; NOT an approved production allowlist; regenerate at P-08",
   "allowed": [
     {
@@ -183,7 +183,7 @@
       "after": {
         "mode": "100644",
         "type": "blob",
-        "sha": "cdd6e0a65001d3ebc59b60941eacabd0176281fa"
+        "sha": "045f73e7b12be29fc93fc065a65affdc889f118c"
       }
     },
     {
@@ -196,7 +196,7 @@
       "after": {
         "mode": "100644",
         "type": "blob",
-        "sha": "edf2b4cc9d06a413e5ff561009cfa6cc0bf99f64"
+        "sha": "e30094d33fdfd28e89991f4388ce419a05018977"
       }
     },
     {
@@ -257,7 +257,7 @@
       "after": {
         "mode": "100644",
         "type": "blob",
-        "sha": "dade9cef05ba109a95111ee791b56a4531f43068"
+        "sha": "e9a250789a2b8eb0569718a10ecd0df77903e8f2"
       }
     },
     {
@@ -296,7 +296,7 @@
       "after": {
         "mode": "100644",
         "type": "blob",
-        "sha": "e2bd1214fcce4dc15c0660180ef565c88d86bfd3"
+        "sha": "ca5bec2d4c55a9a46371f1b9118c19b8053461ba"
       }
     },
     {
@@ -647,7 +647,7 @@
       "after": {
         "mode": "100644",
         "type": "blob",
-        "sha": "ac5d2f7321aa62c056f1fb3926ca27f39892df8a"
+        "sha": "dd3e7040aac124518843a34a4dd6a505772e10f7"
       }
     },
     {
@@ -660,7 +660,7 @@
       "after": {
         "mode": "100644",
         "type": "blob",
-        "sha": "7539f21aab253384b215d676bd4496f13f456557"
+        "sha": "5e8bab0405ba48fd1238f572eef9d5838ba7c2f4"
       }
     },
     {
@@ -673,7 +673,7 @@
       "after": {
         "mode": "100644",
         "type": "blob",
-        "sha": "7a370051397ca7209dba07a738033af560f8c686"
+        "sha": "6b341ae162ee18649b2f632074836f466cbbd445"
       }
     },
     {
@@ -699,7 +699,7 @@
       "after": {
         "mode": "100644",
         "type": "blob",
-        "sha": "62677ed65a569849c9979e1552c991869301a1bf"
+        "sha": "21ff8fa4e18cce8c1e228bb58c4406bef4a3a649"
       }
     },
     {
@@ -843,6 +843,15 @@
         "mode": "100644",
         "type": "blob",
         "sha": "8676a78e45dea9c33efacd00463761665e997cde"
+      }
+    },
+    {
+      "path": "tests/vscode-phase0-launch-safety.test.cjs",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "5546999186ad0b07fbedd97081fe7cb186927370"
       }
     },
     {

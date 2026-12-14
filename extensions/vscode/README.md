@@ -32,7 +32,7 @@ This is the official Enterprise IDE extension for the **Universal Agent OS**, a 
 ## Features
 
 - **Init Workspace**: Use `Agent OS: Init Workspace` to download the runtime Agent OS architecture into your project.
-- **Start Phase-0 Interview**: Instantly trigger the Phase-0 onboarding interview directly from the Command Palette.
+- **Start Phase-0 Interview**: Run the installed Python 3 reference script in a folder-scoped process task; no shell command is assembled from the workspace path.
 - **Verify Governance Gate**: Click the Status Bar icon or use the Command Palette to run verification checks inside VS Code.
 - **Fast-Track Prompt**: Copy the Fast-Track chat prompt from the Command Palette.
 - **Show Status**: Open an untitled Markdown report with structural checks, plan counts and explicit diagnostics. No workspace file is written; use Save As if needed.
@@ -46,6 +46,12 @@ This is the official Enterprise IDE extension for the **Universal Agent OS**, a 
 2. **Phase 0**: Run `Agent OS: Start Phase-0 Interview` to align your AI.
 3. **Payload**: For the exact file payload, see `docs/INSTALLATION_MANIFEST.md` in the main repository.
 4. **Verify**: Use `Agent OS: Verify Governance Gate` from the Command Palette or the status bar before committing code.
+
+## Phase-0 execution / Phase-0 çalıştırma
+
+`Agent OS: Start Phase-0 Interview` requires a trusted workspace and a Python 3 interpreter visible to VS Code. It probes `python`, then `python3`, then Windows `py -3` without running the interview. It starts the installed reference script once via a folder-scoped VS Code `ProcessExecution`, not shell text. The task terminal shows the current question and stays open on completion; use a normal terminal rooted in the same workspace for subsequent `answer --value` or `status` commands (for example, `python examples/phase0-interview/phase0_interview.py status`, using the available Python 3 executable). Script and existing state path type/link conflicts are rejected before launch; the Python reference script's direct CLI persistence is unchanged. No claim of transactional state protection, concurrent mutation safety, or live VS Code/Windows acceptance. Shell-only interpreter aliases are not a supported substitute for an executable; the extension host's interpreter probe and the task host's actual execution environment can differ.
+
+`Agent OS: Start Phase-0 Interview` güvenilen bir çalışma alanı ve VS Code tarafından erişilebilen Python 3 gerektirir. Mülakatı başlatmadan sırasıyla `python`, `python3`, Windows'ta `py -3` denetlenir. Kurulu referans betiği kabuk metni yerine klasör kapsamlı VS Code `ProcessExecution` ile bir kez başlatılır. Görev terminali mevcut soruyu gösterir ve işlem sonunda açık kalır; sonraki `answer --value` veya `status` komutları için aynı çalışma alanı kökündeki normal terminal kullanılır (örneğin, erişilebilen Python 3 çalıştırıcısıyla `python examples/phase0-interview/phase0_interview.py status`). Betik ve mevcut durum dosyası/dizinindeki tür ve bağlantı çakışmaları başlatma öncesinde reddedilir; Python referans betiğinin doğrudan CLI kayıt davranışı değiştirilmemiştir. İşlemsel kayıt koruması, eşzamanlı değişiklik güvenliği veya canlı VS Code/Windows kabulü iddia edilmez. Yalnız kabukta tanımlı çalıştırıcı takma adları desteklenen yürütülebilir dosya yerine geçmez; eklenti ve görev süreçlerinin ortamları farklı olabilir.
 
 ## License
 

@@ -518,7 +518,7 @@ function activate(context) {
     const statusBarItem = vscode.window.createStatusBarItem(vscode.StatusBarAlignment.Right, 100);
     function updateStatusBar() {
         const workspaceFolders = vscode.workspace.workspaceFolders;
-        if (!workspaceFolders) {
+        if (!workspaceFolders?.length) {
             statusBarItem.text = '$(shield) Agent OS: No Workspace';
             statusBarItem.tooltip = 'Open a folder to use Agent OS';
             statusBarItem.command = 'agent-os.initWorkspace';
@@ -557,7 +557,7 @@ function activate(context) {
     // Unified Init Workspace (Cloud Fetch to Root)
     let initWorkspace = vscode.commands.registerCommand('agent-os.initWorkspace', async () => {
         const workspaceFolders = vscode.workspace.workspaceFolders;
-        if (!workspaceFolders) {
+        if (!workspaceFolders?.length) {
             vscode.window.showErrorMessage('No workspace folder open. Please open a folder first.');
             return;
         }
@@ -643,7 +643,7 @@ function activate(context) {
     });
     let showStatus = vscode.commands.registerCommand('agent-os.showStatus', async () => {
         const workspaceFolders = vscode.workspace.workspaceFolders;
-        if (!workspaceFolders) {
+        if (!workspaceFolders?.length) {
             vscode.window.showErrorMessage('No workspace folder found.');
             return;
         }
@@ -656,30 +656,83 @@ function activate(context) {
         await copyChatCommand(CHAT_COMMANDS.closureCheck, 'Closure Check');
     });
     let startInterview = vscode.commands.registerCommand('agent-os.startPhase0', async () => {
-        const workspaceFolders = vscode.workspace.workspaceFolders;
-        let scriptPath = '';
-        let scriptExists = false;
-        if (workspaceFolders) {
-            const rootPath = workspaceFolders[0].uri.fsPath;
-            // The script is now natively at the root's examples/ folder
-            scriptPath = path.join(rootPath, 'examples', 'phase0-interview', 'phase0_interview.py');
-            scriptExists = fs.existsSync(scriptPath);
+        const folder = vscode.workspace.workspaceFolders?.[0];
+        if (!folder) {
+            vscode.window.showErrorMessage('No workspace folder found.');
+            return;
         }
-        if (!scriptExists) {
+        if (!vscode.workspace.isTrusted) {
+            vscode.window.showWarningMessage('Phase-0 runs a workspace Python script and requires a trusted workspace.');
+            return;
+        }
+        const rootPath = folder.uri.fsPath;
+        const relativeScript = 'examples/phase0-interview/phase0_interview.py';
+        const problem = inspectSurface(rootPath, relativeScript);
+        if (problem === 'MISSING') {
             const action = await vscode.window.showWarningMessage('Phase-0 Interview script not found. Initialize Agent OS in this workspace?', 'Initialize Workspace', 'Cancel');
             if (action === 'Initialize Workspace') {
                 vscode.commands.executeCommand('agent-os.initWorkspace');
             }
             return;
         }
-        vscode.window.showInformationMessage('Starting Phase-0 Interview...');
-        const terminal = vscode.window.createTerminal('Agent OS');
-        terminal.show();
-        terminal.sendText(`python "${scriptPath}" start`);
+        if (problem) {
+            vscode.window.showErrorMessage(`Cannot start Phase-0: ${relativeScript}: ${problem}`);
+            return;
+        }
+        try {
+            // The reference script stores its state relative to the workspace.
+            // Reject existing linked/type-conflicting targets before launching it.
+            const stateDir = path.join(rootPath, 'run_artifacts');
+            assertDestination(rootPath, stateDir, true);
+            assertDestination(rootPath, path.join(stateDir, 'phase0_contract.json'), false);
+            // Keep python as the first choice. Probe only interpreter availability,
+            // never retry a state-changing interview command with another interpreter.
+            const candidates = [{ command: 'python', prefix: [] },
+                { command: 'python3', prefix: [] }];
+            if (process.platform === 'win32')
+                candidates.push({ command: 'py', prefix: ['-3'] });
+            let selected;
+            for (const candidate of candidates) {
+                const available = await new Promise(resolve => {
+                    (0, child_process_1.execFile)(candidate.command, [...candidate.prefix, '--version'], { cwd: rootPath, timeout: 5000, windowsHide: true }, (error, stdout, stderr) => {
+                        resolve(!error && /^Python 3\./m.test(`${stdout}\n${stderr}`));
+                    });
+                });
+                if (available) {
+                    selected = candidate;
+                    break;
+                }
+            }
+            if (!selected) {
+                vscode.window.showErrorMessage('Python 3 is unavailable. Install Python 3 or make python, python3 (or py -3 on Windows) available to VS Code. No interview task was started.');
+                return;
+            }
+            // Recheck after the asynchronous interpreter probe. This is not a
+            // guarantee against concurrent filesystem changes during execution.
+            if (!vscode.workspace.isTrusted || vscode.workspace.workspaceFolders?.[0]?.uri.fsPath !== rootPath) {
+                throw new Error('Workspace selection or trust changed during preflight.');
+            }
+            if (inspectSurface(rootPath, relativeScript))
+                throw new Error('Phase-0 script changed or became unavailable during preflight.');
+            assertDestination(rootPath, stateDir, true);
+            assertDestination(rootPath, path.join(stateDir, 'phase0_contract.json'), false);
+            // Use the folder-scoped process task with fixed relative arguments.
+            // Never place a workspace path in shell text or a task argument that
+            // could be interpreted as a VS Code variable expression.
+            const execution = new vscode.ProcessExecution(selected.command, [...selected.prefix, relativeScript, 'start'], { cwd: '${workspaceFolder}' });
+            const task = new vscode.Task({ type: 'agent-os-phase0' }, folder, 'Phase-0 Interview', 'Agent OS', execution, []);
+            task.presentationOptions = { reveal: vscode.TaskRevealKind.Always, focus: true,
+                panel: vscode.TaskPanelKind.Dedicated, close: false };
+            await vscode.tasks.executeTask(task);
+        }
+        catch (error) {
+            const detail = error instanceof Error ? error.message : String(error);
+            vscode.window.showErrorMessage(`Cannot start Phase-0: ${detail}`);
+        }
     });
     let verifyGate = vscode.commands.registerCommand('agent-os.verifyGovernance', () => {
         const workspaceFolders = vscode.workspace.workspaceFolders;
-        if (!workspaceFolders) {
+        if (!workspaceFolders?.length) {
             vscode.window.showErrorMessage('No workspace folder found.');
             return;
         }
