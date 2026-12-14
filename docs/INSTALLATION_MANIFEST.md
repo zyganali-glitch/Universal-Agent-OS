@@ -4,7 +4,7 @@ This manifest defines what a first-time install must place in the user's workspa
 
 ## VS Code Extension And Bootstrap Installs
 
-`Agent OS: Init Workspace`, `init-agent-os.ps1`, and `init-agent-os.sh` install the same runtime governance payload:
+`Agent OS: Init Workspace`, `init-agent-os.ps1`, and `init-agent-os.sh` install the same core runtime governance payload; the VS Code initializer additionally copies the two bootstrap scripts, while the direct bootstraps do not copy them:
 
 - the selected locale pack (`en/` or `tr/`) into the workspace root
 - root governance files such as `AGENTS.md`, `AGENT_OS_RULES.md`, `AGENT_OS_PLAN_TEMPLATE.md`
@@ -30,8 +30,8 @@ This manifest defines what a first-time install must place in the user's workspa
   - `VERSION`
   - `VERSIONING.md`
   - `agent_memory.json`
-  - `init-agent-os.ps1`
-  - `init-agent-os.sh`
+  - `init-agent-os.ps1` (VS Code only)
+  - `init-agent-os.sh` (VS Code only)
   - `requirements-dev.txt`
   - `sweep.yaml`
   - `walkthrough.md`
@@ -145,3 +145,9 @@ Bash giriş güvenliği: doğrudan kurulum, bilinmeyen boş olmayan legacy seçe
 Bash payload mapping safety: present shared roots must match their declared file or directory kind; shared/locale entries with conflicting kinds fail before workspace mutation. A mapped output subtree must not contain the installer source, while a disjoint local npm package remains supported. The selected locale cannot supply reserved top-level development, backup or generated-note destinations (`plans`, `.git`, `node_modules`, `extensions`, `tests`, `.agentos-backups`, `NEXT_STEPS.md`, `TECH_DEBT_AND_SECURITY.md`, `AGENT_OS_README.md`). Existing user files at those destinations are not deleted. Same-kind locale overrides and merging ordinary directories remain supported. These checks preserve reduced payload compatibility (absent optional shared roots are still skipped); they do not certify complete payload identity or integrity, concurrent filesystem safety or PowerShell/VS Code parity.
 
 Bash payload eşleme güvenliği: mevcut ortak kök girdiler tanımlanan dosya/dizin türüyle eşleşmelidir; ortak ve locale girdilerinin türleri çakışırsa çalışma alanı değiştirilmeden işlem durur. Eşlenen hedef alt ağacı kurucu kaynağını içeremez; ayrık yerel npm paketi desteklenmeye devam eder. Seçili locale, ayrılmış üst düzey geliştirme, yedek veya üretilen not hedeflerini (`plans`, `.git`, `node_modules`, `extensions`, `tests`, `.agentos-backups`, `NEXT_STEPS.md`, `TECH_DEBT_AND_SECURITY.md`, `AGENT_OS_README.md`) sağlayamaz. Bu hedeflerdeki mevcut kullanıcı dosyaları silinmez. Aynı türde locale önceliği ve normal dizinlerin birleştirilmesi desteklenir. Kontroller azaltılmış payload uyumluluğunu korur (eksik isteğe bağlı ortak kökler atlanır); tam payload kimliği veya bütünlüğünü, eşzamanlı dosya sistemi güvenliğini ya da PowerShell/VS Code eşliğini doğrulamaz.
+
+Installer file-set note / Kurucu dosya kümesi notu: VS Code also copies both bootstrap scripts; Bash and PowerShell do not. The current source behavior is documented, not changed or certified as complete cross-installer parity. / VS Code iki bootstrap betiğini de kopyalar; Bash ve PowerShell kopyalamaz. Mevcut kaynak davranışı belgelenmiştir; değiştirilmemiş ve tam kurulum eşliği olarak onaylanmamıştır.
+
+VS Code installer payload mapping: before any workspace write, the installer accepts only `en` or `tr`, physically resolves source and target directories, requires an ordinary selected locale `AGENTS.md`, rejects filesystem-root targets and targets inside the installer source, checks present shared roots against their declared types, rejects shared/locale file-directory conflicts and mapped output subtrees containing the installer source, and rejects reserved locale top-level development, backup and generated-note names (including case variants). Normal same-kind overrides, reduced fixtures with absent optional shared roots, existing user helper notes and disjoint local packages remain compatible. This is a read-only mapping preflight, not full payload authentication, a concurrent-mutation guard, native VS Code activation, or PowerShell/Windows acceptance.
+
+VS Code kurulum payload eşlemesi: çalışma alanına yazmadan önce kurucu yalnızca `en` veya `tr` kabul eder, kaynak ve hedef dizinleri fiziksel olarak çözer, seçili locale için normal bir `AGENTS.md` gerektirir, dosya sistemi kökü ve kurucu kaynağı içindeki hedefleri reddeder, mevcut ortak kökleri tanımlı türleriyle denetler, shared/locale dosya-dizin çakışmalarını ve kurucu kaynağını içeren eşlenmiş hedef alt ağaçlarını reddeder; ayrılmış üst düzey locale geliştirme, yedek ve üretilen not adlarını (harf büyüklüğü varyantları dahil) kabul etmez. Aynı türde locale önceliği, eksik isteğe bağlı ortak köklere sahip azaltılmış fixture'lar, mevcut kullanıcı notları ve ayrık yerel paketler uyumludur. Bu salt okunur eşleme ön kontrolüdür; tam payload kimlik doğrulaması, eşzamanlı değişiklik güvenliği, native VS Code etkinleştirmesi veya PowerShell/Windows kabulü değildir.

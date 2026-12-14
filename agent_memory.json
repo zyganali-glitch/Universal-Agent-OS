@@ -19,7 +19,8 @@
     "Never silently ignore invalid or contradictory CLI arguments: help must be non-mutating, invalid init must never invoke the installer, and invalid verify must never certify a fallback scope.",
     "Do not use substring matches to certify JSON manifest fields or command declarations; test wrong nesting, wrong types, duplicate required command IDs and valid formatting variants.",
     "Do not trust positional bootstrap arguments, CDPATH, cd special operands, or command substitution of unsuffixed path strings; validate source identity and preserve literal names before mutating a workspace.",
-    "Validate declared payload root kinds and combined shared/locale destination mappings before writing; never accept reserved generated/development locale destinations or an output subtree containing the installer source."
+    "Validate declared payload root kinds and combined shared/locale destination mappings before writing; never accept reserved generated/development locale destinations or an output subtree containing the installer source.",
+    "Do not assume a successful IDE clone proves a valid installer payload or disjoint destination mapping; perform read-only source and combined mapping checks before mutation, and keep source, compiled output and source maps synchronized with measured evidence."
   ],
   "architectural_patterns": [
     "The locale donor and operational AGENTS rules define the authorized safe batch contract, complete IL-15 child-plan readiness, and IL-17 recoverable snapshots; adapters delegate without weakening them.",
@@ -42,7 +43,8 @@
     "Validate the whole CLI argument vector before dispatching installation or selecting verification scope; preserve explicit valid locale and legacy modes, and keep status structural/read-only.",
     "Package verification parses the two manifests as JSON objects, checks the core top-level MIT license and VERSION, and requires unique exact VS Code command declarations with nonempty string titles; full schema, runtime and artifact acceptance remain separate.",
     "Bash preflights a normal locale AGENTS.md and rejects source/payload targets while preserving local node_modules installs; physical literal root resolution and sentinel/parameter-expansion path handling preserve trailing newlines and distinct collision backups.",
-    "Bash validates existing shared root types, shared/locale type compatibility and reserved locale top-level paths during read-only preflight, preserving disjoint local npm packages and same-kind locale precedence; full payload identity and cross-installer parity remain separate."
+    "Bash validates existing shared root types, shared/locale type compatibility and reserved locale top-level paths during read-only preflight, preserving disjoint local npm packages and same-kind locale precedence; full payload identity and cross-installer parity remain separate.",
+    "VS Code resolves physical source/target roots, validates EN/TR locale identity, declared shared root kinds and combined mapping conflicts, and rejects reserved locale paths and source overlap before the existing destination and generated-note preflights. Optional shared roots and normal overlays remain supported; full artifact/native host acceptance is separate."
   ],
   "technical_debt": []
 }

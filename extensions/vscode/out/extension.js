@@ -351,11 +351,72 @@ ${formatWorkspaceSnapshot(snapshot)}
 `;
     writeGeneratedFileIfMissing(techDebtFile, legacyContent);
 }
-function installAgentOSPayload(tempDir, rootPath, locale, isLegacy, snapshot) {
-    const localeDir = path.join(tempDir, locale);
-    if (!fs.existsSync(localeDir)) {
-        throw new Error(`Locale directory '${locale}' not found in the repository.`);
+// Check the combined source/destination mapping before any workspace write.
+// Optional shared roots may be absent, but present entries must have the declared kind.
+function validatePayloadMapping(tempDir, rootPath, locale) {
+    if (locale !== 'en' && locale !== 'tr')
+        throw new Error('Unsupported installer locale.');
+    const source = fs.realpathSync(tempDir);
+    const target = fs.realpathSync(rootPath);
+    if (!fs.statSync(source).isDirectory() || !fs.statSync(target).isDirectory()) {
+        throw new Error('Installer source and workspace must be directories.');
     }
+    const within = (parent, child) => {
+        const relative = path.relative(parent, child);
+        return relative === '' || (!path.isAbsolute(relative) && relative !== '..' && !relative.startsWith(`..${path.sep}`));
+    };
+    if (target === path.parse(target).root || within(source, target)) {
+        throw new Error('Target overlaps installer source or filesystem root.');
+    }
+    const localeDir = path.join(source, locale);
+    const kind = (entry) => {
+        const stat = fs.lstatSync(entry, { throwIfNoEntry: false });
+        if (!stat)
+            return undefined;
+        if (stat.isSymbolicLink() || (!stat.isFile() && !stat.isDirectory())) {
+            throw new Error(`Unsafe payload entry: ${entry}`);
+        }
+        return stat.isDirectory() ? 'directory' : 'file';
+    };
+    if (kind(localeDir) !== 'directory' || kind(path.join(localeDir, 'AGENTS.md')) !== 'file') {
+        throw new Error('Source locale requires an ordinary AGENTS.md.');
+    }
+    const reserved = new Set(['plans', '.git', 'node_modules', 'extensions', 'tests', '.agentos-backups',
+        'next_steps.md', 'tech_debt_and_security.md', 'agent_os_readme.md']);
+    const mapped = new Map();
+    const walk = (entry, relative, localized, expected) => {
+        const actual = kind(entry);
+        if (!actual)
+            return;
+        if (expected && actual !== expected)
+            throw new Error(`Unexpected payload root type: ${entry} (expected ${expected})`);
+        if (within(path.join(target, relative), source))
+            throw new Error(`Destination overlaps installer source: ${relative}`);
+        if (localized && reserved.has(relative.split(path.sep)[0].toLowerCase())) {
+            throw new Error(`Reserved locale payload entry: ${relative}`);
+        }
+        const previous = mapped.get(relative);
+        if (previous && previous !== actual)
+            throw new Error(`Shared/locale payload type conflict: ${relative}`);
+        mapped.set(relative, actual);
+        if (actual === 'directory') {
+            for (const name of fs.readdirSync(entry))
+                walk(path.join(entry, name), path.join(relative, name), localized);
+        }
+    };
+    for (const folder of SHARED_DIRECTORIES)
+        walk(path.join(source, folder), folder, false, 'directory');
+    for (const file of SHARED_FILES)
+        walk(path.join(source, file), file, false, 'file');
+    for (const name of fs.readdirSync(localeDir))
+        walk(path.join(localeDir, name), name, true);
+    return { source, target, localeDir };
+}
+function installAgentOSPayload(tempDir, rootPath, locale, isLegacy, snapshot) {
+    const validated = validatePayloadMapping(tempDir, rootPath, locale);
+    tempDir = validated.source;
+    rootPath = validated.target;
+    const localeDir = validated.localeDir;
     let backupRoot;
     const copyPayload = (preflight) => {
         SHARED_DIRECTORIES.forEach((folder) => {
