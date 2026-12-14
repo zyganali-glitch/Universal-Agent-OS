@@ -1,7 +1,7 @@
 {
   "format": 1,
   "baseCommit": "6b83b06212101c238ec28076a2ba7ae819f483f2",
-  "observedSource": "814eaa64f1ae45b803153605815f1df0a0a83d7e",
+  "observedSource": "5ad58f11c92f3626189a4ab5bd8e5ea8a69012b1",
   "classification": "P-00 source-only rehearsal; NOT an approved production allowlist; regenerate at P-08",
   "allowed": [
     {
@@ -183,7 +183,7 @@
       "after": {
         "mode": "100644",
         "type": "blob",
-        "sha": "a3080eba9676d5338decde4fe8fa580a0c518e9a"
+        "sha": "31fda4afbfa41c571d8e7ec227fb685eb7e84ca7"
       }
     },
     {
@@ -196,7 +196,20 @@
       "after": {
         "mode": "100644",
         "type": "blob",
-        "sha": "32bcc8cb0228c9bff1d2b4453b6e3b56768802ef"
+        "sha": "3daa7ba7301f5773686db258df9cae042d00bf64"
+      }
+    },
+    {
+      "path": "cli/index.js",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "a7087ee7180db41cf2d0b874a3298b9cca6b8d6b"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "b28ed8141beaadf70fbd50764cf3e567c822edd3"
       }
     },
     {
@@ -209,7 +222,7 @@
       "after": {
         "mode": "100644",
         "type": "blob",
-        "sha": "9a11255d0ed58b12325ee3cd0b9ff12ce8683f09"
+        "sha": "7f8f5ed6600549495d4a3661b40fc3b0d4ef76d9"
       }
     },
     {
@@ -244,7 +257,7 @@
       "after": {
         "mode": "100644",
         "type": "blob",
-        "sha": "5ca2fb488267b18f8b41de75f526bdb4c75ab3e9"
+        "sha": "ced407adc0b4804df89d2f6e040da44427d1984c"
       }
     },
     {
@@ -257,7 +270,7 @@
       "after": {
         "mode": "100644",
         "type": "blob",
-        "sha": "11546169ddde79881ef820e30463ee7722f24b23"
+        "sha": "c0ea8441ae7401a1148d6b640c93ed5e6631a739"
       }
     },
     {
@@ -296,7 +309,7 @@
       "after": {
         "mode": "100644",
         "type": "blob",
-        "sha": "1f380d402ed0138baad135e271444e4732fc8c84"
+        "sha": "b5e83932dc667dd9cd64479a5deb17204ddd9935"
       }
     },
     {
@@ -752,6 +765,15 @@
         "mode": "100644",
         "type": "blob",
         "sha": "b13797c1a69c2ceaa19c67a79d52bcaf9032568c"
+      }
+    },
+    {
+      "path": "tests/cli-argument-safety.test.cjs",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "71850bc5d9f0e3af0613bc3a785772739d242896"
       }
     },
     {

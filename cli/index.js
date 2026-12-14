@@ -2,18 +2,12 @@
 
 const [,, command, ...args] = process.argv;
 
-if (command === 'init') {
-  require('./init.js')(args);
-} else if (command === 'verify') {
-  require('./verify.js')(args);
-} else if (command === 'status') {
-  require('./status.js')(args);
-} else {
+function help() {
   console.log(`
 Universal Agent OS CLI
 
 Usage:
-  agent-os init [--en|--tr|--locale en|tr]
+  agent-os init [--en|--tr|--locale en|tr] [--legacy]
   agent-os verify [--package|--target [dir]]
   agent-os status
 
@@ -22,4 +16,20 @@ Commands:
   verify     Verify package source or installed target repo governance surfaces
   status     Display the current governance and Master Roadmap status
 `);
+}
+
+const known = ['init', 'verify', 'status'].includes(command);
+const isHelp = value => value === '--help' || value === '-h';
+if (((command === undefined || command === 'help' || isHelp(command)) && args.length === 0) ||
+    (known && args.length === 1 && isHelp(args[0]))) {
+  help();
+} else if (command === 'init') {
+  require('./init.js')(args);
+} else if (command === 'verify') {
+  require('./verify.js')(args);
+} else if (command === 'status' && args.length === 0) {
+  require('./status.js')(args);
+} else {
+  console.error('Unknown command or invalid arguments. Use agent-os --help.');
+  process.exitCode = 1;
 }

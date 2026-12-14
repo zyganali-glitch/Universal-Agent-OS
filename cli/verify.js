@@ -8,14 +8,15 @@ module.exports = function(args) {
   let mode = null;
   let targetDir = process.cwd();
 
-  if (args.includes('--package')) {
+  if (args.length === 1 && args[0] === '--package') {
     mode = 'package';
-  } else if (args.includes('--target')) {
+  } else if (args[0] === '--target' && (args.length === 1 ||
+      (args.length === 2 && args[1] && !args[1].startsWith('-')))) {
     mode = 'target';
-    const targetIndex = args.indexOf('--target');
-    if (args[targetIndex + 1] && !args[targetIndex + 1].startsWith('--')) {
-      targetDir = path.resolve(process.cwd(), args[targetIndex + 1]);
-    }
+    if (args.length === 2) targetDir = path.resolve(process.cwd(), args[1]);
+  } else if (args.length) {
+    console.error('Invalid verify arguments. Use agent-os verify --help.');
+    process.exit(1);
   } else {
     // Auto-detect
     const pkgPath = path.join(process.cwd(), 'package.json');

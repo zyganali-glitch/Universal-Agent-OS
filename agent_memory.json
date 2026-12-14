@@ -15,7 +15,8 @@
     "Presence alone does not prove a governance file or archive has the expected type; do not count directories or failed scans as plan evidence.",
     "IDE status is a read-only view: never truncate an existing user report or follow links to certify a structural gate. Distinguish descriptive inventory from recovery evidence.",
     "Never interpolate workspace paths into a shell command to launch the Phase-0 reference script; a successful interpreter probe is not proof of task execution or safe state persistence.",
-    "Never truncate Phase-0 contract state in place or accept existing link/type conflicts or malformed state as a new interview; stage completed bytes before publication."
+    "Never truncate Phase-0 contract state in place or accept existing link/type conflicts or malformed state as a new interview; stage completed bytes before publication.",
+    "Never silently ignore invalid or contradictory CLI arguments: help must be non-mutating, invalid init must never invoke the installer, and invalid verify must never certify a fallback scope."
   ],
   "architectural_patterns": [
     "The locale donor and operational AGENTS rules define the authorized safe batch contract, complete IL-15 child-plan readiness, and IL-17 recoverable snapshots; adapters delegate without weakening them.",
@@ -34,7 +35,8 @@
     "CLI verify and status share a read-only fixed-path type inspection helper, distinguish missing/invalid/unavailable entries and accept either valid locale continuation. The IDE parity repair remains separate.",
     "VS Code mirrors CLI structural inspection below the selected workspace root; Show Status opens an untitled Markdown document. Bounded typed inventory reports limits and fails before installation on attempted scan errors; existing quarantine entries are preserved.",
     "IDE Phase-0 launch checks workspace trust, fixed script paths and existing state destination conflicts, probes Python 3 with execFile, then launches one folder-scoped ProcessExecution with fixed relative arguments. The existing direct Python reference CLI persistence remains separate.",
-    "The direct Python Phase-0 CLI validates state paths and data, stages and syncs complete JSON, publishes initial state with a non-replacing hard link and updates with same-filesystem replacement; no concurrent transaction or automatic rollback."
+    "The direct Python Phase-0 CLI validates state paths and data, stages and syncs complete JSON, publishes initial state with a non-replacing hard link and updates with same-filesystem replacement; no concurrent transaction or automatic rollback.",
+    "Validate the whole CLI argument vector before dispatching installation or selecting verification scope; preserve explicit valid locale and legacy modes, and keep status structural/read-only."
   ],
   "technical_debt": []
 }
