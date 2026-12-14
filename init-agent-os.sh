@@ -10,8 +10,20 @@
 
 set -e
 
-SOURCE_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-TARGET_DIR="$1"
+# Resolve caller-selected paths physically and independently of CDPATH.
+# Keep the final slash as a sentinel so command substitution does not strip
+# a trailing newline from a directory name.
+resolve_root() (
+    CDPATH= cd -P -- "$1" || exit 1
+    printf '%s/' "$PWD"
+)
+source_parent="${BASH_SOURCE[0]%/*}"
+if [ "$source_parent" = "${BASH_SOURCE[0]}" ]; then source_parent=.; fi
+if [ -z "$source_parent" ]; then source_parent=/; fi
+if [[ "$source_parent" != /* ]]; then source_parent="./$source_parent"; fi
+SOURCE_DIR="$(resolve_root "$source_parent")"
+SOURCE_DIR="${SOURCE_DIR%/}"
+TARGET_DIR="${1:-}"
 LANG_CHOICE="${2:-en}"
 LEGACY_FLAG="${3:-}"
 LOCALE="$LANG_CHOICE"
@@ -33,6 +45,11 @@ echo "=========================================================="
 echo "Universal Agent OS - Native Bootstrap Installer"
 echo "=========================================================="
 
+if [ "$#" -gt 3 ] || { [ -n "$LEGACY_FLAG" ] && [ "$LEGACY_FLAG" != "--legacy" ]; }; then
+    echo "ERROR: Invalid installer arguments. Usage: ./init-agent-os.sh <target-dir> [locale] [--legacy]" >&2
+    exit 1
+fi
+
 if [ -z "$TARGET_DIR" ]; then
     echo "ERROR: Target directory not specified."
     echo "Usage: ./init-agent-os.sh <target-dir> [locale] [--legacy]"
@@ -50,15 +67,41 @@ if [[ "$LOCALE" != "en" && "$LOCALE" != "tr" ]]; then
     exit 1
 fi
 
-TARGET_DIR="$(cd -- "$TARGET_DIR" && pwd -P)"
+# Prefix relative paths, including a literal directory named '-', so cd
+# cannot reinterpret the argument as a directory-stack operation.
+if [[ "$TARGET_DIR" != /* ]]; then TARGET_DIR="./$TARGET_DIR"; fi
+TARGET_DIR="$(resolve_root "$TARGET_DIR")"
+TARGET_DIR="${TARGET_DIR%/}"
+if [ "$TARGET_DIR" = / ]; then
+    echo "ERROR: Select a project directory, not the filesystem root." >&2
+    exit 1
+fi
 
 echo "Loading '$LOCALE' locale pack..."
 
 OS_SOURCE="$SOURCE_DIR/$LOCALE"
-if [ ! -d "$OS_SOURCE" ]; then
-    echo "ERROR: Source locale directory not found: $OS_SOURCE"
+if [ ! -d "$OS_SOURCE" ] || [ -L "$OS_SOURCE" ]; then
+    echo "ERROR: Source locale directory missing or unsafe: $OS_SOURCE" >&2
     exit 1
 fi
+if [ ! -f "$OS_SOURCE/AGENTS.md" ] || [ -L "$OS_SOURCE/AGENTS.md" ]; then
+    echo "ERROR: Source locale requires an ordinary AGENTS.md: $OS_SOURCE" >&2
+    exit 1
+fi
+
+# A project may contain an installed package (for example node_modules),
+# but must not be the package itself or a descendant of its copied payload.
+if [ "$TARGET_DIR" = "$SOURCE_DIR" ]; then
+    echo "ERROR: Target overlaps installer source: $TARGET_DIR" >&2
+    exit 1
+fi
+for folder in en tr "${SHARED_DIRECTORIES[@]}"; do
+    payload="$SOURCE_DIR/$folder"
+    if [[ "$TARGET_DIR" == "$payload" || "$TARGET_DIR" == "$payload/"* ]]; then
+        echo "ERROR: Target overlaps installer payload: $TARGET_DIR" >&2
+        exit 1
+    fi
+done
 
 is_ignored_entry() {
     case "$1" in
@@ -162,7 +205,7 @@ workspace_snapshot() (
 # the parent directory uses the same basename and fails if that entry exists.
 create_generated_file() (
     local dest="$1" parent stage base
-    parent="$(dirname -- "$dest")"
+    parent="${dest%/*}"
     base="${dest##*/}"
     stage="$(mktemp -d "$parent/.agentos-stage-XXXXXXXX")" || exit 1
     trap 'rm -f -- "$stage/$base"; rmdir -- "$stage"' EXIT
@@ -224,16 +267,17 @@ fi
 BACKUP_ROOT=""
 PREFLIGHT_ONLY=1
 
+# Append a sentinel so a literal trailing newline in the destination survives.
 resolve_destination() {
     local dest="$1"
     if [ "$LEGACY_MODE" -eq 1 ] && [ -e "$dest" ]; then
         local relative="${dest#"$TARGET_DIR"/}"
         if [ "$relative" = "README.md" ]; then
-            echo "$TARGET_DIR/AGENT_OS_README.md"
+            printf '%s/' "$TARGET_DIR/AGENT_OS_README.md"
             return
         fi
     fi
-    echo "$dest"
+    printf '%s/' "$dest"
 }
 
 # Reject unsafe destination entries before any payload or backup is written.
@@ -256,7 +300,7 @@ assert_destination() {
                 exit 1
             fi
         fi
-        probe="$(dirname -- "$probe")"
+        probe="${probe%/*}"
         kind=directory
     done
 }
@@ -265,7 +309,7 @@ assert_destination() {
 # failed copy must leave the old destination (or absence of one) intact.
 atomic_copy() (
     local src="$1" dest="$2" kind="$3" stage
-    stage="$(mktemp -d "$(dirname -- "$dest")/.agentos-stage-XXXXXXXX")"
+    stage="$(mktemp -d "${dest%/*}/.agentos-stage-XXXXXXXX")"
     trap 'rm -f -- "$stage/payload"; rmdir -- "$stage"' EXIT
     if [ "$kind" = backup ]; then
         cp -p -- "$src" "$stage/payload"
@@ -286,7 +330,7 @@ backup_collision() {
 
     local relative="${dest#"$TARGET_DIR"/}"
     local backup_path="$BACKUP_ROOT/$relative"
-    mkdir -p "$(dirname "$backup_path")"
+    mkdir -p "${backup_path%/*}"
     # Never replace the pre-install bytes with an intermediate payload.
     if [ ! -e "$backup_path" ] && [ ! -L "$backup_path" ]; then
         atomic_copy "$dest" "$backup_path" backup
@@ -303,9 +347,10 @@ copy_file() {
         return
     fi
     final_dest="$(resolve_destination "$dest")"
+    final_dest="${final_dest%/}"
     assert_destination "$final_dest" file
     if [ "$PREFLIGHT_ONLY" -eq 1 ]; then return; fi
-    mkdir -p "$(dirname "$final_dest")"
+    mkdir -p "${final_dest%/*}"
     backup_collision "$final_dest"
     atomic_copy "$src" "$final_dest" payload
 }
