@@ -20,7 +20,8 @@
     "Do not use substring matches to certify JSON manifest fields or command declarations; test wrong nesting, wrong types, duplicate required command IDs and valid formatting variants.",
     "Do not trust positional bootstrap arguments, CDPATH, cd special operands, or command substitution of unsuffixed path strings; validate source identity and preserve literal names before mutating a workspace.",
     "Validate declared payload root kinds and combined shared/locale destination mappings before writing; never accept reserved generated/development locale destinations or an output subtree containing the installer source.",
-    "Do not assume a successful IDE clone proves a valid installer payload or disjoint destination mapping; perform read-only source and combined mapping checks before mutation, and keep source, compiled output and source maps synchronized with measured evidence."
+    "Do not assume a successful IDE clone proves a valid installer payload or disjoint destination mapping; perform read-only source and combined mapping checks before mutation, and keep source, compiled output and source maps synchronized with measured evidence.",
+    "Direct Bash mirrors the CLI required source inventory without a Node runtime dependency; recognizable full sources fail closed on missing or invalid paths, unmarked reduced sources retain compatibility with an explicit reduced verdict. Full-source copy adds available bootstrap scripts through existing collision preflight and backup; reserved locale names are case-insensitive. Check installed structures before structural success, not byte provenance or rollback. PowerShell and IDE acceptance remain separate."
   ],
   "architectural_patterns": [
     "The locale donor and operational AGENTS rules define the authorized safe batch contract, complete IL-15 child-plan readiness, and IL-17 recoverable snapshots; adapters delegate without weakening them.",

@@ -41,6 +41,64 @@ SHARED_FILES=(
   "walkthrough.md"
 )
 
+# Fixed runtime contract mirrors cli/payload.js; the parity test checks both inventories.
+REQUIRED_LOCALE_FILES=(
+    "AGENTS.md"
+    "AGENT_OS_RULES.md"
+    "AGENT_OS_PLAN_TEMPLATE.md"
+    "AGENT_MEMORY_AND_LESSONS.md"
+    "AGENT_ARCHITECTURE_AND_PATTERNS.md"
+    "AGENT_ENVIRONMENT_AND_API.md"
+    "AGENT_USER_PREFERENCES.md"
+    "README.md"
+    "CLAUDE.md"
+    "GEMINI.md"
+    "AIDER.md"
+    ".agentrules"
+    ".aider.conf.yml"
+    ".clinerules"
+    ".cursorrules"
+    ".devinrules"
+    ".openhands_instructions"
+    ".roorules"
+    ".windsurfrules"
+    ".codex/AGENTS.md"
+    ".cursor/rules/global-governance.mdc"
+    ".github/copilot-instructions.md"
+    ".github/instructions/global-agent.instructions.md"
+    ".agent/rules/global-governance.md"
+    ".agent/skills/global-governance/SKILL.md"
+    ".agent/workflows/session-bootstrap.md"
+)
+REQUIRED_SHARED_FILES=(
+    "CHANGELOG.md"
+    "LICENSE"
+    "LICENSING.md"
+    "VERSION"
+    "VERSIONING.md"
+    "agent_memory.json"
+    "requirements-dev.txt"
+    "sweep.yaml"
+    "walkthrough.md"
+    "docs/ARCHITECTURE.md"
+    "docs/INSTALLATION_MANIFEST.md"
+    "docs/REAL_WORLD_SCENARIOS.md"
+    "docs/GOVERNANCE_PROFILES.md"
+    "docs/BROWNFIELD_ADOPTION_PLAYBOOK.md"
+    "docs/EVIDENCE_MANIFEST_TEMPLATE.md"
+    "examples/phase0-interview/phase0_interview.py"
+    "skills/agent-os-memory/SKILL.md"
+    "mcp-server/index.js"
+    "mcp-server/package.json"
+    ".github/workflows/agent-os-enforcer.yml"
+    ".github/workflows/agent-compliance-check.yml"
+    ".gitlab/duo/agent-os-flow.yaml"
+    "agents/universal-agent-os.yml"
+)
+BOOTSTRAP_FILES=( "init-agent-os.sh" "init-agent-os.ps1" )
+FULL_PAYLOAD=0
+COPIED_BOOTSTRAPS=()
+
 echo "=========================================================="
 echo "Universal Agent OS - Native Bootstrap Installer"
 echo "=========================================================="
@@ -227,10 +285,15 @@ write_next_steps() {
         mode_line="Legacy/Brownfield mode was selected or detected."
     fi
 
+    local install_line="Reduced Agent OS payload copied; full installation has not been verified."
+    if [ "${FULL_PAYLOAD:-0}" -eq 1 ]; then
+        install_line="Universal Agent OS required installation structure has been verified in this workspace."
+    fi
+
     create_generated_file "$next_steps" << EOF
 # Agent OS Next Steps
 
-Universal Agent OS has been installed in this workspace.
+$install_line
 
 ## 1. Start with your agent
 
@@ -376,6 +439,15 @@ assert_source_kind() {
     fi
 }
 
+is_reserved_locale_root() (
+    LC_ALL=C
+    shopt -s nocasematch
+    case "$1" in
+        plans|.git|node_modules|extensions|tests|.agentos-backups|NEXT_STEPS.md|TECH_DEBT_AND_SECURITY.md|AGENT_OS_README.md) return 0 ;;
+        *) return 1 ;;
+    esac
+)
+
 # Validate the combined shared/locale mapping before the first copy. A
 # destination that contains the installer source must never be traversed as
 # an output subtree; a disjoint local node_modules package remains valid.
@@ -388,11 +460,10 @@ assert_payload_mapping() {
     fi
     relative="${dest#"$TARGET_DIR"/}"
     if [[ "$src" == "$OS_SOURCE/"* ]]; then
-        case "${relative%%/*}" in
-            plans|.git|node_modules|extensions|tests|.agentos-backups|NEXT_STEPS.md|TECH_DEBT_AND_SECURITY.md|AGENT_OS_README.md)
-                echo "ERROR: Reserved locale payload entry: $relative" >&2
-                exit 1 ;;
-        esac
+        if is_reserved_locale_root "${relative%%/*}"; then
+            echo "ERROR: Reserved locale payload entry: $relative" >&2
+            exit 1
+        fi
     else
         counterpart="$OS_SOURCE/$relative"
         assert_source "$counterpart"
@@ -452,8 +523,99 @@ copy_payload() {
     copy_tree "$OS_SOURCE" "$TARGET_DIR"
 }
 
+# Inspect fixed relative paths one component at a time; never follow a link
+# beneath the selected root. 1 = missing, 2 = invalid type/link.
+inspect_contract_path() {
+    local current="$1" relative="$2" kind="$3" component expected
+    while :; do
+        component="${relative%%/*}"
+        current="$current/$component"
+        expected="$kind"
+        if [[ "$relative" == */* ]]; then expected=directory; fi
+        if [ -L "$current" ]; then return 2; fi
+        if [ ! -e "$current" ]; then return 1; fi
+        if { [ "$expected" = directory ] && [ ! -d "$current" ]; } ||
+           { [ "$expected" = file ] && [ ! -f "$current" ]; }; then return 2; fi
+        if [[ "$relative" != */* ]]; then return 0; fi
+        relative="${relative#*/}"
+    done
+}
+
+contract_entry() {
+    local root="$1" relative="$2" kind="$3" result
+    if inspect_contract_path "$root" "$relative" "$kind"; then return 0; else result=$?; fi
+    if [ "$result" -eq 2 ]; then
+        CONTRACT_INVALID=1
+        CONTRACT_PROBLEMS+=("$relative: INVALID (expected $kind, no links)")
+    else
+        CONTRACT_PROBLEMS+=("$relative: MISSING")
+    fi
+}
+
+# A recognizable product checkout/npm payload must not fall back to reduced
+# mode just because required files are missing. Unmarked historical reduced
+# sources keep their prior copy behavior, with an explicit reduced verdict.
+check_source_contract() {
+    local relative marker strict=0
+    CONTRACT_INVALID=0
+    CONTRACT_PROBLEMS=()
+    for marker in package.json cli .git; do
+        if [ -e "$SOURCE_DIR/$marker" ] || [ -L "$SOURCE_DIR/$marker" ]; then strict=1; fi
+    done
+    for relative in "${REQUIRED_LOCALE_FILES[@]}" "$CONTINUE_WORKFLOW"; do
+        contract_entry "$SOURCE_DIR" "$LOCALE/$relative" file
+    done
+    for relative in "${SHARED_DIRECTORIES[@]}"; do contract_entry "$SOURCE_DIR" "$relative" directory; done
+    for relative in "${REQUIRED_SHARED_FILES[@]}" init-agent-os.sh; do contract_entry "$SOURCE_DIR" "$relative" file; done
+    if [ "$CONTRACT_INVALID" -eq 1 ] || { [ "$strict" -eq 1 ] && [ "${#CONTRACT_PROBLEMS[@]}" -ne 0 ]; }; then
+        echo "ERROR: Incomplete or invalid source payload; no payload or collision backup was written." >&2
+        printf '  %s\n' "${CONTRACT_PROBLEMS[@]}" >&2
+        exit 1
+    fi
+    if [ "${#CONTRACT_PROBLEMS[@]}" -ne 0 ]; then
+        printf 'WARNING: Reduced source payload (%s required paths missing); full installation will not be claimed.\n' "${#CONTRACT_PROBLEMS[@]}" >&2
+        return
+    fi
+    FULL_PAYLOAD=1
+    # Match the IDE's additional script files for full sources only. Preserve
+    # the historic reduced-source file set; the other platform script is optional.
+    for relative in "${BOOTSTRAP_FILES[@]}"; do
+        assert_source_kind "$SOURCE_DIR/$relative" file
+        if [ -f "$SOURCE_DIR/$relative" ]; then
+            copy_tree "$SOURCE_DIR/$relative" "$TARGET_DIR/$relative"
+            SHARED_FILES+=("$relative")
+            COPIED_BOOTSTRAPS+=("$relative")
+        fi
+    done
+}
+
+check_installed_contract() {
+    local relative
+    if [ "$FULL_PAYLOAD" -ne 1 ]; then return 0; fi
+    CONTRACT_INVALID=0
+    CONTRACT_PROBLEMS=()
+    for relative in "${REQUIRED_LOCALE_FILES[@]}" "$CONTINUE_WORKFLOW"; do
+        if [ "$relative" = README.md ]; then relative="$README_DESTINATION"; fi
+        contract_entry "$TARGET_DIR" "$relative" file
+    done
+    for relative in "${SHARED_DIRECTORIES[@]}" plans plans/completed; do contract_entry "$TARGET_DIR" "$relative" directory; done
+    for relative in "${REQUIRED_SHARED_FILES[@]}" "${COPIED_BOOTSTRAPS[@]}"; do contract_entry "$TARGET_DIR" "$relative" file; done
+    if [ "${#CONTRACT_PROBLEMS[@]}" -ne 0 ]; then
+        echo "ERROR: Required installed workspace structure is incomplete or invalid." >&2
+        printf '  %s\n' "${CONTRACT_PROBLEMS[@]}" >&2
+        exit 1
+    fi
+}
+
+CONTINUE_WORKFLOW=.agent/workflows/continue.md
+if [ "$LOCALE" = tr ]; then CONTINUE_WORKFLOW=.agent/workflows/devam.md; fi
+README_DESTINATION="$(resolve_destination "$TARGET_DIR/README.md")"
+README_DESTINATION="${README_DESTINATION%/}"
+README_DESTINATION="${README_DESTINATION#"$TARGET_DIR"/}"
+
 echo "Checking installation destinations..."
 copy_payload
+check_source_contract
 assert_destination "$TARGET_DIR/plans/completed" directory
 if [ "$LEGACY_MODE" -eq 1 ]; then
     assert_destination "$TARGET_DIR/.agentos-backups" directory
@@ -517,6 +679,7 @@ copy_payload
 
 echo "Creating planning directory and archive..."
 mkdir -p "$TARGET_DIR/plans/completed"
+check_installed_contract
 
 if [ "$LEGACY_MODE" -eq 1 ]; then
     echo "Applying Legacy/Brownfield Quarantine..."
@@ -546,8 +709,12 @@ fi
 
 write_next_steps "$TARGET_DIR" "$LEGACY_MODE"
 
+INSTALL_RESULT="Reduced Agent OS payload copied; full installation not verified."
+if [ "${FULL_PAYLOAD:-0}" -eq 1 ]; then
+    INSTALL_RESULT="Universal Agent OS installed (required structure verified)."
+fi
 echo "=========================================================="
-echo "SUCCESS: Universal Agent OS installed!"
+echo "SUCCESS: $INSTALL_RESULT"
 echo ""
 echo "Next Steps (Mentor Recommendations):"
 echo "1. Open your target project in an AI-enabled IDE."
