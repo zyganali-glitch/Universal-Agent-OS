@@ -1,7 +1,7 @@
 # UNIVERSAL AGENT OS — ADAPTIVE GOVERNANCE EVOLUTION
 ## PUBLIC DEVELOPMENT-BRANCH MASTER ROADMAP + LIVE TASK LEDGER
 
-> **Status:** `2026-12-15 / P-01 SPECIFICATION CANDIDATE / P-02 NEXT TECHNICAL SLICE / CONSOLIDATED PRE-MERGE ACCEPTANCE OPEN`
+> **Status:** `2026-12-15 / P-02 GENERATOR/PREVIEW CANDIDATE / P-03 NEXT TECHNICAL SLICE / CONSOLIDATED PRE-MERGE ACCEPTANCE OPEN`
 > **Revision:** `v07 — owner-authorized accelerated multi-phase branch execution; independent/native acceptance consolidated before main integration` (same plan path, original task IDs, requirements, IL-01–17 and acceptance criteria preserved; no task promoted to PASS by this revision).
 > **Plan ID:** `UAOS-EVO-20261011`
 > **Plan file:** `plans/PLAN_20261011_UAOS_ADAPTIVE_GOVERNANCE_EVOLUTION.md`
@@ -411,7 +411,7 @@ Existing batch names are navigation groupings only; §0.2D v07 authorizes multi-
 | B-00A | P-00.01 → P-00.03 | TUR-1/2 = P-00.01–02; TUR-2/2 = P-00.03; both candidates recorded; consolidated same-scope repair candidate in §11.3; independent re-QA remains open for consolidated pre-main acceptance. | REPAIR |
 | B-00B | P-00.04 → P-00.05 | Repair rounds delivered as candidates (§11.7–11.30); remote candidate checkpoint §11.30; full native distribution/rollback and independent P-00 acceptance carried forward; P-01 now authorized. | IN_PROGRESS |
 | B-01 | P-01.01 → P-01.05 | v1 contract/specification candidate; §11.32; native/independent checks open. | IN_PROGRESS |
-| B-02 | P-02.01 → P-02.05 | 5 generation/compatibility tasks. | PENDING |
+| B-02 | P-02.01 → P-02.05 | Generation/preview candidate §11.33; package/installer and independent acceptance open. | IN_PROGRESS |
 | B-03 | P-03.01 → P-03.05 | 5 auditor/negative tests tasks. | PENDING |
 | B-04 | P-04.01 → P-04.05 | 5 traceability/evidence tasks. | PENDING |
 | B-05 | P-05.01 → P-05.05 | 5 memory/UX/adapter tasks. | PENDING |
@@ -440,11 +440,11 @@ Maintain updates here **on the authorized development branch**. Public `plans/UA
 | P-01.03 | P-01 | ChatGPT/GitHub | 2026-12-15 +03:00 | — | IN_PROGRESS | v1 specification candidate and fixture checks §11.32; native schema engine, full semantic negatives and independent QA open. |
 | P-01.04 | P-01 | ChatGPT/GitHub | 2026-12-15 +03:00 | — | IN_PROGRESS | v1 specification candidate and fixture checks §11.32; native schema engine, full semantic negatives and independent QA open. |
 | P-01.05 | P-01 | ChatGPT/GitHub | 2026-12-15 +03:00 | — | IN_PROGRESS | v1 specification candidate and fixture checks §11.32; native schema engine, full semantic negatives and independent QA open. |
-| P-02.01 | P-02 | UNASSIGNED | — | — | PENDING | Pending evidence + independent QA. |
-| P-02.02 | P-02 | UNASSIGNED | — | — | PENDING | Pending evidence + independent QA. |
-| P-02.03 | P-02 | UNASSIGNED | — | — | PENDING | Pending evidence + independent QA. |
-| P-02.04 | P-02 | UNASSIGNED | — | — | PENDING | Pending evidence + independent QA. |
-| P-02.05 | P-02 | UNASSIGNED | — | — | PENDING | Pending evidence + independent QA. |
+| P-02.01 | P-02 | ChatGPT/GitHub | 2026-12-15 +03:00 | — | IN_PROGRESS | Pure local generation/preview candidate, §11.33; native CLI/package/installer and independent acceptance open. |
+| P-02.02 | P-02 | ChatGPT/GitHub | 2026-12-15 +03:00 | — | IN_PROGRESS | Pure local generation/preview candidate, §11.33; native CLI/package/installer and independent acceptance open. |
+| P-02.03 | P-02 | ChatGPT/GitHub | 2026-12-15 +03:00 | — | IN_PROGRESS | Pure local generation/preview candidate, §11.33; native CLI/package/installer and independent acceptance open. |
+| P-02.04 | P-02 | ChatGPT/GitHub | 2026-12-15 +03:00 | — | IN_PROGRESS | Pure local generation/preview candidate, §11.33; native CLI/package/installer and independent acceptance open. |
+| P-02.05 | P-02 | ChatGPT/GitHub | 2026-12-15 +03:00 | — | IN_PROGRESS | Pure local generation/preview candidate, §11.33; native CLI/package/installer and independent acceptance open. |
 | P-03.01 | P-03 | UNASSIGNED | — | — | PENDING | Pending evidence + independent QA. |
 | P-03.02 | P-03 | UNASSIGNED | — | — | PENDING | Pending evidence + independent QA. |
 | P-03.03 | P-03 | UNASSIGNED | — | — | PENDING | Pending evidence + independent QA. |
@@ -894,8 +894,14 @@ Before P-01 implementation independently close P-00, obtain owner authorization,
 
 - Preflight recoverable checkpoint `c991e8556f11fd10ed5b6a602e52235b6bb14fc9`, tree `ddb527ac3bf142b80a146688bb4ee13657e0962f`; main `6b83b06212101c238ec28076a2ba7ae819f483f2` is the observed ancestor, read-only. v07 §0.2D/§12.3 authorize implementation; P-00 statuses and P-00.02 prior independent source acceptance unchanged.
 - P-01.01–05 source candidate: `cli/adaptive-plan/schema.json` (JSON Schema 2020-12), `policy.json` (risk/gate/legacy contract), paired EN/TR specification docs, eight synthetic examples (four profiles × two locales), root README/architecture and generic memory. No generator/parser yet, no new dependency, no legacy mutation, no donor. All tasks remain IN_PROGRESS pending full semantic negative/standards-native and independent evidence. No PASS promoted.
-- Executed 55 deterministic code-mode checks on authored JSON objects (structural subset, profile risk, required/N/A initial states and links, trace, seven malformed shape negatives, locale profile/gate parity); all passed. This is not a standards-compliant JSON Schema engine run, native checkout, semantic closure proof or independent QA. Unknown/contradictory/waiver/orphan semantic negatives remain for P-02/P-03. Native full checkout unavailable (DNS); actual package/install/VSIX/CI and independent QA NOT_RUN. Source-only integration projection needs regeneration before P-08; no main change. Product and ledger authored atomically in the commit containing this section, exact readback to follow.
+- Executed 55 deterministic code-mode checks on authored JSON objects (structural subset, profile risk, required/N/A initial states and links, trace, seven malformed shape negatives, locale profile/gate parity); all passed. This is not a standards-compliant JSON Schema engine run, native checkout, semantic closure proof or independent QA. Unknown/contradictory/waiver/orphan semantic negatives remain for P-02/P-03. Native full checkout unavailable (DNS); actual package/install/VSIX/CI and independent QA NOT_RUN. Source-only integration projection needs regeneration before P-08; no main change. Product and ledger committed atomically and read back at `c0f54109c49b1b6058e2254023d3aa45afd39f6f`, tree `ad93090b3b72e47b9177349905a07cde46ac31a9`, parent `c991e8556f11fd10ed5b6a602e52235b6bb14fc9`; exact nine-file diff and main unchanged confirmed.
 - Next: P-02 on technically usable v1 contract; preserve legacy input and do not automatically migrate. All deferred gates remain open.
+
+### 11.33 P-02 additive generation and adoption candidate — 2026-12-15
+
+- IL-17 recoverable pre-phase checkpoint `c0f54109c49b1b6058e2254023d3aa45afd39f6f`, tree `ad93090b3b72e47b9177349905a07cde46ac31a9`; P-01 contract read from exact blobs. Main read-only; scope §12.4. Added `cli/adaptive-plan/generate.js` and `tests/adaptive-plan-generate.test.cjs`: deterministic input shape, transparent risk, gate/target derivation, scoped decision/child/trace/dependency/budget checks, PENDING/NOT_RUN ledger and advisory Markdown projection; read-only explicit typed inventory preview, no writes, no migration, no commands or consent inference. EN/TR docs, README, architecture and memory synchronized. P-02.01–04 implementation candidate, P-02.05 doc/profile parity candidate only; actual CLI path, inventory readback, installed parity, native regression and independent QA remain open. All IN_PROGRESS.
+- Executed 79 code-mode functional assertions on the exact function definitions serialized into the product module (eight fixtures, deterministic output/no mutation, 12 negative inputs, collision/link/path checks); no failures. Node test suite authored but native module loading/node:test NOT_RUN in this step. Explicit input decisions are not authenticated owner consent; text injection detection and actual file input boundary deferred to P-03. No claims of complete semantic acceptance or installed parity. No new dependencies/donor/release/main writes. Source projection refresh required before P-08.
+- Candidate committed with ledger; exact readback to follow. Next P-03 bounded local parser/auditor and CLI read-only diagnostic path; retain P-00/P-01 open native/independent checks.
 
 ## 12) IL-15 — UAOS-SPECIFIC EXECUTION TEMPLATE AND PRIORITIZED CHILD DRAFTS
 

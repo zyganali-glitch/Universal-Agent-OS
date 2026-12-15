@@ -496,3 +496,8 @@ Kaynak paket doğrulaması artık sabit npm kimliğini (`universal-agent-os`), `
 The optional portable contract in `cli/adaptive-plan/schema.json` and `policy.json` defines risk-based planning and traceability without changing existing Markdown plans. See [English specification](docs/ADAPTIVE_PLAN_SPEC.md) and [Türkçe belirtim](docs/ADAPTIVE_PLAN_SPEC_TR.md) for applicability, consent and evidence rules. Specification/fixtures are not runtime validation or released capability.
 
 İsteğe bağlı taşınabilir sözleşme mevcut Markdown planlarını değiştirmeden risk temelli planlama ve izlenebilirliği tanımlar. Uygulanabilirlik, onay ve kanıt kuralları yukarıdaki EN/TR belirtimlerindedir. Belirtim/fixture, çalışma zamanı doğrulaması veya yayımlanmış özellik değildir.
+
+
+The adaptive-plan candidate now includes a pure local generator and non-mutating adoption preview (`cli/adaptive-plan/generate.js`); see the EN/TR specification. A CANDIDATE is not execution permission or independent acceptance.
+
+Uyarlanabilir plan adayı artık saf yerel üretici ve değişiklik yapmayan benimseme önizlemesi içerir (`cli/adaptive-plan/generate.js`); EN/TR belirtimine bakın. CANDIDATE icra izni veya bağımsız kabul değildir.
