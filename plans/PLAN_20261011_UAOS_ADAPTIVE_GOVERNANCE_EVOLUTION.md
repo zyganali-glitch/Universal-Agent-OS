@@ -1,7 +1,7 @@
 # UNIVERSAL AGENT OS — ADAPTIVE GOVERNANCE EVOLUTION
 ## PUBLIC DEVELOPMENT-BRANCH MASTER ROADMAP + LIVE TASK LEDGER
 
-> **Status:** `2026-12-15 / P-07 NO-DONOR FIXTURE CANDIDATE / P-08 PRE-MERGE PREPARATION / CONSOLIDATED PRE-MERGE ACCEPTANCE OPEN`
+> **Status:** `2026-12-15 / P-08 PRE-MERGE PREPARATION / NATIVE AND INDEPENDENT ACCEPTANCE OPEN / CONSOLIDATED PRE-MERGE ACCEPTANCE OPEN`
 > **Revision:** `v07 — owner-authorized accelerated multi-phase branch execution; independent/native acceptance consolidated before main integration` (same plan path, original task IDs, requirements, IL-01–17 and acceptance criteria preserved; no task promoted to PASS by this revision).
 > **Plan ID:** `UAOS-EVO-20261011`
 > **Plan file:** `plans/PLAN_20261011_UAOS_ADAPTIVE_GOVERNANCE_EVOLUTION.md`
@@ -471,7 +471,7 @@ Maintain updates here **on the authorized development branch**. Public `plans/UA
 | P-07.04 | P-07 | ChatGPT/GitHub | 2026-12-15 +03:00 | — | IN_PROGRESS | Integrated fixture candidate §11.38; real workspace/native/distribution and independent acceptance remain open. |
 | P-07.05 | P-07 | ChatGPT/GitHub | 2026-12-15 +03:00 | — | IN_PROGRESS | Integrated fixture candidate §11.38; real workspace/native/distribution and independent acceptance remain open. |
 | P-08.01 | P-08 | UNASSIGNED | — | — | PENDING | Pending evidence + independent QA. |
-| P-08.02 | P-08 | UNASSIGNED | — | — | PENDING | Pending evidence + independent QA. |
+| P-08.02 | P-08 | ChatGPT/GitHub | 2026-12-15 +03:00 | — | IN_PROGRESS | EN/TR migration and compatibility source documentation candidate §11.39; native/independent review open. |
 | P-08.03 | P-08 | UNASSIGNED | — | — | PENDING | Pending evidence + independent QA. |
 | P-08.04 | P-08 | UNASSIGNED | — | — | PENDING | Pending evidence + independent QA. |
 | P-08.05 | P-08 | UNASSIGNED | — | — | PENDING | Pending evidence + independent QA. |
@@ -931,6 +931,11 @@ Before P-01 implementation independently close P-00, obtain owner authorization,
 - Added `tests/adaptive-plan-scenarios.test.cjs`: eight EN/TR profile generation→audit→health paths, brownfield nonstandard 300-record CRLF history preservation, missing regulated gates, duplicate/fake PASS/proposed authority/scope drift, cross-agent unknown worktree/ownership/NOT_RUN, EN/TR gate and target parity. 13 integrated cases PASS in V8 code-mode with restricted CommonJS loader and assertion shim, using exact remote source and fixtures plus identical proposed test source. Native node:test execution NOT_RUN. This is fixture evidence, not a real app installation, external proof or independent QA.
 - Re-executed exact P-02–05 committed test definitions with restricted CommonJS loader in V8: generate 21, audit 12, receipt 9, session 4 PASS, 0 FAIL; audit native filesystem/CLI case NOT_RUN; receipt used a noncryptographic digest shim, so native SHA-256 remains NOT_RUN. This is 46 cases, not native Node runs. Full clean checkout transport, native package/VSIX/IDE/install, real agent loading and actual cross-agent transfer remain open. No measured onboarding-performance or full adversarial coverage claim. P-07.01–05 IN_PROGRESS.
 - Next P-08 pre-merge preparation only; no main integration, release or independent QA.
+
+### 11.39 P-08 migration documentation candidate — 2026-12-15
+
+- IL-17 checkpoint `9c89cad4af1abfb08860ab4a2949a233adcbd7c0`, tree `9167d0a8cc3bba45ac56d5e98920514920adfe7c`, parent `22144c39ad24ed317f4722444f093bfe6eec2fc3`; readback confirmed. Added `docs/ADAPTIVE_PLAN_MIGRATION.md`, README pointer, paired EN/TR novice instructions, explicit opt-in legacy preservation, rollback limits, actual current source features vs planned/native gaps. No new product versions or artifact publication; current root package 1.2.2, extension manifest 1.4.7. Additive CLI suggests a future minor release only after compatibility/QA and separate version approval; extension version proposal must follow actual IDE changes and packaging, not preempt them. P-08.02 source candidate only. P-08.03 independent review and P-08.04/05 actual main/installed proof remain PENDING.
+- Next: refresh exact-source filtered projection with explicit review/exclusions; no main write or integration commit.
 
 ## 12) IL-15 — UAOS-SPECIFIC EXECUTION TEMPLATE AND PRIORITIZED CHILD DRAFTS
 

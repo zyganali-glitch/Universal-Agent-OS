@@ -516,3 +516,6 @@ Uyarlanabilir receipt adayı: aynı komutlar SHA-bağlı beyan edilen kanıtı v
 Adaptive session candidate adds `plan memory`, `plan handoff`, `plan health`, and `plan install-preview` read-only projections. No automatic authority, native IDE integration or full installer diff is claimed.
 
 Uyarlanabilir oturum adayı aynı salt-okunur projeksiyonları ekler. Otomatik yetki, native IDE entegrasyonu veya tam kurulum diff'i iddia edilmez.
+
+
+**Optional adaptive-plan source candidate:** See [migration and verification / geçiş ve doğrulama](docs/ADAPTIVE_PLAN_MIGRATION.md). Native/package/IDE and independent acceptance are separate; this is not a release announcement.

@@ -1,0 +1,41 @@
+# Adaptive planning: optional migration and verification / Uyarlanabilir planlama: isteğe bağlı geçiş ve doğrulama
+
+## English
+
+This document describes a **source candidate**, not a released npm/Marketplace version. Existing Markdown plans, project-specific rules, Phase-0 agreement, all required child plans and integrity locks remain authoritative. No automatic conversion, rewrite, command execution or new service is introduced by the structured-plan CLI.
+
+### Try the candidate safely
+
+1. Use a separate test copy of your project with a recoverable snapshot. In a verified source checkout, invoke the CLI by its absolute path using Node.js 18 or later; run it from the test project. Existing `agent-os verify --package` and `verify --target` workflows are unchanged.
+2. Read [Adaptive plan specification](ADAPTIVE_PLAN_SPEC.md). Prepare a reviewed structured draft JSON based on your actual project decisions and requirements, not on copied fixture claims. All required plans must still be prepared before coding.
+3. Run `node <source>/cli/index.js plan generate draft.json` to see the candidate on stdout. Inspect the returned plan before saving it as a separate JSON file yourself. Do not overwrite existing plans. For existing projects, use `plan preview input.json` with a reviewed inventory and draft; preview never writes and is not a full actual installer/rollback simulation.
+4. Run `node <source>/cli/index.js verify --plan plans/example.json --report` and use `plan health input.json` for advisory diagnostics. Substitute your own relative file paths. REVIEW_REQUIRED means investigate the findings; NO_MECHANICAL_FINDINGS does not mean tests were executed, ownership verified, or a project independently approved.
+5. Receipt and handoff commands retain explicit declared source identity, evidence gaps and NOT_RUN. They do not authenticate the caller, authorize work, or prove live/public outcomes. Keep all inputs free of secrets.
+
+### Compatibility and rollback
+
+The CLI candidate is additive. Legacy status, verification, install and upgrade paths remain; actual compatibility still needs native acceptance. The plan-health output is a reusable model, not a VS Code UI integration. Install-preview reports the fixed required structural contract, not a complete copy-set or actual restore. If you do not adopt the optional JSON workflow, retain existing Markdown. To abandon the trial, remove only new, explicitly created trial files after verifying they are not user data; restore your snapshot if needed. Do not assume a collision backup is a full workspace rollback.
+
+### Before release
+
+Require clean exact-source Node/Python checks, locked VS Code compilation and artifact/source parity, real installer/upgrade/restore tests, native agent-loading checks and independent acceptance. Inspect actual npm and VSIX contents and installed payloads for unintended development-only content. Source, candidate, published artifact and live/runtime evidence are different. No release or version bump is implied by this document.
+
+## Türkçe
+
+Bu belge yayımlanmış npm/Marketplace sürümünü değil, **kaynak adayını** anlatır. Mevcut Markdown planları, projeye özel kurallar, Phase-0 mutabakatı, tüm gerekli alt planlar ve bütünlük kilitleri bağlayıcı kalır. Yapılandırılmış plan CLI'sı otomatik dönüşüm, yeniden yazma, komut çalıştırma veya yeni servis getirmez.
+
+### Adayı güvenli deneyin
+
+1. Geri alınabilir anlık görüntüsü bulunan ayrı bir proje test kopyası kullanın. Doğrulanmış kaynak checkout'undaki CLI'yı Node.js 18 veya üzeriyle mutlak yolundan, test projesinin dizininde çalıştırın. Mevcut `agent-os verify --package` ve `verify --target` akışları değişmez.
+2. [Uyarlanabilir plan belirtimini](ADAPTIVE_PLAN_SPEC_TR.md) okuyun. Fixture iddialarını kopyalamak yerine gerçek proje karar ve gereksinimlerinize dayalı, gözden geçirilmiş yapılandırılmış taslak JSON hazırlayın. Kodlamadan önce gerekli tüm planlar yine hazırlanmalıdır.
+3. Adayı stdout'ta görmek için `node <source>/cli/index.js plan generate draft.json` çalıştırın. Dönen planı inceleyip ayrı bir JSON dosyası olarak kendiniz kaydedin; mevcut planların üzerine yazmayın. Mevcut projelerde incelenmiş envanter ve taslakla `plan preview input.json` kullanın. Önizleme hiçbir şey yazmaz; tam gerçek kurucu/geri alma simülasyonu değildir.
+4. `node <source>/cli/index.js verify --plan plans/example.json --report` ve danışma amaçlı teşhis için `plan health input.json` kullanın. Kendi göreli dosya yollarınızı girin. REVIEW_REQUIRED bulguların incelenmesini gerektirir; NO_MECHANICAL_FINDINGS test icrası, sahiplik doğrulaması veya bağımsız proje kabulü değildir.
+5. Receipt ve devir komutları açık beyan edilen kaynak kimliğini, kanıt boşluklarını ve NOT_RUN kayıtlarını korur. Çağıranı doğrulamaz, işe yetki vermez, canlı/yayımlanmış sonuçları kanıtlamaz. Girdilerde sır bulundurmayın.
+
+### Uyumluluk ve geri alma
+
+CLI adayı eklemelidir. Eski status, doğrulama, kurulum ve yükseltme yolları korunur; fiili uyumluluk native kabul gerektirir. Plan sağlığı çıktısı yeniden kullanılabilir modeldir, VS Code UI entegrasyonu değildir. Install-preview sabit zorunlu yapısal sözleşmeyi gösterir, tam kopya kümesini veya gerçek geri yüklemeyi değil. İsteğe bağlı JSON akışını benimsemezseniz mevcut Markdown'ı koruyun. Denemeyi bırakırken yalnız açıkça oluşturduğunuz deneme dosyalarını kullanıcı verisi olmadığını doğruladıktan sonra kaldırın; gerekirse anlık görüntünüzü geri yükleyin. Çakışma yedeğini tam çalışma alanı geri alma garantisi sanmayın.
+
+### Sürümden önce
+
+Temiz kesin kaynak Node/Python kontrolleri, kilitli VS Code derlemesi ve artifact/kaynak eşliği, gerçek kurulum/yükseltme/geri alma, native ajan yükleme kontrolleri ve bağımsız kabul gereklidir. Fiili npm ve VSIX içerikleri ile kurulan yükü istenmeyen geliştirme içeriği açısından inceleyin. Kaynak, aday, yayımlanmış artifact ve canlı/çalışma zamanı kanıtları ayrıdır. Bu belge sürüm artırımı veya yayın anlamına gelmez.
