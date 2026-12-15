@@ -414,7 +414,7 @@ Existing batch names are navigation groupings only; §0.2D v07 authorizes multi-
 | B-02 | P-02.01 → P-02.05 | Generation/preview candidate §11.33; package/installer and independent acceptance open. | IN_PROGRESS |
 | B-03 | P-03.01 → P-03.05 | Parser/auditor/CLI candidate §11.34; native and independent evidence open. | IN_PROGRESS |
 | B-04 | P-04.01 → P-04.05 | Trace/receipt/staleness candidate §11.35; native and independent evidence open. | IN_PROGRESS |
-| B-05 | P-05.01 → P-05.05 | Session/CLI view candidate §11.36; native IDE/adapter/full installer work open. | IN_PROGRESS |
+| B-05 | P-05.01 → P-05.05 | Session/CLI view candidate §11.36; preview, single/set recovery and opt-in pre-install byte snapshot/restore §11.41–11.50; native IDE/adapter/full installer work open. | IN_PROGRESS |
 | B-06 | P-06.01 → P-06.05 | Concept-only evaluation authorized; donor-specific adoption/source transfer requires separate explicit owner approvals; optional nonblocking. | PENDING |
 | B-07 | P-07.01 → P-07.05 | 5 real-world QA scenarios. | IN_PROGRESS |
 | B-08 | P-08.01 → P-08.05 | Release readiness, **no release/publish**. | IN_PROGRESS |
@@ -459,18 +459,18 @@ Maintain updates here **on the authorized development branch**. Public `plans/UA
 | P-05.02 | P-05 | ChatGPT/GitHub | 2026-12-15 +03:00 | — | IN_PROGRESS | Exact declared handoff with NOT_RUN/dirty/ownership; §11.36. Native/independent acceptance open. |
 | P-05.03 | P-05 | ChatGPT/GitHub | 2026-12-15 +03:00 | — | IN_PROGRESS | Shared plan-health CLI view model; VS Code command/source/build not integrated; locked compiler unavailable, §11.36, §11.41. Native/independent acceptance open. |
 | P-05.04 | P-05 | ChatGPT/GitHub | 2026-12-15 +03:00 | — | IN_PROGRESS | CLI contract; actual native adapter loading/parity not run; §11.36. Native/independent acceptance open. |
-| P-05.05 | P-05 | ChatGPT/GitHub | 2026-12-15 +03:00 | — | IN_PROGRESS | Platform preflight preview and one-file hash-bound recovery source candidate, §11.41; full rollback/native platform and artifact acceptance open. Native/independent acceptance open. |
+| P-05.05 | P-05 | ChatGPT/GitHub | 2026-12-15 +03:00 | — | IN_PROGRESS | Platform preview, single/set recovery and opt-in pre-install byte snapshot/restore candidate, §11.41–11.50; focused native tests and CLI subprocess evidence; full install/update/metadata/atomic rollback and platform/artifact/independent acceptance open. |
 | P-06.01 | P-06 | UNASSIGNED | — | — | PENDING | Pending evidence + independent QA. |
 | P-06.02 | P-06 | UNASSIGNED | — | — | PENDING | Pending evidence + independent QA. |
 | P-06.03 | P-06 | UNASSIGNED | — | — | PENDING | Pending evidence + independent QA. |
 | P-06.04 | P-06 | UNASSIGNED | — | — | PENDING | Pending evidence + independent QA. |
 | P-06.05 | P-06 | UNASSIGNED | — | — | PENDING | Pending evidence + independent QA. |
 | P-07.01 | P-07 | ChatGPT/GitHub | 2026-12-15 +03:00 | — | IN_PROGRESS | Integrated fixture candidate §11.38; real workspace/native/distribution and independent acceptance remain open. |
-| P-07.02 | P-07 | ChatGPT/GitHub | 2026-12-15 +03:00 | — | IN_PROGRESS | Integrated fixture candidate §11.38; real workspace/native/distribution and independent acceptance remain open. |
+| P-07.02 | P-07 | ChatGPT/GitHub | 2026-12-15 +03:00 | — | IN_PROGRESS | Integrated fixture §11.38 and isolated native snapshot CLI slice §11.50; actual full brownfield install/update, distribution and independent acceptance remain open. |
 | P-07.03 | P-07 | ChatGPT/GitHub | 2026-12-15 +03:00 | — | IN_PROGRESS | Integrated fixture candidate §11.38; real workspace/native/distribution and independent acceptance remain open. |
 | P-07.04 | P-07 | ChatGPT/GitHub | 2026-12-15 +03:00 | — | IN_PROGRESS | Integrated fixture candidate §11.38; real workspace/native/distribution and independent acceptance remain open. |
 | P-07.05 | P-07 | ChatGPT/GitHub | 2026-12-15 +03:00 | — | IN_PROGRESS | Integrated fixture candidate §11.38; real workspace/native/distribution and independent acceptance remain open. |
-| P-08.01 | P-08 | ChatGPT/GitHub | 2026-12-15 +03:00 | — | IN_PROGRESS | Pre-merge source projection preparation only §11.40; native complete verification / separate main authorization and actual integration remain open. |
+| P-08.01 | P-08 | ChatGPT/GitHub | 2026-12-15 +03:00 | — | IN_PROGRESS | Pre-merge source projection preparation and exact 146-delta readback §11.49–11.50; native complete verification / separate main authorization and actual integration remain open. |
 | P-08.02 | P-08 | ChatGPT/GitHub | 2026-12-15 +03:00 | — | IN_PROGRESS | EN/TR migration and compatibility source documentation candidate §11.39; native/independent review open. |
 | P-08.03 | P-08 | UNASSIGNED | — | — | PENDING | Pending evidence + independent QA. |
 | P-08.04 | P-08 | ChatGPT/GitHub | 2026-12-15 +03:00 | — | IN_PROGRESS | Pre-merge source projection preparation only §11.40; native complete verification / separate main authorization and actual integration remain open. |
