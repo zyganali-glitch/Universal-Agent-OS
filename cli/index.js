@@ -7,9 +7,9 @@ function help() {
 Universal Agent OS CLI
 
 Usage:
-  agent-os init [--en|--tr|--locale en|tr] [--legacy] [--preview | --snapshot <new-sibling>]
-  agent-os snapshot create <new-sibling>
-  agent-os snapshot restore <snapshot-sibling> <sha256> <new-sibling>
+  agent-os init [--en|--tr|--locale en|tr] [--legacy] [--preview | --snapshot <new-sibling> [--snapshot-posix-metadata]]
+  agent-os snapshot create <new-sibling> [--posix-metadata]
+  agent-os snapshot restore <snapshot-sibling> <sha256> <new-sibling> [--posix-metadata]
   agent-os recover preview <backup-run> <relative-file>
   agent-os recover copy <backup-run> <relative-file> <sha256> <new-relative-file>
   agent-os recover inventory <backup-run>

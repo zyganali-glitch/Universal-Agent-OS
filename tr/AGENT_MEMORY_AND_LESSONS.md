@@ -52,3 +52,5 @@ Hafıza güveni: sahip kararlarını, kaynak destekli gözlemleri, dersleri ve g
 Doğrulanmış çakışma yedeği manifesti ve bayt aktarımı tam çalışma alanı snapshot'ı oluşturmaz; yedeği koru ve eksik aktarımları incele.
 
 Dosya envanteri bayt snapshot'ı değildir; eksik çıktı veya geri yüklenen baytları metadata ya da atomik rollback kanıtı sayma.
+
+Kısmi POSIX izin/mtime geri yüklemesi tam metadata veya atomik rollback değildir; açık bayrak ve eşleşen sahip/grup kimliği kullan, kaynak veya yerel tarball test tanımını icra edilmiş kabul sayma.

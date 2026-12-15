@@ -68,3 +68,5 @@ Kurtarmada açık hedef ve incelenmiş yedek hash'i iste; önizleme sonraki yazm
 Aktarımdan önce bütün yedek manifestini incele ve açıkça yeni hedef seç; eksik aktarımı başarı sayma.
 
 Açık snapshot hedefi seç ve yerel hash'i sakla; snapshot'ı yükleme veya yerinde değiştirme yetkisi varsayma.
+
+Orijinal POSIX erişim izinlerini geri yüklemeden açık rıza iste; üst dizini ve yedeği özel tut, yerel kimlik metadata'sını yükleme, canlı çalışma alanını değiştirme rızası varsayma.

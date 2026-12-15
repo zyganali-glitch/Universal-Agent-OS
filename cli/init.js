@@ -7,8 +7,14 @@ function parseOptions(args) {
   let legacy = false;
   let preview = false;
   let snapshotName;
+  let snapshotMetadata = false;
   for (let i = 0; i < args.length; i++) {
     const arg = args[i];
+    if (arg === '--snapshot-posix-metadata') {
+      if (snapshotMetadata) throw new Error('Duplicate snapshot metadata option');
+      snapshotMetadata = true;
+      continue;
+    }
     if (arg === '--snapshot') {
       if (snapshotName !== undefined || !args[i + 1] || args[i + 1].startsWith('-')) throw new Error('Invalid snapshot destination');
       snapshotName = args[++i];
@@ -31,12 +37,14 @@ function parseOptions(args) {
     locale = value;
   }
   if (preview && snapshotName !== undefined) throw new Error('--preview and --snapshot cannot be combined');
-  return { locale: locale || 'en', legacy, preview, snapshotName };
+  if (snapshotMetadata && snapshotName === undefined) throw new Error('--snapshot-posix-metadata requires --snapshot');
+  if (snapshotMetadata && process.platform === 'win32') throw new Error('SNAPSHOT_POSIX_METADATA_UNSUPPORTED');
+  return { locale: locale || 'en', legacy, preview, snapshotName, snapshotMetadata };
 }
 
 module.exports = function(args) {
   try {
-    const { locale, legacy, preview, snapshotName } = parseOptions(args);
+    const { locale, legacy, preview, snapshotName, snapshotMetadata } = parseOptions(args);
     const source = path.join(__dirname, '..');
     const script = process.platform === 'win32' ? 'init-agent-os.ps1' : 'init-agent-os.sh';
     const missing = payloadProblems(source, [...sourceEntries(locale), [script, 'file']]);
@@ -46,7 +54,7 @@ module.exports = function(args) {
     if (snapshotName !== undefined) {
       if (process.platform === 'win32') execFileSync('powershell', ['-ExecutionPolicy', 'Bypass', '-File', scriptPath, '-TargetDir', '.', '-Locale', locale, ...(legacy ? ['-Legacy'] : []), '-Preview'], { stdio: 'inherit' });
       else execFileSync('bash', [path.join(source, script), '.', locale, ...(legacy ? ['--legacy'] : []), '--preview'], { stdio: 'inherit' });
-      const receipt = require('./snapshot').snapshot(process.cwd(), ['create', snapshotName]);
+      const receipt = require('./snapshot').snapshot(process.cwd(), ['create', snapshotName, ...(snapshotMetadata ? ['--posix-metadata'] : [])]);
       console.log(JSON.stringify(receipt, null, 2));
     }
     if (process.platform === 'win32') {

@@ -68,3 +68,5 @@ Require explicit destination and reviewed backup hash for recovery; a preview ne
 Review the complete backup manifest and explicitly select a new destination before export; never treat a partial export as success.
 
 Obtain explicit snapshot destination and retain the local hash; never upload snapshots or assume authorization for in-place replacement.
+
+Require explicit consent before restoring original POSIX access modes; keep the parent and backup private, never upload local identity metadata, and never infer consent to replace the live workspace.

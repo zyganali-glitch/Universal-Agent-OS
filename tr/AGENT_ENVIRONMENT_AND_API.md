@@ -70,3 +70,5 @@ Gözlenen yerel/uzak ortam, kesin runner/kaynak/fingerprint ve NOT_RUN ayrımın
 Toplu kurtarma aktarımı yerel CLI, normal yollar ve eşzamanlı değişiklik yapılmayan çalışma alanı gerektirir; native platform kabulü ayrıdır.
 
 Snapshot yerel Node dosya sistemi G/Ç işlemidir; eşzamanlı değişiklik olmayan çalışma alanı ve özel hedef gerekir; desteklenmeyen girdiler reddedilir, native platform kabulü ayrıdır.
+
+POSIX metadata yakalama/geri yükleme isteğe bağlıdır, desteklenmeyen Windows kullanımını ve özel izin bitlerini reddeder, sahipliği değiştirmeden kimliği kontrol eder. Native kaynak/paket/kurulum, platform ve IDE kanıtları ayrıdır.

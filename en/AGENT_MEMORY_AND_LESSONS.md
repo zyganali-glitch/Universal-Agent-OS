@@ -52,3 +52,5 @@ A preflight listing is not installation proof; collision backups are not full ro
 A verified collision-backup manifest and byte export do not establish a full workspace snapshot; preserve the backup and inspect incomplete exports.
 
 A file inventory is not a byte snapshot; never treat incomplete output or restored bytes as metadata or atomic rollback proof.
+
+Partial POSIX mode/mtime restoration is not full metadata or atomic rollback; use an explicit flag and matching owner/group identity, and never confuse a source or local tarball test definition with executed acceptance.

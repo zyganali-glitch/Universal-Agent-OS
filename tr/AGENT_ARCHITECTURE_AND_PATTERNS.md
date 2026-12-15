@@ -67,3 +67,5 @@ Güncel kaynak eski mimari hafızalara üstün gelir. Gözlemi kaynak SHA'sına 
 Toplu kurtarma eklemelidir: sınırlı, hash bağlı envanter ve yalnız yeni dizine aktarım; yerinde geri alma yoktur.
 
 İsteğe bağlı snapshot sınırlı normal çalışma alanı girdilerini ayrı kardeş dizine alır; hash bağlı geri yükleme yeni kardeş dizin oluşturur, üzerine yazmaz.
+
+Snapshot format 1 yalnız bayt kalır; isteğe bağlı format 2 izin, milisaniye mtime ve sahip/grup kimliğini manifest hash'ine bağlar, yedek baytları özel tutar ve metadata'yı yalnız eşleşen kimlikli yeni kardeş dizine açık geri yüklemede uygular.

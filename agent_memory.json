@@ -1,6 +1,7 @@
 {
   "version": "1.0",
   "collective_lessons": [
+    "Partial POSIX mode/mtime restore is not full metadata or atomic rollback. Require explicit opt-in, compare owner/group identities before chmod, preserve private backup payload and never treat a defined or skipped install test as PASS.",
     "Installer preflight is not installation proof; recover a selected collision backup using its SHA-256 and exclusive publication without overwriting current files.",
     "Memory recall is targeted and advisory; verify source freshness and conflicting owner declarations. A handoff records dirty/unpublished/ownership unknown and NOT_RUN instead of inventing clean state or authority.",
     "A receipt digest binds bytes and declared provenance, not signer authenticity, permission, actual test execution or independent QA. Keep historical receipts and suggest reopening stale closure claims; escalate repeat failures only for the affected task.",
@@ -63,7 +64,8 @@
     "VS Code runtimePayloadContract mirrors the CLI fixed inventory plus both IDE bootstrap scripts, reuses inspectSurface for source and installed checks, and reports reduced versus structurally verified completion without changing existing helper notes, brownfield recovery, target status semantics or native/artifact acceptance.",
     "Source verify uses fixed entry strings with optional ./ and ordinary file inspection instead of resolving or executing manifest-controlled paths; retains the target/status 11-surface structural contract and separate native package acceptance.",
     "Collision backup set inventory and export use a bounded sorted SHA-256 manifest, ordinary paths and exclusive new-directory output; never overwrite current files, never claim complete workspace rollback, and preserve incomplete outputs for inspection.",
-    "Opt-in CLI pre-install snapshot captures bounded ordinary workspace bytes to a new sibling, verifies content and restores only to an absent sibling using the receipt hash. No metadata or atomic in-place rollback claim; keep snapshots private."
+    "Opt-in CLI pre-install snapshot captures bounded ordinary workspace bytes to a new sibling, verifies content and restores only to an absent sibling using the receipt hash. No metadata or atomic in-place rollback claim; keep snapshots private.",
+    "Snapshot format 1 remains byte-only. Opt-in format 2 binds ordinary POSIX mode, rounded millisecond mtime and local uid/gid in the receipt manifest; restore bytes by default, apply modes only to a new sibling with matching ownership and explicit consent."
   ],
   "technical_debt": []
 }

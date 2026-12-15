@@ -70,3 +70,5 @@ Preview and recovery are local CLI functions; filesystem write capability and ea
 Recovery-set export requires a local CLI, ordinary paths and a quiescent workspace; native platform acceptance is separate.
 
 Snapshot is local Node filesystem I/O requiring a quiescent workspace and private destination; unsupported entries fail closed and native platform acceptance is separate.
+
+POSIX metadata capture/restore is opt-in, rejects unsupported Windows use and special permission bits, and checks identity without changing ownership. Native source/pack/install, platform and IDE evidence remain separate.

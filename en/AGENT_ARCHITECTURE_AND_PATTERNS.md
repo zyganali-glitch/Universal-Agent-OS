@@ -67,3 +67,5 @@ Use actual installer preflight for preview and an exclusive, hash-bound copy for
 Batch recovery is additive: bounded, hash-bound inventory and exclusive new-directory export; no in-place rollback.
 
 Opt-in snapshot captures bounded ordinary workspace entries to a separate sibling; hash-bound restore creates a new sibling, never overwrites.
+
+Keep snapshot format 1 byte-only; optional format 2 binds mode, millisecond mtime and owner/group identity to the manifest digest, keeps backup bytes private and applies metadata only after explicit restore to a new sibling with matching identities.
