@@ -56,3 +56,5 @@ A file inventory is not a byte snapshot; never treat incomplete output or restor
 Partial POSIX mode/mtime restoration is not full metadata or atomic rollback; use an explicit flag and matching owner/group identity, and never confuse a source or local tarball test definition with executed acceptance.
 
 A historical VSIX filename is not current artifact proof; inspect the actual archive identity and compare shipped bytes with the verified build.
+
+Matching trees do not prove matching commit identity; bind both exact source and base refs before integration.

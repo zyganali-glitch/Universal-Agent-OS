@@ -72,3 +72,5 @@ Obtain explicit snapshot destination and retain the local hash; never upload sna
 Require explicit consent before restoring original POSIX access modes; keep the parent and backup private, never upload local identity metadata, and never infer consent to replace the live workspace.
 
 Guide offline users to a verified release artifact for their intended version, not merely the newest repository filename; do not imply a publication from source or archive inspection.
+
+Keep private project planning records out of distributed products and production history; source integration and publication require their own approvals.

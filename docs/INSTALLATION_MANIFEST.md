@@ -222,3 +222,9 @@ Varsayılan format 1 yalnız bayt olarak kalır. Desteklenen POSIX sistemlerinde
 - `init-agent-os.ps1`, payload eşleşmelerini (büyük/küçük harfe duyarsız ayrılmış yerel kökler, kaynak/hedef çakışması, reparse-point reddi, paylaşımlı/yerel çakışma) doğrular, kaynak ve kurulu çalışma alanı sözleşmelerini kontrol eder, dosya ve çakışma yedeklerini geçici hazırlama (`Copy-AgentOsFileStaged`) ile güvenli yazar, brownfield snapshot sırasında sembolik bağları/junction'ları reddederek sınırlı tarama yapar ve Bash `init-agent-os.sh` ile EN/TR `NEXT_STEPS.md` eşliğini korur.
 - `cli/init.js` PowerShell'i `-NoProfile -NonInteractive -ExecutionPolicy Bypass` ile çalıştırır ve `npm install` ikili sarmalayıcılarının Windows'ta kaynak baytlarıyla eşleşmesi için `cli/index.js` ile `*.sh` dosyalarını `.gitattributes` üzerinden LF satır sonuyla izler.
 - VS Code uzantısı `1.4.7` salt okunur `agent-os.planHealth` (`Agent OS: Plan Health & Next Safe Action`) komutunu ve `Agent OS: Show Status` raporunda gömülü `Plan Health Summary` bölümünü (EN/TR, tıklanabilir `file://` bağlantıları, `REQUIRED` / `N/A`, `origin` / `verdict`, `MACHINE_ENFORCED` / `ADVISORY_ONLY`, ölçülen `planScanMs` ve açık `SAFE_NOW` / `BLOCKED` / `ADVISORY_REVIEW` sonraki adımları) sunar.
+
+## Private source isolation / Özel kaynak izolasyonu
+
+Product baseline tests can run without private development records. When private source plans are present, distribution tests check their filenames and distinctive content in the actual npm archive, candidate VSIX and fresh installed workspaces. Source-only checks and artifact/runtime acceptance remain separate.
+
+Ürün temel regresyon testleri özel geliştirme kayıtları olmadan çalışabilir. Özel kaynak planları varsa dağıtım testleri gerçek npm arşivinde, aday VSIX'te ve yeni kurulum çalışma alanlarında dosya adlarını ve ayırt edici içeriklerini kontrol eder. Kaynak kontrolleri ile artifact/runtime kabulü ayrı kalır.

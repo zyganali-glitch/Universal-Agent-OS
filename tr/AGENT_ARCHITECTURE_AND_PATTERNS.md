@@ -71,3 +71,5 @@ Toplu kurtarma eklemelidir: sınırlı, hash bağlı envanter ve yalnız yeni di
 Snapshot format 1 yalnız bayt kalır; isteğe bağlı format 2 izin, milisaniye mtime ve sahip/grup kimliğini manifest hash'ine bağlar, yedek baytları özel tutar ve metadata'yı yalnız eşleşen kimlikli yeni kardeş dizine açık geri yüklemede uygular.
 
 VSIX arşiv bütünlüğü, benzersiz girdiler, XML/JSON kimliği, derlenmiş JavaScript ve varsa paketlenmiş source map kontrollerini kilitli kaynak derlemesi ve native etkinleştirmeden ayrı tut.
+
+Yeniden kullanılabilir dağıtım regresyonlarını özel plan kayıtlarından bağımsız tut; isteğe bağlı yerel işaret taramaları gerçek arşiv ve kurulu çalışma alanı kontrollerini tamamlar.

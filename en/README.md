@@ -65,3 +65,7 @@ Default format 1 remains byte-only. On supported POSIX systems opt in with `agen
 ## VS Code Plan Health & Windows Installer Parity
 
 In VS Code (`1.4.7`), run `Agent OS: Plan Health & Next Safe Action` (`agent-os.planHealth`) or `Agent OS: Show Status` for a read-only `Plan Health Summary` with clickable `file://` references, `REQUIRED`/`N/A` gates, `origin`/`verdict` separation, and `SAFE_NOW`/`BLOCKED`/`ADVISORY_REVIEW` guidance. On Windows, `init-agent-os.ps1` enforces staged writes, reparse-point refusal, bounded snapshots, and EN/TR `NEXT_STEPS.md` parity matching `init-agent-os.sh`.
+
+## Distribution regression checks
+
+Product baseline tests can run without private development records. When private source plans are present, distribution tests check their filenames and distinctive content in the actual npm archive, candidate VSIX and fresh installed workspaces. Source-only checks and artifact/runtime acceptance remain separate.

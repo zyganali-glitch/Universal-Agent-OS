@@ -279,3 +279,9 @@ Aday VSIX kabulü arşiv bütünlüğünü ve benzersiz girdileri, iç XML kimli
 
 - **Salt Okunur Plan Sağlığı (`extensions/vscode/src/extension.ts`)**: `inspectPlanHealth` dosya yazmadan çalışır; `plans/` altındaki Markdown dosyalarını sınırlı tarama ile inceler (`planScanMs` ölçülür, çalıştırılmamışsa `compileMs`/`testSuiteMs` `null` kalır), `REQUIRED` / `N/A` kapılarını, `origin` / `verdict` ayrımını ve `MACHINE_ENFORCED` / `ADVISORY_ONLY` sınıflandırmasını ayırır, `vscode.workspace.isTrusted` durumuna göre `SAFE_NOW` / `BLOCKED` / `ADVISORY_REVIEW` önerir.
 - **Platformlar Arası Kurulum Eşliği (`init-agent-os.ps1` / `init-agent-os.sh` / `cli/init.js`)**: Hem POSIX Bash hem Windows PowerShell kurucuları payload yollarını doğrular, reparse-point/sembolik bağ reddi ve aşamalı dosya yazımı uygular, tam kaynak / daraltılmış test sözleşmelerini denetler ve mevcut projeleri ezmeden eşleşen EN/TR çalışma alanı üretir.
+
+## Source-independent distribution regression / Kaynaktan bağımsız dağıtım regresyonu
+
+Product baseline tests can run without private development records. When private source plans are present, distribution tests check their filenames and distinctive content in the actual npm archive, candidate VSIX and fresh installed workspaces. Source-only checks and artifact/runtime acceptance remain separate.
+
+Ürün temel regresyon testleri özel geliştirme kayıtları olmadan çalışabilir. Özel kaynak planları varsa dağıtım testleri gerçek npm arşivinde, aday VSIX'te ve yeni kurulum çalışma alanlarında dosya adlarını ve ayırt edici içeriklerini kontrol eder. Kaynak kontrolleri ile artifact/runtime kabulü ayrı kalır.

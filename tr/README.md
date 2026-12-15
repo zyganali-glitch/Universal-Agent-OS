@@ -85,3 +85,7 @@ Varsayılan format 1 yalnız bayt olarak kalır. Desteklenen POSIX sistemlerinde
 ## VS Code Plan Sağlığı ve Windows Kurulum Eşliği
 
 VS Code (`1.4.7`) içinde tıklanabilir `file://` bağlantıları, `REQUIRED`/`N/A` kapıları, `origin`/`verdict` ayrımı ve `SAFE_NOW`/`BLOCKED`/`ADVISORY_REVIEW` yönlendirmesi içeren salt okunur `Plan Health Summary` için `Agent OS: Plan Health & Next Safe Action` (`agent-os.planHealth`) veya `Agent OS: Show Status` komutunu çalıştırın. Windows'ta `init-agent-os.ps1`, `init-agent-os.sh` ile uyumlu biçimde aşamalı yazım, reparse-point reddi, sınırlı snapshot ve EN/TR `NEXT_STEPS.md` eşliği uygular.
+
+## Dağıtım regresyon kontrolleri
+
+Ürün temel regresyon testleri özel geliştirme kayıtları olmadan çalışabilir. Özel kaynak planları varsa dağıtım testleri gerçek npm arşivinde, aday VSIX'te ve yeni kurulum çalışma alanlarında dosya adlarını ve ayırt edici içeriklerini kontrol eder. Kaynak kontrolleri ile artifact/runtime kabulü ayrı kalır.

@@ -34,10 +34,18 @@ function verifyIntegration(base,candidate,m,actual,parents){
   assert.deepEqual(parents,[m.baseCommit],"integration must have exactly current main as parent");
   assert.deepEqual(delta(project(base,candidate,m),actual),[],"integration tree differs from projection");
 }
+function verifySourceRefs(m,baseRef,candidateRef){
+  assert.equal(m.format,1,"unsupported projection format");
+  assert.equal(baseRef,m.baseCommit,"stale main; regenerate and review manifest");
+  assert.equal(candidateRef,m.observedSource,"stale candidate; regenerate and review manifest");
+}
 function exercise(base,candidate,m){
   const projected=project(base,candidate,m),out=[];
   function check(name,fn,ok){let success=true;try{fn();}catch(e){success=false;}assert.equal(success,ok,name);out.push(name);}
   const path=m.allowed[0].path,excluded=m.excluded.find(p=>p.startsWith("plans/"));
+  check("exact source refs",()=>verifySourceRefs(m,m.baseCommit,m.observedSource),true);
+  check("stale main ref",()=>verifySourceRefs(m,"f".repeat(40),m.observedSource),false);
+  check("stale candidate ref",()=>verifySourceRefs(m,m.baseCommit,"f".repeat(40)),false);
   check("explicit projection",()=>verifyIntegration(base,candidate,m,projected,[m.baseCommit]),true);
   check("whole branch rejected",()=>verifyIntegration(base,candidate,m,candidate,[m.baseCommit]),false);
   check("wrong parent",()=>verifyIntegration(base,candidate,m,projected,["f".repeat(40)]),false);
@@ -49,7 +57,12 @@ function exercise(base,candidate,m){
   check("duplicate classification",()=>project(base,candidate,{...m,excluded:[...m.excluded,path]}),false);
   check("root plan promoted",()=>project(base,candidate,{...m,excluded:m.excluded.filter(p=>p!==excluded),allowed:[...m.allowed,{path:excluded,before:base[excluded]||null,after:candidate[excluded]}]}),false);
   check("excluded metadata leak",()=>verifyIntegration(base,candidate,m,{...projected,[excluded]:candidate[excluded]},[m.baseCommit]),false);
-  check("review-only promotion",()=>verifyIntegration(base,candidate,m,{...projected,[m.review[0]]:candidate[m.review[0]]},[m.baseCommit]),false);
+  // Keep the negative case meaningful after the real review list is resolved.
+  const reviewPath=m.review[0]||path;
+  const reviewManifest=m.review.length?m:{...m,allowed:m.allowed.filter(x=>x.path!==reviewPath),review:[reviewPath]};
+  const reviewProjection=project(base,candidate,reviewManifest);
+  if(own(candidate,reviewPath))reviewProjection[reviewPath]=candidate[reviewPath];else delete reviewProjection[reviewPath];
+  check("review-only promotion",()=>verifyIntegration(base,candidate,reviewManifest,reviewProjection,[m.baseCommit]),false);
   return out;
 }
 function exactCommit(ref){
@@ -69,9 +82,9 @@ if(require.main===module){
   const [manifestPath,baseRef,candidateRef,integrationRef]=process.argv.slice(2);
   assert(manifestPath&&baseRef&&candidateRef,"usage: node verifier.cjs manifest.json exact-main-sha exact-development-sha [exact-integration-sha]");
   const m=JSON.parse(fs.readFileSync(manifestPath,"utf8"));
-  assert.equal(baseRef,m.baseCommit,"stale main; regenerate and review manifest");
+  verifySourceRefs(m,baseRef,candidateRef);
   const b=gitTree(baseRef),c=gitTree(candidateRef),p=project(b,c,m),results=exercise(b,c,m);
   if(integrationRef)verifyIntegration(b,c,m,gitTree(integrationRef),execFileSync("git",["show","-s","--format=%P",exactCommit(integrationRef)],{encoding:"utf8"}).trim().split(/\s+/));
   console.log(JSON.stringify({base:baseRef,candidate:candidateRef,projectionPaths:Object.keys(p).length,fixtureCases:results.length,integrationVerified:!!integrationRef,readOnly:true},null,2));
 }
-module.exports={project,verifyIntegration,exercise,delta};
+module.exports={project,verifyIntegration,verifySourceRefs,exercise,delta};

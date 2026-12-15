@@ -74,3 +74,5 @@ Snapshot is local Node filesystem I/O requiring a quiescent workspace and privat
 POSIX metadata capture/restore is opt-in, rejects unsupported Windows use and special permission bits, and checks identity without changing ownership. Native source/pack/install, platform and IDE evidence remain separate.
 
 Use the actual candidate VSIX for artifact checks; a historical archive or generated fixture does not establish current host activation or source-build acceptance.
+
+Distinguish exact source identity, native Git validation, archive content, installed workspace and external host evidence; missing execution remains NOT_RUN.

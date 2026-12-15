@@ -56,3 +56,5 @@ Dosya envanteri bayt snapshot'ı değildir; eksik çıktı veya geri yüklenen b
 Kısmi POSIX izin/mtime geri yüklemesi tam metadata veya atomik rollback değildir; açık bayrak ve eşleşen sahip/grup kimliği kullan, kaynak veya yerel tarball test tanımını icra edilmiş kabul sayma.
 
 Tarihsel VSIX dosya adı güncel artifact kanıtı değildir; gerçek arşiv kimliğini incele ve dağıtılan baytları doğrulanmış derlemeyle karşılaştır.
+
+Eşleşen ağaçlar eşleşen commit kimliğini kanıtlamaz; entegrasyon öncesinde kaynak ve taban ref'lerini kesin kimliklerine bağla.

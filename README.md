@@ -562,3 +562,9 @@ Varsayılan format 1 yalnız bayt olarak kalır. Desteklenen POSIX sistemlerinde
 
 - VS Code (`1.4.7`) içinde `Agent OS: Plan Health & Next Safe Action` (`agent-os.planHealth`) veya `Agent OS: Show Status` çalıştırarak çalışma alanına dosya yazmadan tıklanabilir `file://` bağlantıları, `REQUIRED`/`N/A` kapıları, `origin`/`verdict` ayrımı ve `SAFE_NOW`/`BLOCKED`/`ADVISORY_REVIEW` önerilerini içeren salt okunur `Plan Health Summary` raporu alabilirsiniz.
 - Windows üzerinde `init-agent-os.ps1` ve `cli/init.js`, Bash kurulum güvenliğiyle (reparse-point reddi, `.agentos-stage-*` ile aşamalı dosya yazımı, sınırlı snapshot taraması, EN/TR `NEXT_STEPS.md` eşliği) hizalıdır; `.gitattributes` ise `cli/index.js` ve `*.sh` dosyalarını LF ile koruyarak çevrimdışı `npm install` sonrasında platformlar arası bayt eşitliği sağlar.
+
+## Distribution regression checks / Dağıtım regresyon kontrolleri
+
+Product baseline tests can run without private development records. When private source plans are present, distribution tests check their filenames and distinctive content in the actual npm archive, candidate VSIX and fresh installed workspaces. Source-only checks and artifact/runtime acceptance remain separate.
+
+Ürün temel regresyon testleri özel geliştirme kayıtları olmadan çalışabilir. Özel kaynak planları varsa dağıtım testleri gerçek npm arşivinde, aday VSIX'te ve yeni kurulum çalışma alanlarında dosya adlarını ve ayırt edici içeriklerini kontrol eder. Kaynak kontrolleri ile artifact/runtime kabulü ayrı kalır.

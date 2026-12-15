@@ -33,7 +33,8 @@
     "A historical VSIX filename does not prove current artifact or publication identity. Inspect actual archive contents and compare shipped bytes against the verified build.",
     "Track POSIX shell scripts and Node CLI bin entrypoints with eol=lf in .gitattributes so Windows npm install shims stay byte-identical without CRLF drift.",
     "Keep VS Code plan health read-only and self-contained without invoking external CLI binaries, leaving unexecuted metrics such as compileMs or testSuiteMs explicitly null rather than inferring 0.",
-    "Avoid piling many nested Node-to-PowerShell child spawns inside a single Windows sandbox worker when verification can inspect direct PowerShell runs and focused integration tests independently."
+    "Avoid piling many nested Node-to-PowerShell child spawns inside a single Windows sandbox worker when verification can inspect direct PowerShell runs and focused integration tests independently.",
+    "Bind a source projection to both exact commit identities, not only matching file content; identical trees do not imply identical commit identity."
   ],
   "architectural_patterns": [
     "Native installer preview reuses platform preflight and stops before payload writes; collision recovery copies bytes to a new file and does not claim full rollback.",
@@ -72,7 +73,8 @@
     "Snapshot format 1 remains byte-only. Opt-in format 2 binds ordinary POSIX mode, rounded millisecond mtime and local uid/gid in the receipt manifest; restore bytes by default, apply modes only to a new sibling with matching ownership and explicit consent.",
     "Candidate VSIX checks verify ZIP integrity, unique members, XML/JSON identity, shipped JavaScript and any included map; locked source/out/map compilation and actual native host acceptance remain separate.",
     "Read-only VS Code Plan Health: inspect plans/ via bounded self-contained parsing, expose SAFE_NOW/BLOCKED/ADVISORY_REVIEW next actions, distinguish MACHINE_ENFORCED vs ADVISORY_ONLY, and embed summary output inside Show Status without writing workspace files.",
-    "Cross-platform Installer Staging: pair bash mktemp/mv with PowerShell .agentos-stage-* + File.Replace/Move fallback, case-insensitive reserved locale path rejection, and reparse-point guards across init-agent-os.sh and init-agent-os.ps1."
+    "Cross-platform Installer Staging: pair bash mktemp/mv with PowerShell .agentos-stage-* + File.Replace/Move fallback, case-insensitive reserved locale path rejection, and reparse-point guards across init-agent-os.sh and init-agent-os.ps1.",
+    "Keep reusable native distribution regression tests independent of private development records; use optional local private-source markers and distinguish actual archive/workspace inspection from static checks."
   ],
   "technical_debt": []
 }

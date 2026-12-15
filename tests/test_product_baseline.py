@@ -26,17 +26,65 @@ def require_tool(name):
 
 
 def development_markers(root):
-    candidates = list((root / "plans").glob("PLAN_*UAOS_ADAPTIVE_GOVERNANCE_EVOLUTION.md"))
-    names = [p.name for p in candidates] + ["UAOS_EVOLUTION_STATUS.md"]
-    fingerprints = [p.read_bytes().splitlines()[0] for p in candidates]
+    """Optional private source inventory; production sources need no such files."""
+    private = root / "plans"
+    if not private.is_dir() or private.is_symlink():
+        return [], []
+    names, fingerprints = [], []
+    for path in sorted(private.rglob("*")):
+        if not path.is_file() or path.is_symlink():
+            continue
+        names.append(path.name.casefold())
+        data = path.read_bytes()
+        if path.suffix.lower() == ".md":
+            first = data.splitlines()[:1]
+            # A specific title catches renamed copies; generic short headings do not.
+            if first and first[0].startswith(b"# ") and len(first[0]) >= 24:
+                fingerprints.append(first[0])
+        elif data:
+            fingerprints.append(data)
     return names, fingerprints
 
 
 def assert_no_development_content(root, entries):
     names, fingerprints = development_markers(root)
     for name, data in entries:
-        assert not any(marker in name for marker in names), name
+        normalized = name.replace("\\", "/").casefold()
+        parts = normalized.split("/")
+        if parts[0] in ("package", "extension"):
+            parts = parts[1:]
+        # Fresh package/fixture targets may create empty planning directories,
+        # but must not carry private root plan files. Nested examples are valid.
+        assert not (len(parts) > 1 and parts[0] == "plans"), name
+        assert not any(marker in normalized for marker in names), name
         assert not any(marker in data for marker in fingerprints), name
+
+
+def test_distribution_boundary_without_private_sources(tmp_path):
+    assert_no_development_content(tmp_path, [
+        ("package/docs/guide.md", b"public guide"),
+        ("package/examples/demo/plans/ordinary.md", b"example"),
+        ("extension/out/extension.js", b"compiled JS"),
+    ])
+    with pytest.raises(AssertionError):
+        assert_no_development_content(tmp_path, [("package/plans/private.md", b"private")])
+
+
+def test_distribution_boundary_detects_private_sources(tmp_path):
+    private = tmp_path / "plans"
+    private.mkdir()
+    title = b"# Private release candidate planning record"
+    (private / "private-record.md").write_bytes(title + b"\nprivate details")
+    payload = b'{"privateProjection":"unique fixture bytes"}'
+    (private / "private-projection.json").write_bytes(payload)
+    for entry in [
+        ("extension/docs/PRIVATE-RECORD.md", b"renamed case"),
+        ("package/docs/renamed.md", title + b"\nextra"),
+        ("docs/renamed.json", payload),
+    ]:
+        with pytest.raises(AssertionError):
+            assert_no_development_content(tmp_path, [entry])
+    assert_no_development_content(tmp_path, [("docs/guide.md", b"public guide")])
 
 
 def workspace_entries(workspace):
