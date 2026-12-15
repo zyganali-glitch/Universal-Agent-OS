@@ -12,6 +12,8 @@ Usage:
   agent-os verify [--target [dir]] --plan <relative-file> [--report]
   agent-os plan generate <draft.json>
   agent-os plan preview <inventory-and-draft.json>
+  agent-os plan receipt <context.json>
+  agent-os plan reconcile <context.json>
   agent-os status
 
 Commands:

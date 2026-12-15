@@ -6,6 +6,7 @@ const { TextDecoder } = require('node:util');
 const { safeRelative } = require('./generate');
 const { strictJson, auditPlan, parseDiagnosticArgs, parsePlanCommandArgs } = require('./audit');
 const { generatePlan, previewAdoption } = require('./generate');
+const { createReceipt, reconcileReceipt } = require('./receipt');
 const MAX = 1048576;
 
 // Caller selects a local root; no path traversal or symlinks below it.
@@ -62,9 +63,20 @@ function generateCommand(args) {
   try {
     const input = readBounded('.', opts.input);
     const data = strictJson(input.text);
-    const result = opts.mode === 'generate' ? generatePlan(data) : previewAdoption(data.inventory, data.draft);
+    let result;
+    if (opts.mode === 'generate') result = generatePlan(data);
+    else if (opts.mode === 'preview') result = previewAdoption(data.inventory, data.draft);
+    else if (opts.mode === 'receipt') {
+      const plan = readBounded('.', data.planPath);
+      result = createReceipt(plan.text, data.context);
+      if (result.receipt && result.receipt.planSha256 !== plan.sha256) throw Error('PLAN_BYTE_HASH_MISMATCH');
+    } else {
+      const receipt = strictJson(readBounded('.', data.receiptPath).text);
+      const plan = readBounded('.', data.planPath);
+      result = reconcileReceipt(receipt, { ...data.context, planSha256: plan.sha256 });
+    }
     console.log(JSON.stringify({ ...result, inputSha256: input.sha256 }, null, 2));
-    if (!['CANDIDATE', 'PREVIEW'].includes(result.status)) process.exitCode = 1;
+    if (!['CANDIDATE', 'PREVIEW', 'RECEIPT_PROJECTED', 'MATCHING_DECLARATIONS_ONLY'].includes(result.status)) process.exitCode = 1;
   } catch (err) { console.error('Plan input rejected / Plan girdisi reddedildi: ' + (err.code || err.message)); process.exitCode = 1; }
 }
 module.exports = { readBounded, diagnostic, generateCommand };

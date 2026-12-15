@@ -1,7 +1,7 @@
 # UNIVERSAL AGENT OS — ADAPTIVE GOVERNANCE EVOLUTION
 ## PUBLIC DEVELOPMENT-BRANCH MASTER ROADMAP + LIVE TASK LEDGER
 
-> **Status:** `2026-12-15 / P-03 READ-ONLY AUDITOR CANDIDATE / P-04 NEXT TECHNICAL SLICE / CONSOLIDATED PRE-MERGE ACCEPTANCE OPEN`
+> **Status:** `2026-12-15 / P-04 EVIDENCE RECEIPT CANDIDATE / P-05 NEXT TECHNICAL SLICE / CONSOLIDATED PRE-MERGE ACCEPTANCE OPEN`
 > **Revision:** `v07 — owner-authorized accelerated multi-phase branch execution; independent/native acceptance consolidated before main integration` (same plan path, original task IDs, requirements, IL-01–17 and acceptance criteria preserved; no task promoted to PASS by this revision).
 > **Plan ID:** `UAOS-EVO-20261011`
 > **Plan file:** `plans/PLAN_20261011_UAOS_ADAPTIVE_GOVERNANCE_EVOLUTION.md`
@@ -413,7 +413,7 @@ Existing batch names are navigation groupings only; §0.2D v07 authorizes multi-
 | B-01 | P-01.01 → P-01.05 | v1 contract/specification candidate; §11.32; native/independent checks open. | IN_PROGRESS |
 | B-02 | P-02.01 → P-02.05 | Generation/preview candidate §11.33; package/installer and independent acceptance open. | IN_PROGRESS |
 | B-03 | P-03.01 → P-03.05 | Parser/auditor/CLI candidate §11.34; native and independent evidence open. | IN_PROGRESS |
-| B-04 | P-04.01 → P-04.05 | 5 traceability/evidence tasks. | PENDING |
+| B-04 | P-04.01 → P-04.05 | Trace/receipt/staleness candidate §11.35; native and independent evidence open. | IN_PROGRESS |
 | B-05 | P-05.01 → P-05.05 | 5 memory/UX/adapter tasks. | PENDING |
 | B-06 | P-06.01 → P-06.05 | Concept-only evaluation authorized; donor-specific adoption/source transfer requires separate explicit owner approvals; optional nonblocking. | PENDING |
 | B-07 | P-07.01 → P-07.05 | 5 real-world QA scenarios. | PENDING |
@@ -450,11 +450,11 @@ Maintain updates here **on the authorized development branch**. Public `plans/UA
 | P-03.03 | P-03 | ChatGPT/GitHub | 2026-12-15 +03:00 | — | IN_PROGRESS | Parser/auditor/CLI candidate §11.34; native integration, broader adversarial suite and independent acceptance open. |
 | P-03.04 | P-03 | ChatGPT/GitHub | 2026-12-15 +03:00 | — | IN_PROGRESS | Parser/auditor/CLI candidate §11.34; native integration, broader adversarial suite and independent acceptance open. |
 | P-03.05 | P-03 | ChatGPT/GitHub | 2026-12-15 +03:00 | — | IN_PROGRESS | Parser/auditor/CLI candidate §11.34; native integration, broader adversarial suite and independent acceptance open. |
-| P-04.01 | P-04 | UNASSIGNED | — | — | PENDING | Pending evidence + independent QA. |
-| P-04.02 | P-04 | UNASSIGNED | — | — | PENDING | Pending evidence + independent QA. |
-| P-04.03 | P-04 | UNASSIGNED | — | — | PENDING | Pending evidence + independent QA. |
-| P-04.04 | P-04 | UNASSIGNED | — | — | PENDING | Pending evidence + independent QA. |
-| P-04.05 | P-04 | UNASSIGNED | — | — | PENDING | Pending evidence + independent QA. |
+| P-04.01 | P-04 | ChatGPT/GitHub | 2026-12-15 +03:00 | — | IN_PROGRESS | Receipt/trace/staleness candidate §11.35; native hash/CLI and independent actual-evidence acceptance open. |
+| P-04.02 | P-04 | ChatGPT/GitHub | 2026-12-15 +03:00 | — | IN_PROGRESS | Receipt/trace/staleness candidate §11.35; native hash/CLI and independent actual-evidence acceptance open. |
+| P-04.03 | P-04 | ChatGPT/GitHub | 2026-12-15 +03:00 | — | IN_PROGRESS | Receipt/trace/staleness candidate §11.35; native hash/CLI and independent actual-evidence acceptance open. |
+| P-04.04 | P-04 | ChatGPT/GitHub | 2026-12-15 +03:00 | — | IN_PROGRESS | Receipt/trace/staleness candidate §11.35; native hash/CLI and independent actual-evidence acceptance open. |
+| P-04.05 | P-04 | ChatGPT/GitHub | 2026-12-15 +03:00 | — | IN_PROGRESS | Receipt/trace/staleness candidate §11.35; native hash/CLI and independent actual-evidence acceptance open. |
 | P-05.01 | P-05 | UNASSIGNED | — | — | PENDING | Pending evidence + independent QA. |
 | P-05.02 | P-05 | UNASSIGNED | — | — | PENDING | Pending evidence + independent QA. |
 | P-05.03 | P-05 | UNASSIGNED | — | — | PENDING | Pending evidence + independent QA. |
@@ -907,7 +907,13 @@ Before P-01 implementation independently close P-00, obtain owner authorization,
 
 - IL-17 pre-phase checkpoint `41122974f1537ec271bc89fcdbeb814705464afd`, tree `91eb533155839c012957e537ff0b3492cad6f0c2`; P-01/02 candidate source inspected, main read-only. Added strict bounded JSON duplicate-key detection, legacy EN/TR Markdown table recognition/source rows and migration diagnostics; explicit IL-01–17 heuristic/external/policy classifications; stale, unverified closure, simulation/live, authority-text hints and evidence/gate relationships. Reuses P-02 structural/planning diagnostics in runtime. Added bounded local UTF-8 input + SHA-256, non-mutating CLI `verify [--target dir] --plan relative [--report]`, `plan generate` / `plan preview`; existing verify dispatch retained. EN/TR docs, README, architecture, generic memory and native node:test suite updated. No automatic write/migration/command execution.
 - Executed 52 focused code-mode assertions on authored parser/evidence/argument function definitions with exact P-01 fixture data (not Node module loading, filesystem or integration with P-02 module). All passed. Native node:test suite, existing CLI regression suite, real filesystem link/size/type tests and integration with exact P-02 dependency NOT_RUN here. The local file checks are not a portable concurrency guarantee; injection heuristics are limited; source/runner/independent claims not authenticated. NO_MECHANICAL_FINDINGS is not PASS. P-03 tasks IN_PROGRESS; G-CLI/G-IL/G-TRACE etc remain open. P-02 CLI entry now supplied, P-02.05 actual package/installer parity still open. No new dependency/donor/main/release. Source projection refresh before P-08 required.
-- Candidate commit/ledger readback to follow. Next P-04 exact receipt, provenance/verdict, staged closure and staleness candidate; independent/native consolidated pre-main.
+- Candidate commit/ledger read back at `c819ffa78b6faf667862987bfe110d97416c4194`, tree `15dcd4f3952400e580f2d5423a1b0aa85eb3b31d`, parent `41122974f1537ec271bc89fcdbeb814705464afd`; exact ten-file diff and main unchanged confirmed. Next P-04 exact receipt, provenance/verdict, staged closure and staleness candidate; independent/native consolidated pre-main.
+
+### 11.35 P-04 trace, evidence receipt and staleness candidate — 2026-12-15
+
+- IL-17 pre-phase checkpoint `c819ffa78b6faf667862987bfe110d97416c4194`, tree `15dcd4f3952400e580f2d5423a1b0aa85eb3b31d`; P-01–03 exact candidate source and fixture contract inspected. Added `cli/adaptive-plan/receipt.js` and native node:test suite: requirement-to-task/acceptance/test/doc/target projection, origin/verdict separation, staged closure gaps, deterministic SHA-256 receipt (Node crypto), declared main/base/head/tree/changed paths/ownership/runner/dependency/fixture binding, non-mutating drift/reopen recommendation and bounded affected-task retry history. CLI `plan receipt` / `plan reconcile` use bounded local input, exact plan-byte hash check, stdout only. EN/TR docs, README, architecture and memory synchronized. No automatic authorization, independent QA, source readback, release or execution claim.
+- 63 code-mode assertions passed on exact pure projection/reconcile/retry function definitions using P-01 fixtures and a deliberately noncryptographic fixture digest, testing logic only (including simulation, stale inputs, tamper, trace, nonmutation, no arbitrary locator text, retry escalation). Native SHA-256, exact Node module integration, real runner/source/CI, file input and package acceptance NOT_RUN here; native suite authored, independent QA remains open. Receipt digest is not authentication; context identity/ownership/fingerprints declared by caller, actual current source/runner proof must be obtained separately. P-04.01–05 remain IN_PROGRESS. No new dependency/donor/main/release. Source-only projection remains to refresh.
+- Candidate commit/ledger readback to follow. Next P-05 memory, handoff and safe IDE/adoption surfaces; preserve existing installation/adapter behavior and compiled artifact parity.
 
 ## 12) IL-15 — UAOS-SPECIFIC EXECUTION TEMPLATE AND PRIORITIZED CHILD DRAFTS
 

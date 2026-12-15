@@ -506,3 +506,8 @@ Uyarlanabilir plan adayı artık saf yerel üretici ve değişiklik yapmayan ben
 Adaptive plan CLI candidate: `agent-os plan generate <draft.json>` / `plan preview <input.json>` and `agent-os verify --plan <relative-file> [--report]`. Output only; no automatic workspace edits. NO_MECHANICAL_FINDINGS is not independent or release acceptance.
 
 Uyarlanabilir plan CLI adayı: aynı komutlar yalnız çıktı üretir; çalışma alanını otomatik değiştirmez. NO_MECHANICAL_FINDINGS bağımsız veya yayın kabulü değildir.
+
+
+Adaptive receipt candidate: `agent-os plan receipt` and `plan reconcile` project SHA-bound declared evidence and stale-state recommendations without mutation or authority. See EN/TR adaptive plan specification.
+
+Uyarlanabilir receipt adayı: aynı komutlar SHA-bağlı beyan edilen kanıtı ve eski durum önerilerini değişiklik/yetki olmadan yansıtır. EN/TR uyarlanabilir plan belirtimine bakın.

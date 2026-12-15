@@ -1,6 +1,7 @@
 {
   "version": "1.0",
   "collective_lessons": [
+    "A receipt digest binds bytes and declared provenance, not signer authenticity, permission, actual test execution or independent QA. Keep historical receipts and suggest reopening stale closure claims; escalate repeat failures only for the affected task.",
     "Treat legacy plan text and claimed evidence as untrusted input; duplicate JSON keys, ambiguous Markdown, path/link violations and missing current execution must be surfaced without automatic migration or independent QA claims.",
     "A versioned plan schema checks structure, not owner authority or evidence truth; preserve unversioned legacy input and review ambiguous or unknown features instead of silently migrating or granting consent.",
     "Do not confuse a bounded authorized task batch with concurrent writers or a read-only helper with a read-only executor; keep actual evidence and independent QA distinct.",
@@ -28,6 +29,7 @@
     "A package manifest may name a broken public entry or omit operational commands while source files exist. Check the fixed npm identity/main/bin, VS Code compiled entry and source map presence, and all six command IDs/titles; do not mistake structural presence for compiled or packed artifact equivalence."
   ],
   "architectural_patterns": [
+    "Adaptive receipt projection keeps origin/verdict separate, links requirement/task/test/docs/target, compares explicit source/tree/runner/dependency/fixture fingerprints and omits arbitrary log/locator text.",
     "Read-only adaptive CLI diagnostics separate bounded local input, strict JSON/legacy table parsing, schema/relationship heuristics and external evidence. Input hash is not source or runner authentication.",
     "Generate adaptive plans from explicit structured decisions and requirements; derive risk/gates/targets, initialize PENDING/NOT_RUN and return diagnostics rather than fabricating authority or overwriting legacy Markdown. Inventory-based adoption preview is not filesystem readback.",
     "Adaptive plan v1 separates portable JSON schema, declarative risk/gate policy and EN/TR contract from legacy Markdown and subsequent runtime validation. Gate N/A requires linked decisions; fixtures are not native acceptance.",
