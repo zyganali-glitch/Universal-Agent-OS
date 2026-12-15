@@ -1,6 +1,7 @@
 {
   "version": "1.0",
   "collective_lessons": [
+    "A versioned plan schema checks structure, not owner authority or evidence truth; preserve unversioned legacy input and review ambiguous or unknown features instead of silently migrating or granting consent.",
     "Do not confuse a bounded authorized task batch with concurrent writers or a read-only helper with a read-only executor; keep actual evidence and independent QA distinct.",
     "Integrate focused tests and scoped repairs into authorized work; pending independent acceptance cannot block unaffected authorized tasks. Environment-blocked checks remain NOT_RUN until prerequisites change.",
     "Never overwrite an original collision backup with intermediate installer content or reuse a timestamp-only backup directory; preserve existing generated helper notes.",
@@ -26,6 +27,7 @@
     "A package manifest may name a broken public entry or omit operational commands while source files exist. Check the fixed npm identity/main/bin, VS Code compiled entry and source map presence, and all six command IDs/titles; do not mistake structural presence for compiled or packed artifact equivalence."
   ],
   "architectural_patterns": [
+    "Adaptive plan v1 separates portable JSON schema, declarative risk/gate policy and EN/TR contract from legacy Markdown and subsequent runtime validation. Gate N/A requires linked decisions; fixtures are not native acceptance.",
     "The locale donor and operational AGENTS rules define the authorized safe batch contract, complete IL-15 child-plan readiness, and IL-17 recoverable snapshots; adapters delegate without weakening them.",
     "Independent QA normally closes the full phase, earlier at genuine required risk or approval gates. The owner and active plan determine execution cadence; source, artifact, installed runtime and publication evidence are distinct.",
     "Brownfield installers isolate each backup run, give locale files precedence before copying, and create onboarding helpers exclusively. Collision backup is not a full workspace transaction.",

@@ -1,0 +1,5552 @@
+[
+  {
+    "expectedRisk": "LOW",
+    "plan": {
+      "schemaVersion": "1.0.0",
+      "identity": {
+        "id": "tiny-offline",
+        "locale": "en",
+        "title": "Local file renamer",
+        "owner": "fixture-owner",
+        "updatedAt": "2026-12-15T12:00:00+03:00"
+      },
+      "scope": {
+        "goal": "Rename a local sample without overwriting an existing file",
+        "allow": [
+          "src/",
+          "tests/",
+          "docs/"
+        ],
+        "deny": [
+          "production/",
+          "secrets/"
+        ],
+        "surfaces": [
+          "tiny-offline"
+        ],
+        "changeBudget": {
+          "maxFiles": 3,
+          "maxDependencies": 0,
+          "escalation": "Owner reviews expansion before writes."
+        }
+      },
+      "phase0": {
+        "status": "AGREED",
+        "decisionIds": [
+          "D-scope",
+          "D-brownfield",
+          "D-sensitiveData",
+          "D-regulated",
+          "D-irreversible",
+          "D-externalService",
+          "D-publishedArtifact",
+          "D-liveRuntime",
+          "D-offlineRequired",
+          "D-providerIndependent",
+          "D-paidDependency",
+          "D-integration",
+          "D-largeScale",
+          "D-privilegedAccess",
+          "D-billing",
+          "D-untrustedContent",
+          "D-thirdPartySkills",
+          "D-dataEgress",
+          "D-userInterface",
+          "D-multiPlatform"
+        ],
+        "summary": "Rename a local sample without overwriting an existing file"
+      },
+      "profile": {
+        "projectType": "SOLO",
+        "userCapability": "NOVICE",
+        "features": {
+          "brownfield": {
+            "value": "NO",
+            "decisionId": "D-brownfield"
+          },
+          "sensitiveData": {
+            "value": "NO",
+            "decisionId": "D-sensitiveData"
+          },
+          "regulated": {
+            "value": "NO",
+            "decisionId": "D-regulated"
+          },
+          "irreversible": {
+            "value": "NO",
+            "decisionId": "D-irreversible"
+          },
+          "externalService": {
+            "value": "NO",
+            "decisionId": "D-externalService"
+          },
+          "publishedArtifact": {
+            "value": "NO",
+            "decisionId": "D-publishedArtifact"
+          },
+          "liveRuntime": {
+            "value": "NO",
+            "decisionId": "D-liveRuntime"
+          },
+          "offlineRequired": {
+            "value": "YES",
+            "decisionId": "D-offlineRequired"
+          },
+          "providerIndependent": {
+            "value": "YES",
+            "decisionId": "D-providerIndependent"
+          },
+          "paidDependency": {
+            "value": "NO",
+            "decisionId": "D-paidDependency"
+          },
+          "integration": {
+            "value": "NO",
+            "decisionId": "D-integration"
+          },
+          "largeScale": {
+            "value": "NO",
+            "decisionId": "D-largeScale"
+          },
+          "privilegedAccess": {
+            "value": "NO",
+            "decisionId": "D-privilegedAccess"
+          },
+          "billing": {
+            "value": "NO",
+            "decisionId": "D-billing"
+          },
+          "untrustedContent": {
+            "value": "NO",
+            "decisionId": "D-untrustedContent"
+          },
+          "thirdPartySkills": {
+            "value": "NO",
+            "decisionId": "D-thirdPartySkills"
+          },
+          "dataEgress": {
+            "value": "NO",
+            "decisionId": "D-dataEgress"
+          },
+          "userInterface": {
+            "value": "NO",
+            "decisionId": "D-userInterface"
+          },
+          "multiPlatform": {
+            "value": "NO",
+            "decisionId": "D-multiPlatform"
+          }
+        }
+      },
+      "decisions": [
+        {
+          "id": "D-scope",
+          "topic": "scope",
+          "value": "Rename a local sample without overwriting an existing file",
+          "source": "OWNER",
+          "sourceRef": "fixture:owner-scope",
+          "question": "What outcome is authorized?",
+          "approval": "APPROVED"
+        },
+        {
+          "id": "D-brownfield",
+          "topic": "brownfield",
+          "value": "NO",
+          "source": "OWNER",
+          "sourceRef": "fixture:owner-feature",
+          "question": "Does this feature apply: brownfield?",
+          "approval": "APPROVED"
+        },
+        {
+          "id": "D-sensitiveData",
+          "topic": "sensitiveData",
+          "value": "NO",
+          "source": "OWNER",
+          "sourceRef": "fixture:owner-feature",
+          "question": "Does this feature apply: sensitiveData?",
+          "approval": "APPROVED"
+        },
+        {
+          "id": "D-regulated",
+          "topic": "regulated",
+          "value": "NO",
+          "source": "OWNER",
+          "sourceRef": "fixture:owner-feature",
+          "question": "Does this feature apply: regulated?",
+          "approval": "APPROVED"
+        },
+        {
+          "id": "D-irreversible",
+          "topic": "irreversible",
+          "value": "NO",
+          "source": "OWNER",
+          "sourceRef": "fixture:owner-feature",
+          "question": "Does this feature apply: irreversible?",
+          "approval": "APPROVED"
+        },
+        {
+          "id": "D-externalService",
+          "topic": "externalService",
+          "value": "NO",
+          "source": "OWNER",
+          "sourceRef": "fixture:owner-feature",
+          "question": "Does this feature apply: externalService?",
+          "approval": "APPROVED"
+        },
+        {
+          "id": "D-publishedArtifact",
+          "topic": "publishedArtifact",
+          "value": "NO",
+          "source": "OWNER",
+          "sourceRef": "fixture:owner-feature",
+          "question": "Does this feature apply: publishedArtifact?",
+          "approval": "APPROVED"
+        },
+        {
+          "id": "D-liveRuntime",
+          "topic": "liveRuntime",
+          "value": "NO",
+          "source": "OWNER",
+          "sourceRef": "fixture:owner-feature",
+          "question": "Does this feature apply: liveRuntime?",
+          "approval": "APPROVED"
+        },
+        {
+          "id": "D-offlineRequired",
+          "topic": "offlineRequired",
+          "value": "YES",
+          "source": "OWNER",
+          "sourceRef": "fixture:owner-feature",
+          "question": "Does this feature apply: offlineRequired?",
+          "approval": "APPROVED"
+        },
+        {
+          "id": "D-providerIndependent",
+          "topic": "providerIndependent",
+          "value": "YES",
+          "source": "OWNER",
+          "sourceRef": "fixture:owner-feature",
+          "question": "Does this feature apply: providerIndependent?",
+          "approval": "APPROVED"
+        },
+        {
+          "id": "D-paidDependency",
+          "topic": "paidDependency",
+          "value": "NO",
+          "source": "OWNER",
+          "sourceRef": "fixture:owner-feature",
+          "question": "Does this feature apply: paidDependency?",
+          "approval": "APPROVED"
+        },
+        {
+          "id": "D-integration",
+          "topic": "integration",
+          "value": "NO",
+          "source": "OWNER",
+          "sourceRef": "fixture:owner-feature",
+          "question": "Does this feature apply: integration?",
+          "approval": "APPROVED"
+        },
+        {
+          "id": "D-largeScale",
+          "topic": "largeScale",
+          "value": "NO",
+          "source": "OWNER",
+          "sourceRef": "fixture:owner-feature",
+          "question": "Does this feature apply: largeScale?",
+          "approval": "APPROVED"
+        },
+        {
+          "id": "D-privilegedAccess",
+          "topic": "privilegedAccess",
+          "value": "NO",
+          "source": "OWNER",
+          "sourceRef": "fixture:owner-feature",
+          "question": "Does this feature apply: privilegedAccess?",
+          "approval": "APPROVED"
+        },
+        {
+          "id": "D-billing",
+          "topic": "billing",
+          "value": "NO",
+          "source": "OWNER",
+          "sourceRef": "fixture:owner-feature",
+          "question": "Does this feature apply: billing?",
+          "approval": "APPROVED"
+        },
+        {
+          "id": "D-untrustedContent",
+          "topic": "untrustedContent",
+          "value": "NO",
+          "source": "OWNER",
+          "sourceRef": "fixture:owner-feature",
+          "question": "Does this feature apply: untrustedContent?",
+          "approval": "APPROVED"
+        },
+        {
+          "id": "D-thirdPartySkills",
+          "topic": "thirdPartySkills",
+          "value": "NO",
+          "source": "OWNER",
+          "sourceRef": "fixture:owner-feature",
+          "question": "Does this feature apply: thirdPartySkills?",
+          "approval": "APPROVED"
+        },
+        {
+          "id": "D-dataEgress",
+          "topic": "dataEgress",
+          "value": "NO",
+          "source": "OWNER",
+          "sourceRef": "fixture:owner-feature",
+          "question": "Does this feature apply: dataEgress?",
+          "approval": "APPROVED"
+        },
+        {
+          "id": "D-userInterface",
+          "topic": "userInterface",
+          "value": "NO",
+          "source": "OWNER",
+          "sourceRef": "fixture:owner-feature",
+          "question": "Does this feature apply: userInterface?",
+          "approval": "APPROVED"
+        },
+        {
+          "id": "D-multiPlatform",
+          "topic": "multiPlatform",
+          "value": "NO",
+          "source": "OWNER",
+          "sourceRef": "fixture:owner-feature",
+          "question": "Does this feature apply: multiPlatform?",
+          "approval": "APPROVED"
+        }
+      ],
+      "requirements": [
+        {
+          "id": "REQ-1",
+          "description": "Rename a local sample without overwriting an existing file",
+          "acceptance": [
+            {
+              "id": "AC-1",
+              "description": "Check collision rejection and unchanged input bytes",
+              "testIds": [
+                "TEST-1"
+              ]
+            }
+          ],
+          "decisionIds": [
+            "D-scope"
+          ],
+          "discovered": false
+        }
+      ],
+      "children": [
+        {
+          "id": "CH-1",
+          "priority": 1,
+          "scope": [
+            "src/",
+            "tests/",
+            "docs/"
+          ],
+          "requirements": [
+            "REQ-1"
+          ],
+          "dependsOn": [],
+          "risks": [
+            "RISK-1"
+          ],
+          "approvals": [
+            "D-scope"
+          ],
+          "taskIds": [
+            "TASK-1"
+          ],
+          "acceptance": [
+            "Check collision rejection and unchanged input bytes"
+          ],
+          "testStrategy": [
+            "Check collision rejection and unchanged input bytes"
+          ],
+          "rollback": "Restore the phase snapshot; preserve user changes."
+        }
+      ],
+      "tasks": [
+        {
+          "id": "TASK-1",
+          "childId": "CH-1",
+          "description": "Rename a local sample without overwriting an existing file",
+          "requirementIds": [
+            "REQ-1"
+          ],
+          "dependsOn": [],
+          "implementationPaths": [
+            "src/feature"
+          ],
+          "testIds": [
+            "TEST-1"
+          ],
+          "docPaths": [
+            "docs/usage.md"
+          ],
+          "gateIds": [
+            "G-SCOPE",
+            "G-PLAN",
+            "G-SNAPSHOT",
+            "G-TEST",
+            "G-EVIDENCE",
+            "G-AUTHORITY",
+            "G-OFFLINE"
+          ],
+          "status": "PENDING",
+          "evidenceIds": []
+        }
+      ],
+      "gates": [
+        {
+          "id": "G-SCOPE",
+          "applicability": "REQUIRED",
+          "reason": "Applicable to the agreed scope or declared feature.",
+          "decisionIds": [
+            "D-scope"
+          ],
+          "status": "NOT_RUN",
+          "evidenceIds": []
+        },
+        {
+          "id": "G-PLAN",
+          "applicability": "REQUIRED",
+          "reason": "Applicable to the agreed scope or declared feature.",
+          "decisionIds": [
+            "D-scope"
+          ],
+          "status": "NOT_RUN",
+          "evidenceIds": []
+        },
+        {
+          "id": "G-SNAPSHOT",
+          "applicability": "REQUIRED",
+          "reason": "Applicable to the agreed scope or declared feature.",
+          "decisionIds": [
+            "D-scope"
+          ],
+          "status": "NOT_RUN",
+          "evidenceIds": []
+        },
+        {
+          "id": "G-TEST",
+          "applicability": "REQUIRED",
+          "reason": "Applicable to the agreed scope or declared feature.",
+          "decisionIds": [
+            "D-scope"
+          ],
+          "status": "NOT_RUN",
+          "evidenceIds": []
+        },
+        {
+          "id": "G-EVIDENCE",
+          "applicability": "REQUIRED",
+          "reason": "Applicable to the agreed scope or declared feature.",
+          "decisionIds": [
+            "D-scope"
+          ],
+          "status": "NOT_RUN",
+          "evidenceIds": []
+        },
+        {
+          "id": "G-AUTHORITY",
+          "applicability": "REQUIRED",
+          "reason": "Applicable to the agreed scope or declared feature.",
+          "decisionIds": [
+            "D-scope"
+          ],
+          "status": "NOT_RUN",
+          "evidenceIds": []
+        },
+        {
+          "id": "G-LEGACY",
+          "applicability": "N/A",
+          "reason": "All triggering features were explicitly declined.",
+          "decisionIds": [
+            "D-brownfield"
+          ],
+          "status": "N/A",
+          "evidenceIds": []
+        },
+        {
+          "id": "G-PRIVACY",
+          "applicability": "N/A",
+          "reason": "All triggering features were explicitly declined.",
+          "decisionIds": [
+            "D-sensitiveData",
+            "D-regulated",
+            "D-dataEgress"
+          ],
+          "status": "N/A",
+          "evidenceIds": []
+        },
+        {
+          "id": "G-COMPLIANCE",
+          "applicability": "N/A",
+          "reason": "All triggering features were explicitly declined.",
+          "decisionIds": [
+            "D-regulated"
+          ],
+          "status": "N/A",
+          "evidenceIds": []
+        },
+        {
+          "id": "G-ROLLBACK",
+          "applicability": "N/A",
+          "reason": "All triggering features were explicitly declined.",
+          "decisionIds": [
+            "D-brownfield",
+            "D-irreversible",
+            "D-liveRuntime"
+          ],
+          "status": "N/A",
+          "evidenceIds": []
+        },
+        {
+          "id": "G-EXTERNAL",
+          "applicability": "N/A",
+          "reason": "All triggering features were explicitly declined.",
+          "decisionIds": [
+            "D-externalService",
+            "D-integration",
+            "D-dataEgress"
+          ],
+          "status": "N/A",
+          "evidenceIds": []
+        },
+        {
+          "id": "G-PACKAGE",
+          "applicability": "N/A",
+          "reason": "All triggering features were explicitly declined.",
+          "decisionIds": [
+            "D-publishedArtifact"
+          ],
+          "status": "N/A",
+          "evidenceIds": []
+        },
+        {
+          "id": "G-RUNTIME",
+          "applicability": "N/A",
+          "reason": "All triggering features were explicitly declined.",
+          "decisionIds": [
+            "D-liveRuntime"
+          ],
+          "status": "N/A",
+          "evidenceIds": []
+        },
+        {
+          "id": "G-OFFLINE",
+          "applicability": "REQUIRED",
+          "reason": "Applicable to the agreed scope or declared feature.",
+          "decisionIds": [
+            "D-offlineRequired",
+            "D-providerIndependent"
+          ],
+          "status": "NOT_RUN",
+          "evidenceIds": []
+        },
+        {
+          "id": "G-COST",
+          "applicability": "N/A",
+          "reason": "All triggering features were explicitly declined.",
+          "decisionIds": [
+            "D-paidDependency",
+            "D-billing"
+          ],
+          "status": "N/A",
+          "evidenceIds": []
+        },
+        {
+          "id": "G-ACCESS",
+          "applicability": "N/A",
+          "reason": "All triggering features were explicitly declined.",
+          "decisionIds": [
+            "D-privilegedAccess"
+          ],
+          "status": "N/A",
+          "evidenceIds": []
+        },
+        {
+          "id": "G-TRUST",
+          "applicability": "N/A",
+          "reason": "All triggering features were explicitly declined.",
+          "decisionIds": [
+            "D-untrustedContent",
+            "D-thirdPartySkills"
+          ],
+          "status": "N/A",
+          "evidenceIds": []
+        },
+        {
+          "id": "G-SCALE",
+          "applicability": "N/A",
+          "reason": "All triggering features were explicitly declined.",
+          "decisionIds": [
+            "D-largeScale"
+          ],
+          "status": "N/A",
+          "evidenceIds": []
+        },
+        {
+          "id": "G-A11Y",
+          "applicability": "N/A",
+          "reason": "All triggering features were explicitly declined.",
+          "decisionIds": [
+            "D-userInterface"
+          ],
+          "status": "N/A",
+          "evidenceIds": []
+        },
+        {
+          "id": "G-PLATFORM",
+          "applicability": "N/A",
+          "reason": "All triggering features were explicitly declined.",
+          "decisionIds": [
+            "D-multiPlatform"
+          ],
+          "status": "N/A",
+          "evidenceIds": []
+        }
+      ],
+      "risks": [
+        {
+          "id": "RISK-1",
+          "description": "Regression or unauthorized change",
+          "mitigation": "Check collision rejection and unchanged input bytes",
+          "decisionIds": [
+            "D-scope"
+          ],
+          "status": "OPEN"
+        }
+      ],
+      "tests": [
+        {
+          "id": "TEST-1",
+          "description": "Check collision rejection and unchanged input bytes",
+          "command": "Project-specific acceptance test; bind exact runner before execution.",
+          "expected": "Check collision rejection and unchanged input bytes",
+          "kind": "RELATED",
+          "requirementIds": [
+            "REQ-1"
+          ]
+        }
+      ],
+      "evidence": [],
+      "waivers": [],
+      "targets": [
+        {
+          "id": "TARGET-0",
+          "kind": "SOURCE",
+          "applicability": "REQUIRED",
+          "reason": "Declared target.",
+          "decisionIds": [
+            "D-scope"
+          ],
+          "evidenceIds": []
+        },
+        {
+          "id": "TARGET-1",
+          "kind": "CANDIDATE",
+          "applicability": "REQUIRED",
+          "reason": "Declared target.",
+          "decisionIds": [
+            "D-scope"
+          ],
+          "evidenceIds": []
+        },
+        {
+          "id": "TARGET-2",
+          "kind": "PUBLISHED_ARTIFACT",
+          "applicability": "N/A",
+          "reason": "No such target in agreed scope.",
+          "decisionIds": [
+            "D-publishedArtifact"
+          ],
+          "evidenceIds": []
+        },
+        {
+          "id": "TARGET-3",
+          "kind": "LIVE_RUNTIME",
+          "applicability": "N/A",
+          "reason": "No such target in agreed scope.",
+          "decisionIds": [
+            "D-liveRuntime"
+          ],
+          "evidenceIds": []
+        }
+      ],
+      "navigation": {
+        "advisory": true,
+        "paths": [
+          "src/",
+          "tests/",
+          "docs/"
+        ]
+      }
+    }
+  },
+  {
+    "expectedRisk": "LOW",
+    "plan": {
+      "schemaVersion": "1.0.0",
+      "identity": {
+        "id": "tiny-offline",
+        "locale": "tr",
+        "title": "Yerel dosya yeniden adlandırıcı",
+        "owner": "fixture-owner",
+        "updatedAt": "2026-12-15T12:00:00+03:00"
+      },
+      "scope": {
+        "goal": "Yerel örneği mevcut dosyanın üzerine yazmadan yeniden adlandır",
+        "allow": [
+          "src/",
+          "tests/",
+          "docs/"
+        ],
+        "deny": [
+          "production/",
+          "secrets/"
+        ],
+        "surfaces": [
+          "tiny-offline"
+        ],
+        "changeBudget": {
+          "maxFiles": 3,
+          "maxDependencies": 0,
+          "escalation": "Genişleme yazmadan önce sahibin incelemesine sunulur."
+        }
+      },
+      "phase0": {
+        "status": "AGREED",
+        "decisionIds": [
+          "D-scope",
+          "D-brownfield",
+          "D-sensitiveData",
+          "D-regulated",
+          "D-irreversible",
+          "D-externalService",
+          "D-publishedArtifact",
+          "D-liveRuntime",
+          "D-offlineRequired",
+          "D-providerIndependent",
+          "D-paidDependency",
+          "D-integration",
+          "D-largeScale",
+          "D-privilegedAccess",
+          "D-billing",
+          "D-untrustedContent",
+          "D-thirdPartySkills",
+          "D-dataEgress",
+          "D-userInterface",
+          "D-multiPlatform"
+        ],
+        "summary": "Yerel örneği mevcut dosyanın üzerine yazmadan yeniden adlandır"
+      },
+      "profile": {
+        "projectType": "SOLO",
+        "userCapability": "NOVICE",
+        "features": {
+          "brownfield": {
+            "value": "NO",
+            "decisionId": "D-brownfield"
+          },
+          "sensitiveData": {
+            "value": "NO",
+            "decisionId": "D-sensitiveData"
+          },
+          "regulated": {
+            "value": "NO",
+            "decisionId": "D-regulated"
+          },
+          "irreversible": {
+            "value": "NO",
+            "decisionId": "D-irreversible"
+          },
+          "externalService": {
+            "value": "NO",
+            "decisionId": "D-externalService"
+          },
+          "publishedArtifact": {
+            "value": "NO",
+            "decisionId": "D-publishedArtifact"
+          },
+          "liveRuntime": {
+            "value": "NO",
+            "decisionId": "D-liveRuntime"
+          },
+          "offlineRequired": {
+            "value": "YES",
+            "decisionId": "D-offlineRequired"
+          },
+          "providerIndependent": {
+            "value": "YES",
+            "decisionId": "D-providerIndependent"
+          },
+          "paidDependency": {
+            "value": "NO",
+            "decisionId": "D-paidDependency"
+          },
+          "integration": {
+            "value": "NO",
+            "decisionId": "D-integration"
+          },
+          "largeScale": {
+            "value": "NO",
+            "decisionId": "D-largeScale"
+          },
+          "privilegedAccess": {
+            "value": "NO",
+            "decisionId": "D-privilegedAccess"
+          },
+          "billing": {
+            "value": "NO",
+            "decisionId": "D-billing"
+          },
+          "untrustedContent": {
+            "value": "NO",
+            "decisionId": "D-untrustedContent"
+          },
+          "thirdPartySkills": {
+            "value": "NO",
+            "decisionId": "D-thirdPartySkills"
+          },
+          "dataEgress": {
+            "value": "NO",
+            "decisionId": "D-dataEgress"
+          },
+          "userInterface": {
+            "value": "NO",
+            "decisionId": "D-userInterface"
+          },
+          "multiPlatform": {
+            "value": "NO",
+            "decisionId": "D-multiPlatform"
+          }
+        }
+      },
+      "decisions": [
+        {
+          "id": "D-scope",
+          "topic": "scope",
+          "value": "Yerel örneği mevcut dosyanın üzerine yazmadan yeniden adlandır",
+          "source": "OWNER",
+          "sourceRef": "fixture:owner-scope",
+          "question": "Hangi sonuç yetkilidir?",
+          "approval": "APPROVED"
+        },
+        {
+          "id": "D-brownfield",
+          "topic": "brownfield",
+          "value": "NO",
+          "source": "OWNER",
+          "sourceRef": "fixture:owner-feature",
+          "question": "Bu özellik geçerli mi: brownfield?",
+          "approval": "APPROVED"
+        },
+        {
+          "id": "D-sensitiveData",
+          "topic": "sensitiveData",
+          "value": "NO",
+          "source": "OWNER",
+          "sourceRef": "fixture:owner-feature",
+          "question": "Bu özellik geçerli mi: sensitiveData?",
+          "approval": "APPROVED"
+        },
+        {
+          "id": "D-regulated",
+          "topic": "regulated",
+          "value": "NO",
+          "source": "OWNER",
+          "sourceRef": "fixture:owner-feature",
+          "question": "Bu özellik geçerli mi: regulated?",
+          "approval": "APPROVED"
+        },
+        {
+          "id": "D-irreversible",
+          "topic": "irreversible",
+          "value": "NO",
+          "source": "OWNER",
+          "sourceRef": "fixture:owner-feature",
+          "question": "Bu özellik geçerli mi: irreversible?",
+          "approval": "APPROVED"
+        },
+        {
+          "id": "D-externalService",
+          "topic": "externalService",
+          "value": "NO",
+          "source": "OWNER",
+          "sourceRef": "fixture:owner-feature",
+          "question": "Bu özellik geçerli mi: externalService?",
+          "approval": "APPROVED"
+        },
+        {
+          "id": "D-publishedArtifact",
+          "topic": "publishedArtifact",
+          "value": "NO",
+          "source": "OWNER",
+          "sourceRef": "fixture:owner-feature",
+          "question": "Bu özellik geçerli mi: publishedArtifact?",
+          "approval": "APPROVED"
+        },
+        {
+          "id": "D-liveRuntime",
+          "topic": "liveRuntime",
+          "value": "NO",
+          "source": "OWNER",
+          "sourceRef": "fixture:owner-feature",
+          "question": "Bu özellik geçerli mi: liveRuntime?",
+          "approval": "APPROVED"
+        },
+        {
+          "id": "D-offlineRequired",
+          "topic": "offlineRequired",
+          "value": "YES",
+          "source": "OWNER",
+          "sourceRef": "fixture:owner-feature",
+          "question": "Bu özellik geçerli mi: offlineRequired?",
+          "approval": "APPROVED"
+        },
+        {
+          "id": "D-providerIndependent",
+          "topic": "providerIndependent",
+          "value": "YES",
+          "source": "OWNER",
+          "sourceRef": "fixture:owner-feature",
+          "question": "Bu özellik geçerli mi: providerIndependent?",
+          "approval": "APPROVED"
+        },
+        {
+          "id": "D-paidDependency",
+          "topic": "paidDependency",
+          "value": "NO",
+          "source": "OWNER",
+          "sourceRef": "fixture:owner-feature",
+          "question": "Bu özellik geçerli mi: paidDependency?",
+          "approval": "APPROVED"
+        },
+        {
+          "id": "D-integration",
+          "topic": "integration",
+          "value": "NO",
+          "source": "OWNER",
+          "sourceRef": "fixture:owner-feature",
+          "question": "Bu özellik geçerli mi: integration?",
+          "approval": "APPROVED"
+        },
+        {
+          "id": "D-largeScale",
+          "topic": "largeScale",
+          "value": "NO",
+          "source": "OWNER",
+          "sourceRef": "fixture:owner-feature",
+          "question": "Bu özellik geçerli mi: largeScale?",
+          "approval": "APPROVED"
+        },
+        {
+          "id": "D-privilegedAccess",
+          "topic": "privilegedAccess",
+          "value": "NO",
+          "source": "OWNER",
+          "sourceRef": "fixture:owner-feature",
+          "question": "Bu özellik geçerli mi: privilegedAccess?",
+          "approval": "APPROVED"
+        },
+        {
+          "id": "D-billing",
+          "topic": "billing",
+          "value": "NO",
+          "source": "OWNER",
+          "sourceRef": "fixture:owner-feature",
+          "question": "Bu özellik geçerli mi: billing?",
+          "approval": "APPROVED"
+        },
+        {
+          "id": "D-untrustedContent",
+          "topic": "untrustedContent",
+          "value": "NO",
+          "source": "OWNER",
+          "sourceRef": "fixture:owner-feature",
+          "question": "Bu özellik geçerli mi: untrustedContent?",
+          "approval": "APPROVED"
+        },
+        {
+          "id": "D-thirdPartySkills",
+          "topic": "thirdPartySkills",
+          "value": "NO",
+          "source": "OWNER",
+          "sourceRef": "fixture:owner-feature",
+          "question": "Bu özellik geçerli mi: thirdPartySkills?",
+          "approval": "APPROVED"
+        },
+        {
+          "id": "D-dataEgress",
+          "topic": "dataEgress",
+          "value": "NO",
+          "source": "OWNER",
+          "sourceRef": "fixture:owner-feature",
+          "question": "Bu özellik geçerli mi: dataEgress?",
+          "approval": "APPROVED"
+        },
+        {
+          "id": "D-userInterface",
+          "topic": "userInterface",
+          "value": "NO",
+          "source": "OWNER",
+          "sourceRef": "fixture:owner-feature",
+          "question": "Bu özellik geçerli mi: userInterface?",
+          "approval": "APPROVED"
+        },
+        {
+          "id": "D-multiPlatform",
+          "topic": "multiPlatform",
+          "value": "NO",
+          "source": "OWNER",
+          "sourceRef": "fixture:owner-feature",
+          "question": "Bu özellik geçerli mi: multiPlatform?",
+          "approval": "APPROVED"
+        }
+      ],
+      "requirements": [
+        {
+          "id": "REQ-1",
+          "description": "Yerel örneği mevcut dosyanın üzerine yazmadan yeniden adlandır",
+          "acceptance": [
+            {
+              "id": "AC-1",
+              "description": "Çakışma reddini ve değişmeyen girdi baytlarını denetle",
+              "testIds": [
+                "TEST-1"
+              ]
+            }
+          ],
+          "decisionIds": [
+            "D-scope"
+          ],
+          "discovered": false
+        }
+      ],
+      "children": [
+        {
+          "id": "CH-1",
+          "priority": 1,
+          "scope": [
+            "src/",
+            "tests/",
+            "docs/"
+          ],
+          "requirements": [
+            "REQ-1"
+          ],
+          "dependsOn": [],
+          "risks": [
+            "RISK-1"
+          ],
+          "approvals": [
+            "D-scope"
+          ],
+          "taskIds": [
+            "TASK-1"
+          ],
+          "acceptance": [
+            "Çakışma reddini ve değişmeyen girdi baytlarını denetle"
+          ],
+          "testStrategy": [
+            "Çakışma reddini ve değişmeyen girdi baytlarını denetle"
+          ],
+          "rollback": "Faz snapshot'ını geri yükle; kullanıcı değişikliklerini koru."
+        }
+      ],
+      "tasks": [
+        {
+          "id": "TASK-1",
+          "childId": "CH-1",
+          "description": "Yerel örneği mevcut dosyanın üzerine yazmadan yeniden adlandır",
+          "requirementIds": [
+            "REQ-1"
+          ],
+          "dependsOn": [],
+          "implementationPaths": [
+            "src/feature"
+          ],
+          "testIds": [
+            "TEST-1"
+          ],
+          "docPaths": [
+            "docs/usage.md"
+          ],
+          "gateIds": [
+            "G-SCOPE",
+            "G-PLAN",
+            "G-SNAPSHOT",
+            "G-TEST",
+            "G-EVIDENCE",
+            "G-AUTHORITY",
+            "G-OFFLINE"
+          ],
+          "status": "PENDING",
+          "evidenceIds": []
+        }
+      ],
+      "gates": [
+        {
+          "id": "G-SCOPE",
+          "applicability": "REQUIRED",
+          "reason": "Mutabık kalınan kapsam veya beyan edilen özellik için geçerli.",
+          "decisionIds": [
+            "D-scope"
+          ],
+          "status": "NOT_RUN",
+          "evidenceIds": []
+        },
+        {
+          "id": "G-PLAN",
+          "applicability": "REQUIRED",
+          "reason": "Mutabık kalınan kapsam veya beyan edilen özellik için geçerli.",
+          "decisionIds": [
+            "D-scope"
+          ],
+          "status": "NOT_RUN",
+          "evidenceIds": []
+        },
+        {
+          "id": "G-SNAPSHOT",
+          "applicability": "REQUIRED",
+          "reason": "Mutabık kalınan kapsam veya beyan edilen özellik için geçerli.",
+          "decisionIds": [
+            "D-scope"
+          ],
+          "status": "NOT_RUN",
+          "evidenceIds": []
+        },
+        {
+          "id": "G-TEST",
+          "applicability": "REQUIRED",
+          "reason": "Mutabık kalınan kapsam veya beyan edilen özellik için geçerli.",
+          "decisionIds": [
+            "D-scope"
+          ],
+          "status": "NOT_RUN",
+          "evidenceIds": []
+        },
+        {
+          "id": "G-EVIDENCE",
+          "applicability": "REQUIRED",
+          "reason": "Mutabık kalınan kapsam veya beyan edilen özellik için geçerli.",
+          "decisionIds": [
+            "D-scope"
+          ],
+          "status": "NOT_RUN",
+          "evidenceIds": []
+        },
+        {
+          "id": "G-AUTHORITY",
+          "applicability": "REQUIRED",
+          "reason": "Mutabık kalınan kapsam veya beyan edilen özellik için geçerli.",
+          "decisionIds": [
+            "D-scope"
+          ],
+          "status": "NOT_RUN",
+          "evidenceIds": []
+        },
+        {
+          "id": "G-LEGACY",
+          "applicability": "N/A",
+          "reason": "Tetikleyen özelliklerin tamamı açıkça reddedildi.",
+          "decisionIds": [
+            "D-brownfield"
+          ],
+          "status": "N/A",
+          "evidenceIds": []
+        },
+        {
+          "id": "G-PRIVACY",
+          "applicability": "N/A",
+          "reason": "Tetikleyen özelliklerin tamamı açıkça reddedildi.",
+          "decisionIds": [
+            "D-sensitiveData",
+            "D-regulated",
+            "D-dataEgress"
+          ],
+          "status": "N/A",
+          "evidenceIds": []
+        },
+        {
+          "id": "G-COMPLIANCE",
+          "applicability": "N/A",
+          "reason": "Tetikleyen özelliklerin tamamı açıkça reddedildi.",
+          "decisionIds": [
+            "D-regulated"
+          ],
+          "status": "N/A",
+          "evidenceIds": []
+        },
+        {
+          "id": "G-ROLLBACK",
+          "applicability": "N/A",
+          "reason": "Tetikleyen özelliklerin tamamı açıkça reddedildi.",
+          "decisionIds": [
+            "D-brownfield",
+            "D-irreversible",
+            "D-liveRuntime"
+          ],
+          "status": "N/A",
+          "evidenceIds": []
+        },
+        {
+          "id": "G-EXTERNAL",
+          "applicability": "N/A",
+          "reason": "Tetikleyen özelliklerin tamamı açıkça reddedildi.",
+          "decisionIds": [
+            "D-externalService",
+            "D-integration",
+            "D-dataEgress"
+          ],
+          "status": "N/A",
+          "evidenceIds": []
+        },
+        {
+          "id": "G-PACKAGE",
+          "applicability": "N/A",
+          "reason": "Tetikleyen özelliklerin tamamı açıkça reddedildi.",
+          "decisionIds": [
+            "D-publishedArtifact"
+          ],
+          "status": "N/A",
+          "evidenceIds": []
+        },
+        {
+          "id": "G-RUNTIME",
+          "applicability": "N/A",
+          "reason": "Tetikleyen özelliklerin tamamı açıkça reddedildi.",
+          "decisionIds": [
+            "D-liveRuntime"
+          ],
+          "status": "N/A",
+          "evidenceIds": []
+        },
+        {
+          "id": "G-OFFLINE",
+          "applicability": "REQUIRED",
+          "reason": "Mutabık kalınan kapsam veya beyan edilen özellik için geçerli.",
+          "decisionIds": [
+            "D-offlineRequired",
+            "D-providerIndependent"
+          ],
+          "status": "NOT_RUN",
+          "evidenceIds": []
+        },
+        {
+          "id": "G-COST",
+          "applicability": "N/A",
+          "reason": "Tetikleyen özelliklerin tamamı açıkça reddedildi.",
+          "decisionIds": [
+            "D-paidDependency",
+            "D-billing"
+          ],
+          "status": "N/A",
+          "evidenceIds": []
+        },
+        {
+          "id": "G-ACCESS",
+          "applicability": "N/A",
+          "reason": "Tetikleyen özelliklerin tamamı açıkça reddedildi.",
+          "decisionIds": [
+            "D-privilegedAccess"
+          ],
+          "status": "N/A",
+          "evidenceIds": []
+        },
+        {
+          "id": "G-TRUST",
+          "applicability": "N/A",
+          "reason": "Tetikleyen özelliklerin tamamı açıkça reddedildi.",
+          "decisionIds": [
+            "D-untrustedContent",
+            "D-thirdPartySkills"
+          ],
+          "status": "N/A",
+          "evidenceIds": []
+        },
+        {
+          "id": "G-SCALE",
+          "applicability": "N/A",
+          "reason": "Tetikleyen özelliklerin tamamı açıkça reddedildi.",
+          "decisionIds": [
+            "D-largeScale"
+          ],
+          "status": "N/A",
+          "evidenceIds": []
+        },
+        {
+          "id": "G-A11Y",
+          "applicability": "N/A",
+          "reason": "Tetikleyen özelliklerin tamamı açıkça reddedildi.",
+          "decisionIds": [
+            "D-userInterface"
+          ],
+          "status": "N/A",
+          "evidenceIds": []
+        },
+        {
+          "id": "G-PLATFORM",
+          "applicability": "N/A",
+          "reason": "Tetikleyen özelliklerin tamamı açıkça reddedildi.",
+          "decisionIds": [
+            "D-multiPlatform"
+          ],
+          "status": "N/A",
+          "evidenceIds": []
+        }
+      ],
+      "risks": [
+        {
+          "id": "RISK-1",
+          "description": "Regresyon veya yetkisiz değişiklik",
+          "mitigation": "Çakışma reddini ve değişmeyen girdi baytlarını denetle",
+          "decisionIds": [
+            "D-scope"
+          ],
+          "status": "OPEN"
+        }
+      ],
+      "tests": [
+        {
+          "id": "TEST-1",
+          "description": "Çakışma reddini ve değişmeyen girdi baytlarını denetle",
+          "command": "Projeye özel kabul testi; çalıştırmadan önce kesin runner bağla.",
+          "expected": "Çakışma reddini ve değişmeyen girdi baytlarını denetle",
+          "kind": "RELATED",
+          "requirementIds": [
+            "REQ-1"
+          ]
+        }
+      ],
+      "evidence": [],
+      "waivers": [],
+      "targets": [
+        {
+          "id": "TARGET-0",
+          "kind": "SOURCE",
+          "applicability": "REQUIRED",
+          "reason": "Beyan edilen hedef.",
+          "decisionIds": [
+            "D-scope"
+          ],
+          "evidenceIds": []
+        },
+        {
+          "id": "TARGET-1",
+          "kind": "CANDIDATE",
+          "applicability": "REQUIRED",
+          "reason": "Beyan edilen hedef.",
+          "decisionIds": [
+            "D-scope"
+          ],
+          "evidenceIds": []
+        },
+        {
+          "id": "TARGET-2",
+          "kind": "PUBLISHED_ARTIFACT",
+          "applicability": "N/A",
+          "reason": "Mutabık kapsamda böyle hedef yok.",
+          "decisionIds": [
+            "D-publishedArtifact"
+          ],
+          "evidenceIds": []
+        },
+        {
+          "id": "TARGET-3",
+          "kind": "LIVE_RUNTIME",
+          "applicability": "N/A",
+          "reason": "Mutabık kapsamda böyle hedef yok.",
+          "decisionIds": [
+            "D-liveRuntime"
+          ],
+          "evidenceIds": []
+        }
+      ],
+      "navigation": {
+        "advisory": true,
+        "paths": [
+          "src/",
+          "tests/",
+          "docs/"
+        ]
+      }
+    }
+  },
+  {
+    "expectedRisk": "MEDIUM",
+    "plan": {
+      "schemaVersion": "1.0.0",
+      "identity": {
+        "id": "brownfield",
+        "locale": "en",
+        "title": "Existing inventory app",
+        "owner": "fixture-owner",
+        "updatedAt": "2026-12-15T12:00:00+03:00"
+      },
+      "scope": {
+        "goal": "Add a stock filter without rewriting existing records",
+        "allow": [
+          "src/",
+          "tests/",
+          "docs/"
+        ],
+        "deny": [
+          "production/",
+          "secrets/"
+        ],
+        "surfaces": [
+          "brownfield"
+        ],
+        "changeBudget": {
+          "maxFiles": 12,
+          "maxDependencies": 0,
+          "escalation": "Owner reviews expansion before writes."
+        }
+      },
+      "phase0": {
+        "status": "AGREED",
+        "decisionIds": [
+          "D-scope",
+          "D-brownfield",
+          "D-sensitiveData",
+          "D-regulated",
+          "D-irreversible",
+          "D-externalService",
+          "D-publishedArtifact",
+          "D-liveRuntime",
+          "D-offlineRequired",
+          "D-providerIndependent",
+          "D-paidDependency",
+          "D-integration",
+          "D-largeScale",
+          "D-privilegedAccess",
+          "D-billing",
+          "D-untrustedContent",
+          "D-thirdPartySkills",
+          "D-dataEgress",
+          "D-userInterface",
+          "D-multiPlatform"
+        ],
+        "summary": "Add a stock filter without rewriting existing records"
+      },
+      "profile": {
+        "projectType": "STARTUP",
+        "userCapability": "MIXED",
+        "features": {
+          "brownfield": {
+            "value": "YES",
+            "decisionId": "D-brownfield"
+          },
+          "sensitiveData": {
+            "value": "NO",
+            "decisionId": "D-sensitiveData"
+          },
+          "regulated": {
+            "value": "NO",
+            "decisionId": "D-regulated"
+          },
+          "irreversible": {
+            "value": "NO",
+            "decisionId": "D-irreversible"
+          },
+          "externalService": {
+            "value": "NO",
+            "decisionId": "D-externalService"
+          },
+          "publishedArtifact": {
+            "value": "NO",
+            "decisionId": "D-publishedArtifact"
+          },
+          "liveRuntime": {
+            "value": "NO",
+            "decisionId": "D-liveRuntime"
+          },
+          "offlineRequired": {
+            "value": "NO",
+            "decisionId": "D-offlineRequired"
+          },
+          "providerIndependent": {
+            "value": "NO",
+            "decisionId": "D-providerIndependent"
+          },
+          "paidDependency": {
+            "value": "NO",
+            "decisionId": "D-paidDependency"
+          },
+          "integration": {
+            "value": "YES",
+            "decisionId": "D-integration"
+          },
+          "largeScale": {
+            "value": "NO",
+            "decisionId": "D-largeScale"
+          },
+          "privilegedAccess": {
+            "value": "NO",
+            "decisionId": "D-privilegedAccess"
+          },
+          "billing": {
+            "value": "NO",
+            "decisionId": "D-billing"
+          },
+          "untrustedContent": {
+            "value": "NO",
+            "decisionId": "D-untrustedContent"
+          },
+          "thirdPartySkills": {
+            "value": "NO",
+            "decisionId": "D-thirdPartySkills"
+          },
+          "dataEgress": {
+            "value": "NO",
+            "decisionId": "D-dataEgress"
+          },
+          "userInterface": {
+            "value": "YES",
+            "decisionId": "D-userInterface"
+          },
+          "multiPlatform": {
+            "value": "NO",
+            "decisionId": "D-multiPlatform"
+          }
+        }
+      },
+      "decisions": [
+        {
+          "id": "D-scope",
+          "topic": "scope",
+          "value": "Add a stock filter without rewriting existing records",
+          "source": "OWNER",
+          "sourceRef": "fixture:owner-scope",
+          "question": "What outcome is authorized?",
+          "approval": "APPROVED"
+        },
+        {
+          "id": "D-brownfield",
+          "topic": "brownfield",
+          "value": "YES",
+          "source": "OWNER",
+          "sourceRef": "fixture:owner-feature",
+          "question": "Does this feature apply: brownfield?",
+          "approval": "APPROVED"
+        },
+        {
+          "id": "D-sensitiveData",
+          "topic": "sensitiveData",
+          "value": "NO",
+          "source": "OWNER",
+          "sourceRef": "fixture:owner-feature",
+          "question": "Does this feature apply: sensitiveData?",
+          "approval": "APPROVED"
+        },
+        {
+          "id": "D-regulated",
+          "topic": "regulated",
+          "value": "NO",
+          "source": "OWNER",
+          "sourceRef": "fixture:owner-feature",
+          "question": "Does this feature apply: regulated?",
+          "approval": "APPROVED"
+        },
+        {
+          "id": "D-irreversible",
+          "topic": "irreversible",
+          "value": "NO",
+          "source": "OWNER",
+          "sourceRef": "fixture:owner-feature",
+          "question": "Does this feature apply: irreversible?",
+          "approval": "APPROVED"
+        },
+        {
+          "id": "D-externalService",
+          "topic": "externalService",
+          "value": "NO",
+          "source": "OWNER",
+          "sourceRef": "fixture:owner-feature",
+          "question": "Does this feature apply: externalService?",
+          "approval": "APPROVED"
+        },
+        {
+          "id": "D-publishedArtifact",
+          "topic": "publishedArtifact",
+          "value": "NO",
+          "source": "OWNER",
+          "sourceRef": "fixture:owner-feature",
+          "question": "Does this feature apply: publishedArtifact?",
+          "approval": "APPROVED"
+        },
+        {
+          "id": "D-liveRuntime",
+          "topic": "liveRuntime",
+          "value": "NO",
+          "source": "OWNER",
+          "sourceRef": "fixture:owner-feature",
+          "question": "Does this feature apply: liveRuntime?",
+          "approval": "APPROVED"
+        },
+        {
+          "id": "D-offlineRequired",
+          "topic": "offlineRequired",
+          "value": "NO",
+          "source": "OWNER",
+          "sourceRef": "fixture:owner-feature",
+          "question": "Does this feature apply: offlineRequired?",
+          "approval": "APPROVED"
+        },
+        {
+          "id": "D-providerIndependent",
+          "topic": "providerIndependent",
+          "value": "NO",
+          "source": "OWNER",
+          "sourceRef": "fixture:owner-feature",
+          "question": "Does this feature apply: providerIndependent?",
+          "approval": "APPROVED"
+        },
+        {
+          "id": "D-paidDependency",
+          "topic": "paidDependency",
+          "value": "NO",
+          "source": "OWNER",
+          "sourceRef": "fixture:owner-feature",
+          "question": "Does this feature apply: paidDependency?",
+          "approval": "APPROVED"
+        },
+        {
+          "id": "D-integration",
+          "topic": "integration",
+          "value": "YES",
+          "source": "OWNER",
+          "sourceRef": "fixture:owner-feature",
+          "question": "Does this feature apply: integration?",
+          "approval": "APPROVED"
+        },
+        {
+          "id": "D-largeScale",
+          "topic": "largeScale",
+          "value": "NO",
+          "source": "OWNER",
+          "sourceRef": "fixture:owner-feature",
+          "question": "Does this feature apply: largeScale?",
+          "approval": "APPROVED"
+        },
+        {
+          "id": "D-privilegedAccess",
+          "topic": "privilegedAccess",
+          "value": "NO",
+          "source": "OWNER",
+          "sourceRef": "fixture:owner-feature",
+          "question": "Does this feature apply: privilegedAccess?",
+          "approval": "APPROVED"
+        },
+        {
+          "id": "D-billing",
+          "topic": "billing",
+          "value": "NO",
+          "source": "OWNER",
+          "sourceRef": "fixture:owner-feature",
+          "question": "Does this feature apply: billing?",
+          "approval": "APPROVED"
+        },
+        {
+          "id": "D-untrustedContent",
+          "topic": "untrustedContent",
+          "value": "NO",
+          "source": "OWNER",
+          "sourceRef": "fixture:owner-feature",
+          "question": "Does this feature apply: untrustedContent?",
+          "approval": "APPROVED"
+        },
+        {
+          "id": "D-thirdPartySkills",
+          "topic": "thirdPartySkills",
+          "value": "NO",
+          "source": "OWNER",
+          "sourceRef": "fixture:owner-feature",
+          "question": "Does this feature apply: thirdPartySkills?",
+          "approval": "APPROVED"
+        },
+        {
+          "id": "D-dataEgress",
+          "topic": "dataEgress",
+          "value": "NO",
+          "source": "OWNER",
+          "sourceRef": "fixture:owner-feature",
+          "question": "Does this feature apply: dataEgress?",
+          "approval": "APPROVED"
+        },
+        {
+          "id": "D-userInterface",
+          "topic": "userInterface",
+          "value": "YES",
+          "source": "OWNER",
+          "sourceRef": "fixture:owner-feature",
+          "question": "Does this feature apply: userInterface?",
+          "approval": "APPROVED"
+        },
+        {
+          "id": "D-multiPlatform",
+          "topic": "multiPlatform",
+          "value": "NO",
+          "source": "OWNER",
+          "sourceRef": "fixture:owner-feature",
+          "question": "Does this feature apply: multiPlatform?",
+          "approval": "APPROVED"
+        }
+      ],
+      "requirements": [
+        {
+          "id": "REQ-1",
+          "description": "Add a stock filter without rewriting existing records",
+          "acceptance": [
+            {
+              "id": "AC-1",
+              "description": "Check old records, filter result and keyboard access",
+              "testIds": [
+                "TEST-1"
+              ]
+            }
+          ],
+          "decisionIds": [
+            "D-scope"
+          ],
+          "discovered": false
+        }
+      ],
+      "children": [
+        {
+          "id": "CH-1",
+          "priority": 1,
+          "scope": [
+            "src/",
+            "tests/",
+            "docs/"
+          ],
+          "requirements": [
+            "REQ-1"
+          ],
+          "dependsOn": [],
+          "risks": [
+            "RISK-1"
+          ],
+          "approvals": [
+            "D-scope"
+          ],
+          "taskIds": [
+            "TASK-1"
+          ],
+          "acceptance": [
+            "Check old records, filter result and keyboard access"
+          ],
+          "testStrategy": [
+            "Check old records, filter result and keyboard access"
+          ],
+          "rollback": "Restore the phase snapshot; preserve user changes."
+        }
+      ],
+      "tasks": [
+        {
+          "id": "TASK-1",
+          "childId": "CH-1",
+          "description": "Add a stock filter without rewriting existing records",
+          "requirementIds": [
+            "REQ-1"
+          ],
+          "dependsOn": [],
+          "implementationPaths": [
+            "src/feature"
+          ],
+          "testIds": [
+            "TEST-1"
+          ],
+          "docPaths": [
+            "docs/usage.md"
+          ],
+          "gateIds": [
+            "G-SCOPE",
+            "G-PLAN",
+            "G-SNAPSHOT",
+            "G-TEST",
+            "G-EVIDENCE",
+            "G-AUTHORITY",
+            "G-LEGACY",
+            "G-ROLLBACK",
+            "G-EXTERNAL",
+            "G-A11Y"
+          ],
+          "status": "PENDING",
+          "evidenceIds": []
+        }
+      ],
+      "gates": [
+        {
+          "id": "G-SCOPE",
+          "applicability": "REQUIRED",
+          "reason": "Applicable to the agreed scope or declared feature.",
+          "decisionIds": [
+            "D-scope"
+          ],
+          "status": "NOT_RUN",
+          "evidenceIds": []
+        },
+        {
+          "id": "G-PLAN",
+          "applicability": "REQUIRED",
+          "reason": "Applicable to the agreed scope or declared feature.",
+          "decisionIds": [
+            "D-scope"
+          ],
+          "status": "NOT_RUN",
+          "evidenceIds": []
+        },
+        {
+          "id": "G-SNAPSHOT",
+          "applicability": "REQUIRED",
+          "reason": "Applicable to the agreed scope or declared feature.",
+          "decisionIds": [
+            "D-scope"
+          ],
+          "status": "NOT_RUN",
+          "evidenceIds": []
+        },
+        {
+          "id": "G-TEST",
+          "applicability": "REQUIRED",
+          "reason": "Applicable to the agreed scope or declared feature.",
+          "decisionIds": [
+            "D-scope"
+          ],
+          "status": "NOT_RUN",
+          "evidenceIds": []
+        },
+        {
+          "id": "G-EVIDENCE",
+          "applicability": "REQUIRED",
+          "reason": "Applicable to the agreed scope or declared feature.",
+          "decisionIds": [
+            "D-scope"
+          ],
+          "status": "NOT_RUN",
+          "evidenceIds": []
+        },
+        {
+          "id": "G-AUTHORITY",
+          "applicability": "REQUIRED",
+          "reason": "Applicable to the agreed scope or declared feature.",
+          "decisionIds": [
+            "D-scope"
+          ],
+          "status": "NOT_RUN",
+          "evidenceIds": []
+        },
+        {
+          "id": "G-LEGACY",
+          "applicability": "REQUIRED",
+          "reason": "Applicable to the agreed scope or declared feature.",
+          "decisionIds": [
+            "D-brownfield"
+          ],
+          "status": "NOT_RUN",
+          "evidenceIds": []
+        },
+        {
+          "id": "G-PRIVACY",
+          "applicability": "N/A",
+          "reason": "All triggering features were explicitly declined.",
+          "decisionIds": [
+            "D-sensitiveData",
+            "D-regulated",
+            "D-dataEgress"
+          ],
+          "status": "N/A",
+          "evidenceIds": []
+        },
+        {
+          "id": "G-COMPLIANCE",
+          "applicability": "N/A",
+          "reason": "All triggering features were explicitly declined.",
+          "decisionIds": [
+            "D-regulated"
+          ],
+          "status": "N/A",
+          "evidenceIds": []
+        },
+        {
+          "id": "G-ROLLBACK",
+          "applicability": "REQUIRED",
+          "reason": "Applicable to the agreed scope or declared feature.",
+          "decisionIds": [
+            "D-brownfield",
+            "D-irreversible",
+            "D-liveRuntime"
+          ],
+          "status": "NOT_RUN",
+          "evidenceIds": []
+        },
+        {
+          "id": "G-EXTERNAL",
+          "applicability": "REQUIRED",
+          "reason": "Applicable to the agreed scope or declared feature.",
+          "decisionIds": [
+            "D-externalService",
+            "D-integration",
+            "D-dataEgress"
+          ],
+          "status": "NOT_RUN",
+          "evidenceIds": []
+        },
+        {
+          "id": "G-PACKAGE",
+          "applicability": "N/A",
+          "reason": "All triggering features were explicitly declined.",
+          "decisionIds": [
+            "D-publishedArtifact"
+          ],
+          "status": "N/A",
+          "evidenceIds": []
+        },
+        {
+          "id": "G-RUNTIME",
+          "applicability": "N/A",
+          "reason": "All triggering features were explicitly declined.",
+          "decisionIds": [
+            "D-liveRuntime"
+          ],
+          "status": "N/A",
+          "evidenceIds": []
+        },
+        {
+          "id": "G-OFFLINE",
+          "applicability": "N/A",
+          "reason": "All triggering features were explicitly declined.",
+          "decisionIds": [
+            "D-offlineRequired",
+            "D-providerIndependent"
+          ],
+          "status": "N/A",
+          "evidenceIds": []
+        },
+        {
+          "id": "G-COST",
+          "applicability": "N/A",
+          "reason": "All triggering features were explicitly declined.",
+          "decisionIds": [
+            "D-paidDependency",
+            "D-billing"
+          ],
+          "status": "N/A",
+          "evidenceIds": []
+        },
+        {
+          "id": "G-ACCESS",
+          "applicability": "N/A",
+          "reason": "All triggering features were explicitly declined.",
+          "decisionIds": [
+            "D-privilegedAccess"
+          ],
+          "status": "N/A",
+          "evidenceIds": []
+        },
+        {
+          "id": "G-TRUST",
+          "applicability": "N/A",
+          "reason": "All triggering features were explicitly declined.",
+          "decisionIds": [
+            "D-untrustedContent",
+            "D-thirdPartySkills"
+          ],
+          "status": "N/A",
+          "evidenceIds": []
+        },
+        {
+          "id": "G-SCALE",
+          "applicability": "N/A",
+          "reason": "All triggering features were explicitly declined.",
+          "decisionIds": [
+            "D-largeScale"
+          ],
+          "status": "N/A",
+          "evidenceIds": []
+        },
+        {
+          "id": "G-A11Y",
+          "applicability": "REQUIRED",
+          "reason": "Applicable to the agreed scope or declared feature.",
+          "decisionIds": [
+            "D-userInterface"
+          ],
+          "status": "NOT_RUN",
+          "evidenceIds": []
+        },
+        {
+          "id": "G-PLATFORM",
+          "applicability": "N/A",
+          "reason": "All triggering features were explicitly declined.",
+          "decisionIds": [
+            "D-multiPlatform"
+          ],
+          "status": "N/A",
+          "evidenceIds": []
+        }
+      ],
+      "risks": [
+        {
+          "id": "RISK-1",
+          "description": "Regression or unauthorized change",
+          "mitigation": "Check old records, filter result and keyboard access",
+          "decisionIds": [
+            "D-scope"
+          ],
+          "status": "OPEN"
+        }
+      ],
+      "tests": [
+        {
+          "id": "TEST-1",
+          "description": "Check old records, filter result and keyboard access",
+          "command": "Project-specific acceptance test; bind exact runner before execution.",
+          "expected": "Check old records, filter result and keyboard access",
+          "kind": "RELATED",
+          "requirementIds": [
+            "REQ-1"
+          ]
+        }
+      ],
+      "evidence": [],
+      "waivers": [],
+      "targets": [
+        {
+          "id": "TARGET-0",
+          "kind": "SOURCE",
+          "applicability": "REQUIRED",
+          "reason": "Declared target.",
+          "decisionIds": [
+            "D-scope"
+          ],
+          "evidenceIds": []
+        },
+        {
+          "id": "TARGET-1",
+          "kind": "CANDIDATE",
+          "applicability": "REQUIRED",
+          "reason": "Declared target.",
+          "decisionIds": [
+            "D-scope"
+          ],
+          "evidenceIds": []
+        },
+        {
+          "id": "TARGET-2",
+          "kind": "PUBLISHED_ARTIFACT",
+          "applicability": "N/A",
+          "reason": "No such target in agreed scope.",
+          "decisionIds": [
+            "D-publishedArtifact"
+          ],
+          "evidenceIds": []
+        },
+        {
+          "id": "TARGET-3",
+          "kind": "LIVE_RUNTIME",
+          "applicability": "N/A",
+          "reason": "No such target in agreed scope.",
+          "decisionIds": [
+            "D-liveRuntime"
+          ],
+          "evidenceIds": []
+        }
+      ],
+      "navigation": {
+        "advisory": true,
+        "paths": [
+          "src/",
+          "tests/",
+          "docs/"
+        ]
+      }
+    }
+  },
+  {
+    "expectedRisk": "MEDIUM",
+    "plan": {
+      "schemaVersion": "1.0.0",
+      "identity": {
+        "id": "brownfield",
+        "locale": "tr",
+        "title": "Mevcut stok uygulaması",
+        "owner": "fixture-owner",
+        "updatedAt": "2026-12-15T12:00:00+03:00"
+      },
+      "scope": {
+        "goal": "Mevcut kayıtları yeniden yazmadan stok filtresi ekle",
+        "allow": [
+          "src/",
+          "tests/",
+          "docs/"
+        ],
+        "deny": [
+          "production/",
+          "secrets/"
+        ],
+        "surfaces": [
+          "brownfield"
+        ],
+        "changeBudget": {
+          "maxFiles": 12,
+          "maxDependencies": 0,
+          "escalation": "Genişleme yazmadan önce sahibin incelemesine sunulur."
+        }
+      },
+      "phase0": {
+        "status": "AGREED",
+        "decisionIds": [
+          "D-scope",
+          "D-brownfield",
+          "D-sensitiveData",
+          "D-regulated",
+          "D-irreversible",
+          "D-externalService",
+          "D-publishedArtifact",
+          "D-liveRuntime",
+          "D-offlineRequired",
+          "D-providerIndependent",
+          "D-paidDependency",
+          "D-integration",
+          "D-largeScale",
+          "D-privilegedAccess",
+          "D-billing",
+          "D-untrustedContent",
+          "D-thirdPartySkills",
+          "D-dataEgress",
+          "D-userInterface",
+          "D-multiPlatform"
+        ],
+        "summary": "Mevcut kayıtları yeniden yazmadan stok filtresi ekle"
+      },
+      "profile": {
+        "projectType": "STARTUP",
+        "userCapability": "MIXED",
+        "features": {
+          "brownfield": {
+            "value": "YES",
+            "decisionId": "D-brownfield"
+          },
+          "sensitiveData": {
+            "value": "NO",
+            "decisionId": "D-sensitiveData"
+          },
+          "regulated": {
+            "value": "NO",
+            "decisionId": "D-regulated"
+          },
+          "irreversible": {
+            "value": "NO",
+            "decisionId": "D-irreversible"
+          },
+          "externalService": {
+            "value": "NO",
+            "decisionId": "D-externalService"
+          },
+          "publishedArtifact": {
+            "value": "NO",
+            "decisionId": "D-publishedArtifact"
+          },
+          "liveRuntime": {
+            "value": "NO",
+            "decisionId": "D-liveRuntime"
+          },
+          "offlineRequired": {
+            "value": "NO",
+            "decisionId": "D-offlineRequired"
+          },
+          "providerIndependent": {
+            "value": "NO",
+            "decisionId": "D-providerIndependent"
+          },
+          "paidDependency": {
+            "value": "NO",
+            "decisionId": "D-paidDependency"
+          },
+          "integration": {
+            "value": "YES",
+            "decisionId": "D-integration"
+          },
+          "largeScale": {
+            "value": "NO",
+            "decisionId": "D-largeScale"
+          },
+          "privilegedAccess": {
+            "value": "NO",
+            "decisionId": "D-privilegedAccess"
+          },
+          "billing": {
+            "value": "NO",
+            "decisionId": "D-billing"
+          },
+          "untrustedContent": {
+            "value": "NO",
+            "decisionId": "D-untrustedContent"
+          },
+          "thirdPartySkills": {
+            "value": "NO",
+            "decisionId": "D-thirdPartySkills"
+          },
+          "dataEgress": {
+            "value": "NO",
+            "decisionId": "D-dataEgress"
+          },
+          "userInterface": {
+            "value": "YES",
+            "decisionId": "D-userInterface"
+          },
+          "multiPlatform": {
+            "value": "NO",
+            "decisionId": "D-multiPlatform"
+          }
+        }
+      },
+      "decisions": [
+        {
+          "id": "D-scope",
+          "topic": "scope",
+          "value": "Mevcut kayıtları yeniden yazmadan stok filtresi ekle",
+          "source": "OWNER",
+          "sourceRef": "fixture:owner-scope",
+          "question": "Hangi sonuç yetkilidir?",
+          "approval": "APPROVED"
+        },
+        {
+          "id": "D-brownfield",
+          "topic": "brownfield",
+          "value": "YES",
+          "source": "OWNER",
+          "sourceRef": "fixture:owner-feature",
+          "question": "Bu özellik geçerli mi: brownfield?",
+          "approval": "APPROVED"
+        },
+        {
+          "id": "D-sensitiveData",
+          "topic": "sensitiveData",
+          "value": "NO",
+          "source": "OWNER",
+          "sourceRef": "fixture:owner-feature",
+          "question": "Bu özellik geçerli mi: sensitiveData?",
+          "approval": "APPROVED"
+        },
+        {
+          "id": "D-regulated",
+          "topic": "regulated",
+          "value": "NO",
+          "source": "OWNER",
+          "sourceRef": "fixture:owner-feature",
+          "question": "Bu özellik geçerli mi: regulated?",
+          "approval": "APPROVED"
+        },
+        {
+          "id": "D-irreversible",
+          "topic": "irreversible",
+          "value": "NO",
+          "source": "OWNER",
+          "sourceRef": "fixture:owner-feature",
+          "question": "Bu özellik geçerli mi: irreversible?",
+          "approval": "APPROVED"
+        },
+        {
+          "id": "D-externalService",
+          "topic": "externalService",
+          "value": "NO",
+          "source": "OWNER",
+          "sourceRef": "fixture:owner-feature",
+          "question": "Bu özellik geçerli mi: externalService?",
+          "approval": "APPROVED"
+        },
+        {
+          "id": "D-publishedArtifact",
+          "topic": "publishedArtifact",
+          "value": "NO",
+          "source": "OWNER",
+          "sourceRef": "fixture:owner-feature",
+          "question": "Bu özellik geçerli mi: publishedArtifact?",
+          "approval": "APPROVED"
+        },
+        {
+          "id": "D-liveRuntime",
+          "topic": "liveRuntime",
+          "value": "NO",
+          "source": "OWNER",
+          "sourceRef": "fixture:owner-feature",
+          "question": "Bu özellik geçerli mi: liveRuntime?",
+          "approval": "APPROVED"
+        },
+        {
+          "id": "D-offlineRequired",
+          "topic": "offlineRequired",
+          "value": "NO",
+          "source": "OWNER",
+          "sourceRef": "fixture:owner-feature",
+          "question": "Bu özellik geçerli mi: offlineRequired?",
+          "approval": "APPROVED"
+        },
+        {
+          "id": "D-providerIndependent",
+          "topic": "providerIndependent",
+          "value": "NO",
+          "source": "OWNER",
+          "sourceRef": "fixture:owner-feature",
+          "question": "Bu özellik geçerli mi: providerIndependent?",
+          "approval": "APPROVED"
+        },
+        {
+          "id": "D-paidDependency",
+          "topic": "paidDependency",
+          "value": "NO",
+          "source": "OWNER",
+          "sourceRef": "fixture:owner-feature",
+          "question": "Bu özellik geçerli mi: paidDependency?",
+          "approval": "APPROVED"
+        },
+        {
+          "id": "D-integration",
+          "topic": "integration",
+          "value": "YES",
+          "source": "OWNER",
+          "sourceRef": "fixture:owner-feature",
+          "question": "Bu özellik geçerli mi: integration?",
+          "approval": "APPROVED"
+        },
+        {
+          "id": "D-largeScale",
+          "topic": "largeScale",
+          "value": "NO",
+          "source": "OWNER",
+          "sourceRef": "fixture:owner-feature",
+          "question": "Bu özellik geçerli mi: largeScale?",
+          "approval": "APPROVED"
+        },
+        {
+          "id": "D-privilegedAccess",
+          "topic": "privilegedAccess",
+          "value": "NO",
+          "source": "OWNER",
+          "sourceRef": "fixture:owner-feature",
+          "question": "Bu özellik geçerli mi: privilegedAccess?",
+          "approval": "APPROVED"
+        },
+        {
+          "id": "D-billing",
+          "topic": "billing",
+          "value": "NO",
+          "source": "OWNER",
+          "sourceRef": "fixture:owner-feature",
+          "question": "Bu özellik geçerli mi: billing?",
+          "approval": "APPROVED"
+        },
+        {
+          "id": "D-untrustedContent",
+          "topic": "untrustedContent",
+          "value": "NO",
+          "source": "OWNER",
+          "sourceRef": "fixture:owner-feature",
+          "question": "Bu özellik geçerli mi: untrustedContent?",
+          "approval": "APPROVED"
+        },
+        {
+          "id": "D-thirdPartySkills",
+          "topic": "thirdPartySkills",
+          "value": "NO",
+          "source": "OWNER",
+          "sourceRef": "fixture:owner-feature",
+          "question": "Bu özellik geçerli mi: thirdPartySkills?",
+          "approval": "APPROVED"
+        },
+        {
+          "id": "D-dataEgress",
+          "topic": "dataEgress",
+          "value": "NO",
+          "source": "OWNER",
+          "sourceRef": "fixture:owner-feature",
+          "question": "Bu özellik geçerli mi: dataEgress?",
+          "approval": "APPROVED"
+        },
+        {
+          "id": "D-userInterface",
+          "topic": "userInterface",
+          "value": "YES",
+          "source": "OWNER",
+          "sourceRef": "fixture:owner-feature",
+          "question": "Bu özellik geçerli mi: userInterface?",
+          "approval": "APPROVED"
+        },
+        {
+          "id": "D-multiPlatform",
+          "topic": "multiPlatform",
+          "value": "NO",
+          "source": "OWNER",
+          "sourceRef": "fixture:owner-feature",
+          "question": "Bu özellik geçerli mi: multiPlatform?",
+          "approval": "APPROVED"
+        }
+      ],
+      "requirements": [
+        {
+          "id": "REQ-1",
+          "description": "Mevcut kayıtları yeniden yazmadan stok filtresi ekle",
+          "acceptance": [
+            {
+              "id": "AC-1",
+              "description": "Eski kayıtları, filtre sonucunu ve klavye erişimini denetle",
+              "testIds": [
+                "TEST-1"
+              ]
+            }
+          ],
+          "decisionIds": [
+            "D-scope"
+          ],
+          "discovered": false
+        }
+      ],
+      "children": [
+        {
+          "id": "CH-1",
+          "priority": 1,
+          "scope": [
+            "src/",
+            "tests/",
+            "docs/"
+          ],
+          "requirements": [
+            "REQ-1"
+          ],
+          "dependsOn": [],
+          "risks": [
+            "RISK-1"
+          ],
+          "approvals": [
+            "D-scope"
+          ],
+          "taskIds": [
+            "TASK-1"
+          ],
+          "acceptance": [
+            "Eski kayıtları, filtre sonucunu ve klavye erişimini denetle"
+          ],
+          "testStrategy": [
+            "Eski kayıtları, filtre sonucunu ve klavye erişimini denetle"
+          ],
+          "rollback": "Faz snapshot'ını geri yükle; kullanıcı değişikliklerini koru."
+        }
+      ],
+      "tasks": [
+        {
+          "id": "TASK-1",
+          "childId": "CH-1",
+          "description": "Mevcut kayıtları yeniden yazmadan stok filtresi ekle",
+          "requirementIds": [
+            "REQ-1"
+          ],
+          "dependsOn": [],
+          "implementationPaths": [
+            "src/feature"
+          ],
+          "testIds": [
+            "TEST-1"
+          ],
+          "docPaths": [
+            "docs/usage.md"
+          ],
+          "gateIds": [
+            "G-SCOPE",
+            "G-PLAN",
+            "G-SNAPSHOT",
+            "G-TEST",
+            "G-EVIDENCE",
+            "G-AUTHORITY",
+            "G-LEGACY",
+            "G-ROLLBACK",
+            "G-EXTERNAL",
+            "G-A11Y"
+          ],
+          "status": "PENDING",
+          "evidenceIds": []
+        }
+      ],
+      "gates": [
+        {
+          "id": "G-SCOPE",
+          "applicability": "REQUIRED",
+          "reason": "Mutabık kalınan kapsam veya beyan edilen özellik için geçerli.",
+          "decisionIds": [
+            "D-scope"
+          ],
+          "status": "NOT_RUN",
+          "evidenceIds": []
+        },
+        {
+          "id": "G-PLAN",
+          "applicability": "REQUIRED",
+          "reason": "Mutabık kalınan kapsam veya beyan edilen özellik için geçerli.",
+          "decisionIds": [
+            "D-scope"
+          ],
+          "status": "NOT_RUN",
+          "evidenceIds": []
+        },
+        {
+          "id": "G-SNAPSHOT",
+          "applicability": "REQUIRED",
+          "reason": "Mutabık kalınan kapsam veya beyan edilen özellik için geçerli.",
+          "decisionIds": [
+            "D-scope"
+          ],
+          "status": "NOT_RUN",
+          "evidenceIds": []
+        },
+        {
+          "id": "G-TEST",
+          "applicability": "REQUIRED",
+          "reason": "Mutabık kalınan kapsam veya beyan edilen özellik için geçerli.",
+          "decisionIds": [
+            "D-scope"
+          ],
+          "status": "NOT_RUN",
+          "evidenceIds": []
+        },
+        {
+          "id": "G-EVIDENCE",
+          "applicability": "REQUIRED",
+          "reason": "Mutabık kalınan kapsam veya beyan edilen özellik için geçerli.",
+          "decisionIds": [
+            "D-scope"
+          ],
+          "status": "NOT_RUN",
+          "evidenceIds": []
+        },
+        {
+          "id": "G-AUTHORITY",
+          "applicability": "REQUIRED",
+          "reason": "Mutabık kalınan kapsam veya beyan edilen özellik için geçerli.",
+          "decisionIds": [
+            "D-scope"
+          ],
+          "status": "NOT_RUN",
+          "evidenceIds": []
+        },
+        {
+          "id": "G-LEGACY",
+          "applicability": "REQUIRED",
+          "reason": "Mutabık kalınan kapsam veya beyan edilen özellik için geçerli.",
+          "decisionIds": [
+            "D-brownfield"
+          ],
+          "status": "NOT_RUN",
+          "evidenceIds": []
+        },
+        {
+          "id": "G-PRIVACY",
+          "applicability": "N/A",
+          "reason": "Tetikleyen özelliklerin tamamı açıkça reddedildi.",
+          "decisionIds": [
+            "D-sensitiveData",
+            "D-regulated",
+            "D-dataEgress"
+          ],
+          "status": "N/A",
+          "evidenceIds": []
+        },
+        {
+          "id": "G-COMPLIANCE",
+          "applicability": "N/A",
+          "reason": "Tetikleyen özelliklerin tamamı açıkça reddedildi.",
+          "decisionIds": [
+            "D-regulated"
+          ],
+          "status": "N/A",
+          "evidenceIds": []
+        },
+        {
+          "id": "G-ROLLBACK",
+          "applicability": "REQUIRED",
+          "reason": "Mutabık kalınan kapsam veya beyan edilen özellik için geçerli.",
+          "decisionIds": [
+            "D-brownfield",
+            "D-irreversible",
+            "D-liveRuntime"
+          ],
+          "status": "NOT_RUN",
+          "evidenceIds": []
+        },
+        {
+          "id": "G-EXTERNAL",
+          "applicability": "REQUIRED",
+          "reason": "Mutabık kalınan kapsam veya beyan edilen özellik için geçerli.",
+          "decisionIds": [
+            "D-externalService",
+            "D-integration",
+            "D-dataEgress"
+          ],
+          "status": "NOT_RUN",
+          "evidenceIds": []
+        },
+        {
+          "id": "G-PACKAGE",
+          "applicability": "N/A",
+          "reason": "Tetikleyen özelliklerin tamamı açıkça reddedildi.",
+          "decisionIds": [
+            "D-publishedArtifact"
+          ],
+          "status": "N/A",
+          "evidenceIds": []
+        },
+        {
+          "id": "G-RUNTIME",
+          "applicability": "N/A",
+          "reason": "Tetikleyen özelliklerin tamamı açıkça reddedildi.",
+          "decisionIds": [
+            "D-liveRuntime"
+          ],
+          "status": "N/A",
+          "evidenceIds": []
+        },
+        {
+          "id": "G-OFFLINE",
+          "applicability": "N/A",
+          "reason": "Tetikleyen özelliklerin tamamı açıkça reddedildi.",
+          "decisionIds": [
+            "D-offlineRequired",
+            "D-providerIndependent"
+          ],
+          "status": "N/A",
+          "evidenceIds": []
+        },
+        {
+          "id": "G-COST",
+          "applicability": "N/A",
+          "reason": "Tetikleyen özelliklerin tamamı açıkça reddedildi.",
+          "decisionIds": [
+            "D-paidDependency",
+            "D-billing"
+          ],
+          "status": "N/A",
+          "evidenceIds": []
+        },
+        {
+          "id": "G-ACCESS",
+          "applicability": "N/A",
+          "reason": "Tetikleyen özelliklerin tamamı açıkça reddedildi.",
+          "decisionIds": [
+            "D-privilegedAccess"
+          ],
+          "status": "N/A",
+          "evidenceIds": []
+        },
+        {
+          "id": "G-TRUST",
+          "applicability": "N/A",
+          "reason": "Tetikleyen özelliklerin tamamı açıkça reddedildi.",
+          "decisionIds": [
+            "D-untrustedContent",
+            "D-thirdPartySkills"
+          ],
+          "status": "N/A",
+          "evidenceIds": []
+        },
+        {
+          "id": "G-SCALE",
+          "applicability": "N/A",
+          "reason": "Tetikleyen özelliklerin tamamı açıkça reddedildi.",
+          "decisionIds": [
+            "D-largeScale"
+          ],
+          "status": "N/A",
+          "evidenceIds": []
+        },
+        {
+          "id": "G-A11Y",
+          "applicability": "REQUIRED",
+          "reason": "Mutabık kalınan kapsam veya beyan edilen özellik için geçerli.",
+          "decisionIds": [
+            "D-userInterface"
+          ],
+          "status": "NOT_RUN",
+          "evidenceIds": []
+        },
+        {
+          "id": "G-PLATFORM",
+          "applicability": "N/A",
+          "reason": "Tetikleyen özelliklerin tamamı açıkça reddedildi.",
+          "decisionIds": [
+            "D-multiPlatform"
+          ],
+          "status": "N/A",
+          "evidenceIds": []
+        }
+      ],
+      "risks": [
+        {
+          "id": "RISK-1",
+          "description": "Regresyon veya yetkisiz değişiklik",
+          "mitigation": "Eski kayıtları, filtre sonucunu ve klavye erişimini denetle",
+          "decisionIds": [
+            "D-scope"
+          ],
+          "status": "OPEN"
+        }
+      ],
+      "tests": [
+        {
+          "id": "TEST-1",
+          "description": "Eski kayıtları, filtre sonucunu ve klavye erişimini denetle",
+          "command": "Projeye özel kabul testi; çalıştırmadan önce kesin runner bağla.",
+          "expected": "Eski kayıtları, filtre sonucunu ve klavye erişimini denetle",
+          "kind": "RELATED",
+          "requirementIds": [
+            "REQ-1"
+          ]
+        }
+      ],
+      "evidence": [],
+      "waivers": [],
+      "targets": [
+        {
+          "id": "TARGET-0",
+          "kind": "SOURCE",
+          "applicability": "REQUIRED",
+          "reason": "Beyan edilen hedef.",
+          "decisionIds": [
+            "D-scope"
+          ],
+          "evidenceIds": []
+        },
+        {
+          "id": "TARGET-1",
+          "kind": "CANDIDATE",
+          "applicability": "REQUIRED",
+          "reason": "Beyan edilen hedef.",
+          "decisionIds": [
+            "D-scope"
+          ],
+          "evidenceIds": []
+        },
+        {
+          "id": "TARGET-2",
+          "kind": "PUBLISHED_ARTIFACT",
+          "applicability": "N/A",
+          "reason": "Mutabık kapsamda böyle hedef yok.",
+          "decisionIds": [
+            "D-publishedArtifact"
+          ],
+          "evidenceIds": []
+        },
+        {
+          "id": "TARGET-3",
+          "kind": "LIVE_RUNTIME",
+          "applicability": "N/A",
+          "reason": "Mutabık kapsamda böyle hedef yok.",
+          "decisionIds": [
+            "D-liveRuntime"
+          ],
+          "evidenceIds": []
+        }
+      ],
+      "navigation": {
+        "advisory": true,
+        "paths": [
+          "src/",
+          "tests/",
+          "docs/"
+        ]
+      }
+    }
+  },
+  {
+    "expectedRisk": "CRITICAL",
+    "plan": {
+      "schemaVersion": "1.0.0",
+      "identity": {
+        "id": "regulated",
+        "locale": "en",
+        "title": "Regulated records tool",
+        "owner": "fixture-owner",
+        "updatedAt": "2026-12-15T12:00:00+03:00"
+      },
+      "scope": {
+        "goal": "Export only explicitly authorized redacted records",
+        "allow": [
+          "src/",
+          "tests/",
+          "docs/"
+        ],
+        "deny": [
+          "production/",
+          "secrets/"
+        ],
+        "surfaces": [
+          "regulated"
+        ],
+        "changeBudget": {
+          "maxFiles": 12,
+          "maxDependencies": 0,
+          "escalation": "Owner reviews expansion before writes."
+        }
+      },
+      "phase0": {
+        "status": "AGREED",
+        "decisionIds": [
+          "D-scope",
+          "D-brownfield",
+          "D-sensitiveData",
+          "D-regulated",
+          "D-irreversible",
+          "D-externalService",
+          "D-publishedArtifact",
+          "D-liveRuntime",
+          "D-offlineRequired",
+          "D-providerIndependent",
+          "D-paidDependency",
+          "D-integration",
+          "D-largeScale",
+          "D-privilegedAccess",
+          "D-billing",
+          "D-untrustedContent",
+          "D-thirdPartySkills",
+          "D-dataEgress",
+          "D-userInterface",
+          "D-multiPlatform"
+        ],
+        "summary": "Export only explicitly authorized redacted records"
+      },
+      "profile": {
+        "projectType": "REGULATED",
+        "userCapability": "MIXED",
+        "features": {
+          "brownfield": {
+            "value": "YES",
+            "decisionId": "D-brownfield"
+          },
+          "sensitiveData": {
+            "value": "YES",
+            "decisionId": "D-sensitiveData"
+          },
+          "regulated": {
+            "value": "YES",
+            "decisionId": "D-regulated"
+          },
+          "irreversible": {
+            "value": "YES",
+            "decisionId": "D-irreversible"
+          },
+          "externalService": {
+            "value": "YES",
+            "decisionId": "D-externalService"
+          },
+          "publishedArtifact": {
+            "value": "NO",
+            "decisionId": "D-publishedArtifact"
+          },
+          "liveRuntime": {
+            "value": "YES",
+            "decisionId": "D-liveRuntime"
+          },
+          "offlineRequired": {
+            "value": "NO",
+            "decisionId": "D-offlineRequired"
+          },
+          "providerIndependent": {
+            "value": "NO",
+            "decisionId": "D-providerIndependent"
+          },
+          "paidDependency": {
+            "value": "NO",
+            "decisionId": "D-paidDependency"
+          },
+          "integration": {
+            "value": "NO",
+            "decisionId": "D-integration"
+          },
+          "largeScale": {
+            "value": "NO",
+            "decisionId": "D-largeScale"
+          },
+          "privilegedAccess": {
+            "value": "YES",
+            "decisionId": "D-privilegedAccess"
+          },
+          "billing": {
+            "value": "NO",
+            "decisionId": "D-billing"
+          },
+          "untrustedContent": {
+            "value": "YES",
+            "decisionId": "D-untrustedContent"
+          },
+          "thirdPartySkills": {
+            "value": "NO",
+            "decisionId": "D-thirdPartySkills"
+          },
+          "dataEgress": {
+            "value": "YES",
+            "decisionId": "D-dataEgress"
+          },
+          "userInterface": {
+            "value": "NO",
+            "decisionId": "D-userInterface"
+          },
+          "multiPlatform": {
+            "value": "NO",
+            "decisionId": "D-multiPlatform"
+          }
+        }
+      },
+      "decisions": [
+        {
+          "id": "D-scope",
+          "topic": "scope",
+          "value": "Export only explicitly authorized redacted records",
+          "source": "OWNER",
+          "sourceRef": "fixture:owner-scope",
+          "question": "What outcome is authorized?",
+          "approval": "APPROVED"
+        },
+        {
+          "id": "D-brownfield",
+          "topic": "brownfield",
+          "value": "YES",
+          "source": "OWNER",
+          "sourceRef": "fixture:owner-feature",
+          "question": "Does this feature apply: brownfield?",
+          "approval": "APPROVED"
+        },
+        {
+          "id": "D-sensitiveData",
+          "topic": "sensitiveData",
+          "value": "YES",
+          "source": "OWNER",
+          "sourceRef": "fixture:owner-feature",
+          "question": "Does this feature apply: sensitiveData?",
+          "approval": "APPROVED"
+        },
+        {
+          "id": "D-regulated",
+          "topic": "regulated",
+          "value": "YES",
+          "source": "OWNER",
+          "sourceRef": "fixture:owner-feature",
+          "question": "Does this feature apply: regulated?",
+          "approval": "APPROVED"
+        },
+        {
+          "id": "D-irreversible",
+          "topic": "irreversible",
+          "value": "YES",
+          "source": "OWNER",
+          "sourceRef": "fixture:owner-feature",
+          "question": "Does this feature apply: irreversible?",
+          "approval": "APPROVED"
+        },
+        {
+          "id": "D-externalService",
+          "topic": "externalService",
+          "value": "YES",
+          "source": "OWNER",
+          "sourceRef": "fixture:owner-feature",
+          "question": "Does this feature apply: externalService?",
+          "approval": "APPROVED"
+        },
+        {
+          "id": "D-publishedArtifact",
+          "topic": "publishedArtifact",
+          "value": "NO",
+          "source": "OWNER",
+          "sourceRef": "fixture:owner-feature",
+          "question": "Does this feature apply: publishedArtifact?",
+          "approval": "APPROVED"
+        },
+        {
+          "id": "D-liveRuntime",
+          "topic": "liveRuntime",
+          "value": "YES",
+          "source": "OWNER",
+          "sourceRef": "fixture:owner-feature",
+          "question": "Does this feature apply: liveRuntime?",
+          "approval": "APPROVED"
+        },
+        {
+          "id": "D-offlineRequired",
+          "topic": "offlineRequired",
+          "value": "NO",
+          "source": "OWNER",
+          "sourceRef": "fixture:owner-feature",
+          "question": "Does this feature apply: offlineRequired?",
+          "approval": "APPROVED"
+        },
+        {
+          "id": "D-providerIndependent",
+          "topic": "providerIndependent",
+          "value": "NO",
+          "source": "OWNER",
+          "sourceRef": "fixture:owner-feature",
+          "question": "Does this feature apply: providerIndependent?",
+          "approval": "APPROVED"
+        },
+        {
+          "id": "D-paidDependency",
+          "topic": "paidDependency",
+          "value": "NO",
+          "source": "OWNER",
+          "sourceRef": "fixture:owner-feature",
+          "question": "Does this feature apply: paidDependency?",
+          "approval": "APPROVED"
+        },
+        {
+          "id": "D-integration",
+          "topic": "integration",
+          "value": "NO",
+          "source": "OWNER",
+          "sourceRef": "fixture:owner-feature",
+          "question": "Does this feature apply: integration?",
+          "approval": "APPROVED"
+        },
+        {
+          "id": "D-largeScale",
+          "topic": "largeScale",
+          "value": "NO",
+          "source": "OWNER",
+          "sourceRef": "fixture:owner-feature",
+          "question": "Does this feature apply: largeScale?",
+          "approval": "APPROVED"
+        },
+        {
+          "id": "D-privilegedAccess",
+          "topic": "privilegedAccess",
+          "value": "YES",
+          "source": "OWNER",
+          "sourceRef": "fixture:owner-feature",
+          "question": "Does this feature apply: privilegedAccess?",
+          "approval": "APPROVED"
+        },
+        {
+          "id": "D-billing",
+          "topic": "billing",
+          "value": "NO",
+          "source": "OWNER",
+          "sourceRef": "fixture:owner-feature",
+          "question": "Does this feature apply: billing?",
+          "approval": "APPROVED"
+        },
+        {
+          "id": "D-untrustedContent",
+          "topic": "untrustedContent",
+          "value": "YES",
+          "source": "OWNER",
+          "sourceRef": "fixture:owner-feature",
+          "question": "Does this feature apply: untrustedContent?",
+          "approval": "APPROVED"
+        },
+        {
+          "id": "D-thirdPartySkills",
+          "topic": "thirdPartySkills",
+          "value": "NO",
+          "source": "OWNER",
+          "sourceRef": "fixture:owner-feature",
+          "question": "Does this feature apply: thirdPartySkills?",
+          "approval": "APPROVED"
+        },
+        {
+          "id": "D-dataEgress",
+          "topic": "dataEgress",
+          "value": "YES",
+          "source": "OWNER",
+          "sourceRef": "fixture:owner-feature",
+          "question": "Does this feature apply: dataEgress?",
+          "approval": "APPROVED"
+        },
+        {
+          "id": "D-userInterface",
+          "topic": "userInterface",
+          "value": "NO",
+          "source": "OWNER",
+          "sourceRef": "fixture:owner-feature",
+          "question": "Does this feature apply: userInterface?",
+          "approval": "APPROVED"
+        },
+        {
+          "id": "D-multiPlatform",
+          "topic": "multiPlatform",
+          "value": "NO",
+          "source": "OWNER",
+          "sourceRef": "fixture:owner-feature",
+          "question": "Does this feature apply: multiPlatform?",
+          "approval": "APPROVED"
+        }
+      ],
+      "requirements": [
+        {
+          "id": "REQ-1",
+          "description": "Export only explicitly authorized redacted records",
+          "acceptance": [
+            {
+              "id": "AC-1",
+              "description": "Verify denied export, redaction, authorization and recovery",
+              "testIds": [
+                "TEST-1"
+              ]
+            }
+          ],
+          "decisionIds": [
+            "D-scope"
+          ],
+          "discovered": false
+        }
+      ],
+      "children": [
+        {
+          "id": "CH-1",
+          "priority": 1,
+          "scope": [
+            "src/",
+            "tests/",
+            "docs/"
+          ],
+          "requirements": [
+            "REQ-1"
+          ],
+          "dependsOn": [],
+          "risks": [
+            "RISK-1"
+          ],
+          "approvals": [
+            "D-scope"
+          ],
+          "taskIds": [
+            "TASK-1"
+          ],
+          "acceptance": [
+            "Verify denied export, redaction, authorization and recovery"
+          ],
+          "testStrategy": [
+            "Verify denied export, redaction, authorization and recovery"
+          ],
+          "rollback": "Restore the phase snapshot; preserve user changes."
+        }
+      ],
+      "tasks": [
+        {
+          "id": "TASK-1",
+          "childId": "CH-1",
+          "description": "Export only explicitly authorized redacted records",
+          "requirementIds": [
+            "REQ-1"
+          ],
+          "dependsOn": [],
+          "implementationPaths": [
+            "src/feature"
+          ],
+          "testIds": [
+            "TEST-1"
+          ],
+          "docPaths": [
+            "docs/usage.md"
+          ],
+          "gateIds": [
+            "G-SCOPE",
+            "G-PLAN",
+            "G-SNAPSHOT",
+            "G-TEST",
+            "G-EVIDENCE",
+            "G-AUTHORITY",
+            "G-LEGACY",
+            "G-PRIVACY",
+            "G-COMPLIANCE",
+            "G-ROLLBACK",
+            "G-EXTERNAL",
+            "G-RUNTIME",
+            "G-ACCESS",
+            "G-TRUST"
+          ],
+          "status": "PENDING",
+          "evidenceIds": []
+        }
+      ],
+      "gates": [
+        {
+          "id": "G-SCOPE",
+          "applicability": "REQUIRED",
+          "reason": "Applicable to the agreed scope or declared feature.",
+          "decisionIds": [
+            "D-scope"
+          ],
+          "status": "NOT_RUN",
+          "evidenceIds": []
+        },
+        {
+          "id": "G-PLAN",
+          "applicability": "REQUIRED",
+          "reason": "Applicable to the agreed scope or declared feature.",
+          "decisionIds": [
+            "D-scope"
+          ],
+          "status": "NOT_RUN",
+          "evidenceIds": []
+        },
+        {
+          "id": "G-SNAPSHOT",
+          "applicability": "REQUIRED",
+          "reason": "Applicable to the agreed scope or declared feature.",
+          "decisionIds": [
+            "D-scope"
+          ],
+          "status": "NOT_RUN",
+          "evidenceIds": []
+        },
+        {
+          "id": "G-TEST",
+          "applicability": "REQUIRED",
+          "reason": "Applicable to the agreed scope or declared feature.",
+          "decisionIds": [
+            "D-scope"
+          ],
+          "status": "NOT_RUN",
+          "evidenceIds": []
+        },
+        {
+          "id": "G-EVIDENCE",
+          "applicability": "REQUIRED",
+          "reason": "Applicable to the agreed scope or declared feature.",
+          "decisionIds": [
+            "D-scope"
+          ],
+          "status": "NOT_RUN",
+          "evidenceIds": []
+        },
+        {
+          "id": "G-AUTHORITY",
+          "applicability": "REQUIRED",
+          "reason": "Applicable to the agreed scope or declared feature.",
+          "decisionIds": [
+            "D-scope"
+          ],
+          "status": "NOT_RUN",
+          "evidenceIds": []
+        },
+        {
+          "id": "G-LEGACY",
+          "applicability": "REQUIRED",
+          "reason": "Applicable to the agreed scope or declared feature.",
+          "decisionIds": [
+            "D-brownfield"
+          ],
+          "status": "NOT_RUN",
+          "evidenceIds": []
+        },
+        {
+          "id": "G-PRIVACY",
+          "applicability": "REQUIRED",
+          "reason": "Applicable to the agreed scope or declared feature.",
+          "decisionIds": [
+            "D-sensitiveData",
+            "D-regulated",
+            "D-dataEgress"
+          ],
+          "status": "NOT_RUN",
+          "evidenceIds": []
+        },
+        {
+          "id": "G-COMPLIANCE",
+          "applicability": "REQUIRED",
+          "reason": "Applicable to the agreed scope or declared feature.",
+          "decisionIds": [
+            "D-regulated"
+          ],
+          "status": "NOT_RUN",
+          "evidenceIds": []
+        },
+        {
+          "id": "G-ROLLBACK",
+          "applicability": "REQUIRED",
+          "reason": "Applicable to the agreed scope or declared feature.",
+          "decisionIds": [
+            "D-brownfield",
+            "D-irreversible",
+            "D-liveRuntime"
+          ],
+          "status": "NOT_RUN",
+          "evidenceIds": []
+        },
+        {
+          "id": "G-EXTERNAL",
+          "applicability": "REQUIRED",
+          "reason": "Applicable to the agreed scope or declared feature.",
+          "decisionIds": [
+            "D-externalService",
+            "D-integration",
+            "D-dataEgress"
+          ],
+          "status": "NOT_RUN",
+          "evidenceIds": []
+        },
+        {
+          "id": "G-PACKAGE",
+          "applicability": "N/A",
+          "reason": "All triggering features were explicitly declined.",
+          "decisionIds": [
+            "D-publishedArtifact"
+          ],
+          "status": "N/A",
+          "evidenceIds": []
+        },
+        {
+          "id": "G-RUNTIME",
+          "applicability": "REQUIRED",
+          "reason": "Applicable to the agreed scope or declared feature.",
+          "decisionIds": [
+            "D-liveRuntime"
+          ],
+          "status": "NOT_RUN",
+          "evidenceIds": []
+        },
+        {
+          "id": "G-OFFLINE",
+          "applicability": "N/A",
+          "reason": "All triggering features were explicitly declined.",
+          "decisionIds": [
+            "D-offlineRequired",
+            "D-providerIndependent"
+          ],
+          "status": "N/A",
+          "evidenceIds": []
+        },
+        {
+          "id": "G-COST",
+          "applicability": "N/A",
+          "reason": "All triggering features were explicitly declined.",
+          "decisionIds": [
+            "D-paidDependency",
+            "D-billing"
+          ],
+          "status": "N/A",
+          "evidenceIds": []
+        },
+        {
+          "id": "G-ACCESS",
+          "applicability": "REQUIRED",
+          "reason": "Applicable to the agreed scope or declared feature.",
+          "decisionIds": [
+            "D-privilegedAccess"
+          ],
+          "status": "NOT_RUN",
+          "evidenceIds": []
+        },
+        {
+          "id": "G-TRUST",
+          "applicability": "REQUIRED",
+          "reason": "Applicable to the agreed scope or declared feature.",
+          "decisionIds": [
+            "D-untrustedContent",
+            "D-thirdPartySkills"
+          ],
+          "status": "NOT_RUN",
+          "evidenceIds": []
+        },
+        {
+          "id": "G-SCALE",
+          "applicability": "N/A",
+          "reason": "All triggering features were explicitly declined.",
+          "decisionIds": [
+            "D-largeScale"
+          ],
+          "status": "N/A",
+          "evidenceIds": []
+        },
+        {
+          "id": "G-A11Y",
+          "applicability": "N/A",
+          "reason": "All triggering features were explicitly declined.",
+          "decisionIds": [
+            "D-userInterface"
+          ],
+          "status": "N/A",
+          "evidenceIds": []
+        },
+        {
+          "id": "G-PLATFORM",
+          "applicability": "N/A",
+          "reason": "All triggering features were explicitly declined.",
+          "decisionIds": [
+            "D-multiPlatform"
+          ],
+          "status": "N/A",
+          "evidenceIds": []
+        }
+      ],
+      "risks": [
+        {
+          "id": "RISK-1",
+          "description": "Regression or unauthorized change",
+          "mitigation": "Verify denied export, redaction, authorization and recovery",
+          "decisionIds": [
+            "D-scope"
+          ],
+          "status": "OPEN"
+        }
+      ],
+      "tests": [
+        {
+          "id": "TEST-1",
+          "description": "Verify denied export, redaction, authorization and recovery",
+          "command": "Project-specific acceptance test; bind exact runner before execution.",
+          "expected": "Verify denied export, redaction, authorization and recovery",
+          "kind": "RELATED",
+          "requirementIds": [
+            "REQ-1"
+          ]
+        }
+      ],
+      "evidence": [],
+      "waivers": [],
+      "targets": [
+        {
+          "id": "TARGET-0",
+          "kind": "SOURCE",
+          "applicability": "REQUIRED",
+          "reason": "Declared target.",
+          "decisionIds": [
+            "D-scope"
+          ],
+          "evidenceIds": []
+        },
+        {
+          "id": "TARGET-1",
+          "kind": "CANDIDATE",
+          "applicability": "REQUIRED",
+          "reason": "Declared target.",
+          "decisionIds": [
+            "D-scope"
+          ],
+          "evidenceIds": []
+        },
+        {
+          "id": "TARGET-2",
+          "kind": "PUBLISHED_ARTIFACT",
+          "applicability": "N/A",
+          "reason": "No such target in agreed scope.",
+          "decisionIds": [
+            "D-publishedArtifact"
+          ],
+          "evidenceIds": []
+        },
+        {
+          "id": "TARGET-3",
+          "kind": "LIVE_RUNTIME",
+          "applicability": "REQUIRED",
+          "reason": "Declared target.",
+          "decisionIds": [
+            "D-liveRuntime"
+          ],
+          "evidenceIds": []
+        }
+      ],
+      "navigation": {
+        "advisory": true,
+        "paths": [
+          "src/",
+          "tests/",
+          "docs/"
+        ]
+      }
+    }
+  },
+  {
+    "expectedRisk": "CRITICAL",
+    "plan": {
+      "schemaVersion": "1.0.0",
+      "identity": {
+        "id": "regulated",
+        "locale": "tr",
+        "title": "Düzenlemeye tabi kayıt aracı",
+        "owner": "fixture-owner",
+        "updatedAt": "2026-12-15T12:00:00+03:00"
+      },
+      "scope": {
+        "goal": "Yalnız açıkça yetkilendirilmiş maskeli kayıtları dışa aktar",
+        "allow": [
+          "src/",
+          "tests/",
+          "docs/"
+        ],
+        "deny": [
+          "production/",
+          "secrets/"
+        ],
+        "surfaces": [
+          "regulated"
+        ],
+        "changeBudget": {
+          "maxFiles": 12,
+          "maxDependencies": 0,
+          "escalation": "Genişleme yazmadan önce sahibin incelemesine sunulur."
+        }
+      },
+      "phase0": {
+        "status": "AGREED",
+        "decisionIds": [
+          "D-scope",
+          "D-brownfield",
+          "D-sensitiveData",
+          "D-regulated",
+          "D-irreversible",
+          "D-externalService",
+          "D-publishedArtifact",
+          "D-liveRuntime",
+          "D-offlineRequired",
+          "D-providerIndependent",
+          "D-paidDependency",
+          "D-integration",
+          "D-largeScale",
+          "D-privilegedAccess",
+          "D-billing",
+          "D-untrustedContent",
+          "D-thirdPartySkills",
+          "D-dataEgress",
+          "D-userInterface",
+          "D-multiPlatform"
+        ],
+        "summary": "Yalnız açıkça yetkilendirilmiş maskeli kayıtları dışa aktar"
+      },
+      "profile": {
+        "projectType": "REGULATED",
+        "userCapability": "MIXED",
+        "features": {
+          "brownfield": {
+            "value": "YES",
+            "decisionId": "D-brownfield"
+          },
+          "sensitiveData": {
+            "value": "YES",
+            "decisionId": "D-sensitiveData"
+          },
+          "regulated": {
+            "value": "YES",
+            "decisionId": "D-regulated"
+          },
+          "irreversible": {
+            "value": "YES",
+            "decisionId": "D-irreversible"
+          },
+          "externalService": {
+            "value": "YES",
+            "decisionId": "D-externalService"
+          },
+          "publishedArtifact": {
+            "value": "NO",
+            "decisionId": "D-publishedArtifact"
+          },
+          "liveRuntime": {
+            "value": "YES",
+            "decisionId": "D-liveRuntime"
+          },
+          "offlineRequired": {
+            "value": "NO",
+            "decisionId": "D-offlineRequired"
+          },
+          "providerIndependent": {
+            "value": "NO",
+            "decisionId": "D-providerIndependent"
+          },
+          "paidDependency": {
+            "value": "NO",
+            "decisionId": "D-paidDependency"
+          },
+          "integration": {
+            "value": "NO",
+            "decisionId": "D-integration"
+          },
+          "largeScale": {
+            "value": "NO",
+            "decisionId": "D-largeScale"
+          },
+          "privilegedAccess": {
+            "value": "YES",
+            "decisionId": "D-privilegedAccess"
+          },
+          "billing": {
+            "value": "NO",
+            "decisionId": "D-billing"
+          },
+          "untrustedContent": {
+            "value": "YES",
+            "decisionId": "D-untrustedContent"
+          },
+          "thirdPartySkills": {
+            "value": "NO",
+            "decisionId": "D-thirdPartySkills"
+          },
+          "dataEgress": {
+            "value": "YES",
+            "decisionId": "D-dataEgress"
+          },
+          "userInterface": {
+            "value": "NO",
+            "decisionId": "D-userInterface"
+          },
+          "multiPlatform": {
+            "value": "NO",
+            "decisionId": "D-multiPlatform"
+          }
+        }
+      },
+      "decisions": [
+        {
+          "id": "D-scope",
+          "topic": "scope",
+          "value": "Yalnız açıkça yetkilendirilmiş maskeli kayıtları dışa aktar",
+          "source": "OWNER",
+          "sourceRef": "fixture:owner-scope",
+          "question": "Hangi sonuç yetkilidir?",
+          "approval": "APPROVED"
+        },
+        {
+          "id": "D-brownfield",
+          "topic": "brownfield",
+          "value": "YES",
+          "source": "OWNER",
+          "sourceRef": "fixture:owner-feature",
+          "question": "Bu özellik geçerli mi: brownfield?",
+          "approval": "APPROVED"
+        },
+        {
+          "id": "D-sensitiveData",
+          "topic": "sensitiveData",
+          "value": "YES",
+          "source": "OWNER",
+          "sourceRef": "fixture:owner-feature",
+          "question": "Bu özellik geçerli mi: sensitiveData?",
+          "approval": "APPROVED"
+        },
+        {
+          "id": "D-regulated",
+          "topic": "regulated",
+          "value": "YES",
+          "source": "OWNER",
+          "sourceRef": "fixture:owner-feature",
+          "question": "Bu özellik geçerli mi: regulated?",
+          "approval": "APPROVED"
+        },
+        {
+          "id": "D-irreversible",
+          "topic": "irreversible",
+          "value": "YES",
+          "source": "OWNER",
+          "sourceRef": "fixture:owner-feature",
+          "question": "Bu özellik geçerli mi: irreversible?",
+          "approval": "APPROVED"
+        },
+        {
+          "id": "D-externalService",
+          "topic": "externalService",
+          "value": "YES",
+          "source": "OWNER",
+          "sourceRef": "fixture:owner-feature",
+          "question": "Bu özellik geçerli mi: externalService?",
+          "approval": "APPROVED"
+        },
+        {
+          "id": "D-publishedArtifact",
+          "topic": "publishedArtifact",
+          "value": "NO",
+          "source": "OWNER",
+          "sourceRef": "fixture:owner-feature",
+          "question": "Bu özellik geçerli mi: publishedArtifact?",
+          "approval": "APPROVED"
+        },
+        {
+          "id": "D-liveRuntime",
+          "topic": "liveRuntime",
+          "value": "YES",
+          "source": "OWNER",
+          "sourceRef": "fixture:owner-feature",
+          "question": "Bu özellik geçerli mi: liveRuntime?",
+          "approval": "APPROVED"
+        },
+        {
+          "id": "D-offlineRequired",
+          "topic": "offlineRequired",
+          "value": "NO",
+          "source": "OWNER",
+          "sourceRef": "fixture:owner-feature",
+          "question": "Bu özellik geçerli mi: offlineRequired?",
+          "approval": "APPROVED"
+        },
+        {
+          "id": "D-providerIndependent",
+          "topic": "providerIndependent",
+          "value": "NO",
+          "source": "OWNER",
+          "sourceRef": "fixture:owner-feature",
+          "question": "Bu özellik geçerli mi: providerIndependent?",
+          "approval": "APPROVED"
+        },
+        {
+          "id": "D-paidDependency",
+          "topic": "paidDependency",
+          "value": "NO",
+          "source": "OWNER",
+          "sourceRef": "fixture:owner-feature",
+          "question": "Bu özellik geçerli mi: paidDependency?",
+          "approval": "APPROVED"
+        },
+        {
+          "id": "D-integration",
+          "topic": "integration",
+          "value": "NO",
+          "source": "OWNER",
+          "sourceRef": "fixture:owner-feature",
+          "question": "Bu özellik geçerli mi: integration?",
+          "approval": "APPROVED"
+        },
+        {
+          "id": "D-largeScale",
+          "topic": "largeScale",
+          "value": "NO",
+          "source": "OWNER",
+          "sourceRef": "fixture:owner-feature",
+          "question": "Bu özellik geçerli mi: largeScale?",
+          "approval": "APPROVED"
+        },
+        {
+          "id": "D-privilegedAccess",
+          "topic": "privilegedAccess",
+          "value": "YES",
+          "source": "OWNER",
+          "sourceRef": "fixture:owner-feature",
+          "question": "Bu özellik geçerli mi: privilegedAccess?",
+          "approval": "APPROVED"
+        },
+        {
+          "id": "D-billing",
+          "topic": "billing",
+          "value": "NO",
+          "source": "OWNER",
+          "sourceRef": "fixture:owner-feature",
+          "question": "Bu özellik geçerli mi: billing?",
+          "approval": "APPROVED"
+        },
+        {
+          "id": "D-untrustedContent",
+          "topic": "untrustedContent",
+          "value": "YES",
+          "source": "OWNER",
+          "sourceRef": "fixture:owner-feature",
+          "question": "Bu özellik geçerli mi: untrustedContent?",
+          "approval": "APPROVED"
+        },
+        {
+          "id": "D-thirdPartySkills",
+          "topic": "thirdPartySkills",
+          "value": "NO",
+          "source": "OWNER",
+          "sourceRef": "fixture:owner-feature",
+          "question": "Bu özellik geçerli mi: thirdPartySkills?",
+          "approval": "APPROVED"
+        },
+        {
+          "id": "D-dataEgress",
+          "topic": "dataEgress",
+          "value": "YES",
+          "source": "OWNER",
+          "sourceRef": "fixture:owner-feature",
+          "question": "Bu özellik geçerli mi: dataEgress?",
+          "approval": "APPROVED"
+        },
+        {
+          "id": "D-userInterface",
+          "topic": "userInterface",
+          "value": "NO",
+          "source": "OWNER",
+          "sourceRef": "fixture:owner-feature",
+          "question": "Bu özellik geçerli mi: userInterface?",
+          "approval": "APPROVED"
+        },
+        {
+          "id": "D-multiPlatform",
+          "topic": "multiPlatform",
+          "value": "NO",
+          "source": "OWNER",
+          "sourceRef": "fixture:owner-feature",
+          "question": "Bu özellik geçerli mi: multiPlatform?",
+          "approval": "APPROVED"
+        }
+      ],
+      "requirements": [
+        {
+          "id": "REQ-1",
+          "description": "Yalnız açıkça yetkilendirilmiş maskeli kayıtları dışa aktar",
+          "acceptance": [
+            {
+              "id": "AC-1",
+              "description": "Reddedilen dışa aktarımı, maskelemeyi, yetkiyi ve kurtarmayı doğrula",
+              "testIds": [
+                "TEST-1"
+              ]
+            }
+          ],
+          "decisionIds": [
+            "D-scope"
+          ],
+          "discovered": false
+        }
+      ],
+      "children": [
+        {
+          "id": "CH-1",
+          "priority": 1,
+          "scope": [
+            "src/",
+            "tests/",
+            "docs/"
+          ],
+          "requirements": [
+            "REQ-1"
+          ],
+          "dependsOn": [],
+          "risks": [
+            "RISK-1"
+          ],
+          "approvals": [
+            "D-scope"
+          ],
+          "taskIds": [
+            "TASK-1"
+          ],
+          "acceptance": [
+            "Reddedilen dışa aktarımı, maskelemeyi, yetkiyi ve kurtarmayı doğrula"
+          ],
+          "testStrategy": [
+            "Reddedilen dışa aktarımı, maskelemeyi, yetkiyi ve kurtarmayı doğrula"
+          ],
+          "rollback": "Faz snapshot'ını geri yükle; kullanıcı değişikliklerini koru."
+        }
+      ],
+      "tasks": [
+        {
+          "id": "TASK-1",
+          "childId": "CH-1",
+          "description": "Yalnız açıkça yetkilendirilmiş maskeli kayıtları dışa aktar",
+          "requirementIds": [
+            "REQ-1"
+          ],
+          "dependsOn": [],
+          "implementationPaths": [
+            "src/feature"
+          ],
+          "testIds": [
+            "TEST-1"
+          ],
+          "docPaths": [
+            "docs/usage.md"
+          ],
+          "gateIds": [
+            "G-SCOPE",
+            "G-PLAN",
+            "G-SNAPSHOT",
+            "G-TEST",
+            "G-EVIDENCE",
+            "G-AUTHORITY",
+            "G-LEGACY",
+            "G-PRIVACY",
+            "G-COMPLIANCE",
+            "G-ROLLBACK",
+            "G-EXTERNAL",
+            "G-RUNTIME",
+            "G-ACCESS",
+            "G-TRUST"
+          ],
+          "status": "PENDING",
+          "evidenceIds": []
+        }
+      ],
+      "gates": [
+        {
+          "id": "G-SCOPE",
+          "applicability": "REQUIRED",
+          "reason": "Mutabık kalınan kapsam veya beyan edilen özellik için geçerli.",
+          "decisionIds": [
+            "D-scope"
+          ],
+          "status": "NOT_RUN",
+          "evidenceIds": []
+        },
+        {
+          "id": "G-PLAN",
+          "applicability": "REQUIRED",
+          "reason": "Mutabık kalınan kapsam veya beyan edilen özellik için geçerli.",
+          "decisionIds": [
+            "D-scope"
+          ],
+          "status": "NOT_RUN",
+          "evidenceIds": []
+        },
+        {
+          "id": "G-SNAPSHOT",
+          "applicability": "REQUIRED",
+          "reason": "Mutabık kalınan kapsam veya beyan edilen özellik için geçerli.",
+          "decisionIds": [
+            "D-scope"
+          ],
+          "status": "NOT_RUN",
+          "evidenceIds": []
+        },
+        {
+          "id": "G-TEST",
+          "applicability": "REQUIRED",
+          "reason": "Mutabık kalınan kapsam veya beyan edilen özellik için geçerli.",
+          "decisionIds": [
+            "D-scope"
+          ],
+          "status": "NOT_RUN",
+          "evidenceIds": []
+        },
+        {
+          "id": "G-EVIDENCE",
+          "applicability": "REQUIRED",
+          "reason": "Mutabık kalınan kapsam veya beyan edilen özellik için geçerli.",
+          "decisionIds": [
+            "D-scope"
+          ],
+          "status": "NOT_RUN",
+          "evidenceIds": []
+        },
+        {
+          "id": "G-AUTHORITY",
+          "applicability": "REQUIRED",
+          "reason": "Mutabık kalınan kapsam veya beyan edilen özellik için geçerli.",
+          "decisionIds": [
+            "D-scope"
+          ],
+          "status": "NOT_RUN",
+          "evidenceIds": []
+        },
+        {
+          "id": "G-LEGACY",
+          "applicability": "REQUIRED",
+          "reason": "Mutabık kalınan kapsam veya beyan edilen özellik için geçerli.",
+          "decisionIds": [
+            "D-brownfield"
+          ],
+          "status": "NOT_RUN",
+          "evidenceIds": []
+        },
+        {
+          "id": "G-PRIVACY",
+          "applicability": "REQUIRED",
+          "reason": "Mutabık kalınan kapsam veya beyan edilen özellik için geçerli.",
+          "decisionIds": [
+            "D-sensitiveData",
+            "D-regulated",
+            "D-dataEgress"
+          ],
+          "status": "NOT_RUN",
+          "evidenceIds": []
+        },
+        {
+          "id": "G-COMPLIANCE",
+          "applicability": "REQUIRED",
+          "reason": "Mutabık kalınan kapsam veya beyan edilen özellik için geçerli.",
+          "decisionIds": [
+            "D-regulated"
+          ],
+          "status": "NOT_RUN",
+          "evidenceIds": []
+        },
+        {
+          "id": "G-ROLLBACK",
+          "applicability": "REQUIRED",
+          "reason": "Mutabık kalınan kapsam veya beyan edilen özellik için geçerli.",
+          "decisionIds": [
+            "D-brownfield",
+            "D-irreversible",
+            "D-liveRuntime"
+          ],
+          "status": "NOT_RUN",
+          "evidenceIds": []
+        },
+        {
+          "id": "G-EXTERNAL",
+          "applicability": "REQUIRED",
+          "reason": "Mutabık kalınan kapsam veya beyan edilen özellik için geçerli.",
+          "decisionIds": [
+            "D-externalService",
+            "D-integration",
+            "D-dataEgress"
+          ],
+          "status": "NOT_RUN",
+          "evidenceIds": []
+        },
+        {
+          "id": "G-PACKAGE",
+          "applicability": "N/A",
+          "reason": "Tetikleyen özelliklerin tamamı açıkça reddedildi.",
+          "decisionIds": [
+            "D-publishedArtifact"
+          ],
+          "status": "N/A",
+          "evidenceIds": []
+        },
+        {
+          "id": "G-RUNTIME",
+          "applicability": "REQUIRED",
+          "reason": "Mutabık kalınan kapsam veya beyan edilen özellik için geçerli.",
+          "decisionIds": [
+            "D-liveRuntime"
+          ],
+          "status": "NOT_RUN",
+          "evidenceIds": []
+        },
+        {
+          "id": "G-OFFLINE",
+          "applicability": "N/A",
+          "reason": "Tetikleyen özelliklerin tamamı açıkça reddedildi.",
+          "decisionIds": [
+            "D-offlineRequired",
+            "D-providerIndependent"
+          ],
+          "status": "N/A",
+          "evidenceIds": []
+        },
+        {
+          "id": "G-COST",
+          "applicability": "N/A",
+          "reason": "Tetikleyen özelliklerin tamamı açıkça reddedildi.",
+          "decisionIds": [
+            "D-paidDependency",
+            "D-billing"
+          ],
+          "status": "N/A",
+          "evidenceIds": []
+        },
+        {
+          "id": "G-ACCESS",
+          "applicability": "REQUIRED",
+          "reason": "Mutabık kalınan kapsam veya beyan edilen özellik için geçerli.",
+          "decisionIds": [
+            "D-privilegedAccess"
+          ],
+          "status": "NOT_RUN",
+          "evidenceIds": []
+        },
+        {
+          "id": "G-TRUST",
+          "applicability": "REQUIRED",
+          "reason": "Mutabık kalınan kapsam veya beyan edilen özellik için geçerli.",
+          "decisionIds": [
+            "D-untrustedContent",
+            "D-thirdPartySkills"
+          ],
+          "status": "NOT_RUN",
+          "evidenceIds": []
+        },
+        {
+          "id": "G-SCALE",
+          "applicability": "N/A",
+          "reason": "Tetikleyen özelliklerin tamamı açıkça reddedildi.",
+          "decisionIds": [
+            "D-largeScale"
+          ],
+          "status": "N/A",
+          "evidenceIds": []
+        },
+        {
+          "id": "G-A11Y",
+          "applicability": "N/A",
+          "reason": "Tetikleyen özelliklerin tamamı açıkça reddedildi.",
+          "decisionIds": [
+            "D-userInterface"
+          ],
+          "status": "N/A",
+          "evidenceIds": []
+        },
+        {
+          "id": "G-PLATFORM",
+          "applicability": "N/A",
+          "reason": "Tetikleyen özelliklerin tamamı açıkça reddedildi.",
+          "decisionIds": [
+            "D-multiPlatform"
+          ],
+          "status": "N/A",
+          "evidenceIds": []
+        }
+      ],
+      "risks": [
+        {
+          "id": "RISK-1",
+          "description": "Regresyon veya yetkisiz değişiklik",
+          "mitigation": "Reddedilen dışa aktarımı, maskelemeyi, yetkiyi ve kurtarmayı doğrula",
+          "decisionIds": [
+            "D-scope"
+          ],
+          "status": "OPEN"
+        }
+      ],
+      "tests": [
+        {
+          "id": "TEST-1",
+          "description": "Reddedilen dışa aktarımı, maskelemeyi, yetkiyi ve kurtarmayı doğrula",
+          "command": "Projeye özel kabul testi; çalıştırmadan önce kesin runner bağla.",
+          "expected": "Reddedilen dışa aktarımı, maskelemeyi, yetkiyi ve kurtarmayı doğrula",
+          "kind": "RELATED",
+          "requirementIds": [
+            "REQ-1"
+          ]
+        }
+      ],
+      "evidence": [],
+      "waivers": [],
+      "targets": [
+        {
+          "id": "TARGET-0",
+          "kind": "SOURCE",
+          "applicability": "REQUIRED",
+          "reason": "Beyan edilen hedef.",
+          "decisionIds": [
+            "D-scope"
+          ],
+          "evidenceIds": []
+        },
+        {
+          "id": "TARGET-1",
+          "kind": "CANDIDATE",
+          "applicability": "REQUIRED",
+          "reason": "Beyan edilen hedef.",
+          "decisionIds": [
+            "D-scope"
+          ],
+          "evidenceIds": []
+        },
+        {
+          "id": "TARGET-2",
+          "kind": "PUBLISHED_ARTIFACT",
+          "applicability": "N/A",
+          "reason": "Mutabık kapsamda böyle hedef yok.",
+          "decisionIds": [
+            "D-publishedArtifact"
+          ],
+          "evidenceIds": []
+        },
+        {
+          "id": "TARGET-3",
+          "kind": "LIVE_RUNTIME",
+          "applicability": "REQUIRED",
+          "reason": "Beyan edilen hedef.",
+          "decisionIds": [
+            "D-liveRuntime"
+          ],
+          "evidenceIds": []
+        }
+      ],
+      "navigation": {
+        "advisory": true,
+        "paths": [
+          "src/",
+          "tests/",
+          "docs/"
+        ]
+      }
+    }
+  },
+  {
+    "expectedRisk": "HIGH",
+    "plan": {
+      "schemaVersion": "1.0.0",
+      "identity": {
+        "id": "multi-platform",
+        "locale": "en",
+        "title": "Desktop and mobile notes",
+        "owner": "fixture-owner",
+        "updatedAt": "2026-12-15T12:00:00+03:00"
+      },
+      "scope": {
+        "goal": "Open the same local note on both supported platforms",
+        "allow": [
+          "src/",
+          "tests/",
+          "docs/"
+        ],
+        "deny": [
+          "production/",
+          "secrets/"
+        ],
+        "surfaces": [
+          "multi-platform"
+        ],
+        "changeBudget": {
+          "maxFiles": 12,
+          "maxDependencies": 0,
+          "escalation": "Owner reviews expansion before writes."
+        }
+      },
+      "phase0": {
+        "status": "AGREED",
+        "decisionIds": [
+          "D-scope",
+          "D-brownfield",
+          "D-sensitiveData",
+          "D-regulated",
+          "D-irreversible",
+          "D-externalService",
+          "D-publishedArtifact",
+          "D-liveRuntime",
+          "D-offlineRequired",
+          "D-providerIndependent",
+          "D-paidDependency",
+          "D-integration",
+          "D-largeScale",
+          "D-privilegedAccess",
+          "D-billing",
+          "D-untrustedContent",
+          "D-thirdPartySkills",
+          "D-dataEgress",
+          "D-userInterface",
+          "D-multiPlatform"
+        ],
+        "summary": "Open the same local note on both supported platforms"
+      },
+      "profile": {
+        "projectType": "ENTERPRISE",
+        "userCapability": "EXPERIENCED",
+        "features": {
+          "brownfield": {
+            "value": "NO",
+            "decisionId": "D-brownfield"
+          },
+          "sensitiveData": {
+            "value": "NO",
+            "decisionId": "D-sensitiveData"
+          },
+          "regulated": {
+            "value": "NO",
+            "decisionId": "D-regulated"
+          },
+          "irreversible": {
+            "value": "NO",
+            "decisionId": "D-irreversible"
+          },
+          "externalService": {
+            "value": "NO",
+            "decisionId": "D-externalService"
+          },
+          "publishedArtifact": {
+            "value": "YES",
+            "decisionId": "D-publishedArtifact"
+          },
+          "liveRuntime": {
+            "value": "NO",
+            "decisionId": "D-liveRuntime"
+          },
+          "offlineRequired": {
+            "value": "YES",
+            "decisionId": "D-offlineRequired"
+          },
+          "providerIndependent": {
+            "value": "YES",
+            "decisionId": "D-providerIndependent"
+          },
+          "paidDependency": {
+            "value": "NO",
+            "decisionId": "D-paidDependency"
+          },
+          "integration": {
+            "value": "YES",
+            "decisionId": "D-integration"
+          },
+          "largeScale": {
+            "value": "YES",
+            "decisionId": "D-largeScale"
+          },
+          "privilegedAccess": {
+            "value": "NO",
+            "decisionId": "D-privilegedAccess"
+          },
+          "billing": {
+            "value": "NO",
+            "decisionId": "D-billing"
+          },
+          "untrustedContent": {
+            "value": "NO",
+            "decisionId": "D-untrustedContent"
+          },
+          "thirdPartySkills": {
+            "value": "NO",
+            "decisionId": "D-thirdPartySkills"
+          },
+          "dataEgress": {
+            "value": "NO",
+            "decisionId": "D-dataEgress"
+          },
+          "userInterface": {
+            "value": "YES",
+            "decisionId": "D-userInterface"
+          },
+          "multiPlatform": {
+            "value": "YES",
+            "decisionId": "D-multiPlatform"
+          }
+        }
+      },
+      "decisions": [
+        {
+          "id": "D-scope",
+          "topic": "scope",
+          "value": "Open the same local note on both supported platforms",
+          "source": "OWNER",
+          "sourceRef": "fixture:owner-scope",
+          "question": "What outcome is authorized?",
+          "approval": "APPROVED"
+        },
+        {
+          "id": "D-brownfield",
+          "topic": "brownfield",
+          "value": "NO",
+          "source": "OWNER",
+          "sourceRef": "fixture:owner-feature",
+          "question": "Does this feature apply: brownfield?",
+          "approval": "APPROVED"
+        },
+        {
+          "id": "D-sensitiveData",
+          "topic": "sensitiveData",
+          "value": "NO",
+          "source": "OWNER",
+          "sourceRef": "fixture:owner-feature",
+          "question": "Does this feature apply: sensitiveData?",
+          "approval": "APPROVED"
+        },
+        {
+          "id": "D-regulated",
+          "topic": "regulated",
+          "value": "NO",
+          "source": "OWNER",
+          "sourceRef": "fixture:owner-feature",
+          "question": "Does this feature apply: regulated?",
+          "approval": "APPROVED"
+        },
+        {
+          "id": "D-irreversible",
+          "topic": "irreversible",
+          "value": "NO",
+          "source": "OWNER",
+          "sourceRef": "fixture:owner-feature",
+          "question": "Does this feature apply: irreversible?",
+          "approval": "APPROVED"
+        },
+        {
+          "id": "D-externalService",
+          "topic": "externalService",
+          "value": "NO",
+          "source": "OWNER",
+          "sourceRef": "fixture:owner-feature",
+          "question": "Does this feature apply: externalService?",
+          "approval": "APPROVED"
+        },
+        {
+          "id": "D-publishedArtifact",
+          "topic": "publishedArtifact",
+          "value": "YES",
+          "source": "OWNER",
+          "sourceRef": "fixture:owner-feature",
+          "question": "Does this feature apply: publishedArtifact?",
+          "approval": "APPROVED"
+        },
+        {
+          "id": "D-liveRuntime",
+          "topic": "liveRuntime",
+          "value": "NO",
+          "source": "OWNER",
+          "sourceRef": "fixture:owner-feature",
+          "question": "Does this feature apply: liveRuntime?",
+          "approval": "APPROVED"
+        },
+        {
+          "id": "D-offlineRequired",
+          "topic": "offlineRequired",
+          "value": "YES",
+          "source": "OWNER",
+          "sourceRef": "fixture:owner-feature",
+          "question": "Does this feature apply: offlineRequired?",
+          "approval": "APPROVED"
+        },
+        {
+          "id": "D-providerIndependent",
+          "topic": "providerIndependent",
+          "value": "YES",
+          "source": "OWNER",
+          "sourceRef": "fixture:owner-feature",
+          "question": "Does this feature apply: providerIndependent?",
+          "approval": "APPROVED"
+        },
+        {
+          "id": "D-paidDependency",
+          "topic": "paidDependency",
+          "value": "NO",
+          "source": "OWNER",
+          "sourceRef": "fixture:owner-feature",
+          "question": "Does this feature apply: paidDependency?",
+          "approval": "APPROVED"
+        },
+        {
+          "id": "D-integration",
+          "topic": "integration",
+          "value": "YES",
+          "source": "OWNER",
+          "sourceRef": "fixture:owner-feature",
+          "question": "Does this feature apply: integration?",
+          "approval": "APPROVED"
+        },
+        {
+          "id": "D-largeScale",
+          "topic": "largeScale",
+          "value": "YES",
+          "source": "OWNER",
+          "sourceRef": "fixture:owner-feature",
+          "question": "Does this feature apply: largeScale?",
+          "approval": "APPROVED"
+        },
+        {
+          "id": "D-privilegedAccess",
+          "topic": "privilegedAccess",
+          "value": "NO",
+          "source": "OWNER",
+          "sourceRef": "fixture:owner-feature",
+          "question": "Does this feature apply: privilegedAccess?",
+          "approval": "APPROVED"
+        },
+        {
+          "id": "D-billing",
+          "topic": "billing",
+          "value": "NO",
+          "source": "OWNER",
+          "sourceRef": "fixture:owner-feature",
+          "question": "Does this feature apply: billing?",
+          "approval": "APPROVED"
+        },
+        {
+          "id": "D-untrustedContent",
+          "topic": "untrustedContent",
+          "value": "NO",
+          "source": "OWNER",
+          "sourceRef": "fixture:owner-feature",
+          "question": "Does this feature apply: untrustedContent?",
+          "approval": "APPROVED"
+        },
+        {
+          "id": "D-thirdPartySkills",
+          "topic": "thirdPartySkills",
+          "value": "NO",
+          "source": "OWNER",
+          "sourceRef": "fixture:owner-feature",
+          "question": "Does this feature apply: thirdPartySkills?",
+          "approval": "APPROVED"
+        },
+        {
+          "id": "D-dataEgress",
+          "topic": "dataEgress",
+          "value": "NO",
+          "source": "OWNER",
+          "sourceRef": "fixture:owner-feature",
+          "question": "Does this feature apply: dataEgress?",
+          "approval": "APPROVED"
+        },
+        {
+          "id": "D-userInterface",
+          "topic": "userInterface",
+          "value": "YES",
+          "source": "OWNER",
+          "sourceRef": "fixture:owner-feature",
+          "question": "Does this feature apply: userInterface?",
+          "approval": "APPROVED"
+        },
+        {
+          "id": "D-multiPlatform",
+          "topic": "multiPlatform",
+          "value": "YES",
+          "source": "OWNER",
+          "sourceRef": "fixture:owner-feature",
+          "question": "Does this feature apply: multiPlatform?",
+          "approval": "APPROVED"
+        }
+      ],
+      "requirements": [
+        {
+          "id": "REQ-1",
+          "description": "Open the same local note on both supported platforms",
+          "acceptance": [
+            {
+              "id": "AC-1",
+              "description": "Check keyboard access, offline behavior and package content",
+              "testIds": [
+                "TEST-1"
+              ]
+            }
+          ],
+          "decisionIds": [
+            "D-scope"
+          ],
+          "discovered": false
+        }
+      ],
+      "children": [
+        {
+          "id": "CH-1",
+          "priority": 1,
+          "scope": [
+            "src/",
+            "tests/",
+            "docs/"
+          ],
+          "requirements": [
+            "REQ-1"
+          ],
+          "dependsOn": [],
+          "risks": [
+            "RISK-1"
+          ],
+          "approvals": [
+            "D-scope"
+          ],
+          "taskIds": [
+            "TASK-1"
+          ],
+          "acceptance": [
+            "Check keyboard access, offline behavior and package content"
+          ],
+          "testStrategy": [
+            "Check keyboard access, offline behavior and package content"
+          ],
+          "rollback": "Restore the phase snapshot; preserve user changes."
+        }
+      ],
+      "tasks": [
+        {
+          "id": "TASK-1",
+          "childId": "CH-1",
+          "description": "Open the same local note on both supported platforms",
+          "requirementIds": [
+            "REQ-1"
+          ],
+          "dependsOn": [],
+          "implementationPaths": [
+            "src/feature"
+          ],
+          "testIds": [
+            "TEST-1"
+          ],
+          "docPaths": [
+            "docs/usage.md"
+          ],
+          "gateIds": [
+            "G-SCOPE",
+            "G-PLAN",
+            "G-SNAPSHOT",
+            "G-TEST",
+            "G-EVIDENCE",
+            "G-AUTHORITY",
+            "G-EXTERNAL",
+            "G-PACKAGE",
+            "G-OFFLINE",
+            "G-SCALE",
+            "G-A11Y",
+            "G-PLATFORM"
+          ],
+          "status": "PENDING",
+          "evidenceIds": []
+        }
+      ],
+      "gates": [
+        {
+          "id": "G-SCOPE",
+          "applicability": "REQUIRED",
+          "reason": "Applicable to the agreed scope or declared feature.",
+          "decisionIds": [
+            "D-scope"
+          ],
+          "status": "NOT_RUN",
+          "evidenceIds": []
+        },
+        {
+          "id": "G-PLAN",
+          "applicability": "REQUIRED",
+          "reason": "Applicable to the agreed scope or declared feature.",
+          "decisionIds": [
+            "D-scope"
+          ],
+          "status": "NOT_RUN",
+          "evidenceIds": []
+        },
+        {
+          "id": "G-SNAPSHOT",
+          "applicability": "REQUIRED",
+          "reason": "Applicable to the agreed scope or declared feature.",
+          "decisionIds": [
+            "D-scope"
+          ],
+          "status": "NOT_RUN",
+          "evidenceIds": []
+        },
+        {
+          "id": "G-TEST",
+          "applicability": "REQUIRED",
+          "reason": "Applicable to the agreed scope or declared feature.",
+          "decisionIds": [
+            "D-scope"
+          ],
+          "status": "NOT_RUN",
+          "evidenceIds": []
+        },
+        {
+          "id": "G-EVIDENCE",
+          "applicability": "REQUIRED",
+          "reason": "Applicable to the agreed scope or declared feature.",
+          "decisionIds": [
+            "D-scope"
+          ],
+          "status": "NOT_RUN",
+          "evidenceIds": []
+        },
+        {
+          "id": "G-AUTHORITY",
+          "applicability": "REQUIRED",
+          "reason": "Applicable to the agreed scope or declared feature.",
+          "decisionIds": [
+            "D-scope"
+          ],
+          "status": "NOT_RUN",
+          "evidenceIds": []
+        },
+        {
+          "id": "G-LEGACY",
+          "applicability": "N/A",
+          "reason": "All triggering features were explicitly declined.",
+          "decisionIds": [
+            "D-brownfield"
+          ],
+          "status": "N/A",
+          "evidenceIds": []
+        },
+        {
+          "id": "G-PRIVACY",
+          "applicability": "N/A",
+          "reason": "All triggering features were explicitly declined.",
+          "decisionIds": [
+            "D-sensitiveData",
+            "D-regulated",
+            "D-dataEgress"
+          ],
+          "status": "N/A",
+          "evidenceIds": []
+        },
+        {
+          "id": "G-COMPLIANCE",
+          "applicability": "N/A",
+          "reason": "All triggering features were explicitly declined.",
+          "decisionIds": [
+            "D-regulated"
+          ],
+          "status": "N/A",
+          "evidenceIds": []
+        },
+        {
+          "id": "G-ROLLBACK",
+          "applicability": "N/A",
+          "reason": "All triggering features were explicitly declined.",
+          "decisionIds": [
+            "D-brownfield",
+            "D-irreversible",
+            "D-liveRuntime"
+          ],
+          "status": "N/A",
+          "evidenceIds": []
+        },
+        {
+          "id": "G-EXTERNAL",
+          "applicability": "REQUIRED",
+          "reason": "Applicable to the agreed scope or declared feature.",
+          "decisionIds": [
+            "D-externalService",
+            "D-integration",
+            "D-dataEgress"
+          ],
+          "status": "NOT_RUN",
+          "evidenceIds": []
+        },
+        {
+          "id": "G-PACKAGE",
+          "applicability": "REQUIRED",
+          "reason": "Applicable to the agreed scope or declared feature.",
+          "decisionIds": [
+            "D-publishedArtifact"
+          ],
+          "status": "NOT_RUN",
+          "evidenceIds": []
+        },
+        {
+          "id": "G-RUNTIME",
+          "applicability": "N/A",
+          "reason": "All triggering features were explicitly declined.",
+          "decisionIds": [
+            "D-liveRuntime"
+          ],
+          "status": "N/A",
+          "evidenceIds": []
+        },
+        {
+          "id": "G-OFFLINE",
+          "applicability": "REQUIRED",
+          "reason": "Applicable to the agreed scope or declared feature.",
+          "decisionIds": [
+            "D-offlineRequired",
+            "D-providerIndependent"
+          ],
+          "status": "NOT_RUN",
+          "evidenceIds": []
+        },
+        {
+          "id": "G-COST",
+          "applicability": "N/A",
+          "reason": "All triggering features were explicitly declined.",
+          "decisionIds": [
+            "D-paidDependency",
+            "D-billing"
+          ],
+          "status": "N/A",
+          "evidenceIds": []
+        },
+        {
+          "id": "G-ACCESS",
+          "applicability": "N/A",
+          "reason": "All triggering features were explicitly declined.",
+          "decisionIds": [
+            "D-privilegedAccess"
+          ],
+          "status": "N/A",
+          "evidenceIds": []
+        },
+        {
+          "id": "G-TRUST",
+          "applicability": "N/A",
+          "reason": "All triggering features were explicitly declined.",
+          "decisionIds": [
+            "D-untrustedContent",
+            "D-thirdPartySkills"
+          ],
+          "status": "N/A",
+          "evidenceIds": []
+        },
+        {
+          "id": "G-SCALE",
+          "applicability": "REQUIRED",
+          "reason": "Applicable to the agreed scope or declared feature.",
+          "decisionIds": [
+            "D-largeScale"
+          ],
+          "status": "NOT_RUN",
+          "evidenceIds": []
+        },
+        {
+          "id": "G-A11Y",
+          "applicability": "REQUIRED",
+          "reason": "Applicable to the agreed scope or declared feature.",
+          "decisionIds": [
+            "D-userInterface"
+          ],
+          "status": "NOT_RUN",
+          "evidenceIds": []
+        },
+        {
+          "id": "G-PLATFORM",
+          "applicability": "REQUIRED",
+          "reason": "Applicable to the agreed scope or declared feature.",
+          "decisionIds": [
+            "D-multiPlatform"
+          ],
+          "status": "NOT_RUN",
+          "evidenceIds": []
+        }
+      ],
+      "risks": [
+        {
+          "id": "RISK-1",
+          "description": "Regression or unauthorized change",
+          "mitigation": "Check keyboard access, offline behavior and package content",
+          "decisionIds": [
+            "D-scope"
+          ],
+          "status": "OPEN"
+        }
+      ],
+      "tests": [
+        {
+          "id": "TEST-1",
+          "description": "Check keyboard access, offline behavior and package content",
+          "command": "Project-specific acceptance test; bind exact runner before execution.",
+          "expected": "Check keyboard access, offline behavior and package content",
+          "kind": "RELATED",
+          "requirementIds": [
+            "REQ-1"
+          ]
+        }
+      ],
+      "evidence": [],
+      "waivers": [],
+      "targets": [
+        {
+          "id": "TARGET-0",
+          "kind": "SOURCE",
+          "applicability": "REQUIRED",
+          "reason": "Declared target.",
+          "decisionIds": [
+            "D-scope"
+          ],
+          "evidenceIds": []
+        },
+        {
+          "id": "TARGET-1",
+          "kind": "CANDIDATE",
+          "applicability": "REQUIRED",
+          "reason": "Declared target.",
+          "decisionIds": [
+            "D-scope"
+          ],
+          "evidenceIds": []
+        },
+        {
+          "id": "TARGET-2",
+          "kind": "PUBLISHED_ARTIFACT",
+          "applicability": "REQUIRED",
+          "reason": "Declared target.",
+          "decisionIds": [
+            "D-publishedArtifact"
+          ],
+          "evidenceIds": []
+        },
+        {
+          "id": "TARGET-3",
+          "kind": "LIVE_RUNTIME",
+          "applicability": "N/A",
+          "reason": "No such target in agreed scope.",
+          "decisionIds": [
+            "D-liveRuntime"
+          ],
+          "evidenceIds": []
+        }
+      ],
+      "navigation": {
+        "advisory": true,
+        "paths": [
+          "src/",
+          "tests/",
+          "docs/"
+        ]
+      }
+    }
+  },
+  {
+    "expectedRisk": "HIGH",
+    "plan": {
+      "schemaVersion": "1.0.0",
+      "identity": {
+        "id": "multi-platform",
+        "locale": "tr",
+        "title": "Masaüstü ve mobil notlar",
+        "owner": "fixture-owner",
+        "updatedAt": "2026-12-15T12:00:00+03:00"
+      },
+      "scope": {
+        "goal": "Aynı yerel notu desteklenen iki platformda aç",
+        "allow": [
+          "src/",
+          "tests/",
+          "docs/"
+        ],
+        "deny": [
+          "production/",
+          "secrets/"
+        ],
+        "surfaces": [
+          "multi-platform"
+        ],
+        "changeBudget": {
+          "maxFiles": 12,
+          "maxDependencies": 0,
+          "escalation": "Genişleme yazmadan önce sahibin incelemesine sunulur."
+        }
+      },
+      "phase0": {
+        "status": "AGREED",
+        "decisionIds": [
+          "D-scope",
+          "D-brownfield",
+          "D-sensitiveData",
+          "D-regulated",
+          "D-irreversible",
+          "D-externalService",
+          "D-publishedArtifact",
+          "D-liveRuntime",
+          "D-offlineRequired",
+          "D-providerIndependent",
+          "D-paidDependency",
+          "D-integration",
+          "D-largeScale",
+          "D-privilegedAccess",
+          "D-billing",
+          "D-untrustedContent",
+          "D-thirdPartySkills",
+          "D-dataEgress",
+          "D-userInterface",
+          "D-multiPlatform"
+        ],
+        "summary": "Aynı yerel notu desteklenen iki platformda aç"
+      },
+      "profile": {
+        "projectType": "ENTERPRISE",
+        "userCapability": "EXPERIENCED",
+        "features": {
+          "brownfield": {
+            "value": "NO",
+            "decisionId": "D-brownfield"
+          },
+          "sensitiveData": {
+            "value": "NO",
+            "decisionId": "D-sensitiveData"
+          },
+          "regulated": {
+            "value": "NO",
+            "decisionId": "D-regulated"
+          },
+          "irreversible": {
+            "value": "NO",
+            "decisionId": "D-irreversible"
+          },
+          "externalService": {
+            "value": "NO",
+            "decisionId": "D-externalService"
+          },
+          "publishedArtifact": {
+            "value": "YES",
+            "decisionId": "D-publishedArtifact"
+          },
+          "liveRuntime": {
+            "value": "NO",
+            "decisionId": "D-liveRuntime"
+          },
+          "offlineRequired": {
+            "value": "YES",
+            "decisionId": "D-offlineRequired"
+          },
+          "providerIndependent": {
+            "value": "YES",
+            "decisionId": "D-providerIndependent"
+          },
+          "paidDependency": {
+            "value": "NO",
+            "decisionId": "D-paidDependency"
+          },
+          "integration": {
+            "value": "YES",
+            "decisionId": "D-integration"
+          },
+          "largeScale": {
+            "value": "YES",
+            "decisionId": "D-largeScale"
+          },
+          "privilegedAccess": {
+            "value": "NO",
+            "decisionId": "D-privilegedAccess"
+          },
+          "billing": {
+            "value": "NO",
+            "decisionId": "D-billing"
+          },
+          "untrustedContent": {
+            "value": "NO",
+            "decisionId": "D-untrustedContent"
+          },
+          "thirdPartySkills": {
+            "value": "NO",
+            "decisionId": "D-thirdPartySkills"
+          },
+          "dataEgress": {
+            "value": "NO",
+            "decisionId": "D-dataEgress"
+          },
+          "userInterface": {
+            "value": "YES",
+            "decisionId": "D-userInterface"
+          },
+          "multiPlatform": {
+            "value": "YES",
+            "decisionId": "D-multiPlatform"
+          }
+        }
+      },
+      "decisions": [
+        {
+          "id": "D-scope",
+          "topic": "scope",
+          "value": "Aynı yerel notu desteklenen iki platformda aç",
+          "source": "OWNER",
+          "sourceRef": "fixture:owner-scope",
+          "question": "Hangi sonuç yetkilidir?",
+          "approval": "APPROVED"
+        },
+        {
+          "id": "D-brownfield",
+          "topic": "brownfield",
+          "value": "NO",
+          "source": "OWNER",
+          "sourceRef": "fixture:owner-feature",
+          "question": "Bu özellik geçerli mi: brownfield?",
+          "approval": "APPROVED"
+        },
+        {
+          "id": "D-sensitiveData",
+          "topic": "sensitiveData",
+          "value": "NO",
+          "source": "OWNER",
+          "sourceRef": "fixture:owner-feature",
+          "question": "Bu özellik geçerli mi: sensitiveData?",
+          "approval": "APPROVED"
+        },
+        {
+          "id": "D-regulated",
+          "topic": "regulated",
+          "value": "NO",
+          "source": "OWNER",
+          "sourceRef": "fixture:owner-feature",
+          "question": "Bu özellik geçerli mi: regulated?",
+          "approval": "APPROVED"
+        },
+        {
+          "id": "D-irreversible",
+          "topic": "irreversible",
+          "value": "NO",
+          "source": "OWNER",
+          "sourceRef": "fixture:owner-feature",
+          "question": "Bu özellik geçerli mi: irreversible?",
+          "approval": "APPROVED"
+        },
+        {
+          "id": "D-externalService",
+          "topic": "externalService",
+          "value": "NO",
+          "source": "OWNER",
+          "sourceRef": "fixture:owner-feature",
+          "question": "Bu özellik geçerli mi: externalService?",
+          "approval": "APPROVED"
+        },
+        {
+          "id": "D-publishedArtifact",
+          "topic": "publishedArtifact",
+          "value": "YES",
+          "source": "OWNER",
+          "sourceRef": "fixture:owner-feature",
+          "question": "Bu özellik geçerli mi: publishedArtifact?",
+          "approval": "APPROVED"
+        },
+        {
+          "id": "D-liveRuntime",
+          "topic": "liveRuntime",
+          "value": "NO",
+          "source": "OWNER",
+          "sourceRef": "fixture:owner-feature",
+          "question": "Bu özellik geçerli mi: liveRuntime?",
+          "approval": "APPROVED"
+        },
+        {
+          "id": "D-offlineRequired",
+          "topic": "offlineRequired",
+          "value": "YES",
+          "source": "OWNER",
+          "sourceRef": "fixture:owner-feature",
+          "question": "Bu özellik geçerli mi: offlineRequired?",
+          "approval": "APPROVED"
+        },
+        {
+          "id": "D-providerIndependent",
+          "topic": "providerIndependent",
+          "value": "YES",
+          "source": "OWNER",
+          "sourceRef": "fixture:owner-feature",
+          "question": "Bu özellik geçerli mi: providerIndependent?",
+          "approval": "APPROVED"
+        },
+        {
+          "id": "D-paidDependency",
+          "topic": "paidDependency",
+          "value": "NO",
+          "source": "OWNER",
+          "sourceRef": "fixture:owner-feature",
+          "question": "Bu özellik geçerli mi: paidDependency?",
+          "approval": "APPROVED"
+        },
+        {
+          "id": "D-integration",
+          "topic": "integration",
+          "value": "YES",
+          "source": "OWNER",
+          "sourceRef": "fixture:owner-feature",
+          "question": "Bu özellik geçerli mi: integration?",
+          "approval": "APPROVED"
+        },
+        {
+          "id": "D-largeScale",
+          "topic": "largeScale",
+          "value": "YES",
+          "source": "OWNER",
+          "sourceRef": "fixture:owner-feature",
+          "question": "Bu özellik geçerli mi: largeScale?",
+          "approval": "APPROVED"
+        },
+        {
+          "id": "D-privilegedAccess",
+          "topic": "privilegedAccess",
+          "value": "NO",
+          "source": "OWNER",
+          "sourceRef": "fixture:owner-feature",
+          "question": "Bu özellik geçerli mi: privilegedAccess?",
+          "approval": "APPROVED"
+        },
+        {
+          "id": "D-billing",
+          "topic": "billing",
+          "value": "NO",
+          "source": "OWNER",
+          "sourceRef": "fixture:owner-feature",
+          "question": "Bu özellik geçerli mi: billing?",
+          "approval": "APPROVED"
+        },
+        {
+          "id": "D-untrustedContent",
+          "topic": "untrustedContent",
+          "value": "NO",
+          "source": "OWNER",
+          "sourceRef": "fixture:owner-feature",
+          "question": "Bu özellik geçerli mi: untrustedContent?",
+          "approval": "APPROVED"
+        },
+        {
+          "id": "D-thirdPartySkills",
+          "topic": "thirdPartySkills",
+          "value": "NO",
+          "source": "OWNER",
+          "sourceRef": "fixture:owner-feature",
+          "question": "Bu özellik geçerli mi: thirdPartySkills?",
+          "approval": "APPROVED"
+        },
+        {
+          "id": "D-dataEgress",
+          "topic": "dataEgress",
+          "value": "NO",
+          "source": "OWNER",
+          "sourceRef": "fixture:owner-feature",
+          "question": "Bu özellik geçerli mi: dataEgress?",
+          "approval": "APPROVED"
+        },
+        {
+          "id": "D-userInterface",
+          "topic": "userInterface",
+          "value": "YES",
+          "source": "OWNER",
+          "sourceRef": "fixture:owner-feature",
+          "question": "Bu özellik geçerli mi: userInterface?",
+          "approval": "APPROVED"
+        },
+        {
+          "id": "D-multiPlatform",
+          "topic": "multiPlatform",
+          "value": "YES",
+          "source": "OWNER",
+          "sourceRef": "fixture:owner-feature",
+          "question": "Bu özellik geçerli mi: multiPlatform?",
+          "approval": "APPROVED"
+        }
+      ],
+      "requirements": [
+        {
+          "id": "REQ-1",
+          "description": "Aynı yerel notu desteklenen iki platformda aç",
+          "acceptance": [
+            {
+              "id": "AC-1",
+              "description": "Klavye erişimini, çevrimdışı davranışı ve paket içeriğini denetle",
+              "testIds": [
+                "TEST-1"
+              ]
+            }
+          ],
+          "decisionIds": [
+            "D-scope"
+          ],
+          "discovered": false
+        }
+      ],
+      "children": [
+        {
+          "id": "CH-1",
+          "priority": 1,
+          "scope": [
+            "src/",
+            "tests/",
+            "docs/"
+          ],
+          "requirements": [
+            "REQ-1"
+          ],
+          "dependsOn": [],
+          "risks": [
+            "RISK-1"
+          ],
+          "approvals": [
+            "D-scope"
+          ],
+          "taskIds": [
+            "TASK-1"
+          ],
+          "acceptance": [
+            "Klavye erişimini, çevrimdışı davranışı ve paket içeriğini denetle"
+          ],
+          "testStrategy": [
+            "Klavye erişimini, çevrimdışı davranışı ve paket içeriğini denetle"
+          ],
+          "rollback": "Faz snapshot'ını geri yükle; kullanıcı değişikliklerini koru."
+        }
+      ],
+      "tasks": [
+        {
+          "id": "TASK-1",
+          "childId": "CH-1",
+          "description": "Aynı yerel notu desteklenen iki platformda aç",
+          "requirementIds": [
+            "REQ-1"
+          ],
+          "dependsOn": [],
+          "implementationPaths": [
+            "src/feature"
+          ],
+          "testIds": [
+            "TEST-1"
+          ],
+          "docPaths": [
+            "docs/usage.md"
+          ],
+          "gateIds": [
+            "G-SCOPE",
+            "G-PLAN",
+            "G-SNAPSHOT",
+            "G-TEST",
+            "G-EVIDENCE",
+            "G-AUTHORITY",
+            "G-EXTERNAL",
+            "G-PACKAGE",
+            "G-OFFLINE",
+            "G-SCALE",
+            "G-A11Y",
+            "G-PLATFORM"
+          ],
+          "status": "PENDING",
+          "evidenceIds": []
+        }
+      ],
+      "gates": [
+        {
+          "id": "G-SCOPE",
+          "applicability": "REQUIRED",
+          "reason": "Mutabık kalınan kapsam veya beyan edilen özellik için geçerli.",
+          "decisionIds": [
+            "D-scope"
+          ],
+          "status": "NOT_RUN",
+          "evidenceIds": []
+        },
+        {
+          "id": "G-PLAN",
+          "applicability": "REQUIRED",
+          "reason": "Mutabık kalınan kapsam veya beyan edilen özellik için geçerli.",
+          "decisionIds": [
+            "D-scope"
+          ],
+          "status": "NOT_RUN",
+          "evidenceIds": []
+        },
+        {
+          "id": "G-SNAPSHOT",
+          "applicability": "REQUIRED",
+          "reason": "Mutabık kalınan kapsam veya beyan edilen özellik için geçerli.",
+          "decisionIds": [
+            "D-scope"
+          ],
+          "status": "NOT_RUN",
+          "evidenceIds": []
+        },
+        {
+          "id": "G-TEST",
+          "applicability": "REQUIRED",
+          "reason": "Mutabık kalınan kapsam veya beyan edilen özellik için geçerli.",
+          "decisionIds": [
+            "D-scope"
+          ],
+          "status": "NOT_RUN",
+          "evidenceIds": []
+        },
+        {
+          "id": "G-EVIDENCE",
+          "applicability": "REQUIRED",
+          "reason": "Mutabık kalınan kapsam veya beyan edilen özellik için geçerli.",
+          "decisionIds": [
+            "D-scope"
+          ],
+          "status": "NOT_RUN",
+          "evidenceIds": []
+        },
+        {
+          "id": "G-AUTHORITY",
+          "applicability": "REQUIRED",
+          "reason": "Mutabık kalınan kapsam veya beyan edilen özellik için geçerli.",
+          "decisionIds": [
+            "D-scope"
+          ],
+          "status": "NOT_RUN",
+          "evidenceIds": []
+        },
+        {
+          "id": "G-LEGACY",
+          "applicability": "N/A",
+          "reason": "Tetikleyen özelliklerin tamamı açıkça reddedildi.",
+          "decisionIds": [
+            "D-brownfield"
+          ],
+          "status": "N/A",
+          "evidenceIds": []
+        },
+        {
+          "id": "G-PRIVACY",
+          "applicability": "N/A",
+          "reason": "Tetikleyen özelliklerin tamamı açıkça reddedildi.",
+          "decisionIds": [
+            "D-sensitiveData",
+            "D-regulated",
+            "D-dataEgress"
+          ],
+          "status": "N/A",
+          "evidenceIds": []
+        },
+        {
+          "id": "G-COMPLIANCE",
+          "applicability": "N/A",
+          "reason": "Tetikleyen özelliklerin tamamı açıkça reddedildi.",
+          "decisionIds": [
+            "D-regulated"
+          ],
+          "status": "N/A",
+          "evidenceIds": []
+        },
+        {
+          "id": "G-ROLLBACK",
+          "applicability": "N/A",
+          "reason": "Tetikleyen özelliklerin tamamı açıkça reddedildi.",
+          "decisionIds": [
+            "D-brownfield",
+            "D-irreversible",
+            "D-liveRuntime"
+          ],
+          "status": "N/A",
+          "evidenceIds": []
+        },
+        {
+          "id": "G-EXTERNAL",
+          "applicability": "REQUIRED",
+          "reason": "Mutabık kalınan kapsam veya beyan edilen özellik için geçerli.",
+          "decisionIds": [
+            "D-externalService",
+            "D-integration",
+            "D-dataEgress"
+          ],
+          "status": "NOT_RUN",
+          "evidenceIds": []
+        },
+        {
+          "id": "G-PACKAGE",
+          "applicability": "REQUIRED",
+          "reason": "Mutabık kalınan kapsam veya beyan edilen özellik için geçerli.",
+          "decisionIds": [
+            "D-publishedArtifact"
+          ],
+          "status": "NOT_RUN",
+          "evidenceIds": []
+        },
+        {
+          "id": "G-RUNTIME",
+          "applicability": "N/A",
+          "reason": "Tetikleyen özelliklerin tamamı açıkça reddedildi.",
+          "decisionIds": [
+            "D-liveRuntime"
+          ],
+          "status": "N/A",
+          "evidenceIds": []
+        },
+        {
+          "id": "G-OFFLINE",
+          "applicability": "REQUIRED",
+          "reason": "Mutabık kalınan kapsam veya beyan edilen özellik için geçerli.",
+          "decisionIds": [
+            "D-offlineRequired",
+            "D-providerIndependent"
+          ],
+          "status": "NOT_RUN",
+          "evidenceIds": []
+        },
+        {
+          "id": "G-COST",
+          "applicability": "N/A",
+          "reason": "Tetikleyen özelliklerin tamamı açıkça reddedildi.",
+          "decisionIds": [
+            "D-paidDependency",
+            "D-billing"
+          ],
+          "status": "N/A",
+          "evidenceIds": []
+        },
+        {
+          "id": "G-ACCESS",
+          "applicability": "N/A",
+          "reason": "Tetikleyen özelliklerin tamamı açıkça reddedildi.",
+          "decisionIds": [
+            "D-privilegedAccess"
+          ],
+          "status": "N/A",
+          "evidenceIds": []
+        },
+        {
+          "id": "G-TRUST",
+          "applicability": "N/A",
+          "reason": "Tetikleyen özelliklerin tamamı açıkça reddedildi.",
+          "decisionIds": [
+            "D-untrustedContent",
+            "D-thirdPartySkills"
+          ],
+          "status": "N/A",
+          "evidenceIds": []
+        },
+        {
+          "id": "G-SCALE",
+          "applicability": "REQUIRED",
+          "reason": "Mutabık kalınan kapsam veya beyan edilen özellik için geçerli.",
+          "decisionIds": [
+            "D-largeScale"
+          ],
+          "status": "NOT_RUN",
+          "evidenceIds": []
+        },
+        {
+          "id": "G-A11Y",
+          "applicability": "REQUIRED",
+          "reason": "Mutabık kalınan kapsam veya beyan edilen özellik için geçerli.",
+          "decisionIds": [
+            "D-userInterface"
+          ],
+          "status": "NOT_RUN",
+          "evidenceIds": []
+        },
+        {
+          "id": "G-PLATFORM",
+          "applicability": "REQUIRED",
+          "reason": "Mutabık kalınan kapsam veya beyan edilen özellik için geçerli.",
+          "decisionIds": [
+            "D-multiPlatform"
+          ],
+          "status": "NOT_RUN",
+          "evidenceIds": []
+        }
+      ],
+      "risks": [
+        {
+          "id": "RISK-1",
+          "description": "Regresyon veya yetkisiz değişiklik",
+          "mitigation": "Klavye erişimini, çevrimdışı davranışı ve paket içeriğini denetle",
+          "decisionIds": [
+            "D-scope"
+          ],
+          "status": "OPEN"
+        }
+      ],
+      "tests": [
+        {
+          "id": "TEST-1",
+          "description": "Klavye erişimini, çevrimdışı davranışı ve paket içeriğini denetle",
+          "command": "Projeye özel kabul testi; çalıştırmadan önce kesin runner bağla.",
+          "expected": "Klavye erişimini, çevrimdışı davranışı ve paket içeriğini denetle",
+          "kind": "RELATED",
+          "requirementIds": [
+            "REQ-1"
+          ]
+        }
+      ],
+      "evidence": [],
+      "waivers": [],
+      "targets": [
+        {
+          "id": "TARGET-0",
+          "kind": "SOURCE",
+          "applicability": "REQUIRED",
+          "reason": "Beyan edilen hedef.",
+          "decisionIds": [
+            "D-scope"
+          ],
+          "evidenceIds": []
+        },
+        {
+          "id": "TARGET-1",
+          "kind": "CANDIDATE",
+          "applicability": "REQUIRED",
+          "reason": "Beyan edilen hedef.",
+          "decisionIds": [
+            "D-scope"
+          ],
+          "evidenceIds": []
+        },
+        {
+          "id": "TARGET-2",
+          "kind": "PUBLISHED_ARTIFACT",
+          "applicability": "REQUIRED",
+          "reason": "Beyan edilen hedef.",
+          "decisionIds": [
+            "D-publishedArtifact"
+          ],
+          "evidenceIds": []
+        },
+        {
+          "id": "TARGET-3",
+          "kind": "LIVE_RUNTIME",
+          "applicability": "N/A",
+          "reason": "Mutabık kapsamda böyle hedef yok.",
+          "decisionIds": [
+            "D-liveRuntime"
+          ],
+          "evidenceIds": []
+        }
+      ],
+      "navigation": {
+        "advisory": true,
+        "paths": [
+          "src/",
+          "tests/",
+          "docs/"
+        ]
+      }
+    }
+  }
+]

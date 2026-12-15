@@ -1,7 +1,7 @@
 # UNIVERSAL AGENT OS — ADAPTIVE GOVERNANCE EVOLUTION
 ## PUBLIC DEVELOPMENT-BRANCH MASTER ROADMAP + LIVE TASK LEDGER
 
-> **Status:** `2026-12-15 / P-00 REMOTE CANDIDATE CHECKPOINT / P-01 NEXT AUTHORIZED / CONSOLIDATED PRE-MERGE ACCEPTANCE OPEN`
+> **Status:** `2026-12-15 / P-01 SPECIFICATION CANDIDATE / P-02 NEXT TECHNICAL SLICE / CONSOLIDATED PRE-MERGE ACCEPTANCE OPEN`
 > **Revision:** `v07 — owner-authorized accelerated multi-phase branch execution; independent/native acceptance consolidated before main integration` (same plan path, original task IDs, requirements, IL-01–17 and acceptance criteria preserved; no task promoted to PASS by this revision).
 > **Plan ID:** `UAOS-EVO-20261011`
 > **Plan file:** `plans/PLAN_20261011_UAOS_ADAPTIVE_GOVERNANCE_EVOLUTION.md`
@@ -410,7 +410,7 @@ Existing batch names are navigation groupings only; §0.2D v07 authorizes multi-
 |---|---|---|---|
 | B-00A | P-00.01 → P-00.03 | TUR-1/2 = P-00.01–02; TUR-2/2 = P-00.03; both candidates recorded; consolidated same-scope repair candidate in §11.3; independent re-QA remains open for consolidated pre-main acceptance. | REPAIR |
 | B-00B | P-00.04 → P-00.05 | Repair rounds delivered as candidates (§11.7–11.30); remote candidate checkpoint §11.30; full native distribution/rollback and independent P-00 acceptance carried forward; P-01 now authorized. | IN_PROGRESS |
-| B-01 | P-01.01 → P-01.05 | 5 contract/spec tasks, inspect together. | PENDING |
+| B-01 | P-01.01 → P-01.05 | v1 contract/specification candidate; §11.32; native/independent checks open. | IN_PROGRESS |
 | B-02 | P-02.01 → P-02.05 | 5 generation/compatibility tasks. | PENDING |
 | B-03 | P-03.01 → P-03.05 | 5 auditor/negative tests tasks. | PENDING |
 | B-04 | P-04.01 → P-04.05 | 5 traceability/evidence tasks. | PENDING |
@@ -435,11 +435,11 @@ Maintain updates here **on the authorized development branch**. Public `plans/UA
 | P-00.03 | P-00 | ChatGPT/GitHub | 2026-12-12 +03:00 | — | REPAIR | Consolidated adapter-authority repair candidate, 19 core + 8 prior adapter + 11 authority cases, 55 source surfaces checked; native execution/loading NOT_RUN; independent re-QA pending. §11.3. |
 | P-00.04 | P-00 | ChatGPT/GitHub | 2026-12-12 +03:00 | read current remote HEAD | IN_PROGRESS | Installer collision, process safety, structural verification/status, bounded inventory, Bash/VS Code per-file I/O and Phase-0 process launch, direct Python state persistence, CLI argument/scope safety, package manifest structural, Bash entry/source/literal path and Bash/VS Code payload mapping and CLI/direct Bash/direct VS Code runtime payload and source-package public entry contract repairs with native focused fixtures §11.7–11.30; full product, clean-lock, PowerShell, live IDE and artifact acceptance open. |
 | P-00.05 | P-00 | ChatGPT/GitHub | 2026-12-12 +03:00 | — | IN_PROGRESS | Scope freeze §11.6; native Git metadata projection §11.8, refreshed source projection §11.30, prioritized IL-15 child drafts and UAOS-specific template §12; full native/independent closure evidence open. |
-| P-01.01 | P-01 | UNASSIGNED | — | — | PENDING | Pending evidence + independent QA. |
-| P-01.02 | P-01 | UNASSIGNED | — | — | PENDING | Pending evidence + independent QA. |
-| P-01.03 | P-01 | UNASSIGNED | — | — | PENDING | Pending evidence + independent QA. |
-| P-01.04 | P-01 | UNASSIGNED | — | — | PENDING | Pending evidence + independent QA. |
-| P-01.05 | P-01 | UNASSIGNED | — | — | PENDING | Pending evidence + independent QA. |
+| P-01.01 | P-01 | ChatGPT/GitHub | 2026-12-15 +03:00 | — | IN_PROGRESS | v1 specification candidate and fixture checks §11.32; native schema engine, full semantic negatives and independent QA open. |
+| P-01.02 | P-01 | ChatGPT/GitHub | 2026-12-15 +03:00 | — | IN_PROGRESS | v1 specification candidate and fixture checks §11.32; native schema engine, full semantic negatives and independent QA open. |
+| P-01.03 | P-01 | ChatGPT/GitHub | 2026-12-15 +03:00 | — | IN_PROGRESS | v1 specification candidate and fixture checks §11.32; native schema engine, full semantic negatives and independent QA open. |
+| P-01.04 | P-01 | ChatGPT/GitHub | 2026-12-15 +03:00 | — | IN_PROGRESS | v1 specification candidate and fixture checks §11.32; native schema engine, full semantic negatives and independent QA open. |
+| P-01.05 | P-01 | ChatGPT/GitHub | 2026-12-15 +03:00 | — | IN_PROGRESS | v1 specification candidate and fixture checks §11.32; native schema engine, full semantic negatives and independent QA open. |
 | P-02.01 | P-02 | UNASSIGNED | — | — | PENDING | Pending evidence + independent QA. |
 | P-02.02 | P-02 | UNASSIGNED | — | — | PENDING | Pending evidence + independent QA. |
 | P-02.03 | P-02 | UNASSIGNED | — | — | PENDING | Pending evidence + independent QA. |
@@ -889,6 +889,13 @@ Before P-01 implementation independently close P-00, obtain owner authorization,
 - Starting product HEAD `a528d38d0380cf22a7eeb7d30123ee8d3f28f75e`, tree `33e5d186da1c9818694d422c20b9df9724f27406`, parent `456401d8579f00149b6e0bc4ca348bf35864899a`; main `6b83b06212101c238ec28076a2ba7ae819f483f2` read-only. Plan-only administrative amendment; no source/tests/release changes or independent acceptance. v07 is justified by material methodology change; same plan file, task IDs, acceptance criteria and historical evidence preserved.
 - P-00 known remote candidate checkpoint accepted for development progression only, not QA; P-00.01/03 REPAIR, P-00.04/05 IN_PROGRESS, P-00.02 prior independent source PASS unchanged. Next P-01.01–05, then technically safe P-02–05, P-07 and P-08 pre-merge slices. P-06 optional concept-only evaluation does not block no-donor path; donor-specific approvals/rights and P-09 restrictions remain. No main write, publish or release.
 - §0.2D, active execution sections, checkpoint, batch navigation, gate scheduling and IL-15 child dependency language reconciled. Product reusable governance files and generic memory are intentionally unchanged; this is a branch-only development program decision. Projection product allowlist unchanged because only excluded master plan changes. No tests are claimed for this administrative amendment; verify exact plan blob, tree, CAS and readback.
+
+### 11.32 P-01 adaptive specification candidate — 2026-12-15
+
+- Preflight recoverable checkpoint `c991e8556f11fd10ed5b6a602e52235b6bb14fc9`, tree `ddb527ac3bf142b80a146688bb4ee13657e0962f`; main `6b83b06212101c238ec28076a2ba7ae819f483f2` is the observed ancestor, read-only. v07 §0.2D/§12.3 authorize implementation; P-00 statuses and P-00.02 prior independent source acceptance unchanged.
+- P-01.01–05 source candidate: `cli/adaptive-plan/schema.json` (JSON Schema 2020-12), `policy.json` (risk/gate/legacy contract), paired EN/TR specification docs, eight synthetic examples (four profiles × two locales), root README/architecture and generic memory. No generator/parser yet, no new dependency, no legacy mutation, no donor. All tasks remain IN_PROGRESS pending full semantic negative/standards-native and independent evidence. No PASS promoted.
+- Executed 55 deterministic code-mode checks on authored JSON objects (structural subset, profile risk, required/N/A initial states and links, trace, seven malformed shape negatives, locale profile/gate parity); all passed. This is not a standards-compliant JSON Schema engine run, native checkout, semantic closure proof or independent QA. Unknown/contradictory/waiver/orphan semantic negatives remain for P-02/P-03. Native full checkout unavailable (DNS); actual package/install/VSIX/CI and independent QA NOT_RUN. Source-only integration projection needs regeneration before P-08; no main change. Product and ledger authored atomically in the commit containing this section, exact readback to follow.
+- Next: P-02 on technically usable v1 contract; preserve legacy input and do not automatically migrate. All deferred gates remain open.
 
 ## 12) IL-15 — UAOS-SPECIFIC EXECUTION TEMPLATE AND PRIORITIZED CHILD DRAFTS
 

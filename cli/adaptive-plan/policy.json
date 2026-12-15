@@ -1,0 +1,189 @@
+{
+  "version": "1.0.0",
+  "riskLevels": [
+    "LOW",
+    "MEDIUM",
+    "HIGH",
+    "CRITICAL"
+  ],
+  "projectMinimum": {
+    "SOLO": "LOW",
+    "STARTUP": "MEDIUM",
+    "ENTERPRISE": "HIGH",
+    "REGULATED": "CRITICAL",
+    "UNKNOWN": "HIGH"
+  },
+  "featureMinimum": {
+    "brownfield": "MEDIUM",
+    "sensitiveData": "HIGH",
+    "regulated": "CRITICAL",
+    "irreversible": "HIGH",
+    "externalService": "MEDIUM",
+    "publishedArtifact": "MEDIUM",
+    "liveRuntime": "HIGH",
+    "offlineRequired": "LOW",
+    "providerIndependent": "LOW",
+    "paidDependency": "HIGH",
+    "integration": "MEDIUM",
+    "largeScale": "HIGH",
+    "privilegedAccess": "HIGH",
+    "billing": "HIGH",
+    "untrustedContent": "MEDIUM",
+    "thirdPartySkills": "HIGH",
+    "dataEgress": "HIGH",
+    "userInterface": "LOW",
+    "multiPlatform": "MEDIUM"
+  },
+  "unknownFeatureMinimum": "HIGH",
+  "gateRules": [
+    {
+      "id": "G-SCOPE",
+      "anyYes": []
+    },
+    {
+      "id": "G-PLAN",
+      "anyYes": []
+    },
+    {
+      "id": "G-SNAPSHOT",
+      "anyYes": []
+    },
+    {
+      "id": "G-TEST",
+      "anyYes": []
+    },
+    {
+      "id": "G-EVIDENCE",
+      "anyYes": []
+    },
+    {
+      "id": "G-AUTHORITY",
+      "anyYes": []
+    },
+    {
+      "id": "G-LEGACY",
+      "anyYes": [
+        "brownfield"
+      ]
+    },
+    {
+      "id": "G-PRIVACY",
+      "anyYes": [
+        "sensitiveData",
+        "regulated",
+        "dataEgress"
+      ]
+    },
+    {
+      "id": "G-COMPLIANCE",
+      "anyYes": [
+        "regulated"
+      ]
+    },
+    {
+      "id": "G-ROLLBACK",
+      "anyYes": [
+        "brownfield",
+        "irreversible",
+        "liveRuntime"
+      ]
+    },
+    {
+      "id": "G-EXTERNAL",
+      "anyYes": [
+        "externalService",
+        "integration",
+        "dataEgress"
+      ]
+    },
+    {
+      "id": "G-PACKAGE",
+      "anyYes": [
+        "publishedArtifact"
+      ]
+    },
+    {
+      "id": "G-RUNTIME",
+      "anyYes": [
+        "liveRuntime"
+      ]
+    },
+    {
+      "id": "G-OFFLINE",
+      "anyYes": [
+        "offlineRequired",
+        "providerIndependent"
+      ]
+    },
+    {
+      "id": "G-COST",
+      "anyYes": [
+        "paidDependency",
+        "billing"
+      ]
+    },
+    {
+      "id": "G-ACCESS",
+      "anyYes": [
+        "privilegedAccess"
+      ]
+    },
+    {
+      "id": "G-TRUST",
+      "anyYes": [
+        "untrustedContent",
+        "thirdPartySkills"
+      ]
+    },
+    {
+      "id": "G-SCALE",
+      "anyYes": [
+        "largeScale"
+      ]
+    },
+    {
+      "id": "G-A11Y",
+      "anyYes": [
+        "userInterface"
+      ]
+    },
+    {
+      "id": "G-PLATFORM",
+      "anyYes": [
+        "multiPlatform"
+      ]
+    }
+  ],
+  "nonWaivable": [
+    "G-SCOPE",
+    "G-PLAN",
+    "G-SNAPSHOT",
+    "G-EVIDENCE",
+    "G-AUTHORITY",
+    "G-PRIVACY",
+    "G-ACCESS",
+    "G-TRUST"
+  ],
+  "legacy": {
+    "missingVersion": "MIGRATION_REQUIRED",
+    "unsupportedVersion": "REVIEW_REQUIRED",
+    "ambiguousStructure": "REVIEW_REQUIRED",
+    "mutationAllowed": false
+  },
+  "taskStates": [
+    "PENDING",
+    "IN_PROGRESS",
+    "SELFTEST_PASS_AWAITING_QA",
+    "PASS",
+    "REPAIR",
+    "BLOCKED",
+    "NOT_RUN",
+    "N/A"
+  ],
+  "rules": {
+    "risk": "Maximum of project floor and YES feature floors; UNKNOWN adds HIGH and review, never grants consent.",
+    "gate": "Always required if empty anyYes; otherwise any YES means REQUIRED, else any UNKNOWN means REVIEW_REQUIRED, otherwise N/A with linked decisions and reason.",
+    "readiness": "AGREED plus owner-approved scope/authority; all consequential unknowns reviewed; complete prioritized children, stable edges, justified gates, risk mitigation, change budget, snapshot and required approvals before implementation.",
+    "closure": "Required gates and acceptance tests need exact current evidence; independent actor required for PASS; no fixture/simulation as live evidence; N/A only when actually irrelevant; waiver cannot grant consent or alter facts."
+  }
+}
