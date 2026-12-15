@@ -76,3 +76,5 @@ Guide offline users to a verified release artifact for their intended version, n
 Keep private project planning records out of distributed products and production history; source integration and publication require their own approvals.
 
 Preserve unique test IDs and visible missing evidence in agent handoffs; never infer acceptance or authority from a projection.
+
+Keep receipt reconciliation conservative: malformed or conflicting declarations require review, never execution or release permission.

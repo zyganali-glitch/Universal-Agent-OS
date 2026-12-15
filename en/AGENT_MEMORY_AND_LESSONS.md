@@ -60,3 +60,5 @@ A historical VSIX filename is not current artifact proof; inspect the actual arc
 Matching trees do not prove matching commit identity; bind both exact source and base refs before integration.
 
 Do not treat an empty handoff test ledger as verified; conflicting or repeated test IDs require review.
+
+An unkeyed receipt digest can be recomputed; never mistake digest equality for valid declarations or authenticated evidence.

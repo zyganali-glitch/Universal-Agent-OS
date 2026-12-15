@@ -91,3 +91,5 @@ VS Code (`1.4.7`) içinde tıklanabilir `file://` bağlantıları, `REQUIRED`/`N
 Ürün temel regresyon testleri özel geliştirme kayıtları olmadan çalışabilir. Özel kaynak planları varsa dağıtım testleri gerçek npm arşivinde, aday VSIX'te ve yeni kurulum çalışma alanlarında dosya adlarını ve ayırt edici içeriklerini kontrol eder. Kaynak kontrolleri ile artifact/runtime kabulü ayrı kalır.
 
 Devir teşhisi yinelenen test kimliklerini reddeder ve boş test kanıtını `OPEN_TESTS` olarak bildirir; yetki vermez.
+
+Receipt uzlaştırması, anahtarsız hash yeniden hesaplanmış olsa bile bozuk veya çelişkili receipt alanlarını reddeder; INVALID_RECEIPT_SHAPE danışma amaçlı rettir, kimlik doğrulama değildir.

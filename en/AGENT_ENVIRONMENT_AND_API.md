@@ -78,3 +78,5 @@ Use the actual candidate VSIX for artifact checks; a historical archive or gener
 Distinguish exact source identity, native Git validation, archive content, installed workspace and external host evidence; missing execution remains NOT_RUN.
 
 Handoff diagnostics: duplicate test IDs return `REVIEW_REQUIRED` with `DUPLICATE_TEST_ID`; empty tests retain `OPEN_TESTS`. Native and independent verification remain separate.
+
+Reconciliation returns REVIEW_REQUIRED / INVALID_RECEIPT_SHAPE for rehashed malformed declarations; independent QA and live source evidence remain unverified.

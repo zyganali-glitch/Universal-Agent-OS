@@ -76,3 +76,5 @@ Orijinal POSIX erişim izinlerini geri yüklemeden açık rıza iste; üst dizin
 Özel proje plan kayıtlarını dağıtılan ürünlerden ve üretim geçmişinden uzak tut; kaynak entegrasyonu ve yayın kendi ayrı onaylarını gerektirir.
 
 Ajan devirlerinde benzersiz test kimliklerini ve görünür eksik kanıtı koru; projeksiyondan kabul veya yetki çıkarma.
+
+Receipt uzlaştırmasını ihtiyatlı tut: bozuk veya çelişkili beyanlar inceleme gerektirir, icra veya yayın izni vermez.

@@ -75,3 +75,5 @@ Keep VSIX archive integrity, unique members, XML/JSON identity, compiled JavaScr
 Keep reusable distribution regressions independent of private planning records; optional local marker scans supplement actual archive and installed-workspace checks.
 
 Handoff validation rejects duplicate test identities and preserves open-evidence warnings for empty test ledgers.
+
+Reconciliation validates consumed receipt structure, unique task identities and conservative state recommendations separately from digest comparison.

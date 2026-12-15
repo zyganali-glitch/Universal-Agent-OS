@@ -39,3 +39,34 @@ test('simulation, false PASS and retry never promote or block unrelated work',()
   assert.equal(r.tasks[0].suggestedState,'REPAIR');assert.equal(r.evidence[0].origin,'SIMULATION');assert.ok(!JSON.stringify(r).includes('synthetic-private-text'));
   let history=[];for(let i=0;i<3;i++){const next=recordRetry(history,{taskId:'TASK-1',fingerprint:'f'.repeat(64),sourceSha:context.featureHead,verdict:'FAILED',observedAt:context.asOf});history=next.history;if(i===2){assert.equal(next.status,'ESCALATE_AFFECTED_TASK');assert.equal(next.unrelatedWorkBlocked,false);}}
 });
+
+// An unkeyed digest is not a schema validator or proof of authority.
+function receiptWithDigest(body){
+  const canonical=v=>v===null||typeof v!=='object'?JSON.stringify(v):Array.isArray(v)?'['+v.map(canonical).join(',')+']':'{'+Object.keys(v).sort().map(k=>JSON.stringify(k)+':'+canonical(v[k])).join(',')+'}';
+  return {...body,receiptSha256:crypto.createHash('sha256').update(canonical(body)).digest('hex')};
+}
+function reconciliationBody(){return {
+  receiptVersion:'1.0.0',planId:'PLAN-1',planSha256:'d'.repeat(64),
+  source:{mainBaseSha:context.mainBaseSha,featureHead:context.featureHead,tree:context.tree,changedPaths:[...context.changedPaths].sort(),ownership:context.ownership},
+  fingerprints:{runner:context.runnerFingerprint,dependencies:context.dependencyFingerprint,fixtures:context.fixtureFingerprint},
+  asOf:context.asOf,evidence:[],trace:[],authority:'DECLARED_INPUT_ONLY',independentQA:'NOT_VERIFIED',executionAuthorized:false,
+  tasks:[{taskId:'TASK-1',declaredState:'PASS',suggestedState:'SELFTEST_PASS_AWAITING_QA',gaps:[],stage:'DECLARED_EXECUTION_CANDIDATE',independentQA:'NOT_VERIFIED',mainIntegration:'NOT_VERIFIED',publication:'NOT_VERIFIED',artifact:[],executionAuthorized:false}]
+};}
+test('well-formed receipt preserves matching and stale declarations without granting authority',()=>{
+  const b=reconciliationBody(),r=receiptWithDigest(b),current={...context,planSha256:b.planSha256};
+  const match=reconcileReceipt(r,current);assert.equal(match.status,'MATCHING_DECLARATIONS_ONLY');assert.equal(match.taskRecommendations[0].suggestedState,'SELFTEST_PASS_AWAITING_QA');assert.equal(match.executionAuthorized,false);
+  const stale=reconcileReceipt(r,{...current,asOf:'2026-12-15T12:00:00+03:00'});assert.equal(stale.status,'STALE_REVIEW_REQUIRED');assert.ok(stale.changes.includes('observationTime'));assert.equal(stale.taskRecommendations[0].suggestedState,'REPAIR');
+});
+for(const [name,mutate] of [
+  ['invalid observation time',b=>{b.asOf='not-a-date'}],
+  ['empty task ledger',b=>{b.tasks=[]}],
+  ['null task',b=>{b.tasks=[null]}],
+  ['duplicate task identity',b=>{b.tasks.push({...b.tasks[0]})}],
+  ['forged PASS recommendation',b=>{b.tasks[0].suggestedState='PASS'}],
+  ['forged authority',b=>{b.executionAuthorized=true}],
+  ['invalid source path',b=>{b.source.changedPaths=['../outside']}],
+  ['missing evidence array',b=>{delete b.evidence}]
+])test('recomputed digest cannot validate '+name,()=>{
+  const b=reconciliationBody();mutate(b);const result=reconcileReceipt(receiptWithDigest(b),{...context,planSha256:b.planSha256});
+  assert.equal(result.status,'REVIEW_REQUIRED');assert.equal(result.executionAuthorized,false);assert.equal(result.issues[0].code,'INVALID_RECEIPT_SHAPE');
+});

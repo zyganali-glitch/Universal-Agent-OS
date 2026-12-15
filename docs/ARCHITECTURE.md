@@ -287,3 +287,5 @@ Product baseline tests can run without private development records. When private
 Ürün temel regresyon testleri özel geliştirme kayıtları olmadan çalışabilir. Özel kaynak planları varsa dağıtım testleri gerçek npm arşivinde, aday VSIX'te ve yeni kurulum çalışma alanlarında dosya adlarını ve ayırt edici içeriklerini kontrol eder. Kaynak kontrolleri ile artifact/runtime kabulü ayrı kalır.
 
 Handoff projections reject duplicate test IDs and flag an empty test ledger as `OPEN_TESTS`; declaration-only evidence never grants authority. / Devir projeksiyonu yinelenen test kimliklerini reddeder, boş test çizelgesini `OPEN_TESTS` olarak bildirir; beyana dayalı kanıt yetki vermez.
+
+Receipt reconciliation rejects malformed or contradictory receipt fields even when the unkeyed digest has been recomputed; INVALID_RECEIPT_SHAPE is advisory rejection, not authentication. / Receipt uzlaştırması, anahtarsız hash yeniden hesaplanmış olsa bile bozuk veya çelişkili receipt alanlarını reddeder; INVALID_RECEIPT_SHAPE danışma amaçlı rettir, kimlik doğrulama değildir.

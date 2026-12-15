@@ -71,3 +71,5 @@ In VS Code (`1.4.7`), run `Agent OS: Plan Health & Next Safe Action` (`agent-os.
 Product baseline tests can run without private development records. When private source plans are present, distribution tests check their filenames and distinctive content in the actual npm archive, candidate VSIX and fresh installed workspaces. Source-only checks and artifact/runtime acceptance remain separate.
 
 Handoff diagnostics reject duplicate test IDs and warn on empty test evidence (`OPEN_TESTS`); no authority is granted.
+
+Receipt reconciliation rejects malformed or contradictory receipt fields even when the unkeyed digest has been recomputed; INVALID_RECEIPT_SHAPE is advisory rejection, not authentication.

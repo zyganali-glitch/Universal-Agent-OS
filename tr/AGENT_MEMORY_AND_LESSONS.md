@@ -60,3 +60,5 @@ Tarihsel VSIX dosya adı güncel artifact kanıtı değildir; gerçek arşiv kim
 Eşleşen ağaçlar eşleşen commit kimliğini kanıtlamaz; entegrasyon öncesinde kaynak ve taban ref'lerini kesin kimliklerine bağla.
 
 Boş devir test çizelgesini doğrulanmış sayma; çelişkili veya yinelenen test kimlikleri inceleme gerektirir.
+
+Anahtarsız receipt hash'i yeniden hesaplanabilir; hash eşitliğini geçerli beyan veya doğrulanmış kanıt sanma.

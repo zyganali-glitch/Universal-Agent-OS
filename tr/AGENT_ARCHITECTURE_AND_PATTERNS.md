@@ -75,3 +75,5 @@ VSIX arşiv bütünlüğü, benzersiz girdiler, XML/JSON kimliği, derlenmiş Ja
 Yeniden kullanılabilir dağıtım regresyonlarını özel plan kayıtlarından bağımsız tut; isteğe bağlı yerel işaret taramaları gerçek arşiv ve kurulu çalışma alanı kontrollerini tamamlar.
 
 Devir doğrulaması yinelenen test kimliklerini reddeder ve boş test çizelgelerinde açık kanıt uyarısını korur.
+
+Uzlaştırma, kullanılan receipt yapısını, benzersiz görev kimliklerini ve ihtiyatlı durum önerilerini hash karşılaştırmasından ayrı doğrular.

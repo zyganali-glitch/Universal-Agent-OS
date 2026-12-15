@@ -43,11 +43,29 @@ function projectReceipt(plan,planSha,context,digest){
  return {status:"RECEIPT_PROJECTED",receipt:{...body,receiptSha256:digest(canonical(body))}};
 }
 
+// The digest detects accidental changes, not authenticity or schema validity.
+function validReceiptShape(r){
+ const object=x=>!!x&&typeof x==="object"&&!Array.isArray(x);
+ const id=x=>typeof x==="string"&&/^[A-Za-z][A-Za-z0-9_.-]{0,79}$/.test(x);
+ const states=["PENDING","IN_PROGRESS","SELFTEST_PASS_AWAITING_QA","PASS","REPAIR","BLOCKED","NOT_RUN","N/A"];
+ if(!object(r)||!id(r.planId)||!object(r.source)||!object(r.fingerprints)||r.authority!=="DECLARED_INPUT_ONLY"||r.independentQA!=="NOT_VERIFIED"||r.executionAuthorized!==false||!Array.isArray(r.evidence)||!Array.isArray(r.trace)||!Array.isArray(r.tasks)||!r.tasks.length||r.tasks.length>2000)return false;
+ if(contextIssues({...r.source,runnerFingerprint:r.fingerprints.runner,dependencyFingerprint:r.fingerprints.dependencies,fixtureFingerprint:r.fingerprints.fixtures,asOf:r.asOf}).length)return false;
+ const seen=new Set();
+ for(const t of r.tasks){
+  if(!object(t)||!id(t.taskId)||seen.has(t.taskId)||!states.includes(t.declaredState)||!Array.isArray(t.gaps)||t.executionAuthorized!==false||t.independentQA!=="NOT_VERIFIED"||t.mainIntegration!=="NOT_VERIFIED"||t.publication!=="NOT_VERIFIED")return false;
+  seen.add(t.taskId);
+  const expected=["PASS","SELFTEST_PASS_AWAITING_QA"].includes(t.declaredState)&&t.gaps.length?"REPAIR":t.declaredState==="PASS"?"SELFTEST_PASS_AWAITING_QA":t.declaredState;
+  if(t.suggestedState!==expected)return false;
+ }
+ return true;
+}
+
 function reconcileReceipt(receipt,current,digest){
  const errors=contextIssues(current);if(!receipt||typeof receipt!=="object"||!sha256(receipt.receiptSha256)||!sha256(receipt.planSha256)||!Array.isArray(receipt.tasks)||!receipt.source||!receipt.fingerprints||!sha256(current?.planSha256))errors.push({code:"INVALID_RECEIPT_OR_CONTEXT",path:"receipt"});
  if(errors.length)return {status:"REVIEW_REQUIRED",issues:errors,executionAuthorized:false};
  const {receiptSha256,...body}=receipt;
  if(receipt.receiptVersion!=="1.0.0"||digest(canonical(body))!==receiptSha256)return {status:"REVIEW_REQUIRED",issues:[{code:"RECEIPT_DIGEST_MISMATCH",path:"receipt"}],executionAuthorized:false};
+ if(!validReceiptShape(receipt))return {status:"REVIEW_REQUIRED",issues:[{code:"INVALID_RECEIPT_SHAPE",path:"receipt"}],executionAuthorized:false};
  const changes=[];for(const k of ["mainBaseSha","featureHead","tree","ownership"])if(receipt.source[k]!==current[k])changes.push(k);
  if(receipt.planSha256!==current.planSha256)changes.push("planSha256");
  for(const [a,b] of [["runner","runnerFingerprint"],["dependencies","dependencyFingerprint"],["fixtures","fixtureFingerprint"]])if(receipt.fingerprints[a]!==current[b])changes.push(b);

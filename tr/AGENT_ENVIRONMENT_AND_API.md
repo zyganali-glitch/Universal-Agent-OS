@@ -78,3 +78,5 @@ Artifact kontrollerinde gerçek aday VSIX'i kullan; tarihsel arşiv veya üretil
 Kesin kaynak kimliği, native Git doğrulaması, arşiv içeriği, kurulu çalışma alanı ve harici host kanıtını ayır; çalıştırılmayan kontrol NOT_RUN kalır.
 
 Devir teşhisi: yinelenen test kimlikleri `DUPLICATE_TEST_ID` ile `REVIEW_REQUIRED` döndürür; boş testler `OPEN_TESTS` uyarısını korur. Native ve bağımsız doğrulama ayrıdır.
+
+Uzlaştırma, yeniden hash'lenmiş bozuk beyanlarda REVIEW_REQUIRED / INVALID_RECEIPT_SHAPE döndürür; bağımsız QA ve canlı kaynak kanıtı doğrulanmamış kalır.
