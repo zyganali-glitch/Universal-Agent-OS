@@ -3,7 +3,7 @@
 # Universal Agent OS - Zero-Leak Installer
 # ==============================================================================
 # Installs the runtime Agent OS governance payload into a target project.
-# Usage: ./init-agent-os.sh <target-dir> [locale] [--legacy]
+# Usage: ./init-agent-os.sh <target-dir> [locale] [--legacy] [--preview]
 # Example: ./init-agent-os.sh /path/to/project en
 #          ./init-agent-os.sh . tr --legacy
 # ==============================================================================
@@ -26,6 +26,7 @@ SOURCE_DIR="${SOURCE_DIR%/}"
 TARGET_DIR="${1:-}"
 LANG_CHOICE="${2:-en}"
 LEGACY_FLAG="${3:-}"
+PREVIEW_ONLY=0
 LOCALE="$LANG_CHOICE"
 
 SHARED_DIRECTORIES=( ".agent" ".github" ".gitlab" "agents" "docs" "examples" "mcp-server" "skills" )
@@ -103,8 +104,14 @@ echo "=========================================================="
 echo "Universal Agent OS - Native Bootstrap Installer"
 echo "=========================================================="
 
-if [ "$#" -gt 3 ] || { [ -n "$LEGACY_FLAG" ] && [ "$LEGACY_FLAG" != "--legacy" ]; }; then
-    echo "ERROR: Invalid installer arguments. Usage: ./init-agent-os.sh <target-dir> [locale] [--legacy]" >&2
+case "${3:-}:${4:-}" in
+    :|--legacy:) ;;
+    --preview:) LEGACY_FLAG=""; PREVIEW_ONLY=1 ;;
+    --legacy:--preview) PREVIEW_ONLY=1 ;;
+    *) echo "ERROR: Invalid installer arguments. Usage: ./init-agent-os.sh <target-dir> [locale] [--legacy] [--preview]" >&2; exit 1 ;;
+esac
+if [ "$#" -gt 4 ] || { [ "$#" -eq 4 ] && [ "$4" != "--preview" ]; }; then
+    echo "ERROR: Invalid installer arguments." >&2
     exit 1
 fi
 
@@ -412,7 +419,17 @@ copy_file() {
     final_dest="$(resolve_destination "$dest")"
     final_dest="${final_dest%/}"
     assert_destination "$final_dest" file
-    if [ "$PREFLIGHT_ONLY" -eq 1 ]; then return; fi
+    if [ "$PREFLIGHT_ONLY" -eq 1 ]; then
+        if [ "$PREVIEW_ONLY" -eq 1 ]; then
+            local action=CREATE
+            if [ -f "$final_dest" ]; then
+                action=REPLACE_WITHOUT_COLLISION_BACKUP
+                if [ "$LEGACY_MODE" -eq 1 ]; then action=REPLACE_WITH_COLLISION_BACKUP; fi
+            fi
+            printf 'PREVIEW %s %q\n' "$action" "${final_dest#"$TARGET_DIR"/}"
+        fi
+        return
+    fi
     mkdir -p "${final_dest%/*}"
     backup_collision "$final_dest"
     atomic_copy "$src" "$final_dest" payload
@@ -619,6 +636,20 @@ check_source_contract
 assert_destination "$TARGET_DIR/plans/completed" directory
 if [ "$LEGACY_MODE" -eq 1 ]; then
     assert_destination "$TARGET_DIR/.agentos-backups" directory
+fi
+
+# Preview ends before generated-note probes, snapshots, backups or payload writes.
+if [ "$PREVIEW_ONLY" -eq 1 ]; then
+    printf 'PREVIEW MODE legacy=%s full_source=%s\n' "$LEGACY_MODE" "$FULL_PAYLOAD"
+    printf 'PREVIEW ENSURE_DIRECTORY %s\n' plans/completed
+    for note in NEXT_STEPS.md TECH_DEBT_AND_SECURITY.md; do
+        if [ "$note" = TECH_DEBT_AND_SECURITY.md ] && [ "$LEGACY_MODE" -ne 1 ]; then continue; fi
+        action=CREATE_IF_MISSING
+        if [ -e "$TARGET_DIR/$note" ] || [ -L "$TARGET_DIR/$note" ]; then action=PRESERVE; fi
+        printf 'PREVIEW %s %s\n' "$action" "$note"
+    done
+    echo "PREVIEW COMPLETE / ONIZLEME TAMAM: no payload or backup written; filesystem write probes and installation NOT_RUN."
+    exit 0
 fi
 
 # Probe the workspace filesystem only when a generated note is missing.

@@ -7,7 +7,9 @@ function help() {
 Universal Agent OS CLI
 
 Usage:
-  agent-os init [--en|--tr|--locale en|tr] [--legacy]
+  agent-os init [--en|--tr|--locale en|tr] [--legacy] [--preview]
+  agent-os recover preview <backup-run> <relative-file>
+  agent-os recover copy <backup-run> <relative-file> <sha256> <new-relative-file>
   agent-os verify [--package|--target [dir]]
   agent-os verify [--target [dir]] --plan <relative-file> [--report]
   agent-os plan generate <draft.json>
@@ -21,20 +23,23 @@ Usage:
   agent-os status
 
 Commands:
-  init       Install selected locale pack into the current directory (default: en)
+  init       Install selected locale pack into the current directory (default: en); --preview does not install
+  recover    Preview or copy one collision backup to a new file; never overwrite
   verify     Verify package source or installed target repo governance surfaces
   status     Display the current governance and Master Roadmap status
   plan       Generate or preview an adaptive plan locally (stdout only)
 `);
 }
 
-const known = ['init', 'verify', 'status', 'plan'].includes(command);
+const known = ['init', 'verify', 'status', 'plan', 'recover'].includes(command);
 const isHelp = value => value === '--help' || value === '-h';
 if (((command === undefined || command === 'help' || isHelp(command)) && args.length === 0) ||
     (known && args.length === 1 && isHelp(args[0]))) {
   help();
 } else if (command === 'init') {
   require('./init.js')(args);
+} else if (command === 'recover') {
+  require('./recovery').command(args);
 } else if (command === 'verify') {
   if (args.includes('--plan') || args.includes('--report')) require('./adaptive-plan/io').diagnostic(args);
   else require('./verify.js')(args);

@@ -15,7 +15,10 @@ param(
     [string]$Locale = "en",
 
     [Parameter(Mandatory = $false)]
-    [switch]$Legacy
+    [switch]$Legacy,
+
+    [Parameter(Mandatory = $false)]
+    [switch]$Preview
 )
 
 $ErrorActionPreference = "Stop"
@@ -320,7 +323,16 @@ function Copy-AgentOsItem {
 
     $finalDestination = Get-AgentOsDestination -RootPath $RootPath -Destination $Destination -IsLegacy $IsLegacy
     Assert-AgentOsDestination -RootPath $RootPath -Destination $finalDestination -Directory $false
-    if ($Preflight) { return }
+    if ($Preflight) {
+        if ($Preview) {
+            $action = "CREATE"
+            if (Test-Path -LiteralPath $finalDestination -PathType Leaf) {
+                $action = if ($IsLegacy) { "REPLACE_WITH_COLLISION_BACKUP" } else { "REPLACE_WITHOUT_COLLISION_BACKUP" }
+            }
+            Write-Host ("PREVIEW {0} {1}" -f $action, (ConvertTo-Json -InputObject (Get-AgentOsRelativePath -RootPath $RootPath -Destination $finalDestination) -Compress))
+        }
+        return
+    }
     $destinationDir = Split-Path -Parent $finalDestination
     if (-not (Test-Path -LiteralPath $destinationDir)) {
         New-Item -Path $destinationDir -ItemType Directory -Force | Out-Null
@@ -361,6 +373,17 @@ Copy-AgentOsItem -Source $OsSource -Destination $TargetDir -RootPath $TargetDir 
 Assert-AgentOsDestination -RootPath $TargetDir -Destination (Join-Path $TargetDir "plans/completed") -Directory $true
 if ($IsLegacy) {
     Assert-AgentOsDestination -RootPath $TargetDir -Destination (Join-Path $TargetDir ".agentos-backups") -Directory $true
+}
+if ($Preview) {
+    Write-Host ("PREVIEW MODE legacy={0}" -f $IsLegacy)
+    Write-Host "PREVIEW ENSURE_DIRECTORY plans/completed"
+    foreach ($note in @("NEXT_STEPS.md", "TECH_DEBT_AND_SECURITY.md")) {
+        if ($note -eq "TECH_DEBT_AND_SECURITY.md" -and -not $IsLegacy) { continue }
+        $action = if (Test-Path -LiteralPath (Join-Path $TargetDir $note)) { "PRESERVE" } else { "CREATE_IF_MISSING" }
+        Write-Host ("PREVIEW {0} {1}" -f $action, $note)
+    }
+    Write-Host "PREVIEW COMPLETE / ONIZLEME TAMAM: no payload or backup written; filesystem writes and installation NOT_RUN."
+    exit 0
 }
 $WorkspaceSnapshot = Get-AgentOsWorkspaceSnapshot -Path $TargetDir
 $BackupRoot = ""

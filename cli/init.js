@@ -5,8 +5,13 @@ const { sourceEntries, installedEntries, payloadProblems } = require('./payload'
 function parseOptions(args) {
   let locale;
   let legacy = false;
+  let preview = false;
   for (let i = 0; i < args.length; i++) {
     const arg = args[i];
+    if (arg === '--preview') {
+      preview = true;
+      continue;
+    }
     if (arg === '--legacy') {
       legacy = true;
       continue;
@@ -19,23 +24,24 @@ function parseOptions(args) {
     if (locale && locale !== value) throw new Error('Conflicting locale selections.');
     locale = value;
   }
-  return { locale: locale || 'en', legacy };
+  return { locale: locale || 'en', legacy, preview };
 }
 
 module.exports = function(args) {
   try {
-    const { locale, legacy } = parseOptions(args);
+    const { locale, legacy, preview } = parseOptions(args);
     const source = path.join(__dirname, '..');
     const script = process.platform === 'win32' ? 'init-agent-os.ps1' : 'init-agent-os.sh';
     const missing = payloadProblems(source, [...sourceEntries(locale), [script, 'file']]);
     if (missing.length) throw new Error(`Incomplete source payload; installer not invoked:\n${missing.join('\n')}`);
-    console.log("Initializing Universal Agent OS governance framework...");
+    console.log(preview ? "Previewing Universal Agent OS installation (no payload writes)..." : "Initializing Universal Agent OS governance framework...");
     const scriptPath = path.join(__dirname, '..', 'init-agent-os.ps1');
     if (process.platform === 'win32') {
-      execFileSync('powershell', ['-ExecutionPolicy', 'Bypass', '-File', scriptPath, '-TargetDir', '.', '-Locale', locale, ...(legacy ? ['-Legacy'] : [])], { stdio: 'inherit' });
+      execFileSync('powershell', ['-ExecutionPolicy', 'Bypass', '-File', scriptPath, '-TargetDir', '.', '-Locale', locale, ...(legacy ? ['-Legacy'] : []), ...(preview ? ['-Preview'] : [])], { stdio: 'inherit' });
     } else {
-      execFileSync('bash', [path.join(__dirname, '..', 'init-agent-os.sh'), '.', locale, ...(legacy ? ['--legacy'] : [])], { stdio: 'inherit' });
+      execFileSync('bash', [path.join(__dirname, '..', 'init-agent-os.sh'), '.', locale, ...(legacy ? ['--legacy'] : []), ...(preview ? ['--preview'] : [])], { stdio: 'inherit' });
     }
+    if (preview) return; // A preflight result is not an installed-workspace result.
     const remaining = payloadProblems(process.cwd(), installedEntries(locale));
     if (remaining.length) throw new Error(`Installer exited successfully but required workspace surfaces are incomplete; earlier changes may remain:\n${remaining.join('\n')}`);
     console.log("Initialization complete!");

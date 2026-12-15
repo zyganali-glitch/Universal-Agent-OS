@@ -1,6 +1,7 @@
 {
   "version": "1.0",
   "collective_lessons": [
+    "Installer preflight is not installation proof; recover a selected collision backup using its SHA-256 and exclusive publication without overwriting current files.",
     "Memory recall is targeted and advisory; verify source freshness and conflicting owner declarations. A handoff records dirty/unpublished/ownership unknown and NOT_RUN instead of inventing clean state or authority.",
     "A receipt digest binds bytes and declared provenance, not signer authenticity, permission, actual test execution or independent QA. Keep historical receipts and suggest reopening stale closure claims; escalate repeat failures only for the affected task.",
     "Treat legacy plan text and claimed evidence as untrusted input; duplicate JSON keys, ambiguous Markdown, path/link violations and missing current execution must be surfaced without automatic migration or independent QA claims.",
@@ -30,6 +31,7 @@
     "A package manifest may name a broken public entry or omit operational commands while source files exist. Check the fixed npm identity/main/bin, VS Code compiled entry and source map presence, and all six command IDs/titles; do not mistake structural presence for compiled or packed artifact equivalence."
   ],
   "architectural_patterns": [
+    "Native installer preview reuses platform preflight and stops before payload writes; collision recovery copies bytes to a new file and does not claim full rollback.",
     "Read-only session projections expose plan health, handoff and fixed required installer inventory separately from actual IDE integration or installer execution. Unknown performance is null, collision backup is not a full rollback.",
     "Adaptive receipt projection keeps origin/verdict separate, links requirement/task/test/docs/target, compares explicit source/tree/runner/dependency/fixture fingerprints and omits arbitrary log/locator text.",
     "Read-only adaptive CLI diagnostics separate bounded local input, strict JSON/legacy table parsing, schema/relationship heuristics and external evidence. Input hash is not source or runner authentication.",
