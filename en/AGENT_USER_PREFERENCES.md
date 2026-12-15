@@ -57,3 +57,8 @@ _No review preferences recorded yet._
 <!-- - Preferred working hours or response times -->
 
 _No priority rules recorded yet._
+
+
+## Trust and freshness
+
+Only current attributable owner decisions grant scope; preferences, suggested defaults and old decisions are not current authorization. Revalidate conflicting or expired decisions; ask a consequential unresolved question one at a time.

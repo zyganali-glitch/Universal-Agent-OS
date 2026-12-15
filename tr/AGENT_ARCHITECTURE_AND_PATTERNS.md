@@ -56,3 +56,8 @@ _Henuz tasarim kalibi belgelenmedi._
 <!-- - **Genel API:** Temel export'lar veya arayuzler -->
 
 _Modul yapisi henuz tanimlanmadi. Once Phase 0 ve ilk planlamayi tamamla._
+
+
+## Güven ve güncellik
+
+Güncel kaynak eski mimari hafızalara üstün gelir. Gözlemi kaynak SHA'sına bağla, yararlıysa konuya göre hedefli hatırlama kullan ve çelişkiyi yeniden doğrula. Danışma amaçlı navigasyon kural veya plan otoritesi değildir.

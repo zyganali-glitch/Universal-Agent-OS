@@ -56,3 +56,8 @@ _No design patterns documented yet._
 <!-- - **Public API:** Key exports or interfaces -->
 
 _Module structure not yet defined. Complete Phase 0 and initial planning first._
+
+
+## Trust and freshness
+
+Current source takes precedence over stale architectural memories. Bind observed facts to a source SHA, use targeted recall by topic when helpful, and revalidate conflicts. An advisory navigation map is not rule or plan authority.

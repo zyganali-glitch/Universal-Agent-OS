@@ -59,3 +59,8 @@ _Henuz harici servis belgelenmedi._
 <!-- - **Migrasyon Notlari:** Sema evrim detaylari -->
 
 _Henuz veritabani semasi belgelenmedi._
+
+
+## Güven ve güncellik
+
+Gözlenen yerel/uzak ortam, kesin runner/kaynak/fingerprint ve NOT_RUN ayrımını koru; devirden temiz çalışma alanı, canlı servis veya yayımlanmış artifact çıkarma. Hafıza veya receipt'te gizli bilgi yoktur.

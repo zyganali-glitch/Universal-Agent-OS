@@ -59,3 +59,8 @@ _No external services documented yet._
 <!-- - **Migration Notes:** Schema evolution details -->
 
 _No database schema documented yet._
+
+
+## Trust and freshness
+
+Distinguish observed local/remote environment, exact runner/source/fingerprints and NOT_RUN; never infer a clean workspace, live service or released artifact from a handoff. No secrets in memory or receipts.
