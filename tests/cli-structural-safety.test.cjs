@@ -160,14 +160,16 @@ test('complete source-shaped fixture still passes package mode', t => {
   }
   fs.mkdirSync(path.join(root, 'tests'));
   write('VERSION', '1.2.2');
-  write('package.json', '{"name":"universal-agent-os","version":"1.2.2","license": "MIT"}');
+  write('package.json', '{"name":"universal-agent-os","version":"1.2.2","license":"MIT","main":"cli/index.js","bin":{"agent-os":"cli/index.js"}}');
   write('README.md', 'What is new in the Core Package');
   write('docs/EVIDENCE_MANIFEST_TEMPLATE.md', 'Tech-Debt Delta');
   write('docs/INSTALLATION_MANIFEST.md', 'VS Code Extension And Bootstrap Installs');
   write('docs/REAL_WORLD_SCENARIOS.md', 'Scenario Matrix');
   write('extensions/vscode/src/extension.ts', 'NEXT_STEPS.md');
-  write('extensions/vscode/package.json', JSON.stringify({ contributes: { commands:
-    ['agent-os.fastTrack', 'agent-os.showStatus', 'agent-os.closureCheck'].map(command => ({ command, title: command })) } }));
+  write('extensions/vscode/out/extension.js');
+  write('extensions/vscode/out/extension.js.map');
+  write('extensions/vscode/package.json', JSON.stringify({ main: './out/extension.js', contributes: { commands:
+    ['agent-os.fastTrack', 'agent-os.showStatus', 'agent-os.closureCheck', 'agent-os.initWorkspace', 'agent-os.startPhase0', 'agent-os.verifyGovernance'].map(command => ({ command, title: command })) } }));
   const v = run(root, 'verify', ['--package']);
   assert.equal(v.code, 0, v.text);
   assert.match(v.text, /GATE CHECK PASSED/);

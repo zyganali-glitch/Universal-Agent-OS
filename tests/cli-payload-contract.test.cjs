@@ -137,13 +137,15 @@ function packageFixture(t) {
   put(f.source, 'cli/payload.js');
   put(f.source, 'README.md', 'What is new in the Core Package');
   put(f.source, 'VERSION', '1.2.2');
-  put(f.source, 'package.json', '{"name":"universal-agent-os","version":"1.2.2","license":"MIT"}');
+  put(f.source, 'package.json', '{"name":"universal-agent-os","version":"1.2.2","license":"MIT","main":"cli/index.js","bin":{"agent-os":"cli/index.js"}}');
   put(f.source, 'docs/EVIDENCE_MANIFEST_TEMPLATE.md', 'Tech-Debt Delta');
   put(f.source, 'docs/INSTALLATION_MANIFEST.md', 'VS Code Extension And Bootstrap Installs');
   put(f.source, 'docs/REAL_WORLD_SCENARIOS.md', 'Scenario Matrix');
   put(f.source, 'extensions/vscode/src/extension.ts', 'NEXT_STEPS.md');
-  put(f.source, 'extensions/vscode/package.json', JSON.stringify({ contributes: { commands:
-    ['agent-os.fastTrack', 'agent-os.showStatus', 'agent-os.closureCheck'].map(command => ({ command, title: command })) } }));
+  put(f.source, 'extensions/vscode/out/extension.js');
+  put(f.source, 'extensions/vscode/out/extension.js.map');
+  put(f.source, 'extensions/vscode/package.json', JSON.stringify({ main: './out/extension.js', contributes: { commands:
+    ['agent-os.fastTrack', 'agent-os.showStatus', 'agent-os.closureCheck', 'agent-os.initWorkspace', 'agent-os.startPhase0', 'agent-os.verifyGovernance'].map(command => ({ command, title: command })) } }));
   fs.mkdirSync(path.join(f.source, 'tests'));
   const verify = () => {
     const script = 'const verify = require(process.argv[1]); process.chdir(process.argv[2]); verify(["--package"]);';

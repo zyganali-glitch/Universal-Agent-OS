@@ -142,10 +142,37 @@ module.exports = function(args) {
     }
   }
 
+  // Check fixed public entry points without resolving or executing manifest paths.
+  function checkField(label, valid, detail) {
+    if (valid) {
+      console.log(`  ✅ ${label}`);
+      passed++;
+    } else {
+      fail(label, detail);
+    }
+  }
+
+  function matchesEntry(value, expected) {
+    return value === expected || value === `./${expected}`;
+  }
+
+  function checkCoreEntryPoints(pkg) {
+    if (pkg === null) return;
+    checkField('Core package name', pkg.name === 'universal-agent-os', 'Expected universal-agent-os');
+    checkField('Core package main', matchesEntry(pkg.main, 'cli/index.js'), 'Expected cli/index.js');
+    const bin = pkg.bin;
+    checkField('Core package agent-os executable', bin && typeof bin === 'object' && !Array.isArray(bin) &&
+      matchesEntry(bin['agent-os'], 'cli/index.js'), 'Expected bin.agent-os to point to cli/index.js');
+  }
+
   function checkExtensionCommands(manifest) {
     if (manifest === null) return;
+    checkField('VS Code main entry', matchesEntry(manifest.main, 'out/extension.js'), 'Expected out/extension.js');
     const commands = manifest.contributes?.commands;
     const required = [
+      ['agent-os.initWorkspace', 'VS Code Init Workspace command'],
+      ['agent-os.startPhase0', 'VS Code Start Phase-0 command'],
+      ['agent-os.verifyGovernance', 'VS Code Verify Governance command'],
       ['agent-os.fastTrack', 'VS Code Fast-Track command'],
       ['agent-os.showStatus', 'VS Code Status command'],
       ['agent-os.closureCheck', 'VS Code Closure Check command']
@@ -196,6 +223,8 @@ module.exports = function(args) {
     check('.github/workflows/agent-os-enforcer.yml', '.github/workflows/agent-os-enforcer.yml');
     check('extensions/vscode/package.json', 'extensions/vscode/package.json');
     check('extensions/vscode/src/extension.ts', 'extensions/vscode/src/extension.ts');
+    check('extensions/vscode/out/extension.js', 'extensions/vscode/out/extension.js');
+    check('extensions/vscode/out/extension.js.map', 'extensions/vscode/out/extension.js.map');
     check('requirements-dev.txt', 'requirements-dev.txt');
     check('skills/agent-os-memory/SKILL.md', 'skills/agent-os-memory/SKILL.md');
     check('.github/workflows/agent-compliance-check.yml', '.github/workflows/agent-compliance-check.yml');
@@ -209,6 +238,7 @@ module.exports = function(args) {
     const pkg = readManifest('package.json');
     checkVersionSync(pkg);
     checkLicense(pkg);
+    checkCoreEntryPoints(pkg);
     checkNotContains('LICENSING.md', 'no redistribution', 'LICENSING.md clean restriction');
     checkNotContains('LICENSING.md', 'commercial license required', 'LICENSING.md clean restriction');
     checkContains('README.md', 'What is new in the Core Package', 'README.md Core Package status section exists');
