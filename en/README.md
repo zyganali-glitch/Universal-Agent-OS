@@ -69,3 +69,5 @@ In VS Code (`1.4.7`), run `Agent OS: Plan Health & Next Safe Action` (`agent-os.
 ## Distribution regression checks
 
 Product baseline tests can run without private development records. When private source plans are present, distribution tests check their filenames and distinctive content in the actual npm archive, candidate VSIX and fresh installed workspaces. Source-only checks and artifact/runtime acceptance remain separate.
+
+Handoff diagnostics reject duplicate test IDs and warn on empty test evidence (`OPEN_TESTS`); no authority is granted.

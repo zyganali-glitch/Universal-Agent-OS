@@ -285,3 +285,5 @@ Aday VSIX kabulü arşiv bütünlüğünü ve benzersiz girdileri, iç XML kimli
 Product baseline tests can run without private development records. When private source plans are present, distribution tests check their filenames and distinctive content in the actual npm archive, candidate VSIX and fresh installed workspaces. Source-only checks and artifact/runtime acceptance remain separate.
 
 Ürün temel regresyon testleri özel geliştirme kayıtları olmadan çalışabilir. Özel kaynak planları varsa dağıtım testleri gerçek npm arşivinde, aday VSIX'te ve yeni kurulum çalışma alanlarında dosya adlarını ve ayırt edici içeriklerini kontrol eder. Kaynak kontrolleri ile artifact/runtime kabulü ayrı kalır.
+
+Handoff projections reject duplicate test IDs and flag an empty test ledger as `OPEN_TESTS`; declaration-only evidence never grants authority. / Devir projeksiyonu yinelenen test kimliklerini reddeder, boş test çizelgesini `OPEN_TESTS` olarak bildirir; beyana dayalı kanıt yetki vermez.

@@ -568,3 +568,5 @@ Varsayılan format 1 yalnız bayt olarak kalır. Desteklenen POSIX sistemlerinde
 Product baseline tests can run without private development records. When private source plans are present, distribution tests check their filenames and distinctive content in the actual npm archive, candidate VSIX and fresh installed workspaces. Source-only checks and artifact/runtime acceptance remain separate.
 
 Ürün temel regresyon testleri özel geliştirme kayıtları olmadan çalışabilir. Özel kaynak planları varsa dağıtım testleri gerçek npm arşivinde, aday VSIX'te ve yeni kurulum çalışma alanlarında dosya adlarını ve ayırt edici içeriklerini kontrol eder. Kaynak kontrolleri ile artifact/runtime kabulü ayrı kalır.
+
+Handoff diagnostics reject duplicate test IDs and warn on empty test evidence (`OPEN_TESTS`). / Devir teşhisi yinelenen test kimliklerini reddeder ve boş test kanıtını `OPEN_TESTS` olarak bildirir.

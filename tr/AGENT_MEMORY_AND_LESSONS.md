@@ -58,3 +58,5 @@ Kısmi POSIX izin/mtime geri yüklemesi tam metadata veya atomik rollback değil
 Tarihsel VSIX dosya adı güncel artifact kanıtı değildir; gerçek arşiv kimliğini incele ve dağıtılan baytları doğrulanmış derlemeyle karşılaştır.
 
 Eşleşen ağaçlar eşleşen commit kimliğini kanıtlamaz; entegrasyon öncesinde kaynak ve taban ref'lerini kesin kimliklerine bağla.
+
+Boş devir test çizelgesini doğrulanmış sayma; çelişkili veya yinelenen test kimlikleri inceleme gerektirir.

@@ -76,3 +76,5 @@ POSIX metadata yakalama/geri yükleme isteğe bağlıdır, desteklenmeyen Window
 Artifact kontrollerinde gerçek aday VSIX'i kullan; tarihsel arşiv veya üretilmiş fixture güncel host etkinleştirmesi ya da kaynak derlemesi kabulünü kanıtlamaz.
 
 Kesin kaynak kimliği, native Git doğrulaması, arşiv içeriği, kurulu çalışma alanı ve harici host kanıtını ayır; çalıştırılmayan kontrol NOT_RUN kalır.
+
+Devir teşhisi: yinelenen test kimlikleri `DUPLICATE_TEST_ID` ile `REVIEW_REQUIRED` döndürür; boş testler `OPEN_TESTS` uyarısını korur. Native ve bağımsız doğrulama ayrıdır.

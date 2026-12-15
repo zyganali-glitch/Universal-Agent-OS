@@ -74,3 +74,5 @@ Require explicit consent before restoring original POSIX access modes; keep the 
 Guide offline users to a verified release artifact for their intended version, not merely the newest repository filename; do not imply a publication from source or archive inspection.
 
 Keep private project planning records out of distributed products and production history; source integration and publication require their own approvals.
+
+Preserve unique test IDs and visible missing evidence in agent handoffs; never infer acceptance or authority from a projection.

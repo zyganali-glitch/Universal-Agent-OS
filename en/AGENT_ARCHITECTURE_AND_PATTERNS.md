@@ -73,3 +73,5 @@ Keep snapshot format 1 byte-only; optional format 2 binds mode, millisecond mtim
 Keep VSIX archive integrity, unique members, XML/JSON identity, compiled JavaScript and any included source map checks separate from locked source compilation and native activation.
 
 Keep reusable distribution regressions independent of private planning records; optional local marker scans supplement actual archive and installed-workspace checks.
+
+Handoff validation rejects duplicate test identities and preserves open-evidence warnings for empty test ledgers.

@@ -74,3 +74,5 @@ Orijinal POSIX erişim izinlerini geri yüklemeden açık rıza iste; üst dizin
 Çevrimdışı kullanıcıyı yalnız en yeni depo dosya adına değil, istediği sürümün doğrulanmış yayın dosyasına yönlendir; kaynak veya arşiv incelemesinden yayın sonucu çıkarma.
 
 Özel proje plan kayıtlarını dağıtılan ürünlerden ve üretim geçmişinden uzak tut; kaynak entegrasyonu ve yayın kendi ayrı onaylarını gerektirir.
+
+Ajan devirlerinde benzersiz test kimliklerini ve görünür eksik kanıtı koru; projeksiyondan kabul veya yetki çıkarma.

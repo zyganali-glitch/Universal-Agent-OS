@@ -76,3 +76,5 @@ POSIX metadata capture/restore is opt-in, rejects unsupported Windows use and sp
 Use the actual candidate VSIX for artifact checks; a historical archive or generated fixture does not establish current host activation or source-build acceptance.
 
 Distinguish exact source identity, native Git validation, archive content, installed workspace and external host evidence; missing execution remains NOT_RUN.
+
+Handoff diagnostics: duplicate test IDs return `REVIEW_REQUIRED` with `DUPLICATE_TEST_ID`; empty tests retain `OPEN_TESTS`. Native and independent verification remain separate.

@@ -34,7 +34,8 @@
     "Track POSIX shell scripts and Node CLI bin entrypoints with eol=lf in .gitattributes so Windows npm install shims stay byte-identical without CRLF drift.",
     "Keep VS Code plan health read-only and self-contained without invoking external CLI binaries, leaving unexecuted metrics such as compileMs or testSuiteMs explicitly null rather than inferring 0.",
     "Avoid piling many nested Node-to-PowerShell child spawns inside a single Windows sandbox worker when verification can inspect direct PowerShell runs and focused integration tests independently.",
-    "Bind a source projection to both exact commit identities, not only matching file content; identical trees do not imply identical commit identity."
+    "Bind a source projection to both exact commit identities, not only matching file content; identical trees do not imply identical commit identity.",
+    "An empty handoff test ledger is open evidence, not verified; duplicate test identities require review."
   ],
   "architectural_patterns": [
     "Native installer preview reuses platform preflight and stops before payload writes; collision recovery copies bytes to a new file and does not claim full rollback.",
@@ -74,7 +75,8 @@
     "Candidate VSIX checks verify ZIP integrity, unique members, XML/JSON identity, shipped JavaScript and any included map; locked source/out/map compilation and actual native host acceptance remain separate.",
     "Read-only VS Code Plan Health: inspect plans/ via bounded self-contained parsing, expose SAFE_NOW/BLOCKED/ADVISORY_REVIEW next actions, distinguish MACHINE_ENFORCED vs ADVISORY_ONLY, and embed summary output inside Show Status without writing workspace files.",
     "Cross-platform Installer Staging: pair bash mktemp/mv with PowerShell .agentos-stage-* + File.Replace/Move fallback, case-insensitive reserved locale path rejection, and reparse-point guards across init-agent-os.sh and init-agent-os.ps1.",
-    "Keep reusable native distribution regression tests independent of private development records; use optional local private-source markers and distinguish actual archive/workspace inspection from static checks."
+    "Keep reusable native distribution regression tests independent of private development records; use optional local private-source markers and distinguish actual archive/workspace inspection from static checks.",
+    "Handoff projections reject duplicate test IDs and retain OPEN_TESTS for empty test lists without granting execution authority."
   ],
   "technical_debt": []
 }

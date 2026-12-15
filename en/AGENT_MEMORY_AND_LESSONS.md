@@ -58,3 +58,5 @@ Partial POSIX mode/mtime restoration is not full metadata or atomic rollback; us
 A historical VSIX filename is not current artifact proof; inspect the actual archive identity and compare shipped bytes with the verified build.
 
 Matching trees do not prove matching commit identity; bind both exact source and base refs before integration.
+
+Do not treat an empty handoff test ledger as verified; conflicting or repeated test IDs require review.
