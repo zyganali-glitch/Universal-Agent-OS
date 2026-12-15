@@ -127,3 +127,8 @@ These ideas fit the current architecture but are not required for the open-sourc
 The open-source promise should stay simple: the core governance files, installer behavior, adapters, memory templates, and verification gates remain open.
 
 Revenue can come from services around the core: audits, onboarding, enterprise profiles, hosted dashboards, custom adapters, and training.
+
+
+### Adaptive plan scenario candidate / Uyarlanabilir plan senaryo adayı
+
+The optional structured planning candidate has synthetic tiny offline, brownfield, regulated and multi-platform EN/TR examples. Generation, diagnostics and plan health are advisory; a fixture result is not real installation, runner evidence, independent QA or permission. In a source checkout, run `node --test tests/adaptive-plan-*.test.cjs` for the focused suite; verify actual package, installer and IDE separately. / İsteğe bağlı yapılandırılmış plan adayının küçük çevrimdışı, brownfield, regüle ve çok platformlu EN/TR örnekleri sentetiktir. Üretim, teşhis ve sağlık görünümü danışma amaçlıdır; fixture sonucu gerçek kurulum, runner kanıtı, bağımsız QA veya yetki değildir. Kaynak checkout'unda odaklı test komutunu çalıştırın; gerçek paket, kurucu ve IDE'yi ayrı doğrulayın.

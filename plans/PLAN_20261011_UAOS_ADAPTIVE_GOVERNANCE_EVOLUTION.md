@@ -1,7 +1,7 @@
 # UNIVERSAL AGENT OS — ADAPTIVE GOVERNANCE EVOLUTION
 ## PUBLIC DEVELOPMENT-BRANCH MASTER ROADMAP + LIVE TASK LEDGER
 
-> **Status:** `2026-12-15 / P-05 SESSION CANDIDATE / P-07 NO-DONOR SCENARIO PREPARATION / CONSOLIDATED PRE-MERGE ACCEPTANCE OPEN`
+> **Status:** `2026-12-15 / P-07 NO-DONOR FIXTURE CANDIDATE / P-08 PRE-MERGE PREPARATION / CONSOLIDATED PRE-MERGE ACCEPTANCE OPEN`
 > **Revision:** `v07 — owner-authorized accelerated multi-phase branch execution; independent/native acceptance consolidated before main integration` (same plan path, original task IDs, requirements, IL-01–17 and acceptance criteria preserved; no task promoted to PASS by this revision).
 > **Plan ID:** `UAOS-EVO-20261011`
 > **Plan file:** `plans/PLAN_20261011_UAOS_ADAPTIVE_GOVERNANCE_EVOLUTION.md`
@@ -465,11 +465,11 @@ Maintain updates here **on the authorized development branch**. Public `plans/UA
 | P-06.03 | P-06 | UNASSIGNED | — | — | PENDING | Pending evidence + independent QA. |
 | P-06.04 | P-06 | UNASSIGNED | — | — | PENDING | Pending evidence + independent QA. |
 | P-06.05 | P-06 | UNASSIGNED | — | — | PENDING | Pending evidence + independent QA. |
-| P-07.01 | P-07 | UNASSIGNED | — | — | PENDING | Pending evidence + independent QA. |
-| P-07.02 | P-07 | UNASSIGNED | — | — | PENDING | Pending evidence + independent QA. |
-| P-07.03 | P-07 | UNASSIGNED | — | — | PENDING | Pending evidence + independent QA. |
-| P-07.04 | P-07 | UNASSIGNED | — | — | PENDING | Pending evidence + independent QA. |
-| P-07.05 | P-07 | UNASSIGNED | — | — | PENDING | Pending evidence + independent QA. |
+| P-07.01 | P-07 | ChatGPT/GitHub | 2026-12-15 +03:00 | — | IN_PROGRESS | Integrated fixture candidate §11.38; real workspace/native/distribution and independent acceptance remain open. |
+| P-07.02 | P-07 | ChatGPT/GitHub | 2026-12-15 +03:00 | — | IN_PROGRESS | Integrated fixture candidate §11.38; real workspace/native/distribution and independent acceptance remain open. |
+| P-07.03 | P-07 | ChatGPT/GitHub | 2026-12-15 +03:00 | — | IN_PROGRESS | Integrated fixture candidate §11.38; real workspace/native/distribution and independent acceptance remain open. |
+| P-07.04 | P-07 | ChatGPT/GitHub | 2026-12-15 +03:00 | — | IN_PROGRESS | Integrated fixture candidate §11.38; real workspace/native/distribution and independent acceptance remain open. |
+| P-07.05 | P-07 | ChatGPT/GitHub | 2026-12-15 +03:00 | — | IN_PROGRESS | Integrated fixture candidate §11.38; real workspace/native/distribution and independent acceptance remain open. |
 | P-08.01 | P-08 | UNASSIGNED | — | — | PENDING | Pending evidence + independent QA. |
 | P-08.02 | P-08 | UNASSIGNED | — | — | PENDING | Pending evidence + independent QA. |
 | P-08.03 | P-08 | UNASSIGNED | — | — | PENDING | Pending evidence + independent QA. |
@@ -924,6 +924,13 @@ Before P-01 implementation independently close P-00, obtain owner authorization,
 ### 11.37 P-05 EN/TR four-pillar template synchronization — 2026-12-15
 
 - Appended paired generic trust/freshness guidance to all four existing memory templates in en/ and tr/; preserve original content and placeholder state; do not put branch plan, private preferences or project-specific cadence in the user payload. 8 append-only source checks; full native semantic/installation and independent QA remain NOT_RUN. No new adapter rule, no version/publish/main change. This supplements §11.36, does not certify P-05.01 or any other task. P-06 remains optional pending; next no-donor P-07 scenario source preparation.
+
+### 11.38 P-07 no-donor integrated scenario candidate — 2026-12-15
+
+- IL-17 checkpoint `22144c39ad24ed317f4722444f093bfe6eec2fc3`, tree `7d0ee536e15bd40a99eb9dcf27b8af70472fead9`, parent `5ee669ca5c4f940b4f871321bafe06e435cc55bb`; remote readback confirmed, main unchanged. P-06 remains optional pending; no donor source used.
+- Added `tests/adaptive-plan-scenarios.test.cjs`: eight EN/TR profile generation→audit→health paths, brownfield nonstandard 300-record CRLF history preservation, missing regulated gates, duplicate/fake PASS/proposed authority/scope drift, cross-agent unknown worktree/ownership/NOT_RUN, EN/TR gate and target parity. 13 integrated cases PASS in V8 code-mode with restricted CommonJS loader and assertion shim, using exact remote source and fixtures plus identical proposed test source. Native node:test execution NOT_RUN. This is fixture evidence, not a real app installation, external proof or independent QA.
+- Re-executed exact P-02–05 committed test definitions with restricted CommonJS loader in V8: generate 21, audit 12, receipt 9, session 4 PASS, 0 FAIL; audit native filesystem/CLI case NOT_RUN; receipt used a noncryptographic digest shim, so native SHA-256 remains NOT_RUN. This is 46 cases, not native Node runs. Full clean checkout transport, native package/VSIX/IDE/install, real agent loading and actual cross-agent transfer remain open. No measured onboarding-performance or full adversarial coverage claim. P-07.01–05 IN_PROGRESS.
+- Next P-08 pre-merge preparation only; no main integration, release or independent QA.
 
 ## 12) IL-15 — UAOS-SPECIFIC EXECUTION TEMPLATE AND PRIORITIZED CHILD DRAFTS
 
