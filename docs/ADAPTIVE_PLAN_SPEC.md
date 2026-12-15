@@ -37,3 +37,5 @@ This optional local JSON contract complements the existing Markdown planning tem
 Handoff test IDs must be unique. Duplicate IDs are rejected with `DUPLICATE_TEST_ID`; an empty test list is reported as `OPEN_TESTS`, not as all tests verified. The report remains advisory and cannot authorize execution.
 
 Receipt reconciliation rejects malformed or contradictory receipt fields even when the unkeyed digest has been recomputed; INVALID_RECEIPT_SHAPE is advisory rejection, not authentication. Require valid observation time, source and fingerprint declarations, nonempty unique task IDs, valid state recommendations and non-authority flags; the digest does not prove provenance or independent QA.
+
+For a task claiming PASS or SELFTEST_PASS_AWAITING_QA, the adaptive auditor reports `FAILED_OR_BLOCKED_EVIDENCE` when a linked FAILED/BLOCKED record declares the same current source, even alongside a VERIFIED record. Like receipt projection, it is conservative, read-only and does not authenticate evidence or grant authority.

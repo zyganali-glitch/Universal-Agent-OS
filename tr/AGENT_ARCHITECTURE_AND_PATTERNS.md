@@ -77,3 +77,5 @@ Yeniden kullanılabilir dağıtım regresyonlarını özel plan kayıtlarından 
 Devir doğrulaması yinelenen test kimliklerini reddeder ve boş test çizelgelerinde açık kanıt uyarısını korur.
 
 Uzlaştırma, kullanılan receipt yapısını, benzersiz görev kimliklerini ve ihtiyatlı durum önerilerini hash karşılaştırmasından ayrı doğrular.
+
+Adaptive auditor ve receipt projeksiyonu, PASS veya SELFTEST_PASS_AWAITING_QA için aynı kaynağa bağlı FAILED/BLOCKED kanıtını işaretler; salt-okunur/danışma amaçlı kalır.

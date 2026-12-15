@@ -62,3 +62,5 @@ Eşleşen ağaçlar eşleşen commit kimliğini kanıtlamaz; entegrasyon öncesi
 Boş devir test çizelgesini doğrulanmış sayma; çelişkili veya yinelenen test kimlikleri inceleme gerektirir.
 
 Anahtarsız receipt hash'i yeniden hesaplanabilir; hash eşitliğini geçerli beyan veya doğrulanmış kanıt sanma.
+
+VERIFIED beyanı, kapanış iddiasında aynı beyan edilen güncel kaynağa bağlı FAILED/BLOCKED kanıtını gizlememeli; çelişkiyi incele.

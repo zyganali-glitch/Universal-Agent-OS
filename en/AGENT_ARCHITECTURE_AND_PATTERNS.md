@@ -77,3 +77,5 @@ Keep reusable distribution regressions independent of private planning records; 
 Handoff validation rejects duplicate test identities and preserves open-evidence warnings for empty test ledgers.
 
 Reconciliation validates consumed receipt structure, unique task identities and conservative state recommendations separately from digest comparison.
+
+Adaptive auditor and receipt projection both flag same-source linked FAILED/BLOCKED evidence for PASS or SELFTEST_PASS_AWAITING_QA; this remains read-only/advisory.

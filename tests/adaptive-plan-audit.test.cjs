@@ -50,3 +50,21 @@ test('native bounded read and CLI diagnostics do not modify workspace', () => {
     assert.notEqual(spawnSync(process.execPath,[cli,'verify','--report'],{cwd:dir}).status,0);
   } finally {fs.rmSync(dir,{recursive:true,force:true});}
 });
+
+function closureConflictFixture(verdict='FAILED',sourceSha=ctx.sourceSha,status='SELFTEST_PASS_AWAITING_QA',linked=true){
+  const e={id:'E-OK',origin:'LOCAL_EXECUTION',verdict:'VERIFIED',sourceSha:ctx.sourceSha,observedAt:'2026-12-15T12:00:00+03:00',testIds:['TEST-1'],gateIds:[]};
+  const p={identity:{updatedAt:e.observedAt},evidence:[e,{...e,id:'E-OTHER',sourceSha,verdict}],tests:[{id:'TEST-1'}],gates:[],tasks:[{id:'T-1',status,testIds:['TEST-1'],gateIds:[],dependsOn:[],evidenceIds:linked?['E-OK','E-OTHER']:['E-OK']}],targets:[],waivers:[]};
+  return evidenceIssues(p,ctx);
+}
+const closureConflict=issues=>issues.some(e=>e.code==='FAILED_OR_BLOCKED_EVIDENCE'&&e.path==='tasks.T-1');
+for(const verdict of ['FAILED','BLOCKED'])for(const state of ['PASS','SELFTEST_PASS_AWAITING_QA'])
+  test('current linked '+verdict+' conflicts with '+state,()=>assert.ok(closureConflict(closureConflictFixture(verdict,ctx.sourceSha,state))));
+test('successful same-source evidence does not create a conflict',()=>assert.equal(closureConflictFixture('VERIFIED').length,0));
+test('stale failed evidence remains a separate finding',()=>{
+  const issues=closureConflictFixture('FAILED','b'.repeat(40));
+  assert.ok(issues.some(e=>e.code==='STALE_EVIDENCE'));assert.equal(closureConflict(issues),false);
+});
+test('open task or unlinked failure does not create false closure conflict',()=>{
+  assert.equal(closureConflict(closureConflictFixture('FAILED',ctx.sourceSha,'IN_PROGRESS')),false);
+  assert.equal(closureConflict(closureConflictFixture('FAILED',ctx.sourceSha,'SELFTEST_PASS_AWAITING_QA',false)),false);
+});

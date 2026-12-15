@@ -73,3 +73,5 @@ Product baseline tests can run without private development records. When private
 Handoff diagnostics reject duplicate test IDs and warn on empty test evidence (`OPEN_TESTS`); no authority is granted.
 
 Receipt reconciliation rejects malformed or contradictory receipt fields even when the unkeyed digest has been recomputed; INVALID_RECEIPT_SHAPE is advisory rejection, not authentication.
+
+For a task claiming PASS or SELFTEST_PASS_AWAITING_QA, the adaptive auditor reports `FAILED_OR_BLOCKED_EVIDENCE` when a linked FAILED/BLOCKED record declares the same current source, even alongside a VERIFIED record. Like receipt projection, it is conservative, read-only and does not authenticate evidence or grant authority.

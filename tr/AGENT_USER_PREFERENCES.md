@@ -78,3 +78,5 @@ Orijinal POSIX erişim izinlerini geri yüklemeden açık rıza iste; üst dizin
 Ajan devirlerinde benzersiz test kimliklerini ve görünür eksik kanıtı koru; projeksiyondan kabul veya yetki çıkarma.
 
 Receipt uzlaştırmasını ihtiyatlı tut: bozuk veya çelişkili beyanlar inceleme gerektirir, icra veya yayın izni vermez.
+
+Çelişkili kapanış kanıtını görünür tut; başarılı beyanı sessizce seçme veya bağımsız kabul verme.

@@ -80,3 +80,5 @@ Kesin kaynak kimliği, native Git doğrulaması, arşiv içeriği, kurulu çalı
 Devir teşhisi: yinelenen test kimlikleri `DUPLICATE_TEST_ID` ile `REVIEW_REQUIRED` döndürür; boş testler `OPEN_TESTS` uyarısını korur. Native ve bağımsız doğrulama ayrıdır.
 
 Uzlaştırma, yeniden hash'lenmiş bozuk beyanlarda REVIEW_REQUIRED / INVALID_RECEIPT_SHAPE döndürür; bağımsız QA ve canlı kaynak kanıtı doğrulanmamış kalır.
+
+Auditor context içindeki kaynak SHA'sı beyandır, doğrulanmış kimlik değildir. Kesin native fonksiyon/modül/CLI test kapsamlarını ayır, tam entegrasyon PASS'ı çıkarma.

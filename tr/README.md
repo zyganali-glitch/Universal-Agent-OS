@@ -93,3 +93,5 @@ VS Code (`1.4.7`) içinde tıklanabilir `file://` bağlantıları, `REQUIRED`/`N
 Devir teşhisi yinelenen test kimliklerini reddeder ve boş test kanıtını `OPEN_TESTS` olarak bildirir; yetki vermez.
 
 Receipt uzlaştırması, anahtarsız hash yeniden hesaplanmış olsa bile bozuk veya çelişkili receipt alanlarını reddeder; INVALID_RECEIPT_SHAPE danışma amaçlı rettir, kimlik doğrulama değildir.
+
+PASS veya SELFTEST_PASS_AWAITING_QA iddiasındaki bir görev için adaptive auditor, bağlı FAILED/BLOCKED kaydı aynı güncel kaynağı beyan ettiğinde, yanında VERIFIED kaydı olsa bile `FAILED_OR_BLOCKED_EVIDENCE` bildirir. Receipt projeksiyonu gibi ihtiyatlı ve salt-okunurdur; kanıtı doğrulamaz veya yetki vermez.

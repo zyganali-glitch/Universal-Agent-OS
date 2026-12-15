@@ -62,3 +62,5 @@ Matching trees do not prove matching commit identity; bind both exact source and
 Do not treat an empty handoff test ledger as verified; conflicting or repeated test IDs require review.
 
 An unkeyed receipt digest can be recomputed; never mistake digest equality for valid declarations or authenticated evidence.
+
+A VERIFIED declaration must not hide linked FAILED/BLOCKED evidence on the same declared current source for a completion claim; review the conflict.

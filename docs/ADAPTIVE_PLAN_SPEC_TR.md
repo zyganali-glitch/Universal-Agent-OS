@@ -37,3 +37,5 @@ Kaynak/npm CLI paketinde `require('./cli/adaptive-plan/generate')`, `generatePla
 Devir test kimlikleri benzersiz olmalıdır. Yinelenen kimlikler `DUPLICATE_TEST_ID` ile reddedilir; boş test listesi tüm testler doğrulanmış sayılmaz, `OPEN_TESTS` olarak bildirilir. Rapor danışma amaçlıdır ve icra yetkisi vermez.
 
 Receipt uzlaştırması, anahtarsız hash yeniden hesaplanmış olsa bile bozuk veya çelişkili receipt alanlarını reddeder; INVALID_RECEIPT_SHAPE danışma amaçlı rettir, kimlik doğrulama değildir. Geçerli gözlem zamanı, kaynak ve fingerprint beyanları, boş olmayan benzersiz görev kimlikleri, geçerli durum önerileri ve yetkisizlik bayrakları gerekir; hash provenance veya bağımsız QA kanıtı değildir.
+
+PASS veya SELFTEST_PASS_AWAITING_QA iddiasındaki bir görev için adaptive auditor, bağlı FAILED/BLOCKED kaydı aynı güncel kaynağı beyan ettiğinde, yanında VERIFIED kaydı olsa bile `FAILED_OR_BLOCKED_EVIDENCE` bildirir. Receipt projeksiyonu gibi ihtiyatlı ve salt-okunurdur; kanıtı doğrulamaz veya yetki vermez.

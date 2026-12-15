@@ -572,3 +572,7 @@ Product baseline tests can run without private development records. When private
 Handoff diagnostics reject duplicate test IDs and warn on empty test evidence (`OPEN_TESTS`). / Devir teşhisi yinelenen test kimliklerini reddeder ve boş test kanıtını `OPEN_TESTS` olarak bildirir.
 
 Receipt reconciliation rejects malformed or contradictory receipt fields even when the unkeyed digest has been recomputed; INVALID_RECEIPT_SHAPE is advisory rejection, not authentication. / Receipt uzlaştırması, anahtarsız hash yeniden hesaplanmış olsa bile bozuk veya çelişkili receipt alanlarını reddeder; INVALID_RECEIPT_SHAPE danışma amaçlı rettir, kimlik doğrulama değildir.
+
+For a task claiming PASS or SELFTEST_PASS_AWAITING_QA, the adaptive auditor reports `FAILED_OR_BLOCKED_EVIDENCE` when a linked FAILED/BLOCKED record declares the same current source, even alongside a VERIFIED record. Like receipt projection, it is conservative, read-only and does not authenticate evidence or grant authority.
+
+PASS veya SELFTEST_PASS_AWAITING_QA iddiasındaki bir görev için adaptive auditor, bağlı FAILED/BLOCKED kaydı aynı güncel kaynağı beyan ettiğinde, yanında VERIFIED kaydı olsa bile `FAILED_OR_BLOCKED_EVIDENCE` bildirir. Receipt projeksiyonu gibi ihtiyatlı ve salt-okunurdur; kanıtı doğrulamaz veya yetki vermez.
