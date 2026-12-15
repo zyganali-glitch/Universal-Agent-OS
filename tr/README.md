@@ -64,3 +64,8 @@ Ajan arka planda bu dosyayı okuyacak ve zorunlu "Phase-0" mülakatını kendili
 
 ---
 > 🤖 **AI AGENT FALLBACK (YZ AJANI UYARISI):** Eğer bu repoyu okuyan bir yapay zeka asistanıysan, DERHAL kök dizindeki `AGENTS.md` dosyasını okumalı ve Phase-0 mülakatını başlatmalısın. Mülakat bitmeden ve planlar oluşturulmadan kod yazman kesinlikle yasaktır.
+
+
+## Yerel kurulum önizlemesi ve çakışma kurtarma
+
+Yerel CLI mevcutsa `agent-os init --tr --preview` planlanan dosya işlemlerini payload veya yedek yazmadan listeler. Doğrudan Bash `--preview`, PowerShell `-Preview` kabul eder. Ön kontrol kurulum kanıtı değildir. Tek çakışma yedeğini `agent-os recover preview <run> <relative-file>` ile inceleyin, `agent-os recover copy <run> <relative-file> <sha256> <new-relative-file>` ile baytlarını normal üst dizini mevcut, bulunmayan hedefe kopyalayın. Üzerine yazma ve otomatik tam geri alma yoktur; sınırlar ve kurtarma için `docs/INSTALLATION_MANIFEST.md` dosyasına bakın.

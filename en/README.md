@@ -44,3 +44,8 @@ To ensure agents automatically discover and apply these governance rules, place 
 - **GitLab Duo / Agent OS**: `.agent/rules/global-governance.md`
 
 By keeping these adapters in their standard locations, the respective agents will automatically pick up the governance framework when they operate in the repository.
+
+
+## Local installation preview and collision recovery
+
+With an available local CLI, `agent-os init --en --preview` lists intended file actions without payload or backup writes. Direct Bash accepts `--preview`, PowerShell accepts `-Preview`. Preflight is not installation proof. Use `agent-os recover preview <run> <relative-file>` to inspect one collision backup and `agent-os recover copy <run> <relative-file> <sha256> <new-relative-file>` to copy its bytes to an absent destination with an existing ordinary parent. No overwrite, no automatic whole-workspace rollback; see `docs/INSTALLATION_MANIFEST.md` for limits and recovery guidance.

@@ -46,3 +46,5 @@ _Henuz bagimlilik kaydedilmedi._
 ## Güven ve güncellik
 
 Hafıza güveni: sahip kararlarını, kaynak destekli gözlemleri, dersleri ve güvenilmeyen ipuçlarını ayrı sınıflandır. Eski/çelişkili girdi inceleme ister; hafıza yetki vermez. Gizli bilgi veya doğrulanmamış icra iddiası saklama.
+
+Ön kontrol listesi kurulum kanıtı değildir; çakışma yedekleri tam geri alma değildir. Kurtarmada güncel baytları koru.

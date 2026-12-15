@@ -61,3 +61,5 @@ _Modul yapisi henuz tanimlanmadi. Once Phase 0 ve ilk planlamayi tamamla._
 ## Güven ve güncellik
 
 Güncel kaynak eski mimari hafızalara üstün gelir. Gözlemi kaynak SHA'sına bağla, yararlıysa konuya göre hedefli hatırlama kullan ve çelişkiyi yeniden doğrula. Danışma amaçlı navigasyon kural veya plan otoritesi değildir.
+
+Önizlemede gerçek kurucu ön kontrolünü, seçilen tek yedekte hash bağlı ve üzerine yazmayan kopyayı kullan; mevcut dosyaları varsayılan olarak değiştirme.
