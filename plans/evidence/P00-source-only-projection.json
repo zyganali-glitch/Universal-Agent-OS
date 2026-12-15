@@ -1,7 +1,7 @@
 {
   "format": 1,
   "baseCommit": "6b83b06212101c238ec28076a2ba7ae819f483f2",
-  "observedSource": "8bd9a6d4d4dbb301725c6f7bcd8e20df634e2d77",
+  "observedSource": "d85dd5eb287488a295fe2dbca48144bb2135ae00",
   "classification": "P08-pre-merge rehearsal candidate only; NOT independently reviewed or approved for integration",
   "allowed": [
     {
@@ -183,7 +183,7 @@
       "after": {
         "mode": "100644",
         "type": "blob",
-        "sha": "a7122513254e3a4c15e4b1f2ecae28b02a7f61a6"
+        "sha": "bc59e0e2919ef0279a914460deca9bb7ab9ec700"
       }
     },
     {
@@ -196,7 +196,7 @@
       "after": {
         "mode": "100644",
         "type": "blob",
-        "sha": "2e1f9dbaafd92b86e671a56163fc2a58bd4c66bf"
+        "sha": "4cd37872127d80096d30dce30d100d662c1a6a67"
       }
     },
     {
@@ -272,7 +272,7 @@
       "after": {
         "mode": "100644",
         "type": "blob",
-        "sha": "23e11f6d17d26d99380340764200773522426158"
+        "sha": "9118f16fedeaf27fb6a2ec4c24355ee97949bbc3"
       }
     },
     {
@@ -285,7 +285,7 @@
       "after": {
         "mode": "100644",
         "type": "blob",
-        "sha": "8c5f00b97dbd4e4e9018a85bc318eb635fd06c27"
+        "sha": "24e7fca3350a03a5ffad67bcb01e7ec55be5934f"
       }
     },
     {
@@ -295,6 +295,15 @@
         "mode": "100644",
         "type": "blob",
         "sha": "f4ca60db363aed20af223623a211a2dd59252b50"
+      }
+    },
+    {
+      "path": "cli/recovery.js",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "409fd53974e728cd1897a9350aabe96e8fabde59"
       }
     },
     {
@@ -369,7 +378,7 @@
       "after": {
         "mode": "100644",
         "type": "blob",
-        "sha": "c307bd6d9b9ba48cbea4fb334efdd20177509871"
+        "sha": "19509603fd82ba34cf4c872eda0327adb6312c50"
       }
     },
     {
@@ -408,7 +417,7 @@
       "after": {
         "mode": "100644",
         "type": "blob",
-        "sha": "8064516c279e4da7b8d3dc9db6075d2c584e1c22"
+        "sha": "8e25f15ce6699e762fbe65f835dfcd35ca50937f"
       }
     },
     {
@@ -642,7 +651,7 @@
       "after": {
         "mode": "100644",
         "type": "blob",
-        "sha": "2fd1908a9bd0fa9f1f5b60319b21d3f9fa8be21c"
+        "sha": "97550bbda3643f9154d1df42e4d42139ba140a6e"
       }
     },
     {
@@ -655,7 +664,7 @@
       "after": {
         "mode": "100644",
         "type": "blob",
-        "sha": "5fcd38d4149e20226efdabefbda390edb6f7ee6a"
+        "sha": "4d67bc500d4b1cdffd90777b75113a2992f71c5d"
       }
     },
     {
@@ -668,7 +677,7 @@
       "after": {
         "mode": "100644",
         "type": "blob",
-        "sha": "61853cf6923f86ef0ae52d7a9d2bbf4140d1c9c3"
+        "sha": "e60ec3b8f19a2a22790523b6c66713af509ee35f"
       }
     },
     {
@@ -707,7 +716,7 @@
       "after": {
         "mode": "100644",
         "type": "blob",
-        "sha": "a50e8c7b30d3b7800c6e4b83b56ea2a2c9007ea9"
+        "sha": "759b5caaa8c4b78ed2302c73c785b83cd3545307"
       }
     },
     {
@@ -759,7 +768,7 @@
       "after": {
         "mode": "100644",
         "type": "blob",
-        "sha": "381e4933200019c2beafaa2dbb722555fb240171"
+        "sha": "3e9e48783fcb226a7cc08f3ac51e55ff42812bb6"
       }
     },
     {
@@ -902,7 +911,7 @@
       "after": {
         "mode": "100644",
         "type": "blob",
-        "sha": "7b07dd11c4b80473a0835ff6a7a4b3ee309a8aea"
+        "sha": "dbd35e4750e8ca48ea72cce5c6af088406042e68"
       }
     },
     {
@@ -915,7 +924,7 @@
       "after": {
         "mode": "100644",
         "type": "blob",
-        "sha": "d3ab84c17e6e7d5ba9bc037fdeb740c085be9157"
+        "sha": "f3f42a8e060ee1f1b63a6edcd29af83aba3cb1bc"
       }
     },
     {
@@ -1036,12 +1045,30 @@
       }
     },
     {
+      "path": "tests/installer-preview.test.cjs",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "c2aafabde71ecb2cf4b2781f4cc2b65087eec50f"
+      }
+    },
+    {
       "path": "tests/installer-process-safety.test.cjs",
       "before": null,
       "after": {
         "mode": "100644",
         "type": "blob",
         "sha": "6e31fe4e258af5144b96ad8bfd78427da8625527"
+      }
+    },
+    {
+      "path": "tests/installer-recovery.test.cjs",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "0c955649e90dd9120c150e3e5b20d31791aff2d0"
       }
     },
     {
@@ -1123,6 +1150,15 @@
         "mode": "100644",
         "type": "blob",
         "sha": "2e5f18bd26bc4722e3b654b6832206fa2a0da1ee"
+      }
+    },
+    {
+      "path": "tests/test_installer_preview_recovery.py",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "52cd291a2786501c700924fc0dd080a69c2bf295"
       }
     },
     {
@@ -1406,7 +1442,7 @@
       "after": {
         "mode": "100644",
         "type": "blob",
-        "sha": "bc62953e36238ce08871570b9a524400298d8273"
+        "sha": "00d5c1da34157755300367b47f88fb1530af7e6c"
       }
     },
     {
@@ -1419,7 +1455,7 @@
       "after": {
         "mode": "100644",
         "type": "blob",
-        "sha": "5b4d0c3a6afba63a376c23a37eaf830ea1370c11"
+        "sha": "ecaed34752e91afae4f739d88d726f06738c32ff"
       }
     },
     {
@@ -1432,7 +1468,7 @@
       "after": {
         "mode": "100644",
         "type": "blob",
-        "sha": "6ee6ddf3d5b82472845e26351ce0071336bed08d"
+        "sha": "3118449986c9c79c9f6284408d60649d78f2810c"
       }
     },
     {
@@ -1471,7 +1507,7 @@
       "after": {
         "mode": "100644",
         "type": "blob",
-        "sha": "7a05e1d63155abac0bdd373eaf25f67ec7050019"
+        "sha": "be993026a6862ef1738e25508778a932e3354a8d"
       }
     },
     {
@@ -1523,7 +1559,7 @@
       "after": {
         "mode": "100644",
         "type": "blob",
-        "sha": "72d7019cc5fc43e6d8dcb46b9370cb8d54d5386f"
+        "sha": "7df6f9cc8e8637b64d797910018f7d031898284d"
       }
     }
   ],
