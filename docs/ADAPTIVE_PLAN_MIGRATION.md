@@ -39,3 +39,10 @@ CLI adayı eklemelidir. Eski status, doğrulama, kurulum ve yükseltme yolları 
 ### Sürümden önce
 
 Temiz kesin kaynak Node/Python kontrolleri, kilitli VS Code derlemesi ve artifact/kaynak eşliği, gerçek kurulum/yükseltme/geri alma, native ajan yükleme kontrolleri ve bağımsız kabul gereklidir. Fiili npm ve VSIX içerikleri ile kurulan yükü istenmeyen geliştirme içeriği açısından inceleyin. Kaynak, aday, yayımlanmış artifact ve canlı/çalışma zamanı kanıtları ayrıdır. Bu belge sürüm artırımı veya yayın anlamına gelmez.
+
+
+## Collision backup set recovery / Toplu çakışma yedeği kurtarma
+
+Use `agent-os recover inventory <run>` to inspect a collision-backup run without writes. Review its sorted manifest and SHA-256; `agent-os recover export <run> <sha256> <new-relative-directory>` copies the enumerated files and directories to an absent destination with an existing ordinary parent. Existing files and backups are preserved. Limits: 1,024 entries, depth 32, 64 MiB per file, 128 MiB total; links and portable name collisions are rejected. Stop concurrent changes before recovery. A failed export can leave an incomplete new directory; inspect it and choose another absent destination. This is byte recovery only, not atomic whole-workspace rollback, metadata restoration or proof of a complete pre-install snapshot.
+
+Bir çakışma yedek çalıştırmasını yazmadan incelemek için `agent-os recover inventory <run>` kullanın. Sıralı manifesti ve SHA-256 değerini inceleyin; `agent-os recover export <run> <sha256> <new-relative-directory>` listelenen dosya ve dizinleri normal üst dizini mevcut, bulunmayan bir hedefe kopyalar. Mevcut dosyalar ve yedekler korunur. Sınırlar: 1.024 girdi, 32 derinlik, dosya başına 64 MiB, toplam 128 MiB; bağlantılar ve taşınabilir ad çakışmaları reddedilir. Kurtarma öncesi eşzamanlı değişiklikleri durdurun. Başarısız aktarım eksik yeni dizin bırakabilir; inceleyin ve başka bulunmayan hedef seçin. Bu yalnız bayt kurtarmadır; atomik tam çalışma alanı geri alma, metadata geri yükleme veya eksiksiz kurulum öncesi snapshot kanıtı değildir.

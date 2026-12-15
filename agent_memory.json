@@ -61,7 +61,8 @@
     "VS Code resolves physical source/target roots, validates EN/TR locale identity, declared shared root kinds and combined mapping conflicts, and rejects reserved locale paths and source overlap before the existing destination and generated-note preflights. Optional shared roots and normal overlays remain supported; full artifact/native host acceptance is separate.",
     "CLI init requires the fixed selected-locale and shared runtime source contract before invocation and checks installed structures after successful process exit; package verify checks both locales using the same inventory. Target verify/status compatibility, README/helper preservation, reduced standalone installer behavior and native/artifact acceptance remain distinct.",
     "VS Code runtimePayloadContract mirrors the CLI fixed inventory plus both IDE bootstrap scripts, reuses inspectSurface for source and installed checks, and reports reduced versus structurally verified completion without changing existing helper notes, brownfield recovery, target status semantics or native/artifact acceptance.",
-    "Source verify uses fixed entry strings with optional ./ and ordinary file inspection instead of resolving or executing manifest-controlled paths; retains the target/status 11-surface structural contract and separate native package acceptance."
+    "Source verify uses fixed entry strings with optional ./ and ordinary file inspection instead of resolving or executing manifest-controlled paths; retains the target/status 11-surface structural contract and separate native package acceptance.",
+    "Collision backup set inventory and export use a bounded sorted SHA-256 manifest, ordinary paths and exclusive new-directory output; never overwrite current files, never claim complete workspace rollback, and preserve incomplete outputs for inspection."
   ],
   "technical_debt": []
 }

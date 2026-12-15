@@ -63,3 +63,5 @@ _Module structure not yet defined. Complete Phase 0 and initial planning first._
 Current source takes precedence over stale architectural memories. Bind observed facts to a source SHA, use targeted recall by topic when helpful, and revalidate conflicts. An advisory navigation map is not rule or plan authority.
 
 Use actual installer preflight for preview and an exclusive, hash-bound copy for one selected backup; never replace current files by default.
+
+Batch recovery is additive: bounded, hash-bound inventory and exclusive new-directory export; no in-place rollback.

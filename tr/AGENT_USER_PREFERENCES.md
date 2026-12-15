@@ -64,3 +64,5 @@ _Henuz oncelik kurali kaydedilmedi._
 Yalnız güncel, sahibine atfedilebilir karar kapsam yetkisi verir; tercihler, önerilen varsayılanlar ve eski kararlar güncel yetki değildir. Çelişkili/süresi dolmuş kararı yeniden doğrula; önemli çözümlenmemiş soruyu tek tek sor.
 
 Kurtarmada açık hedef ve incelenmiş yedek hash'i iste; önizleme sonraki yazma yetkisi vermez.
+
+Aktarımdan önce bütün yedek manifestini incele ve açıkça yeni hedef seç; eksik aktarımı başarı sayma.

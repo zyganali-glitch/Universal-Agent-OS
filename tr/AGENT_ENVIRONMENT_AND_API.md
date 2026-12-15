@@ -66,3 +66,5 @@ _Henuz veritabani semasi belgelenmedi._
 Gözlenen yerel/uzak ortam, kesin runner/kaynak/fingerprint ve NOT_RUN ayrımını koru; devirden temiz çalışma alanı, canlı servis veya yayımlanmış artifact çıkarma. Hafıza veya receipt'te gizli bilgi yoktur.
 
 Önizleme ve kurtarma yerel CLI işlevleridir; dosya sistemi yazma yeteneği ve her native platform ayrı test ister. Kaynak checkout, CLI paketi ve kurulu yönetişim çalışma alanını ayır.
+
+Toplu kurtarma aktarımı yerel CLI, normal yollar ve eşzamanlı değişiklik yapılmayan çalışma alanı gerektirir; native platform kabulü ayrıdır.

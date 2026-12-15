@@ -64,3 +64,5 @@ _No priority rules recorded yet._
 Only current attributable owner decisions grant scope; preferences, suggested defaults and old decisions are not current authorization. Revalidate conflicting or expired decisions; ask a consequential unresolved question one at a time.
 
 Require explicit destination and reviewed backup hash for recovery; a preview never authorizes a subsequent write.
+
+Review the complete backup manifest and explicitly select a new destination before export; never treat a partial export as success.

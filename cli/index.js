@@ -10,6 +10,8 @@ Usage:
   agent-os init [--en|--tr|--locale en|tr] [--legacy] [--preview]
   agent-os recover preview <backup-run> <relative-file>
   agent-os recover copy <backup-run> <relative-file> <sha256> <new-relative-file>
+  agent-os recover inventory <backup-run>
+  agent-os recover export <backup-run> <sha256> <new-relative-directory>
   agent-os verify [--package|--target [dir]]
   agent-os verify [--target [dir]] --plan <relative-file> [--report]
   agent-os plan generate <draft.json>
@@ -24,7 +26,7 @@ Usage:
 
 Commands:
   init       Install selected locale pack into the current directory (default: en); --preview does not install
-  recover    Preview or copy one collision backup to a new file; never overwrite
+  recover    Inspect or export collision backups to new paths; never overwrite
   verify     Verify package source or installed target repo governance surfaces
   status     Display the current governance and Master Roadmap status
   plan       Generate or preview an adaptive plan locally (stdout only)

@@ -55,9 +55,10 @@ function readBackup(root, run, relative) {
 
 function recover(root, args) {
   const [action, run, relative, expected, destination] = args;
-  if (!((action === 'preview' && args.length === 3) || (action === 'copy' && args.length === 5))) throw Error('INVALID_RECOVERY_ARGUMENTS');
   root = fs.realpathSync(root);
   if (!fs.statSync(root).isDirectory() || root === path.parse(root).root) throw Error('INVALID_WORKSPACE');
+  if (action === 'inventory' || action === 'export') return require('./recovery-set').recoverSet(root, args, { safeRelative, checked, readBackup, digest });
+  if (!((action === 'preview' && args.length === 3) || (action === 'copy' && args.length === 5))) throw Error('INVALID_RECOVERY_ARGUMENTS');
   if (action === 'copy' && (!safeRelative(destination) || !/^[a-f0-9]{64}$/.test(expected))) throw Error('INVALID_DESTINATION_OR_HASH');
   const bytes = readBackup(root, run, relative);
   const sha256 = digest(bytes);
