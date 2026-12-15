@@ -1,7 +1,7 @@
 {
   "format": 1,
   "baseCommit": "6b83b06212101c238ec28076a2ba7ae819f483f2",
-  "observedSource": "ce8f76f098e855183b25c1deb36d4a66ebdcbecc",
+  "observedSource": "6fc1b4431f006c97e5e27a01957d00685cfd2384",
   "classification": "P08-pre-merge rehearsal candidate only; NOT independently reviewed or approved for integration",
   "allowed": [
     {
@@ -183,7 +183,7 @@
       "after": {
         "mode": "100644",
         "type": "blob",
-        "sha": "46f72929fd6ebf0ff711b99d1974fc61d4f3f125"
+        "sha": "aa430caf91ad0fb28af075b592a9908e69e768c9"
       }
     },
     {
@@ -196,7 +196,7 @@
       "after": {
         "mode": "100644",
         "type": "blob",
-        "sha": "a7f4961d1edd2d426c6989958a3d776d112acc9b"
+        "sha": "c77288e535fe9655bac65a7405e66797d667bdd4"
       }
     },
     {
@@ -272,7 +272,7 @@
       "after": {
         "mode": "100644",
         "type": "blob",
-        "sha": "0c12bffe7459683783bf9e0323981850d105f5e7"
+        "sha": "5bd6ab5e5eb0281c25040f3b7a1aeb81481e04f9"
       }
     },
     {
@@ -285,7 +285,7 @@
       "after": {
         "mode": "100644",
         "type": "blob",
-        "sha": "24e7fca3350a03a5ffad67bcb01e7ec55be5934f"
+        "sha": "d54f09de1386c903c3cc403c4cd44157d192d1d7"
       }
     },
     {
@@ -313,6 +313,15 @@
         "mode": "100644",
         "type": "blob",
         "sha": "42038f2dc7f2d05c14f7ce1f4a06b14aaa4df130"
+      }
+    },
+    {
+      "path": "cli/snapshot.js",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "21d3346fbdc0ee5740d293eb6330d8c0e4d222d1"
       }
     },
     {
@@ -356,7 +365,7 @@
       "after": {
         "mode": "100644",
         "type": "blob",
-        "sha": "681f127ea48b5935f71da01d0308b8e598d3e935"
+        "sha": "be33ebc6ea62eea13a9af791fbff8cae61e8ab1d"
       }
     },
     {
@@ -387,7 +396,7 @@
       "after": {
         "mode": "100644",
         "type": "blob",
-        "sha": "5c9eb8a06d8fdfb80c5bf85659b9bc7bf2243cff"
+        "sha": "be65e937f8e65963febcd111623641e707430a1d"
       }
     },
     {
@@ -426,7 +435,7 @@
       "after": {
         "mode": "100644",
         "type": "blob",
-        "sha": "23ee19ba550aec9c7c91070e8121ac1482ff01dd"
+        "sha": "7f676d9b3bc9d59fea44d9bcd1032d2ea2616b30"
       }
     },
     {
@@ -660,7 +669,7 @@
       "after": {
         "mode": "100644",
         "type": "blob",
-        "sha": "400a652775621324c5e29fbcd3857f923a9438b3"
+        "sha": "2d92ed2c93537b4a083092dc8ab6a115dccce047"
       }
     },
     {
@@ -673,7 +682,7 @@
       "after": {
         "mode": "100644",
         "type": "blob",
-        "sha": "13762da332ee5c86191c19ae368ca3b0178dc21b"
+        "sha": "602cfdd98c73951eeb58920ab5cb8a339c15ae6f"
       }
     },
     {
@@ -686,7 +695,7 @@
       "after": {
         "mode": "100644",
         "type": "blob",
-        "sha": "4ce807985b26f9ed9a2538756c5beed16ebb4d39"
+        "sha": "bb509d6aba9c254fa74080692d54b12073cb854c"
       }
     },
     {
@@ -725,7 +734,7 @@
       "after": {
         "mode": "100644",
         "type": "blob",
-        "sha": "0655229b2977d8a88e237c324128481853e355e3"
+        "sha": "1937b9333a2c28057c60c2bb4dbf6ccc3b1e5427"
       }
     },
     {
@@ -777,7 +786,7 @@
       "after": {
         "mode": "100644",
         "type": "blob",
-        "sha": "6dbc086a1d1bd11feaaaeca4e6b541e0d82ac2f9"
+        "sha": "494204479584252138c255558059880a1f9d8bfb"
       }
     },
     {
@@ -1090,6 +1099,15 @@
       }
     },
     {
+      "path": "tests/installer-snapshot.test.cjs",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "48c434623e641f553bc9d00609a39f6b1446bbf1"
+      }
+    },
+    {
       "path": "tests/test_bash_entry_safety.py",
       "before": null,
       "after": {
@@ -1176,7 +1194,7 @@
       "after": {
         "mode": "100644",
         "type": "blob",
-        "sha": "4e4830e4bffc7d5e00c3a68168608a9420731969"
+        "sha": "a812793fa9586615cb08ab17adf8204d653c5111"
       }
     },
     {
@@ -1460,7 +1478,7 @@
       "after": {
         "mode": "100644",
         "type": "blob",
-        "sha": "0c576dd0d7f230733afd860f0d2b594aa074f96b"
+        "sha": "f7fec309a8a7d59e7f9ff0e0d3f944be5444dd07"
       }
     },
     {
@@ -1473,7 +1491,7 @@
       "after": {
         "mode": "100644",
         "type": "blob",
-        "sha": "305eaa25c77030a3010637ecd48071565f7755b8"
+        "sha": "2c50eece6127ad373e4fbcd7400ceec6b040c57b"
       }
     },
     {
@@ -1486,7 +1504,7 @@
       "after": {
         "mode": "100644",
         "type": "blob",
-        "sha": "3029b27fab486c8762dd3db5c03db83cfaa00b36"
+        "sha": "2caac961635b05deb0e068d824d9b036dcee2d6d"
       }
     },
     {
@@ -1525,7 +1543,7 @@
       "after": {
         "mode": "100644",
         "type": "blob",
-        "sha": "8d615701aa31977aef984b852815b5d475d1d42f"
+        "sha": "f0743a12f1eb267d029dd748cf0e598481bbe57f"
       }
     },
     {
@@ -1577,7 +1595,7 @@
       "after": {
         "mode": "100644",
         "type": "blob",
-        "sha": "409c804754cdee9ae25aadc9d55b288ea3b74aab"
+        "sha": "98a8083a30898069834a7b22c0c7ff7681cb4bcd"
       }
     }
   ],
