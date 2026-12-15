@@ -230,3 +230,8 @@ Uyarlanabilir plan CLI adayı: aynı komutlar yalnız çıktı üretir; çalış
 Adaptive receipt candidate: `agent-os plan receipt` and `plan reconcile` project SHA-bound declared evidence and stale-state recommendations without mutation or authority. See EN/TR adaptive plan specification.
 
 Uyarlanabilir receipt adayı: aynı komutlar SHA-bağlı beyan edilen kanıtı ve eski durum önerilerini değişiklik/yetki olmadan yansıtır. EN/TR uyarlanabilir plan belirtimine bakın.
+
+
+Adaptive session candidate adds `plan memory`, `plan handoff`, `plan health`, and `plan install-preview` read-only projections. No automatic authority, native IDE integration or full installer diff is claimed.
+
+Uyarlanabilir oturum adayı aynı salt-okunur projeksiyonları ekler. Otomatik yetki, native IDE entegrasyonu veya tam kurulum diff'i iddia edilmez.

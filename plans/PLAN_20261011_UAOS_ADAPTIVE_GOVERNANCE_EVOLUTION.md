@@ -1,7 +1,7 @@
 # UNIVERSAL AGENT OS — ADAPTIVE GOVERNANCE EVOLUTION
 ## PUBLIC DEVELOPMENT-BRANCH MASTER ROADMAP + LIVE TASK LEDGER
 
-> **Status:** `2026-12-15 / P-04 EVIDENCE RECEIPT CANDIDATE / P-05 NEXT TECHNICAL SLICE / CONSOLIDATED PRE-MERGE ACCEPTANCE OPEN`
+> **Status:** `2026-12-15 / P-05 SESSION CANDIDATE / P-07 NO-DONOR SCENARIO PREPARATION / CONSOLIDATED PRE-MERGE ACCEPTANCE OPEN`
 > **Revision:** `v07 — owner-authorized accelerated multi-phase branch execution; independent/native acceptance consolidated before main integration` (same plan path, original task IDs, requirements, IL-01–17 and acceptance criteria preserved; no task promoted to PASS by this revision).
 > **Plan ID:** `UAOS-EVO-20261011`
 > **Plan file:** `plans/PLAN_20261011_UAOS_ADAPTIVE_GOVERNANCE_EVOLUTION.md`
@@ -414,7 +414,7 @@ Existing batch names are navigation groupings only; §0.2D v07 authorizes multi-
 | B-02 | P-02.01 → P-02.05 | Generation/preview candidate §11.33; package/installer and independent acceptance open. | IN_PROGRESS |
 | B-03 | P-03.01 → P-03.05 | Parser/auditor/CLI candidate §11.34; native and independent evidence open. | IN_PROGRESS |
 | B-04 | P-04.01 → P-04.05 | Trace/receipt/staleness candidate §11.35; native and independent evidence open. | IN_PROGRESS |
-| B-05 | P-05.01 → P-05.05 | 5 memory/UX/adapter tasks. | PENDING |
+| B-05 | P-05.01 → P-05.05 | Session/CLI view candidate §11.36; native IDE/adapter/full installer work open. | IN_PROGRESS |
 | B-06 | P-06.01 → P-06.05 | Concept-only evaluation authorized; donor-specific adoption/source transfer requires separate explicit owner approvals; optional nonblocking. | PENDING |
 | B-07 | P-07.01 → P-07.05 | 5 real-world QA scenarios. | PENDING |
 | B-08 | P-08.01 → P-08.05 | Release readiness, **no release/publish**. | PENDING |
@@ -455,11 +455,11 @@ Maintain updates here **on the authorized development branch**. Public `plans/UA
 | P-04.03 | P-04 | ChatGPT/GitHub | 2026-12-15 +03:00 | — | IN_PROGRESS | Receipt/trace/staleness candidate §11.35; native hash/CLI and independent actual-evidence acceptance open. |
 | P-04.04 | P-04 | ChatGPT/GitHub | 2026-12-15 +03:00 | — | IN_PROGRESS | Receipt/trace/staleness candidate §11.35; native hash/CLI and independent actual-evidence acceptance open. |
 | P-04.05 | P-04 | ChatGPT/GitHub | 2026-12-15 +03:00 | — | IN_PROGRESS | Receipt/trace/staleness candidate §11.35; native hash/CLI and independent actual-evidence acceptance open. |
-| P-05.01 | P-05 | UNASSIGNED | — | — | PENDING | Pending evidence + independent QA. |
-| P-05.02 | P-05 | UNASSIGNED | — | — | PENDING | Pending evidence + independent QA. |
-| P-05.03 | P-05 | UNASSIGNED | — | — | PENDING | Pending evidence + independent QA. |
-| P-05.04 | P-05 | UNASSIGNED | — | — | PENDING | Pending evidence + independent QA. |
-| P-05.05 | P-05 | UNASSIGNED | — | — | PENDING | Pending evidence + independent QA. |
+| P-05.01 | P-05 | ChatGPT/GitHub | 2026-12-15 +03:00 | — | IN_PROGRESS | Memory trust/freshness API; four-pillar template synchronization pending; §11.36. Native/independent acceptance open. |
+| P-05.02 | P-05 | ChatGPT/GitHub | 2026-12-15 +03:00 | — | IN_PROGRESS | Exact declared handoff with NOT_RUN/dirty/ownership; §11.36. Native/independent acceptance open. |
+| P-05.03 | P-05 | ChatGPT/GitHub | 2026-12-15 +03:00 | — | IN_PROGRESS | Shared plan-health CLI view model; VS Code command/source/build not integrated; §11.36. Native/independent acceptance open. |
+| P-05.04 | P-05 | ChatGPT/GitHub | 2026-12-15 +03:00 | — | IN_PROGRESS | CLI contract; actual native adapter loading/parity not run; §11.36. Native/independent acceptance open. |
+| P-05.05 | P-05 | ChatGPT/GitHub | 2026-12-15 +03:00 | — | IN_PROGRESS | Read-only fixed structural installer preview; full copy-set/actual backup and restoration not verified; §11.36. Native/independent acceptance open. |
 | P-06.01 | P-06 | UNASSIGNED | — | — | PENDING | Pending evidence + independent QA. |
 | P-06.02 | P-06 | UNASSIGNED | — | — | PENDING | Pending evidence + independent QA. |
 | P-06.03 | P-06 | UNASSIGNED | — | — | PENDING | Pending evidence + independent QA. |
@@ -913,7 +913,13 @@ Before P-01 implementation independently close P-00, obtain owner authorization,
 
 - IL-17 pre-phase checkpoint `c819ffa78b6faf667862987bfe110d97416c4194`, tree `15dcd4f3952400e580f2d5423a1b0aa85eb3b31d`; P-01–03 exact candidate source and fixture contract inspected. Added `cli/adaptive-plan/receipt.js` and native node:test suite: requirement-to-task/acceptance/test/doc/target projection, origin/verdict separation, staged closure gaps, deterministic SHA-256 receipt (Node crypto), declared main/base/head/tree/changed paths/ownership/runner/dependency/fixture binding, non-mutating drift/reopen recommendation and bounded affected-task retry history. CLI `plan receipt` / `plan reconcile` use bounded local input, exact plan-byte hash check, stdout only. EN/TR docs, README, architecture and memory synchronized. No automatic authorization, independent QA, source readback, release or execution claim.
 - 63 code-mode assertions passed on exact pure projection/reconcile/retry function definitions using P-01 fixtures and a deliberately noncryptographic fixture digest, testing logic only (including simulation, stale inputs, tamper, trace, nonmutation, no arbitrary locator text, retry escalation). Native SHA-256, exact Node module integration, real runner/source/CI, file input and package acceptance NOT_RUN here; native suite authored, independent QA remains open. Receipt digest is not authentication; context identity/ownership/fingerprints declared by caller, actual current source/runner proof must be obtained separately. P-04.01–05 remain IN_PROGRESS. No new dependency/donor/main/release. Source-only projection remains to refresh.
-- Candidate commit/ledger readback to follow. Next P-05 memory, handoff and safe IDE/adoption surfaces; preserve existing installation/adapter behavior and compiled artifact parity.
+- Candidate commit/ledger read back at `c403a5ac611c4f29a72f0b342df02ffa2cfaddb2`, tree `cbe91497b829629ac62465da0f4ead457375b483`, parent `c819ffa78b6faf667862987bfe110d97416c4194`; exact eleven-file diff and unchanged main confirmed. Next P-05 memory, handoff and safe IDE/adoption surfaces; preserve existing installation/adapter behavior and compiled artifact parity.
+
+### 11.36 P-05 memory, handoff, plan-health and installer-preview source candidate — 2026-12-15
+
+- IL-17 pre-phase checkpoint `c403a5ac611c4f29a72f0b342df02ffa2cfaddb2`, tree `cbe91497b829629ac62465da0f4ead457375b483`; P-01–04 candidate sources/contract inspected. Added `cli/adaptive-plan/session.js` with targeted memory recency/conflict classification, handoff with exact declared SHA/tree/profile/dirty/unpublished/writer/tests/NOT_RUN/repair fingerprints, explainable advisory plan-health view model with unknown performance null, fixed structural installer preview. Added read-only CLI commands `plan memory`, `plan handoff`, `plan health`, `plan install-preview`, native node:test suite and EN/TR docs/README/architecture/install manifest/generic memory. No change to actual installers, existing IDE commands, native adapters or package versions. Four-pillar templates remain to sync.
+- 19 code-mode assertions passed on exact pure definitions (conflict/stale/untrusted memory, targeted recall, handoff state/NOT_RUN, advisory EN/TR health, preview collision/rollback). Native Node module/CLI/filesystem integration NOT_RUN; actual installed copy-set, backup/restore, VS Code UI integration and real native adapter loading NOT_RUN. P-05.01/02 source candidate, P-05.03 shared view model only (not VS Code command), P-05.04 documentation/contract only (native adapter acceptance open), P-05.05 fixed structural preview only (not full copy-set or restore implementation). All remain IN_PROGRESS, no independent QA. Available tsc 5.8.3 differs from locked 5.9.3; no blind edit of extension.ts/out/map or false IDE readiness. No donor, main, publish or paid dependency.
+- Candidate commit/ledger readback to follow. P-06 donor-specific work remains PENDING without authorization. P-07 no-donor source/fixture scenario preparation can continue on technically usable core; actual VS Code/adapter scenarios remain open and must not be represented as done. Source-only projection refresh before P-08.
 
 ## 12) IL-15 — UAOS-SPECIFIC EXECUTION TEMPLATE AND PRIORITIZED CHILD DRAFTS
 

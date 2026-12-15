@@ -14,6 +14,10 @@ Usage:
   agent-os plan preview <inventory-and-draft.json>
   agent-os plan receipt <context.json>
   agent-os plan reconcile <context.json>
+  agent-os plan health <input.json>
+  agent-os plan handoff <input.json>
+  agent-os plan memory <input.json>
+  agent-os plan install-preview <input.json>
   agent-os status
 
 Commands:

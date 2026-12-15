@@ -7,6 +7,9 @@ const { safeRelative } = require('./generate');
 const { strictJson, auditPlan, parseDiagnosticArgs, parsePlanCommandArgs } = require('./audit');
 const { generatePlan, previewAdoption } = require('./generate');
 const { createReceipt, reconcileReceipt } = require('./receipt');
+const { assessMemory, buildHandoff, planHealth, installationPreview } = require('./session');
+const { sourceEntries, installedEntries, payloadProblems } = require('../payload');
+const { inspectSurface } = require('../surfaces');
 const MAX = 1048576;
 
 // Caller selects a local root; no path traversal or symlinks below it.
@@ -70,13 +73,30 @@ function generateCommand(args) {
       const plan = readBounded('.', data.planPath);
       result = createReceipt(plan.text, data.context);
       if (result.receipt && result.receipt.planSha256 !== plan.sha256) throw Error('PLAN_BYTE_HASH_MISMATCH');
+    } else if (opts.mode === 'health') {
+      const plan = readBounded('.', data.planPath);
+      result = { ...planHealth(auditPlan(plan.text, { asOf: new Date().toISOString() }), data.locale), planSha256: plan.sha256 };
+    } else if (opts.mode === 'handoff') result = buildHandoff(data);
+    else if (opts.mode === 'memory') result = assessMemory(data.entries, data.current, data.topics);
+    else if (opts.mode === 'install-preview') {
+      if (!['en','tr'].includes(data.locale)) throw Error('INVALID_LOCALE');
+      const source = path.resolve(__dirname,'../..');
+      const target = process.cwd();
+      const script = process.platform === 'win32' ? 'init-agent-os.ps1' : 'init-agent-os.sh';
+      const sourceProblems = payloadProblems(source,[...sourceEntries(data.locale),[script,'file']]);
+      const sourceKind = !inspectSurface(source,'extensions/vscode/package.json') ? 'SOURCE_CHECKOUT' : 'PACKAGE_OR_REDUCED';
+      const entries = installedEntries(data.locale).map(([p,kind]) => {
+        const problem = inspectSurface(target,p,kind);
+        return {path:p,kind,state:!problem?'PRESENT':problem==='MISSING'?'MISSING':problem.startsWith('INVALID')?'INVALID':'UNAVAILABLE'};
+      });
+      result = installationPreview(sourceKind,data.locale,sourceProblems,entries);
     } else {
       const receipt = strictJson(readBounded('.', data.receiptPath).text);
       const plan = readBounded('.', data.planPath);
       result = reconcileReceipt(receipt, { ...data.context, planSha256: plan.sha256 });
     }
     console.log(JSON.stringify({ ...result, inputSha256: input.sha256 }, null, 2));
-    if (!['CANDIDATE', 'PREVIEW', 'RECEIPT_PROJECTED', 'MATCHING_DECLARATIONS_ONLY'].includes(result.status)) process.exitCode = 1;
+    if (!['CANDIDATE', 'PREVIEW', 'RECEIPT_PROJECTED', 'MATCHING_DECLARATIONS_ONLY', 'DIAGNOSTIC_ONLY', 'HANDOFF_PROJECTED', 'RECALL_PROJECTED', 'STRUCTURAL_PREVIEW'].includes(result.status)) process.exitCode = 1;
   } catch (err) { console.error('Plan input rejected / Plan girdisi reddedildi: ' + (err.code || err.message)); process.exitCode = 1; }
 }
 module.exports = { readBounded, diagnostic, generateCommand };

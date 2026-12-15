@@ -155,7 +155,7 @@ function parseDiagnosticArgs(args){
  const a=[...args];let target=".";if(a[0]==="--target"){a.shift();if(a[0]&&!a[0].startsWith("-"))target=a.shift()}if(a.shift()!=="--plan")return null;const plan=a.shift();if(!plan||plan.startsWith("-")||a.length>1||(a.length===1&&a[0]!=="--report"))return null;return {target,plan,report:a.length===1}
 }
 
-function parsePlanCommandArgs(args){if(args.length!==2||!["generate","preview","receipt","reconcile"].includes(args[0])||!args[1]||args[1].startsWith("-"))return null;return {mode:args[0],input:args[1]}}
+function parsePlanCommandArgs(args){if(args.length!==2||!["generate","preview","receipt","reconcile","health","handoff","memory","install-preview"].includes(args[0])||!args[1]||args[1].startsWith("-"))return null;return {mode:args[0],input:args[1]}}
 
 function auditPlan(text, context = {}) { return auditParsed(parsePlan(text), context, deps); }
 module.exports = { strictJson, parsePlan, auditPlan, instructionHints, evidenceIssues, parseDiagnosticArgs, parsePlanCommandArgs };
