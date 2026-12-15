@@ -5,6 +5,7 @@ import shutil
 import subprocess
 import tarfile
 import zipfile
+import xml.etree.ElementTree as ET
 
 import pytest
 
@@ -81,7 +82,7 @@ def test_source_and_extension_lock(root_dir):
     assert manifest["version"] == lock["version"] == lock["packages"][""]["version"]
     for key in ("dependencies", "devDependencies", "engines"):
         assert manifest[key] == lock["packages"][""][key]
-    for entry in ("src/extension.ts", manifest["main"]):
+    for entry in ("src/extension.ts", manifest["main"], "out/extension.js.map"):
         assert (ext / entry).is_file()
     for entry in ("src/extension.ts", "out/extension.js"):
         content = (ext / entry).read_text(encoding="utf-8")
@@ -132,10 +133,19 @@ def test_candidate_vsix(root_dir):
     manifest = json.loads((ext / "package.json").read_text(encoding="utf-8"))
     with zipfile.ZipFile(candidate) as archive:
         files = [i.filename for i in archive.infolist() if not i.is_dir()]
+        assert len(files) == len(set(files)), "duplicate VSIX member"
+        assert archive.testzip() is None, "corrupt VSIX member"
         assert_no_development_content(root_dir, ((name, archive.read(name)) for name in files))
         packaged = json.loads(archive.read("extension/package.json"))
         assert packaged["version"] == manifest["version"]
         assert archive.read("extension/out/extension.js") == (ext / "out/extension.js").read_bytes()
-        for key in ("name", "main", "engines", "contributes", "activationEvents"):
+        # Source maps may be excluded by packaging policy; never accept a stale included map.
+        if "extension/out/extension.js.map" in files:
+            assert archive.read("extension/out/extension.js.map") == (ext / "out/extension.js.map").read_bytes()
+        identity = ET.fromstring(archive.read("extension.vsixmanifest")).find(".//{*}Identity")
+        assert identity is not None, "missing VSIX identity"
+        for key, field in (("Id", "name"), ("Publisher", "publisher"), ("Version", "version")):
+            assert identity.get(key) == manifest[field], key
+        for key in ("name", "publisher", "main", "engines", "contributes", "activationEvents"):
             assert packaged[key] == manifest[key], key
         assert not any(name.endswith(".vsix") for name in files)

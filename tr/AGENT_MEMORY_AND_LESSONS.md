@@ -54,3 +54,5 @@ Doğrulanmış çakışma yedeği manifesti ve bayt aktarımı tam çalışma al
 Dosya envanteri bayt snapshot'ı değildir; eksik çıktı veya geri yüklenen baytları metadata ya da atomik rollback kanıtı sayma.
 
 Kısmi POSIX izin/mtime geri yüklemesi tam metadata veya atomik rollback değildir; açık bayrak ve eşleşen sahip/grup kimliği kullan, kaynak veya yerel tarball test tanımını icra edilmiş kabul sayma.
+
+Tarihsel VSIX dosya adı güncel artifact kanıtı değildir; gerçek arşiv kimliğini incele ve dağıtılan baytları doğrulanmış derlemeyle karşılaştır.

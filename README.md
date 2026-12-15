@@ -312,7 +312,8 @@ What gets installed is defined in [docs/INSTALLATION_MANIFEST.md](docs/INSTALLAT
 
 ### Method 4: VSIX File (Offline / Manual Install)
 
-1. Download the latest `universal-agent-os-vscode-*.vsix` file from the `extensions/vscode/` folder or a release artifact.
+1. Download a verified `universal-agent-os-vscode-*.vsix` release artifact for the intended version. A repository-stored VSIX may be historical; its filename alone does not prove that it matches current source or the published version. Check the internal extension identity/version and verified build provenance.
+   - **TR:** Kullanmak istediğiniz sürüm için doğrulanmış VSIX yayın dosyasını indirin. Depodaki VSIX tarihsel olabilir; dosya adı tek başına güncel kaynak veya yayımlanmış sürümle eşliği kanıtlamaz. İç eklenti kimliğini/sürümünü ve doğrulanmış derleme kökenini kontrol edin.
 2. In VS Code, open the Extensions view (`Ctrl+Shift+X`).
 3. Click the `...` menu -> **"Install from VSIX..."** and choose the downloaded file.
 4. Continue with the same `Agent OS: Init Workspace` flow above.

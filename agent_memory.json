@@ -29,7 +29,8 @@
     "Do not assume a successful IDE clone proves a valid installer payload or disjoint destination mapping; perform read-only source and combined mapping checks before mutation, and keep source, compiled output and source maps synchronized with measured evidence.",
     "Direct Bash mirrors the CLI required source inventory without a Node runtime dependency; recognizable full sources fail closed on missing or invalid paths, unmarked reduced sources retain compatibility with an explicit reduced verdict. Full-source copy adds available bootstrap scripts through existing collision preflight and backup; reserved locale names are case-insensitive. Check installed structures before structural success, not byte provenance or rollback. PowerShell and IDE acceptance remain separate.",
     "A successful direct IDE clone or copy is not full installation evidence. Require the fixed selected-locale/shared runtime contract and both copied bootstrap scripts for marked full sources, distinguish unmarked reduced results, and check installed paths and resolved README before new notes or success.",
-    "A package manifest may name a broken public entry or omit operational commands while source files exist. Check the fixed npm identity/main/bin, VS Code compiled entry and source map presence, and all six command IDs/titles; do not mistake structural presence for compiled or packed artifact equivalence."
+    "A package manifest may name a broken public entry or omit operational commands while source files exist. Check the fixed npm identity/main/bin, VS Code compiled entry and source map presence, and all six command IDs/titles; do not mistake structural presence for compiled or packed artifact equivalence.",
+    "A historical VSIX filename does not prove current artifact or publication identity. Inspect actual archive contents and compare shipped bytes against the verified build."
   ],
   "architectural_patterns": [
     "Native installer preview reuses platform preflight and stops before payload writes; collision recovery copies bytes to a new file and does not claim full rollback.",
@@ -65,7 +66,8 @@
     "Source verify uses fixed entry strings with optional ./ and ordinary file inspection instead of resolving or executing manifest-controlled paths; retains the target/status 11-surface structural contract and separate native package acceptance.",
     "Collision backup set inventory and export use a bounded sorted SHA-256 manifest, ordinary paths and exclusive new-directory output; never overwrite current files, never claim complete workspace rollback, and preserve incomplete outputs for inspection.",
     "Opt-in CLI pre-install snapshot captures bounded ordinary workspace bytes to a new sibling, verifies content and restores only to an absent sibling using the receipt hash. No metadata or atomic in-place rollback claim; keep snapshots private.",
-    "Snapshot format 1 remains byte-only. Opt-in format 2 binds ordinary POSIX mode, rounded millisecond mtime and local uid/gid in the receipt manifest; restore bytes by default, apply modes only to a new sibling with matching ownership and explicit consent."
+    "Snapshot format 1 remains byte-only. Opt-in format 2 binds ordinary POSIX mode, rounded millisecond mtime and local uid/gid in the receipt manifest; restore bytes by default, apply modes only to a new sibling with matching ownership and explicit consent.",
+    "Candidate VSIX checks verify ZIP integrity, unique members, XML/JSON identity, shipped JavaScript and any included map; locked source/out/map compilation and actual native host acceptance remain separate."
   ],
   "technical_debt": []
 }

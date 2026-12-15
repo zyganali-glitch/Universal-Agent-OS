@@ -70,3 +70,5 @@ Aktarımdan önce bütün yedek manifestini incele ve açıkça yeni hedef seç;
 Açık snapshot hedefi seç ve yerel hash'i sakla; snapshot'ı yükleme veya yerinde değiştirme yetkisi varsayma.
 
 Orijinal POSIX erişim izinlerini geri yüklemeden açık rıza iste; üst dizini ve yedeği özel tut, yerel kimlik metadata'sını yükleme, canlı çalışma alanını değiştirme rızası varsayma.
+
+Çevrimdışı kullanıcıyı yalnız en yeni depo dosya adına değil, istediği sürümün doğrulanmış yayın dosyasına yönlendir; kaynak veya arşiv incelemesinden yayın sonucu çıkarma.
