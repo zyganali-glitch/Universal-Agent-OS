@@ -41,6 +41,10 @@
         "title": "Agent OS: Show Status"
       },
       {
+        "command": "agent-os.planHealth",
+        "title": "Agent OS: Plan Health & Next Safe Action"
+      },
+      {
         "command": "agent-os.closureCheck",
         "title": "Agent OS: Copy Closure Check Prompt"
       }

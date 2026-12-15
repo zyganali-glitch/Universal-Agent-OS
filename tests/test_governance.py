@@ -195,7 +195,7 @@ class TestHardeningV120:
         """cli/init.js must parse --locale properly."""
         content = (root_dir / "cli" / "init.js").read_text(encoding="utf-8")
         assert "--locale" in content, "cli/init.js missing --locale parse logic"
-        assert "args.indexOf('--locale')" in content, "cli/init.js missing indexOf('--locale')"
+        assert "parseOptions" in content, "cli/init.js missing safe parseOptions parser"
 
     def test_demo_repo_bootstrap_plan(self, root_dir: pathlib.Path):
         """examples/minimal-saas must have 001-bootstrap.md."""
@@ -213,7 +213,7 @@ class TestHardeningV120:
         assert path.is_file()
         content = path.read_text(encoding="utf-8")
         assert "phase0_interview.py" in content, "VS Code missing Phase-0 script path"
-        assert 'terminal.sendText(`python "${scriptPath}" start`)' in content, "VS Code missing 'start' argument for Phase-0"
+        assert "new vscode.ProcessExecution" in content and "'start'" in content, "VS Code missing ProcessExecution 'start' argument for Phase-0"
 
     def test_cli_verify_package_mode_coverage(self, root_dir: pathlib.Path):
         """cli/verify.js package mode must check required files."""

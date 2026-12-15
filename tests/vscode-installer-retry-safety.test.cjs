@@ -113,7 +113,8 @@ test('probe write failure leaves no payload or backup', t => {
 test('existing directory and dangling note link skip the probe without mutation', t => {
     const f = fixture(t, 'en', true);
     fs.mkdirSync(path.join(f.target, 'NEXT_STEPS.md'));
-    fs.symlinkSync(path.join(f.target, 'missing'), path.join(f.target, 'TECH_DEBT_AND_SECURITY.md'));
+    try { fs.symlinkSync(path.join(f.target, 'missing'), path.join(f.target, 'TECH_DEBT_AND_SECURITY.md')); }
+    catch (err) { if (err && err.code === 'EPERM') { t.skip('NOT_RUN: symlink privilege unavailable'); return; } throw err; }
     assert.equal(f.run('unsupported'), path.join(f.target, 'NEXT_STEPS.md'));
     assert.ok(fs.lstatSync(path.join(f.target, 'NEXT_STEPS.md')).isDirectory());
     assert.ok(fs.lstatSync(path.join(f.target, 'TECH_DEBT_AND_SECURITY.md')).isSymbolicLink());

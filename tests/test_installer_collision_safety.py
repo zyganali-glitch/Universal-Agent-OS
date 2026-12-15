@@ -58,7 +58,7 @@ def install(request, tmp_path):
         if surface == 'bash':
             args = [tool, source / 'init-agent-os.sh', target, locale]
         elif surface == 'powershell':
-            args = [tool, '-NoProfile', '-NonInteractive', '-File', source / 'init-agent-os.ps1', '-TargetDir', target, '-Locale', locale]
+            args = [tool, '-NoProfile', '-NonInteractive', *(['-ExecutionPolicy', 'Bypass'] if os.name == 'nt' else []), '-File', source / 'init-agent-os.ps1', '-TargetDir', target, '-Locale', locale]
         else:
             args = [tool, '-e', NODE_DRIVER, ROOT / 'extensions/vscode/out/extension.js', source, target, locale]
         result = subprocess.run([str(a) for a in args], env=env, capture_output=True, timeout=60)

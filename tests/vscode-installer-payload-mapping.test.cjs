@@ -58,7 +58,10 @@ for (const locale of ['en','tr']) {
     for (const state of ['missing','directory','link']) test(`${locale}: constitution ${state} rejected without writes`, t => {
         const f=fixture(t,locale,true), p=path.join(f.source,locale,'AGENTS.md'); fs.unlinkSync(p);
         if(state==='directory') fs.mkdirSync(p);
-        if(state==='link') fs.symlinkSync(path.join(f.source,locale==='en'?'tr':'en','AGENTS.md'),p);
+        if(state==='link') {
+            try { fs.symlinkSync(path.join(f.source,locale==='en'?'tr':'en','AGENTS.md'),p); }
+            catch (err) { if (err && err.code === 'EPERM') { t.skip('NOT_RUN: symlink privilege unavailable'); return; } throw err; }
+        }
         f.reject(/ordinary AGENTS|Unsafe payload entry/);
     });
     for (const name of ['docs','.agent','skills']) test(`${locale}: shared directory ${name} cannot be a file`,t=>{
@@ -94,16 +97,16 @@ for(const relative of ['docs/package','custom/package','nested\n/package']) test
 });
 for(const mode of ['source','locale','alias']) test(`target overlaps ${mode}`,t=>{
     const f=fixture(t);let dest=mode==='source'?f.source:path.join(f.source,'en');
-    if(mode==='alias'){dest=path.join(f.root,'alias');fs.symlinkSync(f.source,dest,'dir');}f.reject(/Target overlaps installer source/,f.source,dest);
+    if(mode==='alias'){dest=path.join(f.root,'alias');try{fs.symlinkSync(f.source,dest,'dir');}catch(err){if(err&&err.code==='EPERM'){t.skip('NOT_RUN: symlink privilege unavailable');return;}throw err;}}f.reject(/Target overlaps installer source/,f.source,dest);
 });
 for(const loc of ['fr','../source/en','']) test(`unsupported locale ${JSON.stringify(loc)}`,t=>{
     const f=fixture(t);if(loc==='fr')put(f.source,'fr/AGENTS.md','other');f.reject(/Unsupported installer locale/,f.source,f.target,loc);
 });
 test('linked locale rejected before writes',t=>{
-    const f=fixture(t);fs.rmSync(path.join(f.source,'en'),{recursive:true});fs.symlinkSync(path.join(f.source,'tr'),path.join(f.source,'en'),'dir');f.reject(/Unsafe payload entry/);
+    const f=fixture(t);fs.rmSync(path.join(f.source,'en'),{recursive:true});try{fs.symlinkSync(path.join(f.source,'tr'),path.join(f.source,'en'),'dir');}catch(err){if(err&&err.code==='EPERM'){t.skip('NOT_RUN: symlink privilege unavailable');return;}throw err;}f.reject(/Unsafe payload entry/);
 });
 test('physical workspace alias retains user collision backups',t=>{
-    const f=fixture(t,'en',true);const alias=path.join(f.root,'alias');fs.symlinkSync(f.target,alias,'dir');f.run(f.source,alias);
+    const f=fixture(t,'en',true);const alias=path.join(f.root,'alias');try{fs.symlinkSync(f.target,alias,'dir');}catch(err){if(err&&err.code==='EPERM'){t.skip('NOT_RUN: symlink privilege unavailable');return;}throw err;}f.run(f.source,alias);
     assert.equal(f.read('AGENTS.md'),'en rules');const [backup]=fs.readdirSync(path.join(f.target,'.agentos-backups'));
     assert.deepEqual(fs.readFileSync(path.join(f.target,'.agentos-backups',backup,'AGENTS.md')),Buffer.from([0,255,1,2]));
 });

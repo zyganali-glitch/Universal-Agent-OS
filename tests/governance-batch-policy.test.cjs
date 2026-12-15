@@ -92,6 +92,6 @@ const corePaths = [
   "tr/.agent/workflows/session-bootstrap.md"
 ];
 const root = path.resolve(__dirname, "..");
-const sources = Object.fromEntries(corePaths.map(p => [p, fs.readFileSync(path.join(root,p),"utf8")]));
+const sources = Object.fromEntries(corePaths.map(p => [p, fs.readFileSync(path.join(root,p),"utf8").replace(/\r\n/g,"\n")]));
 test("current source governance contract", () => assert.deepEqual(validateCore(sources), []));
 test("source policy mutations are rejected", () => assert.equal(exerciseCore(sources).length, 22));

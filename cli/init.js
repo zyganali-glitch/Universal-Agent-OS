@@ -52,13 +52,13 @@ module.exports = function(args) {
     console.log(preview ? "Previewing Universal Agent OS installation (no payload writes)..." : "Initializing Universal Agent OS governance framework...");
     const scriptPath = path.join(__dirname, '..', 'init-agent-os.ps1');
     if (snapshotName !== undefined) {
-      if (process.platform === 'win32') execFileSync('powershell', ['-ExecutionPolicy', 'Bypass', '-File', scriptPath, '-TargetDir', '.', '-Locale', locale, ...(legacy ? ['-Legacy'] : []), '-Preview'], { stdio: 'inherit' });
+      if (process.platform === 'win32') execFileSync('powershell', ['-NoProfile', '-NonInteractive', '-ExecutionPolicy', 'Bypass', '-File', scriptPath, '-TargetDir', '.', '-Locale', locale, ...(legacy ? ['-Legacy'] : []), '-Preview'], { stdio: 'inherit' });
       else execFileSync('bash', [path.join(source, script), '.', locale, ...(legacy ? ['--legacy'] : []), '--preview'], { stdio: 'inherit' });
       const receipt = require('./snapshot').snapshot(process.cwd(), ['create', snapshotName, ...(snapshotMetadata ? ['--posix-metadata'] : [])]);
       console.log(JSON.stringify(receipt, null, 2));
     }
     if (process.platform === 'win32') {
-      execFileSync('powershell', ['-ExecutionPolicy', 'Bypass', '-File', scriptPath, '-TargetDir', '.', '-Locale', locale, ...(legacy ? ['-Legacy'] : []), ...(preview ? ['-Preview'] : [])], { stdio: 'inherit' });
+      execFileSync('powershell', ['-NoProfile', '-NonInteractive', '-ExecutionPolicy', 'Bypass', '-File', scriptPath, '-TargetDir', '.', '-Locale', locale, ...(legacy ? ['-Legacy'] : []), ...(preview ? ['-Preview'] : [])], { stdio: 'inherit' });
     } else {
       execFileSync('bash', [path.join(__dirname, '..', 'init-agent-os.sh'), '.', locale, ...(legacy ? ['--legacy'] : []), ...(preview ? ['--preview'] : [])], { stdio: 'inherit' });
     }

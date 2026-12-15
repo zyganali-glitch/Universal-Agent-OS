@@ -152,7 +152,7 @@ test('reject VERSION mismatch despite valid license and commands', t => {
 
 test('reject unavailable extension manifest with controlled diagnostic', t => {
   const { root } = fixture(t);
-  const injection = `const fs = require('fs'); const real = fs.readFileSync; fs.readFileSync = (p, ...a) => { if (String(p).endsWith('extensions/vscode/package.json')) throw Object.assign(new Error('fault'), {code:'EACCES'}); return real(p, ...a); };`;
+  const injection = `const fs = require('fs'); const real = fs.readFileSync; fs.readFileSync = (p, ...a) => { if (String(p).replace(/\\\\/g, '/').endsWith('extensions/vscode/package.json')) throw Object.assign(new Error('fault'), {code:'EACCES'}); return real(p, ...a); };`;
   expect(root, 1, /UNAVAILABLE \(EACCES\): extensions\/vscode\/package.json/, injection);
 });
 

@@ -87,13 +87,19 @@ class Phase0StateSafety(unittest.TestCase):
         self.assertEqual(self.state.read_bytes(), before)
         self.assertEqual(list(self.artifacts.iterdir()), [self.state])
 
+    def _symlink(self, link_path, target, target_is_directory=False):
+        try:
+            link_path.symlink_to(target, target_is_directory=target_is_directory)
+        except OSError as exc:
+            self.skipTest(f"NOT_RUN: symlink unavailable ({exc})")
+
     def test_linked_artifact_dir(self):
-        self.artifacts.symlink_to(self.outside, target_is_directory=True)
+        self._symlink(self.artifacts, self.outside, target_is_directory=True)
         self.reject_all()
         self.assertEqual(list(self.outside.iterdir()), [])
 
     def test_dangling_artifact_dir(self):
-        self.artifacts.symlink_to(self.outside / "missing", target_is_directory=True)
+        self._symlink(self.artifacts, self.outside / "missing", target_is_directory=True)
         self.reject_all()
         self.assertTrue(self.artifacts.is_symlink())
 
@@ -106,7 +112,7 @@ class Phase0StateSafety(unittest.TestCase):
         original = self.initialize()
         target = self.outside / "state.json"
         self.state.rename(target)
-        self.state.symlink_to(target)
+        self._symlink(self.state, target)
         self.reject_all()
         self.assertEqual(target.read_bytes(), original)
         self.assertTrue(self.state.is_symlink())
@@ -114,7 +120,7 @@ class Phase0StateSafety(unittest.TestCase):
     def test_dangling_state(self):
         self.artifacts.mkdir()
         target = self.outside / "missing"
-        self.state.symlink_to(target)
+        self._symlink(self.state, target)
         self.reject_all()
         self.assertFalse(target.exists())
         self.assertTrue(self.state.is_symlink())

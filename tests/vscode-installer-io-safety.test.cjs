@@ -191,7 +191,10 @@ for (const locale of ['en', 'tr']) {
 for (const kind of ['directory', 'dangling-link']) test(`existing generated note ${kind} is preserved`, t => {
     const f = generatedFixture(t, 'en', true, 'NEXT_STEPS.md', '');
     if (kind === 'directory') fs.mkdirSync(f.file);
-    else fs.symlinkSync(path.join(f.target, 'missing'), f.file);
+    else {
+        try { fs.symlinkSync(path.join(f.target, 'missing'), f.file); }
+        catch (err) { if (err && err.code === 'EPERM') { t.skip('NOT_RUN: symlink privilege unavailable'); return; } throw err; }
+    }
     assert.equal(f.run(), f.file);
     if (kind === 'directory') assert.ok(fs.lstatSync(f.file).isDirectory());
     else assert.ok(fs.lstatSync(f.file).isSymbolicLink());

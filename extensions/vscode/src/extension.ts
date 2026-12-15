@@ -638,6 +638,11 @@ function buildStatusReport(rootPath: string) {
     const failed = required.filter(result => result.problem).length;
     const gateStatus = failed === 0 ? 'PASS - all 11 required surfaces structurally present.'
         : `FAIL - ${failed} required surface(s) missing, invalid or unavailable.`;
+    const health = inspectPlanHealth(rootPath);
+    const topAction = health.nextActions[0];
+    const topActionLine = topAction
+        ? `- Next safe action (${topAction.status}): ${topAction.title} — ${topAction.reason}`
+        : '- Next safe action: Review Plan Health.';
     return `# Agent OS Status
 
 ## Gate
@@ -659,6 +664,609 @@ ${optionalStatus}
 - Mode: ${mode}
 - Active plans: ${countPlans('plans')}
 - Completed plans: ${countPlans('plans/completed')}
+
+## Plan Health Summary
+
+- Diagnostic status: ${health.status} (advisory; never denies user-authorized work)
+- Measured workspace plan scan: ${health.performance.planScanMs} ms (other runtime/CI metrics: not measured — never inferred as 0)
+${topActionLine}
+- Open full report: Run \`Agent OS: Plan Health & Next Safe Action\` (\`agent-os.planHealth\`).
+`;
+}
+
+type PlanHealthLocale = 'en' | 'tr';
+
+interface PlanHealthIssue {
+    code: string;
+    severity: 'ERROR' | 'WARN' | 'INFO';
+    path: string;
+    line?: number;
+    detail: string;
+}
+
+interface PlanHealthFindingFile {
+    relativePath: string;
+    kind: 'v1-json' | 'legacy-markdown' | 'unrecognized' | 'unavailable';
+    status: string;
+    riskLevel: string | null;
+    tasksTotal: number;
+    tasksOpen: number;
+    gates: Array<{ id: string; applicability: string; status: string; decisionCount: number; evidenceCount: number; reason: string }>;
+    evidenceSummary: Array<{ id: string; origin: string; verdict: string; sourceShaPresent: boolean }>;
+    issues: PlanHealthIssue[];
+    taskLocations: Array<{ id: string; state: string; line: number }>;
+}
+
+interface NextSafeAction {
+    status: 'SAFE_NOW' | 'BLOCKED' | 'ADVISORY_REVIEW';
+    title: string;
+    reason: string;
+    commandId?: string;
+}
+
+function fileUriFor(rootPath: string, relativePath: string, line?: number): string {
+    const resolved = path.resolve(rootPath, relativePath).replace(/\\/g, '/');
+    const encoded = resolved.split('/').map((seg, idx) => (idx === 0 && /^[A-Za-z]:$/.test(seg) ? seg : encodeURIComponent(seg))).join('/');
+    const base = encoded.startsWith('/') ? `file://${encoded}` : `file:///${encoded}`;
+    return typeof line === 'number' && line > 0 ? `${base}#L${line}` : base;
+}
+
+function detectWorkspaceLocale(rootPath: string, explicit?: string): PlanHealthLocale {
+    if (explicit === 'en' || explicit === 'tr') return explicit;
+    const devamOk = inspectSurface(rootPath, '.agent/workflows/devam.md') === null;
+    const continueOk = inspectSurface(rootPath, '.agent/workflows/continue.md') === null;
+    if (devamOk && !continueOk) return 'tr';
+    return 'en';
+}
+
+function parseStrictJsonObject(text: string): { ok: true; value: Record<string, unknown> } | { ok: false; code: string } {
+    if (text.length > 1048576) return { ok: false, code: 'INPUT_LIMIT' };
+    let i = 0;
+    let nodes = 0;
+    const ws = () => { while (/[\x20\t\r\n]/.test(text[i] || '')) i++; };
+    function parseVal(depth: number): unknown {
+        ws();
+        if (++nodes > 100000 || depth > 40) throw new Error('INPUT_LIMIT');
+        const ch = text[i];
+        if (ch === '"') {
+            const start = i++;
+            while (i < text.length) {
+                const c = text[i++];
+                if (c === '\\') { i++; continue; }
+                if (c === '"') return JSON.parse(text.slice(start, i));
+            }
+            throw new Error('INVALID_JSON');
+        }
+        if (ch === '{') {
+            i++;
+            const obj: Record<string, unknown> = Object.create(null);
+            ws();
+            if (text[i] === '}') { i++; return obj; }
+            while (true) {
+                ws();
+                if (text[i] !== '"') throw new Error('INVALID_JSON');
+                const key = parseVal(depth + 1) as string;
+                if (Object.prototype.hasOwnProperty.call(obj, key)) throw new Error('DUPLICATE_JSON_KEY');
+                ws();
+                if (text[i++] !== ':') throw new Error('INVALID_JSON');
+                obj[key] = parseVal(depth + 1);
+                ws();
+                const sep = text[i++];
+                if (sep === '}') return obj;
+                if (sep !== ',') throw new Error('INVALID_JSON');
+            }
+        }
+        if (ch === '[') {
+            i++;
+            const arr: unknown[] = [];
+            ws();
+            if (text[i] === ']') { i++; return arr; }
+            while (true) {
+                arr.push(parseVal(depth + 1));
+                ws();
+                const sep = text[i++];
+                if (sep === ']') return arr;
+                if (sep !== ',') throw new Error('INVALID_JSON');
+            }
+        }
+        const match = /^(?:true|false|null|-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?)/.exec(text.slice(i));
+        if (!match) throw new Error('INVALID_JSON');
+        i += match[0].length;
+        const val = JSON.parse(match[0]);
+        if (typeof val === 'number' && !Number.isFinite(val)) throw new Error('INVALID_JSON');
+        return val;
+    }
+    try {
+        const parsed = parseVal(0);
+        ws();
+        if (i !== text.length) return { ok: false, code: 'INVALID_JSON' };
+        if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return { ok: false, code: 'INVALID_ROOT' };
+        return { ok: true, value: parsed as Record<string, unknown> };
+    } catch (err) {
+        const msg = err instanceof Error ? err.message : 'INVALID_JSON';
+        return { ok: false, code: msg === 'INPUT_LIMIT' || msg === 'DUPLICATE_JSON_KEY' ? msg : 'INVALID_JSON' };
+    }
+}
+
+function splitMarkdownTableRow(line: string): string[] | null {
+    if (!line.includes('|')) return null;
+    const cells: string[] = [];
+    let buf = '';
+    let codeTicks = 0;
+    for (let i = 0; i < line.length; i++) {
+        const ch = line[i];
+        if (ch === '\\' && line[i + 1] === '|') { buf += '|'; i++; continue; }
+        if (ch === '`') {
+            let count = 1;
+            while (line[i + count] === '`') count++;
+            if (codeTicks === 0) codeTicks = count;
+            else if (codeTicks === count) codeTicks = 0;
+            buf += '`'.repeat(count);
+            i += count - 1;
+            continue;
+        }
+        if (ch === '|' && !codeTicks) { cells.push(buf.trim()); buf = ''; continue; }
+        buf += ch;
+    }
+    if (codeTicks) return null;
+    cells.push(buf.trim());
+    if (cells[0] === '') cells.shift();
+    if (cells[cells.length - 1] === '') cells.pop();
+    return cells;
+}
+
+function analyzeSinglePlanFile(rootPath: string, relativePath: string): PlanHealthFindingFile {
+    const surfaceProblem = inspectSurface(rootPath, relativePath, 'file');
+    if (surfaceProblem) {
+        return {
+            relativePath, kind: 'unavailable', status: 'REVIEW_REQUIRED', riskLevel: null,
+            tasksTotal: 0, tasksOpen: 0, gates: [], evidenceSummary: [], taskLocations: [],
+            issues: [{ code: 'PLAN_UNAVAILABLE', severity: 'ERROR', path: relativePath, detail: surfaceProblem }]
+        };
+    }
+    const fullPath = path.join(rootPath, relativePath);
+    let raw: Buffer;
+    try {
+        const st = fs.lstatSync(fullPath);
+        if (st.size > 1048576) {
+            return {
+                relativePath, kind: 'unavailable', status: 'REVIEW_REQUIRED', riskLevel: null,
+                tasksTotal: 0, tasksOpen: 0, gates: [], evidenceSummary: [], taskLocations: [],
+                issues: [{ code: 'INPUT_LIMIT', severity: 'ERROR', path: relativePath, detail: 'File exceeds 1 MiB bounded read limit' }]
+            };
+        }
+        raw = fs.readFileSync(fullPath);
+    } catch (err) {
+        const code = (err as NodeJS.ErrnoException).code || 'IO_ERROR';
+        return {
+            relativePath, kind: 'unavailable', status: 'REVIEW_REQUIRED', riskLevel: null,
+            tasksTotal: 0, tasksOpen: 0, gates: [], evidenceSummary: [], taskLocations: [],
+            issues: [{ code: 'PLAN_READ_FAILED', severity: 'ERROR', path: relativePath, detail: code }]
+        };
+    }
+    const text = raw.toString('utf8').replace(/^\uFEFF/, '');
+    const issues: PlanHealthIssue[] = [];
+
+    if (relativePath.endsWith('.json') || /^\s*[\[{]/.test(text)) {
+        const parsed = parseStrictJsonObject(text);
+        if (!parsed.ok) {
+            issues.push({ code: parsed.code, severity: 'ERROR', path: relativePath, detail: `Strict JSON check failed: ${parsed.code}` });
+            return {
+                relativePath, kind: 'unrecognized', status: 'REVIEW_REQUIRED', riskLevel: null,
+                tasksTotal: 0, tasksOpen: 0, gates: [], evidenceSummary: [], taskLocations: [], issues
+            };
+        }
+        const plan = parsed.value;
+        if (plan.schemaVersion !== '1.0.0') {
+            issues.push({
+                code: plan.schemaVersion === undefined ? 'MIGRATION_REQUIRED' : 'UNSUPPORTED_SCHEMA_VERSION',
+                severity: 'WARN', path: relativePath, detail: `schemaVersion=${String(plan.schemaVersion ?? 'absent')}`
+            });
+            return {
+                relativePath, kind: 'unrecognized', status: 'REVIEW_REQUIRED', riskLevel: null,
+                tasksTotal: 0, tasksOpen: 0, gates: [], evidenceSummary: [], taskLocations: [], issues
+            };
+        }
+        const tasks = Array.isArray(plan.tasks) ? plan.tasks as Array<Record<string, unknown>> : [];
+        const gatesRaw = Array.isArray(plan.gates) ? plan.gates as Array<Record<string, unknown>> : [];
+        const evidenceRaw = Array.isArray(plan.evidence) ? plan.evidence as Array<Record<string, unknown>> : [];
+        const waiversRaw = Array.isArray(plan.waivers) ? plan.waivers as Array<Record<string, unknown>> : [];
+        const profile = (plan.profile && typeof plan.profile === 'object' ? plan.profile : {}) as Record<string, unknown>;
+        const features = (profile.features && typeof profile.features === 'object' ? profile.features : {}) as Record<string, Record<string, unknown>>;
+        const riskLevel = typeof profile.projectType === 'string'
+            ? (Object.values(features).some(f => f && f.value === 'YES') ? 'ELEVATED_OR_HIGH' : profile.projectType === 'UNKNOWN' ? 'HIGH' : 'LOW_OR_DECLARED')
+            : null;
+        const gates = gatesRaw.map(g => ({
+            id: String(g.id ?? '?'),
+            applicability: String(g.applicability ?? 'UNKNOWN'),
+            status: String(g.status ?? 'UNKNOWN'),
+            decisionCount: Array.isArray(g.decisionIds) ? g.decisionIds.length : 0,
+            evidenceCount: Array.isArray(g.evidenceIds) ? g.evidenceIds.length : 0,
+            reason: String(g.reason ?? '')
+        }));
+        const evidenceById = new Map(evidenceRaw.map(e => [String(e.id ?? ''), e]));
+        const evidenceSummary = evidenceRaw.map(e => ({
+            id: String(e.id ?? '?'),
+            origin: String(e.origin ?? 'NONE'),
+            verdict: String(e.verdict ?? 'NOT_RUN'),
+            sourceShaPresent: typeof e.sourceSha === 'string' && /^(?:[0-9a-f]{40}|[0-9a-f]{64})$/.test(e.sourceSha)
+        }));
+        for (const e of evidenceSummary) {
+            if (e.verdict === 'VERIFIED' && !['LOCAL_EXECUTION', 'RECORDED_LIVE', 'LIVE_WRITE'].includes(e.origin)) {
+                issues.push({ code: 'NON_LIVE_VERIFIED_EVIDENCE', severity: 'WARN', path: relativePath, detail: `${e.id}: verdict=VERIFIED with origin=${e.origin}` });
+            }
+            if (e.verdict === 'VERIFIED' && !e.sourceShaPresent) {
+                issues.push({ code: 'SOURCE_IDENTITY_UNVERIFIED', severity: 'WARN', path: relativePath, detail: `${e.id}: missing valid sourceSha` });
+            }
+        }
+        for (const g of gates) {
+            if (g.applicability === 'REVIEW_REQUIRED') {
+                issues.push({ code: 'GATE_REVIEW', severity: 'WARN', path: relativePath, detail: `Gate ${g.id} applicability is REVIEW_REQUIRED` });
+            }
+            if (g.status === 'VERIFIED' && g.evidenceCount === 0) {
+                issues.push({ code: 'GATE_WITHOUT_EVIDENCE', severity: 'ERROR', path: relativePath, detail: `Gate ${g.id} marked VERIFIED without evidenceIds` });
+            }
+            if ((g.applicability === 'N/A') !== (g.status === 'N/A')) {
+                issues.push({ code: 'GATE_STATUS_MISMATCH', severity: 'ERROR', path: relativePath, detail: `Gate ${g.id} applicability/status mismatch (${g.applicability} vs ${g.status})` });
+            }
+        }
+        const taskLocations: Array<{ id: string; state: string; line: number }> = [];
+        const seenTasks = new Set<string>();
+        let openCount = 0;
+        for (const t of tasks) {
+            const tid = String(t.id ?? '?');
+            const st = String(t.status ?? 'PENDING');
+            if (seenTasks.has(tid)) issues.push({ code: 'DUPLICATE_TASK_ID', severity: 'ERROR', path: relativePath, detail: `Duplicate task ${tid}` });
+            seenTasks.add(tid);
+            if (!['PASS', 'N/A'].includes(st)) openCount++;
+            if (st === 'PASS') issues.push({ code: 'INDEPENDENT_QA_UNVERIFIED', severity: 'INFO', path: relativePath, detail: `Task ${tid} marked PASS; independent QA remains external` });
+            if (['PASS', 'SELFTEST_PASS_AWAITING_QA'].includes(st)) {
+                const evIds = Array.isArray(t.evidenceIds) ? t.evidenceIds.map(String) : [];
+                const hasExec = evIds.some(eid => {
+                    const ev = evidenceById.get(eid);
+                    return ev && ev.verdict === 'VERIFIED' && ['LOCAL_EXECUTION', 'RECORDED_LIVE', 'LIVE_WRITE'].includes(String(ev.origin));
+                });
+                if (!hasExec) issues.push({ code: 'TEST_WITHOUT_CURRENT_EXECUTION', severity: 'WARN', path: relativePath, detail: `Task ${tid} (${st}) lacks execution-backed evidence` });
+            }
+            taskLocations.push({ id: tid, state: st, line: 1 });
+        }
+        for (const w of waiversRaw) {
+            if (!w || typeof w.expiresAt !== 'string' || !Number.isFinite(Date.parse(w.expiresAt))) {
+                issues.push({ code: 'WAIVER_INVALID', severity: 'ERROR', path: relativePath, detail: `Waiver ${String(w?.id ?? '?')} missing valid expiresAt` });
+            }
+        }
+        return {
+            relativePath, kind: 'v1-json',
+            status: issues.some(x => x.severity === 'ERROR' || x.severity === 'WARN') ? 'REVIEW_REQUIRED' : 'DIAGNOSTIC_ONLY',
+            riskLevel, tasksTotal: tasks.length, tasksOpen: openCount,
+            gates, evidenceSummary, issues, taskLocations
+        };
+    }
+
+    // Legacy Markdown table inspection (safe read-only, exact line numbers).
+    const lines = text.split(/\r?\n/);
+    if (lines.length > 20000) {
+        return {
+            relativePath, kind: 'legacy-markdown', status: 'REVIEW_REQUIRED', riskLevel: null,
+            tasksTotal: 0, tasksOpen: 0, gates: [], evidenceSummary: [], taskLocations: [],
+            issues: [{ code: 'INPUT_LIMIT', severity: 'ERROR', path: relativePath, line: 1, detail: 'Markdown exceeds 20,000 lines' }]
+        };
+    }
+    const stripCell = (s: string) => s.trim().replace(/^\*\*(.*?)\*\*$/, '$1').replace(/^`(.*?)`$/, '$1').trim();
+    const stateMap: Record<string, string> = {
+        PENDING: 'PENDING', BEKLEMEDE: 'PENDING', IN_PROGRESS: 'IN_PROGRESS', DEVAM: 'IN_PROGRESS',
+        SELFTEST_PASS_AWAITING_QA: 'SELFTEST_PASS_AWAITING_QA', PASS: 'PASS', DONE: 'LEGACY_COMPLETION_CLAIM',
+        TAMAMLANDI: 'LEGACY_COMPLETION_CLAIM', REPAIR: 'REPAIR', BLOCKED: 'BLOCKED', BLOKE: 'BLOCKED',
+        NOT_RUN: 'NOT_RUN', 'N/A': 'N/A', FAIL: 'REPAIR'
+    };
+    let fence: string | null = null;
+    let comment = false;
+    let activeTable: { idCol: number; statusCol: number; width: number } | null = null;
+    let tablesFound = 0;
+    const seenIds = new Set<string>();
+    const taskLocations: Array<{ id: string; state: string; line: number }> = [];
+    let tasksOpen = 0;
+    for (let idx = 0; idx < lines.length; idx++) {
+        const line = lines[idx];
+        if (comment) { if (line.includes('-->')) comment = false; continue; }
+        if (line.includes('<!--')) { if (!line.includes('-->')) comment = true; activeTable = null; continue; }
+        const f = /^ {0,3}(`{3,}|~{3,})/.exec(line);
+        if (f) {
+            if (!fence) fence = f[1];
+            else if (f[1][0] === fence[0] && f[1].length >= fence.length) fence = null;
+            activeTable = null;
+            continue;
+        }
+        if (fence) continue;
+        const cells = splitMarkdownTableRow(line);
+        if (!cells) { activeTable = null; continue; }
+        if (activeTable) {
+            if (cells.length !== activeTable.width) {
+                issues.push({ code: 'AMBIGUOUS_TABLE_ROW', severity: 'WARN', path: relativePath, line: idx + 1, detail: `Row column count mismatch at line ${idx + 1}` });
+                activeTable = null;
+                continue;
+            }
+            const id = stripCell(cells[activeTable.idCol]);
+            const rawStatus = stripCell(cells[activeTable.statusCol]).toUpperCase();
+            if (!/^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$/.test(id)) {
+                issues.push({ code: 'AMBIGUOUS_TASK_ID', severity: 'WARN', path: relativePath, line: idx + 1, detail: `Ambiguous task ID at line ${idx + 1}` });
+                continue;
+            }
+            if (seenIds.has(id)) issues.push({ code: 'DUPLICATE_TASK_ID', severity: 'ERROR', path: relativePath, line: idx + 1, detail: `Duplicate task ID ${id}` });
+            seenIds.add(id);
+            const mapped = Object.prototype.hasOwnProperty.call(stateMap, rawStatus) ? stateMap[rawStatus] : null;
+            if (!mapped) issues.push({ code: 'UNKNOWN_TASK_STATE', severity: 'WARN', path: relativePath, line: idx + 1, detail: `Unknown state ${rawStatus} for ${id}` });
+            if (mapped && ['PASS', 'LEGACY_COMPLETION_CLAIM', 'SELFTEST_PASS_AWAITING_QA'].includes(mapped)) {
+                issues.push({ code: 'UNVERIFIED_LEGACY_CLOSURE', severity: 'INFO', path: relativePath, line: idx + 1, detail: `Task ${id} (${rawStatus}) requires external test/QA proof` });
+            }
+            const finalState = mapped || 'REVIEW_REQUIRED';
+            if (!['PASS', 'N/A'].includes(finalState)) tasksOpen++;
+            taskLocations.push({ id, state: finalState, line: idx + 1 });
+            continue;
+        }
+        const nextRow = splitMarkdownTableRow(lines[idx + 1] || '');
+        if (!nextRow || nextRow.length !== cells.length || !nextRow.every(c => /^:?-{3,}:?$/.test(c))) continue;
+        const headers = cells.map(c => stripCell(c).toLowerCase());
+        const idCols = headers.map((h, col) => (/^(?:task(?: id)?|id|görev(?: id| kimliği| no)?|gorev(?: id| no)?|task id \/ görev id)$/.test(h) ? col : -1)).filter(c => c >= 0);
+        const stCols = headers.map((h, col) => (/^(?:status|current status|state|durum|güncel durum|guncel durum)$/.test(h) ? col : -1)).filter(c => c >= 0);
+        if (idCols.length === 1 && stCols.length === 1) {
+            activeTable = { idCol: idCols[0], statusCol: stCols[0], width: headers.length };
+            tablesFound++;
+            idx++;
+        }
+    }
+    if (tablesFound === 0 || taskLocations.length === 0) {
+        issues.push({ code: 'TASK_TABLE_NOT_RECOGNIZED', severity: 'INFO', path: relativePath, line: 1, detail: 'No structured Markdown task table recognized (template or prose plan)' });
+    }
+    if (fence || comment) {
+        issues.push({ code: 'UNCLOSED_MARKDOWN_BLOCK', severity: 'WARN', path: relativePath, line: lines.length, detail: 'Unclosed code fence or HTML comment' });
+    }
+    return {
+        relativePath, kind: 'legacy-markdown',
+        status: issues.some(x => x.severity === 'ERROR' || x.severity === 'WARN') ? 'REVIEW_REQUIRED' : 'DIAGNOSTIC_ONLY',
+        riskLevel: null, tasksTotal: taskLocations.length, tasksOpen,
+        gates: [], evidenceSummary: [], issues, taskLocations
+    };
+}
+
+function inspectPlanHealth(rootPath: string, options: { locale?: PlanHealthLocale; isTrusted?: boolean } = {}) {
+    const scanStart = Date.now();
+    const locale = detectWorkspaceLocale(rootPath, options.locale);
+    const tr = locale === 'tr';
+    const T = (enText: string, trText: string) => (tr ? trText : enText);
+    const isTrusted = options.isTrusted !== false;
+
+    const surfaceProblems = verifyTargetWorkspace(rootPath);
+    const agentsProblem = inspectSurface(rootPath, 'AGENTS.md');
+    const initialized = agentsProblem !== 'MISSING';
+    const quarantineProblem = inspectSurface(rootPath, 'TECH_DEBT_AND_SECURITY.md');
+    const isLegacy = quarantineProblem === null;
+
+    let phase0Status: string = 'NOT_STARTED';
+    const phase0Problem = inspectSurface(rootPath, 'run_artifacts/phase0_contract.json');
+    if (phase0Problem && phase0Problem !== 'MISSING') {
+        phase0Status = `UNAVAILABLE (${phase0Problem})`;
+    } else if (phase0Problem === null) {
+        try {
+            const p0 = parseStrictJsonObject(fs.readFileSync(path.join(rootPath, 'run_artifacts/phase0_contract.json'), 'utf8'));
+            phase0Status = p0.ok && typeof p0.value.status === 'string' ? p0.value.status : 'INVALID_JSON';
+        } catch {
+            phase0Status = 'UNAVAILABLE';
+        }
+    }
+
+    const planFiles: PlanHealthFindingFile[] = [];
+    const candidates: string[] = [];
+    const plansProblem = inspectSurface(rootPath, 'plans', 'directory');
+    if (plansProblem === null) {
+        try {
+            const entries = fs.readdirSync(path.join(rootPath, 'plans'), { withFileTypes: true })
+                .filter(e => !e.isSymbolicLink() && e.isFile() && (e.name.endsWith('.json') || e.name.endsWith('.md')))
+                .map(e => `plans/${e.name}`)
+                .sort()
+                .slice(0, 50);
+            candidates.push(...entries);
+        } catch {
+            // Surface scan failure will be visible via plansProblem or empty candidates.
+        }
+    }
+    if (inspectSurface(rootPath, 'AGENT_OS_PLAN_TEMPLATE.md') === null) {
+        candidates.push('AGENT_OS_PLAN_TEMPLATE.md');
+    }
+    for (const rel of candidates) {
+        planFiles.push(analyzeSinglePlanFile(rootPath, rel));
+    }
+
+    const backupRuns: string[] = [];
+    if (inspectSurface(rootPath, '.agentos-backups', 'directory') === null) {
+        try {
+            backupRuns.push(...fs.readdirSync(path.join(rootPath, '.agentos-backups'), { withFileTypes: true })
+                .filter(e => !e.isSymbolicLink() && e.isDirectory())
+                .map(e => e.name).sort().slice(0, 20));
+        } catch {
+            // Best-effort read-only listing.
+        }
+    }
+
+    const allIssues = planFiles.flatMap(f => f.issues);
+    const hasBlockingFindings = allIssues.some(i => i.severity === 'ERROR' || i.severity === 'WARN');
+    const overallStatus = !initialized
+        ? 'NOT_INITIALIZED'
+        : surfaceProblems.length > 0
+            ? 'STRUCTURAL_INCOMPLETE'
+            : planFiles.length === 0
+                ? 'NO_PLANS_FOUND'
+                : hasBlockingFindings
+                    ? 'REVIEW_REQUIRED'
+                    : 'DIAGNOSTIC_ONLY';
+
+    const nextActions: NextSafeAction[] = [];
+    if (!initialized) {
+        nextActions.push({
+            status: 'SAFE_NOW',
+            title: T('Initialize Universal Agent OS in this workspace', 'Bu çalışma alanında Universal Agent OS kurulumunu başlat'),
+            reason: T(
+                'AGENTS.md is not present yet. Existing files are detected automatically and collision backups are kept in .agentos-backups/. Tip: preview first via CLI `agent-os init --preview`.',
+                'AGENTS.md henüz yok. Mevcut dosyalar otomatik algılanır ve çakışmalar .agentos-backups/ altına yedeklenir. İpucu: önce CLI `agent-os init --preview` ile önizleme yapabilirsiniz.'
+            ),
+            commandId: 'agent-os.initWorkspace'
+        });
+    } else if (surfaceProblems.length > 0) {
+        nextActions.push({
+            status: 'BLOCKED',
+            title: T('Repair missing or invalid governance surfaces', 'Eksik veya geçersiz yönetişim yüzeylerini onar'),
+            reason: T(
+                `Structural gate found ${surfaceProblems.length} problem(s): ${surfaceProblems.slice(0, 3).join('; ')}. Repair or re-initialize before trusting adapter routing.`,
+                `Yapısal kontrol ${surfaceProblems.length} sorun buldu: ${surfaceProblems.slice(0, 3).join('; ')}. Adaptör yönlendirmesine güvenmeden önce onarın veya yeniden kurun.`
+            ),
+            commandId: 'agent-os.verifyGovernance'
+        });
+    } else {
+        if (!isLegacy && phase0Status !== 'PHASE0_COMPLETE') {
+            nextActions.push({
+                status: isTrusted ? 'SAFE_NOW' : 'BLOCKED',
+                title: T('Complete the Phase-0 Interview', 'Phase-0 Görüşmesini Tamamla'),
+                reason: isTrusted
+                    ? T(
+                        `Current Phase-0 state is ${phase0Status}. Interactive Phase-0 locks project platform, stack and scope before implementation.`,
+                        `Mevcut Phase-0 durumu ${phase0Status}. Etkileşimli Phase-0 kodlama öncesinde platform, teknoloji ve kapsamı kilitler.`
+                    )
+                    : T(
+                        'Workspace is not trusted. VS Code blocks running the local Phase-0 Python script until you trust this folder.',
+                        'Çalışma alanı güvenilir (Trusted) değil. Bu klasöre güvenene kadar VS Code yerel Phase-0 Python betiğini çalıştırmaz.'
+                    ),
+                commandId: 'agent-os.startPhase0'
+            });
+        }
+        if (isLegacy) {
+            nextActions.push({
+                status: 'SAFE_NOW',
+                title: T('Review Legacy Quarantine & Tech Debt before new edits', 'Yeni düzenlemelerden önce Legacy Karantina ve Teknik Borç notunu incele'),
+                reason: T(
+                    'TECH_DEBT_AND_SECURITY.md marks existing code as quarantined. New work follows OS rules without forcing a greenfield rewrite.',
+                    'TECH_DEBT_AND_SECURITY.md mevcut kodu karantinaya alır. Yeni işler eski kodu baştan yazmaya zorlamadan OS kurallarını uygular.'
+                )
+            });
+        }
+        if (hasBlockingFindings) {
+            nextActions.push({
+                status: 'ADVISORY_REVIEW',
+                title: T('Inspect flagged plan findings before claiming closure', 'Kapanış iddia etmeden önce işaretlenen plan bulgularını incele'),
+                reason: T(
+                    `Detected ${allIssues.filter(i => i.severity !== 'INFO').length} warning/error finding(s). Advisory diagnostics never block user-authorized edits, but unresolved findings prevent honest DONE/PASS.`,
+                    `${allIssues.filter(i => i.severity !== 'INFO').length} uyarı/hata bulgusu saptandı. Danışma teşhisleri kullanıcının yetkili düzenlemelerini engellemez, ancak çözülmemiş bulgular dürüst DONE/PASS vermeyi engeller.`
+                )
+            });
+        }
+        nextActions.push({
+            status: 'SAFE_NOW',
+            title: T('Take an IL-17 pre-phase snapshot, then start scoped work', 'Faz öncesi IL-17 snapshot al ve kapsamlı işe başla'),
+            reason: T(
+                'Use `agent-os snapshot create <sibling>` for recoverable byte backup, use Fast-Track for tiny well-scoped edits, and Closure Check before calling work done.',
+                'Geri yüklenebilir bayt yedeği için `agent-os snapshot create <kardeş-dizin>`, küçük kapsamlı işler için Fast-Track, bitirmeden önce Closure Check kullanın.'
+            ),
+            commandId: 'agent-os.fastTrack'
+        });
+    }
+
+    const planScanMs = Math.max(0, Date.now() - scanStart);
+    return {
+        status: overallStatus,
+        locale,
+        initialized,
+        isLegacy,
+        isTrusted,
+        phase0Status,
+        surfaceProblems,
+        planFiles,
+        backupRuns,
+        nextActions,
+        performance: {
+            planScanMs,
+            compileMs: null as number | null,
+            testSuiteMs: null as number | null
+        },
+        executionAuthorized: false,
+        independentQA: 'NOT_VERIFIED'
+    };
+}
+
+function buildPlanHealthReport(rootPath: string, options: { locale?: PlanHealthLocale; isTrusted?: boolean } = {}) {
+    const h = inspectPlanHealth(rootPath, options);
+    const tr = h.locale === 'tr';
+    const T = (enText: string, trText: string) => (tr ? trText : enText);
+
+    const actionLines = h.nextActions.map((a, idx) => {
+        const cmdLink = a.commandId ? ` ([${T('Run command', 'Komutu çalıştır')}](command:${a.commandId}))` : '';
+        return `${idx + 1}. **[${a.status}] ${a.title}**${cmdLink}\n   - ${T('Why', 'Neden')}: ${a.reason}`;
+    }).join('\n');
+
+    const planSections = h.planFiles.length > 0 ? h.planFiles.map(pf => {
+        const link = `[${pf.relativePath}](${fileUriFor(rootPath, pf.relativePath)})`;
+        const riskText = pf.riskLevel ?? T('Unknown (not a v1 structured profile)', 'Bilinmiyor (v1 yapısal profili değil)');
+        const gatesText = pf.gates.length > 0
+            ? pf.gates.map(g => `  - \`${g.id}\`: applicability=\`${g.applicability}\`, status=\`${g.status}\`, decisions=${g.decisionCount}, evidence=${g.evidenceCount}`).join('\n')
+            : `  - ${T('Gate applicability (REQUIRED vs N/A) is not machine-derivable without a v1 structured JSON plan.', 'Gate uygulanabilirliği (REQUIRED / N/A) v1 yapısal JSON planı olmadan makineyle türetilemez.')}`;
+        const evText = pf.evidenceSummary.length > 0
+            ? pf.evidenceSummary.map(e => `  - \`${e.id}\`: origin=\`${e.origin}\`, verdict=\`${e.verdict}\`, sourceSha=${e.sourceShaPresent ? 'present' : 'missing'}`).join('\n')
+            : `  - ${T('No linked v1 evidence records.', 'Bağlı v1 kanıt kaydı yok.')}`;
+        const issueText = pf.issues.length > 0
+            ? pf.issues.slice(0, 20).map(iss => {
+                const targetUri = fileUriFor(rootPath, iss.path, iss.line);
+                const loc = iss.line ? `[line ${iss.line}](${targetUri})` : `[${iss.path}](${targetUri})`;
+                return `  - [${iss.severity}] \`${iss.code}\` (${loc}): ${iss.detail}`;
+            }).join('\n')
+            : `  - ${T('No mechanical findings detected.', 'Mekanik bulgu saptanmadı.')}`;
+        return `### ${link} (\`${pf.kind}\` — \`${pf.status}\`)
+- ${T('Risk classification', 'Risk sınıflandırması')}: ${riskText}
+- ${T('Tasks', 'Görevler')}: ${pf.tasksTotal} ${T('total', 'toplam')}, ${pf.tasksOpen} ${T('open', 'açık')}
+- ${T('Applicable Gates vs N/A', 'Uygulanabilir Gate / N/A')}:
+${gatesText}
+- ${T('Evidence (Origin vs Verdict)', 'Kanıt (Köken / Karar)')}:
+${evText}
+- ${T('Findings', 'Bulgular')}:
+${issueText}`;
+    }).join('\n\n') : `- ${T('No plan files found under plans/ or AGENT_OS_PLAN_TEMPLATE.md.', 'plans/ altında veya AGENT_OS_PLAN_TEMPLATE.md içinde plan dosyası bulunamadı.')}`;
+
+    const backupNote = h.backupRuns.length > 0
+        ? T(`${h.backupRuns.length} collision backup run(s) under .agentos-backups/ (collision byte backup only; not full atomic workspace rollback).`, `.agentos-backups/ altında ${h.backupRuns.length} çakışma yedek çalıştırması var (yalnız çakışma bayt yedeğidir; tam atomik geri alma değildir).`)
+        : T('No collision backup runs found.', 'Çakışma yedek çalıştırması bulunamadı.');
+
+    return `# ${T('Agent OS Plan Health & Next Safe Action', 'Agent OS Plan Sağlığı ve Güvenli Sonraki Adım')}
+
+> **${T('Advisory notice', 'Danışma notu')}:** ${T(
+    'This read-only report explains workspace plan health and safe next steps. Advisory warnings NEVER deny user-authorized edits and NEVER grant execution permission or independent QA approval.',
+    'Bu salt-okunur rapor çalışma alanı plan sağlığını ve güvenli sonraki adımları açıklar. Danışma uyarıları kullanıcının yetkili düzenlemelerini ASLA engellemez ve icra yetkisi veya bağımsız QA onayı vermez.'
+)}
+
+## ${T('Overview', 'Genel Bakış')}
+
+- **${T('Diagnostic status', 'Teşhis durumu')}:** \`${h.status}\`
+- **${T('Workspace mode', 'Çalışma alanı modu')}:** ${h.isLegacy ? 'Legacy / Brownfield' : 'Greenfield'}
+- **${T('Workspace trust', 'Çalışma alanı güveni')}:** ${h.isTrusted ? T('Trusted', 'Güvenilir') : T('Restricted (untrusted)', 'Kısıtlı (güvenilmeyen)')}
+- **${T('Phase-0 state', 'Phase-0 durumu')}:** \`${h.phase0Status}\`
+- **${T('Collision backups', 'Çakışma yedekleri')}:** ${backupNote}
+
+## ${T('Next Safe Actions (Why Safe / Blocked)', 'Güvenli Sonraki Adımlar (Neden Güvenli / Engelli)')}
+
+${actionLines}
+
+## ${T('Machine-Enforced vs Advisory Boundaries', 'Makine Denetimi ve Danışma Sınırları')}
+
+| ${T('Check', 'Kontrol')} | ${T('Nature', 'Nitelik')} | ${T('What it guarantees', 'Neyi garanti eder')} |
+|---|---|---|
+| ${T('11 required surface types & links', '11 zorunlu yüzey türü ve bağlantılar')} | \`MACHINE_ENFORCED\` | ${T('Verifies regular files/dirs and rejects symlinks under root', 'Normal dosya/dizinleri doğrular ve kök altındaki sembolik bağlantıları reddeder')} |
+| ${T('Bounded UTF-8 & strict JSON duplicate keys', 'Sınırlı UTF-8 ve katı JSON yinelenen anahtar')} | \`MACHINE_ENFORCED\` | ${T('Reads <= 1 MiB safely without executing Markdown/JSON', 'Markdown/JSON çalıştırmadan <= 1 MiB güvenle okur')} |
+| ${T('Plan semantic completeness & test/QA truth', 'Plan anlamsal yeterliliği ve test/QA doğruluğu')} | \`ADVISORY_ONLY\` | ${T('Requires real test execution and non-executor independent QA', 'Gerçek test icrası ve yürütücü dışı bağımsız QA gerektirir')} |
+
+## ${T('Measured Performance (No Inferred Zeros)', 'Ölçülen Performans (Tahmini Sıfır Yok)')}
+
+- **${T('Workspace plan scan (measured)', 'Çalışma alanı plan taraması (ölçülen)')}:** ${h.performance.planScanMs} ms
+- **${T('Build / test / runtime metrics', 'Derleme / test / çalışma zamanı metrikleri')}:** ${T('Not measured by read-only inspector (`null`; never inferred as 0)', 'Salt-okunur denetleyici tarafından ölçülmedi (`null`; asla 0 olarak varsayılmaz)')}
+
+## ${T('Discovered Plans & Source Links', 'Bulunan Planlar ve Kaynak Bağlantıları')}
+
+${planSections}
 `;
 }
 
@@ -691,7 +1299,7 @@ export function activate(context: vscode.ExtensionContext) {
                 statusBarItem.command = 'agent-os.showStatus';
             } else {
                 statusBarItem.text = '$(shield) Agent OS: Active';
-                statusBarItem.tooltip = 'Required surfaces structurally present; verify again on demand.';
+                statusBarItem.tooltip = 'Required surfaces structurally present; click to verify or run Plan Health from the Command Palette.';
                 statusBarItem.command = 'agent-os.verifyGovernance';
             }
         } else {
@@ -824,6 +1432,21 @@ export function activate(context: vscode.ExtensionContext) {
         const cwd = workspaceFolders[0].uri.fsPath;
         // An untitled report never overwrites a user-owned file or follows a status-file link.
         const document = await vscode.workspace.openTextDocument({ language: 'markdown', content: buildStatusReport(cwd) });
+        await vscode.window.showTextDocument(document, { preview: false });
+    });
+
+    let planHealth = vscode.commands.registerCommand('agent-os.planHealth', async () => {
+        const workspaceFolders = vscode.workspace.workspaceFolders;
+        if (!workspaceFolders?.length) {
+            vscode.window.showErrorMessage('No workspace folder found.');
+            return;
+        }
+
+        const cwd = workspaceFolders[0].uri.fsPath;
+        const document = await vscode.workspace.openTextDocument({
+            language: 'markdown',
+            content: buildPlanHealthReport(cwd, { isTrusted: vscode.workspace.isTrusted })
+        });
         await vscode.window.showTextDocument(document, { preview: false });
     });
 
@@ -967,7 +1590,7 @@ export function activate(context: vscode.ExtensionContext) {
         collection.set(document.uri, diagnostics);
     });
 
-    context.subscriptions.push(startInterview, verifyGate, fastTrack, showStatus, closureCheck, collection, initWorkspace);
+    context.subscriptions.push(startInterview, verifyGate, fastTrack, showStatus, planHealth, closureCheck, collection, initWorkspace);
 }
 
 export function deactivate() {}

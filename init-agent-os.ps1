@@ -2,7 +2,7 @@
 # Universal Agent OS - Zero-Leak Installer (PowerShell)
 # ==============================================================================
 # Installs the runtime Agent OS governance payload into a target project.
-# Usage: ./init-agent-os.ps1 -TargetDir <your-project-path> [-Locale en|tr] [-Legacy]
+# Usage: ./init-agent-os.ps1 -TargetDir <your-project-path> [-Locale en|tr] [-Legacy] [-Preview]
 # ==============================================================================
 
 [CmdletBinding()]
@@ -24,7 +24,7 @@ param(
 $ErrorActionPreference = "Stop"
 
 $SourceDir = Split-Path -Parent $MyInvocation.MyCommand.Definition
-$CleanFolderIgnores = @(".git", ".vscode", ".idea", ".DS_Store", "Thumbs.db", "node_modules", ".agentos-backups")
+$CleanFolderIgnores = @(".git", ".vscode", ".idea", ".DS_Store", "Thumbs.db", "node_modules", ".agentos-temp", ".agentos-backups")
 $SharedDirectories = @(".agent", ".github", ".gitlab", "agents", "docs", "examples", "mcp-server", "skills")
 $SharedFiles = @(
     "CHANGELOG.md",
@@ -38,9 +38,189 @@ $SharedFiles = @(
     "walkthrough.md"
 )
 
+$RequiredLocaleFiles = @(
+    "AGENTS.md", "AGENT_OS_RULES.md", "AGENT_OS_PLAN_TEMPLATE.md",
+    "AGENT_MEMORY_AND_LESSONS.md", "AGENT_ARCHITECTURE_AND_PATTERNS.md",
+    "AGENT_ENVIRONMENT_AND_API.md", "AGENT_USER_PREFERENCES.md", "README.md",
+    "CLAUDE.md", "GEMINI.md", "AIDER.md", ".agentrules", ".aider.conf.yml",
+    ".clinerules", ".cursorrules", ".devinrules", ".openhands_instructions",
+    ".roorules", ".windsurfrules", ".codex/AGENTS.md",
+    ".cursor/rules/global-governance.mdc", ".github/copilot-instructions.md",
+    ".github/instructions/global-agent.instructions.md",
+    ".agent/rules/global-governance.md", ".agent/skills/global-governance/SKILL.md",
+    ".agent/workflows/session-bootstrap.md"
+)
+$RequiredSharedFiles = @(
+    "CHANGELOG.md", "LICENSE", "LICENSING.md", "VERSION", "VERSIONING.md",
+    "agent_memory.json", "requirements-dev.txt", "sweep.yaml", "walkthrough.md",
+    "docs/ARCHITECTURE.md", "docs/INSTALLATION_MANIFEST.md",
+    "docs/REAL_WORLD_SCENARIOS.md", "docs/GOVERNANCE_PROFILES.md",
+    "docs/BROWNFIELD_ADOPTION_PLAYBOOK.md", "docs/EVIDENCE_MANIFEST_TEMPLATE.md",
+    "examples/phase0-interview/phase0_interview.py",
+    "skills/agent-os-memory/SKILL.md", "mcp-server/index.js", "mcp-server/package.json",
+    ".github/workflows/agent-os-enforcer.yml", ".github/workflows/agent-compliance-check.yml",
+    ".gitlab/duo/agent-os-flow.yaml", "agents/universal-agent-os.yml"
+)
+$ReservedLocaleRoots = @(
+    "plans", ".git", "node_modules", "extensions", "tests", ".agentos-backups",
+    "next_steps.md", "tech_debt_and_security.md", "agent_os_readme.md"
+)
+$script:FullPayload = $false
+$script:CopiedBootstraps = @()
+
+function Get-AgentOsEntry {
+    param([string]$Path)
+
+    $entry = Get-Item -LiteralPath $Path -Force -ErrorAction SilentlyContinue
+    if ($entry) { return $entry }
+    $parent = Split-Path -Parent $Path
+    $leaf = Split-Path -Leaf $Path
+    if ([string]::IsNullOrWhiteSpace($parent) -or [string]::IsNullOrWhiteSpace($leaf)) { return $null }
+    return (Get-ChildItem -LiteralPath $parent -Force -ErrorAction SilentlyContinue |
+        Where-Object { $_.Name -eq $leaf } | Select-Object -First 1)
+}
+
+function Test-AgentOsSurface {
+    param(
+        [string]$RootPath,
+        [string]$RelativePath,
+        [ValidateSet("file", "directory")]
+        [string]$Kind = "file"
+    )
+
+    $parts = $RelativePath -split '[\\/]'
+    $current = $RootPath
+    for ($i = 0; $i -lt $parts.Length; $i++) {
+        $current = Join-Path $current $parts[$i]
+        $entry = Get-AgentOsEntry -Path $current
+        if (-not $entry) { return "MISSING" }
+        $expectedDir = ($i -lt ($parts.Length - 1)) -or ($Kind -eq "directory")
+        if ($entry.Attributes -band [System.IO.FileAttributes]::ReparsePoint) {
+            return "INVALID (reparse point: $($parts[0..$i] -join '/'))"
+        }
+        if ($expectedDir -and -not $entry.PSIsContainer) {
+            return "INVALID (expected directory: $($parts[0..$i] -join '/'))"
+        }
+        if (-not $expectedDir -and ($entry.PSIsContainer -or -not ($entry -is [System.IO.FileInfo]))) {
+            return "INVALID (expected file: $($parts[0..$i] -join '/'))"
+        }
+    }
+    return $null
+}
+
+function Test-AgentOsWithinPath {
+    param([string]$Parent, [string]$Child)
+
+    $p = [System.IO.Path]::GetFullPath($Parent).TrimEnd([System.IO.Path]::DirectorySeparatorChar, [System.IO.Path]::AltDirectorySeparatorChar)
+    $c = [System.IO.Path]::GetFullPath($Child).TrimEnd([System.IO.Path]::DirectorySeparatorChar, [System.IO.Path]::AltDirectorySeparatorChar)
+    if ($p.Equals($c, [System.StringComparison]::OrdinalIgnoreCase)) { return $true }
+    $prefix = $p + [System.IO.Path]::DirectorySeparatorChar
+    return $c.StartsWith($prefix, [System.StringComparison]::OrdinalIgnoreCase)
+}
+
+function Test-AgentOsPayloadMapping {
+    param([string]$Source, [string]$Target, [string]$LocaleName)
+
+    $targetRoot = [System.IO.Path]::GetPathRoot($Target).TrimEnd([System.IO.Path]::DirectorySeparatorChar, [System.IO.Path]::AltDirectorySeparatorChar)
+    $targetTrim = $Target.TrimEnd([System.IO.Path]::DirectorySeparatorChar, [System.IO.Path]::AltDirectorySeparatorChar)
+    if ($targetTrim.Equals($targetRoot, [System.StringComparison]::OrdinalIgnoreCase) -or (Test-AgentOsWithinPath -Parent $Source -Child $Target)) {
+        throw "Target overlaps installer source or filesystem root: $Target"
+    }
+
+    $localeDir = Join-Path $Source $LocaleName
+    $localeProb = Test-AgentOsSurface -RootPath $Source -RelativePath $LocaleName -Kind "directory"
+    if ($localeProb) { throw "Source locale directory invalid or missing: $localeDir ($localeProb)" }
+    $agentsProb = Test-AgentOsSurface -RootPath $Source -RelativePath "$LocaleName/AGENTS.md" -Kind "file"
+    if ($agentsProb) { throw "Source locale requires an ordinary AGENTS.md: $localeDir ($agentsProb)" }
+
+    $mapped = @{}
+    function Walk-Payload {
+        param([string]$EntryPath, [string]$RelPath, [bool]$Localized, [string]$ExpectedKind = "")
+
+        $entry = Get-AgentOsEntry -Path $EntryPath
+        if (-not $entry) { return }
+        if ($entry.Attributes -band [System.IO.FileAttributes]::ReparsePoint) {
+            throw "Unsafe payload entry (reparse point): $EntryPath"
+        }
+        $actual = if ($entry.PSIsContainer) { "directory" } elseif ($entry -is [System.IO.FileInfo]) { "file" } else { throw "Unsafe payload entry: $EntryPath" }
+        if ($ExpectedKind -and $actual -ne $ExpectedKind) {
+            throw "Unexpected payload root type: $EntryPath (expected $ExpectedKind)"
+        }
+        if ($RelPath) {
+            $norm = $RelPath.Replace("\", "/")
+            if (Test-AgentOsWithinPath -Parent (Join-Path $Target $RelPath) -Child $Source) {
+                throw "Destination overlaps installer source: $norm"
+            }
+            if ($Localized) {
+                $top = ($norm -split '/')[0].ToLowerInvariant()
+                if ($ReservedLocaleRoots -contains $top) {
+                    throw "Reserved locale payload entry: $norm"
+                }
+            }
+            if ($mapped.ContainsKey($norm) -and $mapped[$norm] -ne $actual) {
+                throw "Shared/locale payload type conflict: $norm"
+            }
+            $mapped[$norm] = $actual
+        }
+        if ($actual -eq "directory") {
+            foreach ($child in (Get-ChildItem -LiteralPath $EntryPath -Force)) {
+                $childRel = if ($RelPath) { "$RelPath/$($child.Name)" } else { $child.Name }
+                Walk-Payload -EntryPath $child.FullName -RelPath $childRel -Localized $Localized
+            }
+        }
+    }
+
+    foreach ($folder in $SharedDirectories) {
+        Walk-Payload -EntryPath (Join-Path $Source $folder) -RelPath $folder -Localized $false -ExpectedKind "directory"
+    }
+    foreach ($file in $SharedFiles) {
+        Walk-Payload -EntryPath (Join-Path $Source $file) -RelPath $file -Localized $false -ExpectedKind "file"
+    }
+    Walk-Payload -EntryPath $localeDir -RelPath "" -Localized $true
+}
+
+function Test-AgentOsRuntimeSourceContract {
+    param([string]$Source, [string]$LocaleName)
+
+    $workflow = if ($LocaleName -eq "tr") { ".agent/workflows/devam.md" } else { ".agent/workflows/continue.md" }
+    $strict = $false
+    foreach ($marker in @("package.json", "cli", ".git")) {
+        if (Get-AgentOsEntry -Path (Join-Path $Source $marker)) { $strict = $true; break }
+    }
+
+    $required = @()
+    foreach ($f in $RequiredLocaleFiles) { $required += ,@("$LocaleName/$f", "file") }
+    $required += ,@("$LocaleName/$workflow", "file")
+    foreach ($d in $SharedDirectories) { $required += ,@($d, "directory") }
+    foreach ($f in $RequiredSharedFiles) { $required += ,@($f, "file") }
+    $required += ,@("init-agent-os.ps1", "file")
+
+    $problems = @()
+    foreach ($item in $required) {
+        $prob = Test-AgentOsSurface -RootPath $Source -RelativePath $item[0] -Kind $item[1]
+        if ($prob) { $problems += [pscustomobject]@{ Name = $item[0]; Problem = $prob } }
+    }
+
+    if (($problems | Where-Object { $_.Problem -ne "MISSING" }) -or ($strict -and $problems.Count -gt 0)) {
+        $summary = ($problems | ForEach-Object { "$($_.Name): $($_.Problem)" }) -join "; "
+        throw "Incomplete or invalid source payload; no payload or collision backup was written: $summary"
+    }
+
+    $script:FullPayload = ($problems.Count -eq 0)
+    $bootstraps = @()
+    if ($script:FullPayload) {
+        $bootstraps += "init-agent-os.ps1"
+        $shProb = Test-AgentOsSurface -RootPath $Source -RelativePath "init-agent-os.sh" -Kind "file"
+        if ($null -eq $shProb) { $bootstraps += "init-agent-os.sh" }
+        elseif ($shProb -ne "MISSING") { throw "Invalid optional bootstrap script init-agent-os.sh: $shProb" }
+    }
+    $script:CopiedBootstraps = $bootstraps
+}
+
 function Test-LegacyTarget {
     param([string]$Path)
 
+    # Enumerate strictly; unreadable directories must fail closed rather than look greenfield.
     $entries = Get-ChildItem -LiteralPath $Path -Force
     foreach ($entry in $entries) {
         if ($CleanFolderIgnores -notcontains $entry.Name) {
@@ -53,51 +233,64 @@ function Test-LegacyTarget {
 function Get-AgentOsWorkspaceSnapshot {
     param([string]$Path)
 
-    $entries = Get-ChildItem -LiteralPath $Path -Force | Where-Object { $CleanFolderIgnores -notcontains $_.Name }
+    $rootEntries = Get-ChildItem -LiteralPath $Path -Force | Where-Object { $CleanFolderIgnores -notcontains $_.Name }
+    $topLevelNames = @($rootEntries | ForEach-Object { $_.Name } | Sort-Object)
     $markers = @(
-        "package.json",
-        "pyproject.toml",
-        "requirements.txt",
-        "Cargo.toml",
-        "go.mod",
-        "pom.xml",
-        "build.gradle",
-        "composer.json",
-        "Gemfile",
-        "src",
-        "app",
-        "pages",
-        "public",
-        "README.md"
-    ) | Where-Object { Test-Path -LiteralPath (Join-Path $Path $_) }
+        "package.json", "pyproject.toml", "requirements.txt", "Cargo.toml",
+        "go.mod", "pom.xml", "build.gradle", "composer.json", "Gemfile",
+        "src", "app", "pages", "public", "README.md"
+    ) | Where-Object { Get-AgentOsEntry -Path (Join-Path $Path $_) }
 
     $fileCount = 0
     $directoryCount = 0
-    try {
-        $scan = Get-ChildItem -LiteralPath $Path -Force -Recurse -ErrorAction SilentlyContinue |
-            Where-Object { $CleanFolderIgnores -notcontains $_.Name } |
-            Select-Object -First 2000
-        $fileCount = @($scan | Where-Object { -not $_.PSIsContainer }).Count
-        $directoryCount = @($scan | Where-Object { $_.PSIsContainer }).Count
-    }
-    catch {
-        $fileCount = 0
-        $directoryCount = 0
+    $otherCount = 0
+    $truncated = $false
+    $visitLimit = 2000
+    $pending = New-Object System.Collections.Generic.Stack[string]
+    $currentEntries = $rootEntries
+
+    while ($true) {
+        foreach ($entry in $currentEntries) {
+            if (($fileCount + $directoryCount + $otherCount) -ge $visitLimit) {
+                $truncated = $true
+                break
+            }
+            if ($entry.Attributes -band [System.IO.FileAttributes]::ReparsePoint) {
+                $otherCount++
+            } elseif ($entry.PSIsContainer) {
+                $directoryCount++
+                $pending.Push($entry.FullName)
+            } elseif ($entry -is [System.IO.FileInfo]) {
+                $fileCount++
+            } else {
+                $otherCount++
+            }
+        }
+        if ($truncated -or $pending.Count -eq 0) { break }
+        $nextDir = $pending.Pop()
+        $currentEntries = Get-ChildItem -LiteralPath $nextDir -Force | Where-Object { $CleanFolderIgnores -notcontains $_.Name }
     }
 
     return [pscustomobject]@{
-        Entries = @($entries | ForEach-Object { $_.Name } | Sort-Object)
+        Entries = $topLevelNames
         Markers = @($markers)
         FileCount = $fileCount
         DirectoryCount = $directoryCount
+        OtherCount = $otherCount
+        Truncated = $truncated
     }
 }
 
 function Format-AgentOsWorkspaceSnapshot {
     param($Snapshot)
 
+    $escapeMd = {
+        param([string]$Name)
+        $json = ConvertTo-Json -InputObject $Name -Compress
+        return ($json -replace '([\\`*_{}\[\]()<>!#|])', '\$1')
+    }
     $topLevel = if ($Snapshot.Entries.Count -gt 0) {
-        ($Snapshot.Entries | Select-Object -First 30 | ForEach-Object { "- $_" }) -join "`n"
+        ($Snapshot.Entries | Select-Object -First 30 | ForEach-Object { "- $(& $escapeMd $_)" }) -join "`n"
     } else {
         "- No existing project files detected."
     }
@@ -108,11 +301,16 @@ function Format-AgentOsWorkspaceSnapshot {
         "- No common project markers detected."
     }
 
+    $truncLine = if ($Snapshot.Truncated) { "`n- Scan note: inventory capped at 2,000 entries; counts are partial." } else { "" }
+    $dispLine = if ($Snapshot.Entries.Count -gt 30) { "`n- Display note: showing the first 30 top-level names." } else { "" }
+
     return @"
 ## Existing Project Snapshot
+- Inventory only; not a recoverable workspace backup.
 - Existing top-level entries: $($Snapshot.Entries.Count)
-- Estimated files scanned: $($Snapshot.FileCount)
-- Estimated directories scanned: $($Snapshot.DirectoryCount)
+- Regular files scanned: $($Snapshot.FileCount)
+- Directories scanned: $($Snapshot.DirectoryCount)
+- Other entries scanned (including reparse points): $($Snapshot.OtherCount)$truncLine$dispLine
 
 ### Top-Level Entries
 $topLevel
@@ -125,18 +323,26 @@ $markers
 function New-AgentOsFileIfMissing {
     param([string]$Path, [string]$Content)
 
-    # Preserve any existing entry, including a dangling link; CreateNew never truncates.
-    if (Get-Item -LiteralPath $Path -Force -ErrorAction SilentlyContinue) {
-        return
-    }
-    $stream = [System.IO.File]::Open($Path, [System.IO.FileMode]::CreateNew, [System.IO.FileAccess]::Write, [System.IO.FileShare]::None)
+    if (Get-AgentOsEntry -Path $Path) { return }
+    $parent = Split-Path -Parent $Path
+    $stageDir = Join-Path $parent (".agentos-stage-" + [Guid]::NewGuid().ToString("N"))
+    New-Item -Path $stageDir -ItemType Directory | Out-Null
+    $staged = Join-Path $stageDir "payload"
     try {
         $encoding = New-Object System.Text.UTF8Encoding($false)
         $bytes = $encoding.GetBytes($Content + [System.Environment]::NewLine)
-        $stream.Write($bytes, 0, $bytes.Length)
-    }
-    finally {
-        $stream.Dispose()
+        [System.IO.File]::WriteAllBytes($staged, $bytes)
+        if (-not (Get-AgentOsEntry -Path $Path)) {
+            try {
+                [System.IO.File]::Move($staged, $Path)
+            } catch [System.IO.IOException] {
+                if (-not (Get-AgentOsEntry -Path $Path)) { throw }
+            }
+        }
+    } finally {
+        if (Test-Path -LiteralPath $stageDir) {
+            Remove-Item -LiteralPath $stageDir -Recurse -Force -ErrorAction SilentlyContinue
+        }
     }
 }
 
@@ -148,26 +354,69 @@ function New-AgentOsNextSteps {
     )
 
     $nextStepsPath = Join-Path $RootPath "NEXT_STEPS.md"
-    if (Test-Path -LiteralPath $nextStepsPath) {
-        return
-    }
+    if (Get-AgentOsEntry -Path $nextStepsPath) { return }
 
-    $modeLine = if ($IsLegacy) {
-        "Existing files were detected, so Legacy/Brownfield mode is active."
-    } else {
-        "This folder was treated as a clean greenfield install."
-    }
-
-    $content = @"
+    if ($Locale -eq "tr") {
+        $installLine = if ($script:FullPayload) {
+            "Universal Agent OS zorunlu kurulum yapisi bu klasorde dogrulandi."
+        } else {
+            "Azaltilmis Agent OS payload kopyalandi; tam kurulum dogrulanmadi."
+        }
+        $modeLine = if ($IsLegacy) {
+            "Bu klasorde mevcut dosyalar bulundugu icin Legacy/Brownfield mod aktif."
+        } else {
+            "Bu klasor temiz kurulum olarak algilandi."
+        }
+        $content = @"
 # Agent OS Next Steps
 
-Universal Agent OS has been installed in this workspace.
+$installLine
+
+## 1. Ajanla basla
+
+AI asistanina sunu yaz:
+
+``````text
+Bir fikrim var. Bunu bir projeye donusturmeme yardim et.
+``````
+
+## 2. Kurulum tipini bil
+
+- $modeLine
+- Ajan once Phase-0 gorusmesi yapmali.
+- Kod yazmadan once plan ve kanit disiplinini kurmali.
+
+## 3. Hizli komutlar
+
+- Fast-Track: kucuk ve net islerde daha hafif surec
+- Status / Plan Health: Agent OS dosyalarinin kurulu olup olmadigini ve plan sagligini kontrol
+- Closure Check: "bitti" demeden once kanit ve gate kontrolu
+
+VS Code komut paletinde "Agent OS:" yazarak bu komutlara ulasabilirsin.
+"@
+    } else {
+        $installLine = if ($script:FullPayload) {
+            "Universal Agent OS required installation structure has been verified in this workspace."
+        } else {
+            "Reduced Agent OS payload copied; full installation has not been verified."
+        }
+        $modeLine = if ($IsLegacy) {
+            "Existing files were detected, so Legacy/Brownfield mode is active."
+        } else {
+            "This folder was treated as a clean greenfield install."
+        }
+        $content = @"
+# Agent OS Next Steps
+
+$installLine
 
 ## 1. Start with your agent
 
 Send this to your AI assistant:
 
+``````text
 I have an idea. Help me turn it into a project.
+``````
 
 ## 2. Know the install mode
 
@@ -179,20 +428,18 @@ I have an idea. Help me turn it into a project.
 ## 3. Helpful commands
 
 - Fast-Track: lighter process for tiny, well-scoped changes
-- Status: check whether Agent OS files are present
+- Status / Plan Health: check whether Agent OS files are present and inspect plan health
 - Closure Check: evidence checklist before calling work done
 
 Open the VS Code Command Palette and type "Agent OS:" to use these commands when the extension is installed.
 "@
+    }
 
     New-AgentOsFileIfMissing -Path $nextStepsPath -Content $content
 }
 
 function Get-AgentOsRelativePath {
-    param(
-        [string]$RootPath,
-        [string]$Destination
-    )
+    param([string]$RootPath, [string]$Destination)
 
     $rootFull = [System.IO.Path]::GetFullPath($RootPath).TrimEnd([System.IO.Path]::DirectorySeparatorChar, [System.IO.Path]::AltDirectorySeparatorChar)
     $destFull = [System.IO.Path]::GetFullPath($Destination)
@@ -201,18 +448,13 @@ function Get-AgentOsRelativePath {
     if ($destFull.StartsWith($rootPrefix, [System.StringComparison]::OrdinalIgnoreCase)) {
         return $destFull.Substring($rootPrefix.Length)
     }
-
     return Split-Path -Leaf $Destination
 }
 
 function Get-AgentOsDestination {
-    param(
-        [string]$RootPath,
-        [string]$Destination,
-        [bool]$IsLegacy
-    )
+    param([string]$RootPath, [string]$Destination, [bool]$IsLegacy)
 
-    if (-not $IsLegacy -or -not (Test-Path -LiteralPath $Destination)) {
+    if (-not $IsLegacy -or -not (Get-AgentOsEntry -Path $Destination)) {
         return $Destination
     }
 
@@ -220,34 +462,9 @@ function Get-AgentOsDestination {
     if ($relative -eq "README.md") {
         return (Join-Path $RootPath "AGENT_OS_README.md")
     }
-
     return $Destination
 }
 
-function Backup-AgentOsCollision {
-    param(
-        [string]$RootPath,
-        [string]$Destination,
-        [string]$BackupRoot
-    )
-
-    if ([string]::IsNullOrWhiteSpace($BackupRoot) -or -not (Test-Path -LiteralPath $Destination -PathType Leaf)) {
-        return
-    }
-
-    $relative = Get-AgentOsRelativePath -RootPath $RootPath -Destination $Destination
-    $backupPath = Join-Path $BackupRoot $relative
-    $backupDir = Split-Path -Parent $backupPath
-    if (-not (Test-Path -LiteralPath $backupDir)) {
-        New-Item -Path $backupDir -ItemType Directory -Force | Out-Null
-    }
-    # Keep the first pre-install bytes, not an intermediate shared payload.
-    if (-not (Get-Item -LiteralPath $backupPath -Force -ErrorAction SilentlyContinue)) {
-        [System.IO.File]::Copy($Destination, $backupPath, $false)
-    }
-}
-
-# Reject links, junctions and type conflicts before copying or creating backups.
 function Assert-AgentOsDestination {
     param([string]$RootPath, [string]$Destination, [bool]$Directory)
 
@@ -258,7 +475,7 @@ function Assert-AgentOsDestination {
         if (-not $probe.StartsWith($prefix, [System.StringComparison]::OrdinalIgnoreCase)) {
             throw "Destination escapes workspace: $probe"
         }
-        $entry = Get-Item -LiteralPath $probe -Force -ErrorAction SilentlyContinue
+        $entry = Get-AgentOsEntry -Path $probe
         if ($entry -and (($entry.Attributes -band [System.IO.FileAttributes]::ReparsePoint) -or ($Directory -and -not $entry.PSIsContainer) -or (-not $Directory -and ($entry.PSIsContainer -or -not ($entry -is [System.IO.FileInfo]))))) {
             throw "Unsafe destination or type conflict: $probe"
         }
@@ -267,6 +484,59 @@ function Assert-AgentOsDestination {
         }
         $probe = [System.IO.Path]::GetDirectoryName($probe)
         $Directory = $true
+    }
+}
+
+# Stage file copy beside destination before replacing; failed writes never truncate existing files.
+function Copy-AgentOsFileStaged {
+    param([string]$RootPath, [string]$Source, [string]$Destination, [bool]$Backup = $false)
+
+    Assert-AgentOsDestination -RootPath $RootPath -Destination $Destination -Directory $false
+    $existing = Get-AgentOsEntry -Path $Destination
+    if ($Backup -and $existing) { throw "Backup already exists: $Destination" }
+    if ($existing -and ($existing.Attributes -band [System.IO.FileAttributes]::ReadOnly)) {
+        throw "Destination is read-only: $Destination"
+    }
+
+    $parent = Split-Path -Parent $Destination
+    $stageDir = Join-Path $parent (".agentos-stage-" + [Guid]::NewGuid().ToString("N"))
+    New-Item -Path $stageDir -ItemType Directory | Out-Null
+    $staged = Join-Path $stageDir "payload"
+    try {
+        [System.IO.File]::Copy($Source, $staged, $false)
+        Assert-AgentOsDestination -RootPath $RootPath -Destination $Destination -Directory $false
+        if ($Backup -and (Get-AgentOsEntry -Path $Destination)) {
+            throw "Backup already exists: $Destination"
+        }
+        if ($existing) {
+            $replaceBak = Join-Path $stageDir "replaced"
+            [System.IO.File]::Replace($staged, $Destination, $replaceBak)
+        } else {
+            [System.IO.File]::Move($staged, $Destination)
+        }
+    } finally {
+        if (Test-Path -LiteralPath $stageDir) {
+            Remove-Item -LiteralPath $stageDir -Recurse -Force -ErrorAction SilentlyContinue
+        }
+    }
+}
+
+function Backup-AgentOsCollision {
+    param([string]$RootPath, [string]$Destination, [string]$BackupRoot)
+
+    if ([string]::IsNullOrWhiteSpace($BackupRoot)) { return }
+    $existing = Get-AgentOsEntry -Path $Destination
+    if (-not $existing -or $existing.PSIsContainer) { return }
+
+    $relative = Get-AgentOsRelativePath -RootPath $RootPath -Destination $Destination
+    $backupPath = Join-Path $BackupRoot $relative
+    $backupDir = Split-Path -Parent $backupPath
+    if (-not (Test-Path -LiteralPath $backupDir)) {
+        New-Item -Path $backupDir -ItemType Directory -Force | Out-Null
+    }
+    # Keep the first pre-install bytes, never an intermediate shared payload.
+    if (-not (Get-AgentOsEntry -Path $backupPath)) {
+        Copy-AgentOsFileStaged -RootPath $RootPath -Source $Destination -Destination $backupPath -Backup $true
     }
 }
 
@@ -281,15 +551,8 @@ function Copy-AgentOsItem {
         [bool]$Preflight = $false
     )
 
-    $sourceEntry = Get-Item -LiteralPath $Source -Force -ErrorAction SilentlyContinue
-    if (-not $sourceEntry) {
-        # Missing optional sources are allowed, but dangling links are not.
-        $parent = Split-Path -Parent $Source
-        $leaf = Split-Path -Leaf $Source
-        $sourceEntry = Get-ChildItem -LiteralPath $parent -Force -ErrorAction SilentlyContinue |
-            Where-Object { $_.Name -eq $leaf } | Select-Object -First 1
-        if (-not $sourceEntry) { return }
-    }
+    $sourceEntry = Get-AgentOsEntry -Path $Source
+    if (-not $sourceEntry) { return }
     if (($sourceEntry.Attributes -band [System.IO.FileAttributes]::ReparsePoint) -or (-not $sourceEntry.PSIsContainer -and -not ($sourceEntry -is [System.IO.FileInfo]))) {
         throw "Unsafe payload entry: $Source"
     }
@@ -313,7 +576,6 @@ function Copy-AgentOsItem {
         return
     }
 
-    # A localized file wins over its shared counterpart without a second write.
     if ($PreferredLocaleDir) {
         $relative = Get-AgentOsRelativePath -RootPath $RootPath -Destination $Destination
         if (Test-Path -LiteralPath (Join-Path $PreferredLocaleDir $relative) -PathType Leaf) {
@@ -339,27 +601,59 @@ function Copy-AgentOsItem {
     }
 
     Backup-AgentOsCollision -RootPath $RootPath -Destination $finalDestination -BackupRoot $BackupRoot
-    Copy-Item -LiteralPath $Source -Destination $finalDestination -Force
+    Copy-AgentOsFileStaged -RootPath $RootPath -Source $Source -Destination $finalDestination
+}
+
+function Test-AgentOsInstalledContract {
+    param([string]$RootPath, [string]$LocaleName, [bool]$IsLegacy, [string]$ReadmeDestRel)
+
+    if (-not $script:FullPayload) { return }
+    $workflow = if ($LocaleName -eq "tr") { ".agent/workflows/devam.md" } else { ".agent/workflows/continue.md" }
+    $checks = @()
+    foreach ($f in $RequiredLocaleFiles) {
+        $rel = if ($f -eq "README.md") { $ReadmeDestRel } else { $f }
+        $checks += ,@($rel, "file")
+    }
+    $checks += ,@($workflow, "file")
+    foreach ($d in $SharedDirectories) { $checks += ,@($d, "directory") }
+    foreach ($f in $RequiredSharedFiles) { $checks += ,@($f, "file") }
+    foreach ($b in $script:CopiedBootstraps) { $checks += ,@($b, "file") }
+    $checks += ,@("plans", "directory")
+    $checks += ,@("plans/completed", "directory")
+
+    $missing = @()
+    foreach ($c in $checks) {
+        $prob = Test-AgentOsSurface -RootPath $RootPath -RelativePath $c[0] -Kind $c[1]
+        if ($prob) { $missing += "$($c[0]): $prob" }
+    }
+    if ($missing.Count -gt 0) {
+        throw "Required installed workspace structure is incomplete or invalid: $($missing -join '; ')"
+    }
 }
 
 Write-Host "=========================================================="
 Write-Host "Universal Agent OS - Native Bootstrap Installer" -ForegroundColor Cyan
 Write-Host "=========================================================="
 
-if (-not (Test-Path -Path $TargetDir -PathType Container)) {
-    Write-Error "ERROR: Target directory not found: $TargetDir"
+$targetEntry = Get-AgentOsEntry -Path $TargetDir
+if (-not $targetEntry -or ($targetEntry.Attributes -band [System.IO.FileAttributes]::ReparsePoint) -or -not $targetEntry.PSIsContainer) {
+    Write-Error "ERROR: Target directory not found or unsafe: $TargetDir"
     exit 1
 }
 
 $TargetDir = (Resolve-Path -LiteralPath $TargetDir).ProviderPath
+$SourceDir = (Resolve-Path -LiteralPath $SourceDir).ProviderPath
 
 Write-Host "Loading '$Locale' locale pack..."
 
 $OsSource = Join-Path $SourceDir $Locale
-if (-not (Test-Path -Path $OsSource -PathType Container)) {
+if (-not (Test-Path -LiteralPath $OsSource -PathType Container)) {
     Write-Error "ERROR: Source locale directory not found: $OsSource"
     exit 1
 }
+
+Test-AgentOsPayloadMapping -Source $SourceDir -Target $TargetDir -LocaleName $Locale
+Test-AgentOsRuntimeSourceContract -Source $SourceDir -LocaleName $Locale
 
 $IsLegacy = $Legacy -or (Test-LegacyTarget -Path $TargetDir)
 Write-Host "Checking installation destinations..."
@@ -369,27 +663,49 @@ foreach ($folder in $SharedDirectories) {
 foreach ($file in $SharedFiles) {
     Copy-AgentOsItem -Source (Join-Path $SourceDir $file) -Destination (Join-Path $TargetDir $file) -RootPath $TargetDir -IsLegacy $IsLegacy -PreferredLocaleDir $OsSource -Preflight $true
 }
+foreach ($b in $script:CopiedBootstraps) {
+    Copy-AgentOsItem -Source (Join-Path $SourceDir $b) -Destination (Join-Path $TargetDir $b) -RootPath $TargetDir -IsLegacy $IsLegacy -PreferredLocaleDir $OsSource -Preflight $true
+}
 Copy-AgentOsItem -Source $OsSource -Destination $TargetDir -RootPath $TargetDir -IsLegacy $IsLegacy -Preflight $true
 Assert-AgentOsDestination -RootPath $TargetDir -Destination (Join-Path $TargetDir "plans/completed") -Directory $true
 if ($IsLegacy) {
     Assert-AgentOsDestination -RootPath $TargetDir -Destination (Join-Path $TargetDir ".agentos-backups") -Directory $true
 }
+
 if ($Preview) {
     Write-Host ("PREVIEW MODE legacy={0}" -f $IsLegacy)
     Write-Host "PREVIEW ENSURE_DIRECTORY plans/completed"
     foreach ($note in @("NEXT_STEPS.md", "TECH_DEBT_AND_SECURITY.md")) {
         if ($note -eq "TECH_DEBT_AND_SECURITY.md" -and -not $IsLegacy) { continue }
-        $action = if (Test-Path -LiteralPath (Join-Path $TargetDir $note)) { "PRESERVE" } else { "CREATE_IF_MISSING" }
+        $action = if (Get-AgentOsEntry -Path (Join-Path $TargetDir $note)) { "PRESERVE" } else { "CREATE_IF_MISSING" }
         Write-Host ("PREVIEW {0} {1}" -f $action, $note)
     }
     Write-Host "PREVIEW COMPLETE / ONIZLEME TAMAM: no payload or backup written; filesystem writes and installation NOT_RUN."
     exit 0
 }
+
+# Preflight generated-note writeability before mutating payload or creating backups.
+$noteMissing = (-not (Get-AgentOsEntry -Path (Join-Path $TargetDir "NEXT_STEPS.md"))) -or ($IsLegacy -and -not (Get-AgentOsEntry -Path (Join-Path $TargetDir "TECH_DEBT_AND_SECURITY.md")))
+if ($noteMissing) {
+    $probeStage = Join-Path $TargetDir (".agentos-stage-" + [Guid]::NewGuid().ToString("N"))
+    try {
+        New-Item -Path $probeStage -ItemType Directory | Out-Null
+        [System.IO.File]::WriteAllText((Join-Path $probeStage "probe"), "")
+    } catch {
+        throw "Generated-note staging preflight failed; no payload or collision backup was written: $_"
+    } finally {
+        if (Test-Path -LiteralPath $probeStage) {
+            Remove-Item -LiteralPath $probeStage -Recurse -Force -ErrorAction SilentlyContinue
+        }
+    }
+}
+
 $WorkspaceSnapshot = Get-AgentOsWorkspaceSnapshot -Path $TargetDir
+$ReadmeDestRel = (Get-AgentOsRelativePath -RootPath $TargetDir -Destination (Get-AgentOsDestination -RootPath $TargetDir -Destination (Join-Path $TargetDir "README.md") -IsLegacy $IsLegacy)).Replace("\", "/")
 $BackupRoot = ""
 if ($IsLegacy) {
     $backupParent = Join-Path $TargetDir ".agentos-backups"
-    $existingParent = Get-Item -LiteralPath $backupParent -Force -ErrorAction SilentlyContinue
+    $existingParent = Get-AgentOsEntry -Path $backupParent
     if ($existingParent -and ($existingParent.Attributes -band [System.IO.FileAttributes]::ReparsePoint)) {
         throw "Backup directory must not be a symbolic link or junction."
     }
@@ -399,48 +715,33 @@ if ($IsLegacy) {
     New-Item -Path $BackupRoot -ItemType Directory | Out-Null
 }
 
-Write-Host "Copying shared Agent OS runtime files..."
 try {
+    Write-Host "Copying shared Agent OS runtime files..."
     foreach ($folder in $SharedDirectories) {
         Copy-AgentOsItem -Source (Join-Path $SourceDir $folder) -Destination (Join-Path $TargetDir $folder) -RootPath $TargetDir -IsLegacy $IsLegacy -BackupRoot $BackupRoot -PreferredLocaleDir $OsSource
     }
-
     foreach ($file in $SharedFiles) {
         Copy-AgentOsItem -Source (Join-Path $SourceDir $file) -Destination (Join-Path $TargetDir $file) -RootPath $TargetDir -IsLegacy $IsLegacy -BackupRoot $BackupRoot -PreferredLocaleDir $OsSource
     }
-}
-catch {
-    Write-Error "ERROR: Failed to copy shared Agent OS files: $_"
-    exit 1
-}
+    foreach ($b in $script:CopiedBootstraps) {
+        Copy-AgentOsItem -Source (Join-Path $SourceDir $b) -Destination (Join-Path $TargetDir $b) -RootPath $TargetDir -IsLegacy $IsLegacy -BackupRoot $BackupRoot -PreferredLocaleDir $OsSource
+    }
 
-Write-Host "Copying localized Agent OS files..."
-try {
+    Write-Host "Copying localized Agent OS files..."
     Copy-AgentOsItem -Source $OsSource -Destination $TargetDir -RootPath $TargetDir -IsLegacy $IsLegacy -BackupRoot $BackupRoot
-}
-catch {
-    Write-Error "ERROR: Failed to copy locale pack files: $_"
-    exit 1
-}
 
-Write-Host "Creating planning directory and archive..."
-$PlansDir = Join-Path $TargetDir "plans"
-$CompletedDir = Join-Path $PlansDir "completed"
-
-try {
-    if (-not (Test-Path -Path $CompletedDir)) {
+    Write-Host "Creating planning directory and archive..."
+    $CompletedDir = Join-Path (Join-Path $TargetDir "plans") "completed"
+    if (-not (Test-Path -LiteralPath $CompletedDir)) {
         New-Item -Path $CompletedDir -ItemType Directory -Force | Out-Null
     }
-}
-catch {
-    Write-Error "ERROR: Failed to create plans directory: $_"
-    exit 1
-}
 
-if ($IsLegacy) {
-    Write-Host "Applying Legacy/Brownfield Quarantine..."
-    $TechDebtFile = Join-Path $TargetDir "TECH_DEBT_AND_SECURITY.md"
-    $LegacyContent = @"
+    Test-AgentOsInstalledContract -RootPath $TargetDir -LocaleName $Locale -IsLegacy $IsLegacy -ReadmeDestRel $ReadmeDestRel
+
+    if ($IsLegacy) {
+        Write-Host "Applying Legacy/Brownfield Quarantine..."
+        $TechDebtFile = Join-Path $TargetDir "TECH_DEBT_AND_SECURITY.md"
+        $LegacyContent = @"
 # Legacy Quarantine & Tech Debt
 
 > [!WARNING]
@@ -458,17 +759,23 @@ $(Format-AgentOsWorkspaceSnapshot -Snapshot $WorkspaceSnapshot)
 ## Known Legacy Systems
 (Agent: Run a full project scan to populate this section with existing architectural patterns and debt.)
 "@
-
-    if (-not (Test-Path -LiteralPath $TechDebtFile)) {
         New-AgentOsFileIfMissing -Path $TechDebtFile -Content $LegacyContent
+        Write-Host "   -> Legacy quarantine is active."
     }
-    Write-Host "   -> Legacy quarantine is active."
+
+    New-AgentOsNextSteps -RootPath $TargetDir -Locale $Locale -IsLegacy $IsLegacy
+} catch {
+    $recovery = if ($BackupRoot) { " Collision backups retained at: $BackupRoot." } else { "" }
+    Write-Error "ERROR: $_ Installation did not complete; earlier changes may remain.$recovery Use the pre-install workspace snapshot for full recovery."
+    exit 1
 }
 
-New-AgentOsNextSteps -RootPath $TargetDir -Locale $Locale -IsLegacy $IsLegacy
-
 Write-Host "=========================================================="
-Write-Host "SUCCESS: Universal Agent OS installed!"
+if ($script:FullPayload) {
+    Write-Host "SUCCESS: Universal Agent OS installed (required structure verified)!"
+} else {
+    Write-Host "REDUCED INSTALL / AZALTILMIS KURULUM: partial source copied; full required structure not verified."
+}
 Write-Host ""
 Write-Host "Next Steps (Mentor Recommendations):"
 Write-Host "1. Open your target project in an AI-enabled IDE."
