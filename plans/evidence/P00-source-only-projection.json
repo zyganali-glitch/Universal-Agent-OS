@@ -1,8 +1,8 @@
 {
   "format": 1,
   "baseCommit": "6b83b06212101c238ec28076a2ba7ae819f483f2",
-  "observedSource": "3c178f6806b43a22e3e58cb76d6081ab101bf858",
-  "classification": "P08-pre-merge rehearsal candidate only; NOT independently reviewed or approved for integration",
+  "observedSource": "5a9b04fb29ea5836a6bbce7805c8a1754c105a6e",
+  "classification": "P08-pre-merge rehearsal candidate only; executor-reconciled portable baseline test; NOT independently reviewed or approved for integration",
   "allowed": [
     {
       "path": ".agentrules",
@@ -192,7 +192,7 @@
       "after": {
         "mode": "100644",
         "type": "blob",
-        "sha": "09e5b243f16676d72af3ef791cc38c2fdcefebb7"
+        "sha": "9b90bc429af75108ce799fe9cb45f01e0ff97eec"
       }
     },
     {
@@ -205,7 +205,7 @@
       "after": {
         "mode": "100644",
         "type": "blob",
-        "sha": "6f5598589227c72f2cd6881a9e05e6918426b2c1"
+        "sha": "2151b10ac2f89341d30113065682db72cfa2067a"
       }
     },
     {
@@ -405,7 +405,7 @@
       "after": {
         "mode": "100644",
         "type": "blob",
-        "sha": "4c24908a49cfaf7b4f13ca9701255dfc49a6d81c"
+        "sha": "8d3ee50934964feb50520c3266fcd7f3d72454e3"
       }
     },
     {
@@ -444,7 +444,7 @@
       "after": {
         "mode": "100644",
         "type": "blob",
-        "sha": "4ac4603b9496008ef763d4f8448da2c12057cccc"
+        "sha": "1c9528560d467150bfd2ceddda396e78d52a7db0"
       }
     },
     {
@@ -678,7 +678,7 @@
       "after": {
         "mode": "100644",
         "type": "blob",
-        "sha": "82575a60dfea386171927c474aedb70e1f62921d"
+        "sha": "a6655b69473f24631aecf7119d4c9d86d1f0e8ac"
       }
     },
     {
@@ -691,7 +691,7 @@
       "after": {
         "mode": "100644",
         "type": "blob",
-        "sha": "1e993d2056dbab8167b1f0ca1d134400c7dee868"
+        "sha": "9aad873891d4c8f85282e8187bf4061691ad8a08"
       }
     },
     {
@@ -704,7 +704,7 @@
       "after": {
         "mode": "100644",
         "type": "blob",
-        "sha": "b7961ba3153f48051da3a5c1b4042e60c714cb10"
+        "sha": "041a5f6545c07b1441ff616bb364d33be6bc0009"
       }
     },
     {
@@ -743,7 +743,7 @@
       "after": {
         "mode": "100644",
         "type": "blob",
-        "sha": "0238f2e29b355fd02c0171d5119c5e32550decc8"
+        "sha": "06425ad6e466ef58ac0f53c16a01e6cc4bc30403"
       }
     },
     {
@@ -795,7 +795,7 @@
       "after": {
         "mode": "100644",
         "type": "blob",
-        "sha": "6206f57eabb9db2a5e940f10e904864d53a1c85d"
+        "sha": "037b752b74356f2a8367cf28b4572bf8261b406e"
       }
     },
     {
@@ -1305,6 +1305,15 @@
       }
     },
     {
+      "path": "tests/test_product_baseline.py",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "f8bdd2f9b27cad42b370de65fbbbf436aef37dd1"
+      }
+    },
+    {
       "path": "tests/vscode-installer-io-safety.test.cjs",
       "before": null,
       "after": {
@@ -1585,7 +1594,7 @@
       "after": {
         "mode": "100644",
         "type": "blob",
-        "sha": "e661d49319a59b5dd8a6a117b65ff102ebf0da5c"
+        "sha": "95f85800813ba698f055f372504937e7db92488d"
       }
     },
     {
@@ -1598,7 +1607,7 @@
       "after": {
         "mode": "100644",
         "type": "blob",
-        "sha": "db38fb9cfd1e6dd220382e02662dd8f10c7c3144"
+        "sha": "40e40494618e9b74d329f94b1ddf0ef1481441de"
       }
     },
     {
@@ -1611,7 +1620,7 @@
       "after": {
         "mode": "100644",
         "type": "blob",
-        "sha": "950476790daccf89210e8dd84722812625d765c6"
+        "sha": "53e73d36e44bc846d9afd593e8bd4dd0a39e3316"
       }
     },
     {
@@ -1650,7 +1659,7 @@
       "after": {
         "mode": "100644",
         "type": "blob",
-        "sha": "7f7d80506f39d9167e3641b9bc2937470324417e"
+        "sha": "a362ee410c467eeeb27beacab974ce8c63bb8df4"
       }
     },
     {
@@ -1702,7 +1711,7 @@
       "after": {
         "mode": "100644",
         "type": "blob",
-        "sha": "15e0dcb5d4ab012fda63844957ad2679c70e0f7e"
+        "sha": "edbf9f632a70073318d3fe8b00e10715971cda3b"
       }
     }
   ],
@@ -1715,7 +1724,5 @@
     "tests/development-plan-isolation.test.cjs",
     "tests/test_development_plan_isolation.py"
   ],
-  "review": [
-    "tests/test_product_baseline.py"
-  ]
+  "review": []
 }
