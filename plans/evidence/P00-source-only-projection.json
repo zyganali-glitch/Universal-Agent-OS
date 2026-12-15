@@ -1,8 +1,8 @@
 {
   "format": 1,
   "baseCommit": "6b83b06212101c238ec28076a2ba7ae819f483f2",
-  "observedSource": "456401d8579f00149b6e0bc4ca348bf35864899a",
-  "classification": "P-00 source-only rehearsal; NOT an approved production allowlist; regenerate at P-08",
+  "observedSource": "8bd9a6d4d4dbb301725c6f7bcd8e20df634e2d77",
+  "classification": "P08-pre-merge rehearsal candidate only; NOT independently reviewed or approved for integration",
   "allowed": [
     {
       "path": ".agentrules",
@@ -183,7 +183,7 @@
       "after": {
         "mode": "100644",
         "type": "blob",
-        "sha": "e9938f265e001d378d10165b820fe80401c20d20"
+        "sha": "a7122513254e3a4c15e4b1f2ecae28b02a7f61a6"
       }
     },
     {
@@ -196,7 +196,70 @@
       "after": {
         "mode": "100644",
         "type": "blob",
-        "sha": "1438e9b312decf19a9171d8766ec37ea9758b2e9"
+        "sha": "2e1f9dbaafd92b86e671a56163fc2a58bd4c66bf"
+      }
+    },
+    {
+      "path": "cli/adaptive-plan/audit.js",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "a3dc6334bf842f1553433110019d27d476df77c6"
+      }
+    },
+    {
+      "path": "cli/adaptive-plan/generate.js",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "c793e8c1f127af7bfcd5057483468a0e280fbc44"
+      }
+    },
+    {
+      "path": "cli/adaptive-plan/io.js",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "a337d3c89252159356058b3be0bba82c638fead2"
+      }
+    },
+    {
+      "path": "cli/adaptive-plan/policy.json",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "9fc01a6218527ebb279d8d205ac8178af2f59426"
+      }
+    },
+    {
+      "path": "cli/adaptive-plan/receipt.js",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "33c3ef2341e4e2c5299e009812c4505663fb4d51"
+      }
+    },
+    {
+      "path": "cli/adaptive-plan/schema.json",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "19ef0c522bc34be06ae2ea69f827cf89b79b4b4c"
+      }
+    },
+    {
+      "path": "cli/adaptive-plan/session.js",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "988c96d5dd13f56b628df21d4c6fce935b672f4d"
       }
     },
     {
@@ -209,7 +272,7 @@
       "after": {
         "mode": "100644",
         "type": "blob",
-        "sha": "b28ed8141beaadf70fbd50764cf3e567c822edd3"
+        "sha": "23e11f6d17d26d99380340764200773522426158"
       }
     },
     {
@@ -270,6 +333,33 @@
       }
     },
     {
+      "path": "docs/ADAPTIVE_PLAN_MIGRATION.md",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "d6d2133326aada382eab37b77e12cfff7a678977"
+      }
+    },
+    {
+      "path": "docs/ADAPTIVE_PLAN_SPEC.md",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "2f96e71fd7fd03c32538d597bfe7bba95d6030a7"
+      }
+    },
+    {
+      "path": "docs/ADAPTIVE_PLAN_SPEC_TR.md",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "97a39cd1704029b372c687b0d2695dccfef7afcd"
+      }
+    },
+    {
       "path": "docs/ARCHITECTURE.md",
       "before": {
         "mode": "100644",
@@ -279,7 +369,7 @@
       "after": {
         "mode": "100644",
         "type": "blob",
-        "sha": "4e407b9b8bc38f51b011d948301b248e99b0e9ed"
+        "sha": "c307bd6d9b9ba48cbea4fb334efdd20177509871"
       }
     },
     {
@@ -318,7 +408,7 @@
       "after": {
         "mode": "100644",
         "type": "blob",
-        "sha": "bfa8770a1a7ff4623a7b4096277f8c48e3f9d012"
+        "sha": "8064516c279e4da7b8d3dc9db6075d2c584e1c22"
       }
     },
     {
@@ -331,7 +421,7 @@
       "after": {
         "mode": "100644",
         "type": "blob",
-        "sha": "e453087443a929034feee13c68ff6fb3011c816f"
+        "sha": "c369078bbc867be855d429a6623a93df42b14b19"
       }
     },
     {
@@ -543,6 +633,45 @@
       }
     },
     {
+      "path": "en/AGENT_ARCHITECTURE_AND_PATTERNS.md",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "0ed8d7d8ade0e959a9b46ed383342b57431ff2ab"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "2fd1908a9bd0fa9f1f5b60319b21d3f9fa8be21c"
+      }
+    },
+    {
+      "path": "en/AGENT_ENVIRONMENT_AND_API.md",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "999443daa971e480a3736e9c657ff9efeaf80c7e"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "5fcd38d4149e20226efdabefbda390edb6f7ee6a"
+      }
+    },
+    {
+      "path": "en/AGENT_MEMORY_AND_LESSONS.md",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "77564172b4a066438a85b93add247a8aa183a2e0"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "61853cf6923f86ef0ae52d7a9d2bbf4140d1c9c3"
+      }
+    },
+    {
       "path": "en/AGENT_OS_PLAN_TEMPLATE.md",
       "before": {
         "mode": "100644",
@@ -566,6 +695,19 @@
         "mode": "100644",
         "type": "blob",
         "sha": "adc667a1004156e0894a891e7b242561fedecf16"
+      }
+    },
+    {
+      "path": "en/AGENT_USER_PREFERENCES.md",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "f227fbd1fafba2379be908e60f9ac4f26c9f6034"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "a50e8c7b30d3b7800c6e4b83b56ea2a2c9007ea9"
       }
     },
     {
@@ -777,6 +919,51 @@
       }
     },
     {
+      "path": "tests/adaptive-plan-audit.test.cjs",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "43024492b44b377860e8084ae578b10bf2d8f49f"
+      }
+    },
+    {
+      "path": "tests/adaptive-plan-generate.test.cjs",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "e8ef813c339d322534366af1946f403ed3192cc9"
+      }
+    },
+    {
+      "path": "tests/adaptive-plan-receipt.test.cjs",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "1a3aa2024cac54ada585592ff1eb094a7c880119"
+      }
+    },
+    {
+      "path": "tests/adaptive-plan-scenarios.test.cjs",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "4c839f225c61c06dfd4c3c1a7266621ae54b9ce5"
+      }
+    },
+    {
+      "path": "tests/adaptive-plan-session.test.cjs",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "c5ed7694bae06c8feb6ec49bee35d84aaa2dec24"
+      }
+    },
+    {
       "path": "tests/cli-argument-safety.test.cjs",
       "before": null,
       "after": {
@@ -810,6 +997,15 @@
         "mode": "100644",
         "type": "blob",
         "sha": "929f53201274b049d5beabebc4eeb6a9498095ef"
+      }
+    },
+    {
+      "path": "tests/fixtures/adaptive-plan/v1-examples.json",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "4fff71b513afac27c872d098e4012c9253898de2"
       }
     },
     {
@@ -1201,6 +1397,45 @@
       }
     },
     {
+      "path": "tr/AGENT_ARCHITECTURE_AND_PATTERNS.md",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "5b81240a7f0b46a309ee8647ae6da3613163a51e"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "bc62953e36238ce08871570b9a524400298d8273"
+      }
+    },
+    {
+      "path": "tr/AGENT_ENVIRONMENT_AND_API.md",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "efb34c0b74bedc5f31af20c18edc505f2c90f598"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "5b4d0c3a6afba63a376c23a37eaf830ea1370c11"
+      }
+    },
+    {
+      "path": "tr/AGENT_MEMORY_AND_LESSONS.md",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "8979f0c3bd0d396240007e910d7ff660de9e3c22"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "6ee6ddf3d5b82472845e26351ce0071336bed08d"
+      }
+    },
+    {
       "path": "tr/AGENT_OS_PLAN_TEMPLATE.md",
       "before": {
         "mode": "100644",
@@ -1224,6 +1459,19 @@
         "mode": "100644",
         "type": "blob",
         "sha": "e4aa80f9383bc291af0964fe9843ab64ed1fcc72"
+      }
+    },
+    {
+      "path": "tr/AGENT_USER_PREFERENCES.md",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "7bab0a263960fc563b1eae3aff22fb63c2fec498"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "sha": "7a05e1d63155abac0bdd373eaf25f67ec7050019"
       }
     },
     {
@@ -1283,10 +1531,10 @@
     ".gitignore",
     "plans/PLAN_20261011_UAOS_ADAPTIVE_GOVERNANCE_EVOLUTION.md",
     "plans/UAOS_EVOLUTION_STATUS.md",
-    "tests/development-plan-isolation.test.cjs",
-    "tests/test_development_plan_isolation.py",
+    "plans/evidence/P00-source-only-projection.json",
     "plans/evidence/verify-source-only-integration.cjs",
-    "plans/evidence/P00-source-only-projection.json"
+    "tests/development-plan-isolation.test.cjs",
+    "tests/test_development_plan_isolation.py"
   ],
   "review": [
     "tests/test_product_baseline.py"
