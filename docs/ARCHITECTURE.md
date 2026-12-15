@@ -220,3 +220,8 @@ The optional portable contract in `cli/adaptive-plan/schema.json` and `policy.js
 The adaptive-plan candidate now includes a pure local generator and non-mutating adoption preview (`cli/adaptive-plan/generate.js`); see the EN/TR specification. A CANDIDATE is not execution permission or independent acceptance.
 
 Uyarlanabilir plan adayı artık saf yerel üretici ve değişiklik yapmayan benimseme önizlemesi içerir (`cli/adaptive-plan/generate.js`); EN/TR belirtimine bakın. CANDIDATE icra izni veya bağımsız kabul değildir.
+
+
+Adaptive plan CLI candidate: `agent-os plan generate <draft.json>` / `plan preview <input.json>` and `agent-os verify --plan <relative-file> [--report]`. Output only; no automatic workspace edits. NO_MECHANICAL_FINDINGS is not independent or release acceptance.
+
+Uyarlanabilir plan CLI adayı: aynı komutlar yalnız çıktı üretir; çalışma alanını otomatik değiştirmez. NO_MECHANICAL_FINDINGS bağımsız veya yayın kabulü değildir.

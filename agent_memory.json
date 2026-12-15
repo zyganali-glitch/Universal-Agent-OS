@@ -1,6 +1,7 @@
 {
   "version": "1.0",
   "collective_lessons": [
+    "Treat legacy plan text and claimed evidence as untrusted input; duplicate JSON keys, ambiguous Markdown, path/link violations and missing current execution must be surfaced without automatic migration or independent QA claims.",
     "A versioned plan schema checks structure, not owner authority or evidence truth; preserve unversioned legacy input and review ambiguous or unknown features instead of silently migrating or granting consent.",
     "Do not confuse a bounded authorized task batch with concurrent writers or a read-only helper with a read-only executor; keep actual evidence and independent QA distinct.",
     "Integrate focused tests and scoped repairs into authorized work; pending independent acceptance cannot block unaffected authorized tasks. Environment-blocked checks remain NOT_RUN until prerequisites change.",
@@ -27,6 +28,7 @@
     "A package manifest may name a broken public entry or omit operational commands while source files exist. Check the fixed npm identity/main/bin, VS Code compiled entry and source map presence, and all six command IDs/titles; do not mistake structural presence for compiled or packed artifact equivalence."
   ],
   "architectural_patterns": [
+    "Read-only adaptive CLI diagnostics separate bounded local input, strict JSON/legacy table parsing, schema/relationship heuristics and external evidence. Input hash is not source or runner authentication.",
     "Generate adaptive plans from explicit structured decisions and requirements; derive risk/gates/targets, initialize PENDING/NOT_RUN and return diagnostics rather than fabricating authority or overwriting legacy Markdown. Inventory-based adoption preview is not filesystem readback.",
     "Adaptive plan v1 separates portable JSON schema, declarative risk/gate policy and EN/TR contract from legacy Markdown and subsequent runtime validation. Gate N/A requires linked decisions; fixtures are not native acceptance.",
     "The locale donor and operational AGENTS rules define the authorized safe batch contract, complete IL-15 child-plan readiness, and IL-17 recoverable snapshots; adapters delegate without weakening them.",

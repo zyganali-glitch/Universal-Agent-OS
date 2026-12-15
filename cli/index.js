@@ -9,16 +9,20 @@ Universal Agent OS CLI
 Usage:
   agent-os init [--en|--tr|--locale en|tr] [--legacy]
   agent-os verify [--package|--target [dir]]
+  agent-os verify [--target [dir]] --plan <relative-file> [--report]
+  agent-os plan generate <draft.json>
+  agent-os plan preview <inventory-and-draft.json>
   agent-os status
 
 Commands:
   init       Install selected locale pack into the current directory (default: en)
   verify     Verify package source or installed target repo governance surfaces
   status     Display the current governance and Master Roadmap status
+  plan       Generate or preview an adaptive plan locally (stdout only)
 `);
 }
 
-const known = ['init', 'verify', 'status'].includes(command);
+const known = ['init', 'verify', 'status', 'plan'].includes(command);
 const isHelp = value => value === '--help' || value === '-h';
 if (((command === undefined || command === 'help' || isHelp(command)) && args.length === 0) ||
     (known && args.length === 1 && isHelp(args[0]))) {
@@ -26,7 +30,10 @@ if (((command === undefined || command === 'help' || isHelp(command)) && args.le
 } else if (command === 'init') {
   require('./init.js')(args);
 } else if (command === 'verify') {
-  require('./verify.js')(args);
+  if (args.includes('--plan') || args.includes('--report')) require('./adaptive-plan/io').diagnostic(args);
+  else require('./verify.js')(args);
+} else if (command === 'plan') {
+  require('./adaptive-plan/io').generateCommand(args);
 } else if (command === 'status' && args.length === 0) {
   require('./status.js')(args);
 } else {
