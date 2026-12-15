@@ -5,7 +5,7 @@ import subprocess
 import pytest
 
 
-@pytest.mark.parametrize("script", ["installer-recovery.test.cjs", "installer-recovery-set.test.cjs", "installer-preview.test.cjs"])
+@pytest.mark.parametrize("script", ["installer-recovery.test.cjs", "installer-recovery-set.test.cjs", "installer-preview.test.cjs", "installer-snapshot.test.cjs"])
 def test_installer_preview_recovery(root_dir, script):
     if not shutil.which("node"):
         pytest.skip("Node required")

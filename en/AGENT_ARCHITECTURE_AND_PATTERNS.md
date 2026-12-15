@@ -65,3 +65,5 @@ Current source takes precedence over stale architectural memories. Bind observed
 Use actual installer preflight for preview and an exclusive, hash-bound copy for one selected backup; never replace current files by default.
 
 Batch recovery is additive: bounded, hash-bound inventory and exclusive new-directory export; no in-place rollback.
+
+Opt-in snapshot captures bounded ordinary workspace entries to a separate sibling; hash-bound restore creates a new sibling, never overwrites.

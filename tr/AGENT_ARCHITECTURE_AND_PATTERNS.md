@@ -65,3 +65,5 @@ Güncel kaynak eski mimari hafızalara üstün gelir. Gözlemi kaynak SHA'sına 
 Önizlemede gerçek kurucu ön kontrolünü, seçilen tek yedekte hash bağlı ve üzerine yazmayan kopyayı kullan; mevcut dosyaları varsayılan olarak değiştirme.
 
 Toplu kurtarma eklemelidir: sınırlı, hash bağlı envanter ve yalnız yeni dizine aktarım; yerinde geri alma yoktur.
+
+İsteğe bağlı snapshot sınırlı normal çalışma alanı girdilerini ayrı kardeş dizine alır; hash bağlı geri yükleme yeni kardeş dizin oluşturur, üzerine yazmaz.

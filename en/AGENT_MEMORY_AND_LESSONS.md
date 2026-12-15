@@ -50,3 +50,5 @@ Memory trust: classify owner decisions, source-backed observations, lessons and 
 A preflight listing is not installation proof; collision backups are not full rollback. Preserve current bytes when recovering.
 
 A verified collision-backup manifest and byte export do not establish a full workspace snapshot; preserve the backup and inspect incomplete exports.
+
+A file inventory is not a byte snapshot; never treat incomplete output or restored bytes as metadata or atomic rollback proof.

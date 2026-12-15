@@ -68,3 +68,5 @@ Gözlenen yerel/uzak ortam, kesin runner/kaynak/fingerprint ve NOT_RUN ayrımın
 Önizleme ve kurtarma yerel CLI işlevleridir; dosya sistemi yazma yeteneği ve her native platform ayrı test ister. Kaynak checkout, CLI paketi ve kurulu yönetişim çalışma alanını ayır.
 
 Toplu kurtarma aktarımı yerel CLI, normal yollar ve eşzamanlı değişiklik yapılmayan çalışma alanı gerektirir; native platform kabulü ayrıdır.
+
+Snapshot yerel Node dosya sistemi G/Ç işlemidir; eşzamanlı değişiklik olmayan çalışma alanı ve özel hedef gerekir; desteklenmeyen girdiler reddedilir, native platform kabulü ayrıdır.

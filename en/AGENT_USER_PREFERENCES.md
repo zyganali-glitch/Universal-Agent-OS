@@ -66,3 +66,5 @@ Only current attributable owner decisions grant scope; preferences, suggested de
 Require explicit destination and reviewed backup hash for recovery; a preview never authorizes a subsequent write.
 
 Review the complete backup manifest and explicitly select a new destination before export; never treat a partial export as success.
+
+Obtain explicit snapshot destination and retain the local hash; never upload snapshots or assume authorization for in-place replacement.

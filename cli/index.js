@@ -7,7 +7,9 @@ function help() {
 Universal Agent OS CLI
 
 Usage:
-  agent-os init [--en|--tr|--locale en|tr] [--legacy] [--preview]
+  agent-os init [--en|--tr|--locale en|tr] [--legacy] [--preview | --snapshot <new-sibling>]
+  agent-os snapshot create <new-sibling>
+  agent-os snapshot restore <snapshot-sibling> <sha256> <new-sibling>
   agent-os recover preview <backup-run> <relative-file>
   agent-os recover copy <backup-run> <relative-file> <sha256> <new-relative-file>
   agent-os recover inventory <backup-run>
@@ -26,6 +28,7 @@ Usage:
 
 Commands:
   init       Install selected locale pack into the current directory (default: en); --preview does not install
+  snapshot   Capture ordinary workspace bytes or restore to a new sibling; never overwrite
   recover    Inspect or export collision backups to new paths; never overwrite
   verify     Verify package source or installed target repo governance surfaces
   status     Display the current governance and Master Roadmap status
@@ -33,13 +36,15 @@ Commands:
 `);
 }
 
-const known = ['init', 'verify', 'status', 'plan', 'recover'].includes(command);
+const known = ['init', 'verify', 'status', 'plan', 'recover', 'snapshot'].includes(command);
 const isHelp = value => value === '--help' || value === '-h';
 if (((command === undefined || command === 'help' || isHelp(command)) && args.length === 0) ||
     (known && args.length === 1 && isHelp(args[0]))) {
   help();
 } else if (command === 'init') {
   require('./init.js')(args);
+} else if (command === 'snapshot') {
+  require('./snapshot').command(args);
 } else if (command === 'recover') {
   require('./recovery').command(args);
 } else if (command === 'verify') {

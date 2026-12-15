@@ -6,8 +6,14 @@ function parseOptions(args) {
   let locale;
   let legacy = false;
   let preview = false;
+  let snapshotName;
   for (let i = 0; i < args.length; i++) {
     const arg = args[i];
+    if (arg === '--snapshot') {
+      if (snapshotName !== undefined || !args[i + 1] || args[i + 1].startsWith('-')) throw new Error('Invalid snapshot destination');
+      snapshotName = args[++i];
+      continue;
+    }
     if (arg === '--preview') {
       preview = true;
       continue;
@@ -24,18 +30,25 @@ function parseOptions(args) {
     if (locale && locale !== value) throw new Error('Conflicting locale selections.');
     locale = value;
   }
-  return { locale: locale || 'en', legacy, preview };
+  if (preview && snapshotName !== undefined) throw new Error('--preview and --snapshot cannot be combined');
+  return { locale: locale || 'en', legacy, preview, snapshotName };
 }
 
 module.exports = function(args) {
   try {
-    const { locale, legacy, preview } = parseOptions(args);
+    const { locale, legacy, preview, snapshotName } = parseOptions(args);
     const source = path.join(__dirname, '..');
     const script = process.platform === 'win32' ? 'init-agent-os.ps1' : 'init-agent-os.sh';
     const missing = payloadProblems(source, [...sourceEntries(locale), [script, 'file']]);
     if (missing.length) throw new Error(`Incomplete source payload; installer not invoked:\n${missing.join('\n')}`);
     console.log(preview ? "Previewing Universal Agent OS installation (no payload writes)..." : "Initializing Universal Agent OS governance framework...");
     const scriptPath = path.join(__dirname, '..', 'init-agent-os.ps1');
+    if (snapshotName !== undefined) {
+      if (process.platform === 'win32') execFileSync('powershell', ['-ExecutionPolicy', 'Bypass', '-File', scriptPath, '-TargetDir', '.', '-Locale', locale, ...(legacy ? ['-Legacy'] : []), '-Preview'], { stdio: 'inherit' });
+      else execFileSync('bash', [path.join(source, script), '.', locale, ...(legacy ? ['--legacy'] : []), '--preview'], { stdio: 'inherit' });
+      const receipt = require('./snapshot').snapshot(process.cwd(), ['create', snapshotName]);
+      console.log(JSON.stringify(receipt, null, 2));
+    }
     if (process.platform === 'win32') {
       execFileSync('powershell', ['-ExecutionPolicy', 'Bypass', '-File', scriptPath, '-TargetDir', '.', '-Locale', locale, ...(legacy ? ['-Legacy'] : []), ...(preview ? ['-Preview'] : [])], { stdio: 'inherit' });
     } else {

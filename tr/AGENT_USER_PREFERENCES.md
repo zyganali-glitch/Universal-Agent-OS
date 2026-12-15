@@ -66,3 +66,5 @@ Yalnız güncel, sahibine atfedilebilir karar kapsam yetkisi verir; tercihler, �
 Kurtarmada açık hedef ve incelenmiş yedek hash'i iste; önizleme sonraki yazma yetkisi vermez.
 
 Aktarımdan önce bütün yedek manifestini incele ve açıkça yeni hedef seç; eksik aktarımı başarı sayma.
+
+Açık snapshot hedefi seç ve yerel hash'i sakla; snapshot'ı yükleme veya yerinde değiştirme yetkisi varsayma.

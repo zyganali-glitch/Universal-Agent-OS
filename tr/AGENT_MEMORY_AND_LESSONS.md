@@ -50,3 +50,5 @@ Hafıza güveni: sahip kararlarını, kaynak destekli gözlemleri, dersleri ve g
 Ön kontrol listesi kurulum kanıtı değildir; çakışma yedekleri tam geri alma değildir. Kurtarmada güncel baytları koru.
 
 Doğrulanmış çakışma yedeği manifesti ve bayt aktarımı tam çalışma alanı snapshot'ı oluşturmaz; yedeği koru ve eksik aktarımları incele.
+
+Dosya envanteri bayt snapshot'ı değildir; eksik çıktı veya geri yüklenen baytları metadata ya da atomik rollback kanıtı sayma.

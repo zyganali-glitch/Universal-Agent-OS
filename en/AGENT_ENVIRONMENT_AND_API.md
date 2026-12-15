@@ -68,3 +68,5 @@ Distinguish observed local/remote environment, exact runner/source/fingerprints 
 Preview and recovery are local CLI functions; filesystem write capability and each native platform require separate tests. Distinguish source checkout, CLI package, and installed governance workspace.
 
 Recovery-set export requires a local CLI, ordinary paths and a quiescent workspace; native platform acceptance is separate.
+
+Snapshot is local Node filesystem I/O requiring a quiescent workspace and private destination; unsupported entries fail closed and native platform acceptance is separate.
