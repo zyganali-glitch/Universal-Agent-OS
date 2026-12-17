@@ -1,4 +1,4 @@
-name: UAOS final exact full-checkout consolidation
+name: UAOS bounded optional MCP advisory repair trial
 on:
   push:
     branches: ['evolution/adaptive-governance-20261212']
@@ -6,89 +6,7 @@ on:
 permissions:
   contents: read
 jobs:
-  full-native:
-    strategy:
-      fail-fast: false
-      matrix:
-        os: [ubuntu-latest, windows-latest]
-    runs-on: ${{ matrix.os }}
-    timeout-minutes: 18
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: 'c54eafd7a39cc166f1aac36d4ced1f8fe7c50266'
-          fetch-depth: 0
-          persist-credentials: false
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - name: Exact source refs and native projection
-        shell: bash
-        run: |
-          git rev-parse HEAD HEAD^{tree}
-          git fetch --no-tags origin refs/heads/main:refs/heads/main refs/tags/v1.2.0:refs/tags/v1.2.0
-          test "$(git rev-parse main)" = 6b83b06212101c238ec28076a2ba7ae819f483f2
-          node plans/evidence/verify-source-only-integration.cjs plans/evidence/P00-source-only-projection.json 6b83b06212101c238ec28076a2ba7ae819f483f2 bad6ade968b7880814649a021d7bd6e4e6ff47da
-      - name: Locked compile
-        working-directory: extensions/vscode
-        run: |
-          npm ci --ignore-scripts --no-audit --no-fund
-          npm run compile
-          git diff --exit-code -- out/extension.js out/extension.js.map
-      - name: Entire existing Node suite
-        shell: bash
-        run: node --test tests/*.test.cjs
-      - name: Entire existing pytest suite including actual VSIX
-        if: always()
-        shell: bash
-        run: |
-          python -m pip install -r requirements-dev.txt
-          cd extensions/vscode
-          npm exec --yes --package=@vscode/vsce@3.6.0 -- vsce package --out "$RUNNER_TEMP/uaos-final.vsix"
-          cd ../..
-          UAOS_TEST_VSIX="$RUNNER_TEMP/uaos-final.vsix" python -m pytest -q
-      - name: Python dependency and license inventory
-        if: always() && matrix.os == 'ubuntu-latest'
-        shell: bash
-        run: |
-          python -m venv "$RUNNER_TEMP/uaos-dev-audit"
-          "$RUNNER_TEMP/uaos-dev-audit/bin/python" -m pip install -r requirements-dev.txt
-          "$RUNNER_TEMP/uaos-dev-audit/bin/python" - <<'PY'
-          import importlib.metadata as m,hashlib,json
-          for d in sorted(m.distributions(),key=lambda x:x.metadata['Name'].lower()):
-              notices=[]
-              for f in d.files or []:
-                  if any(p.lower().startswith(('license','licence','copying','notice','thirdpartynotice')) for p in f.parts):
-                      p=d.locate_file(f)
-                      if p.is_file(): notices.append([str(f),hashlib.sha256(p.read_bytes()).hexdigest()])
-              print('UAOS_PY_DEP',json.dumps(dict(name=d.metadata['Name'],version=d.version,license=d.metadata.get('License-Expression') or d.metadata.get('License'),notices=notices)))
-          PY
-  security:
-    runs-on: ubuntu-latest
-    timeout-minutes: 8
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: 'c54eafd7a39cc166f1aac36d4ced1f8fe7c50266'
-          persist-credentials: false
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-      - name: Locked extension npm advisory scan
-        working-directory: extensions/vscode
-        run: npm audit --json
-      - name: Optional MCP resolved advisory scan
-        if: always()
-        run: |
-          mkdir "$RUNNER_TEMP/mcp-audit"
-          cp mcp-server/package.json "$RUNNER_TEMP/mcp-audit/"
-          cd "$RUNNER_TEMP/mcp-audit"
-          npm install --ignore-scripts --no-audit --no-fund
-          npm audit --json
-  native-vscode:
+  mcp-security-candidate:
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:
@@ -98,43 +16,58 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
-          node-version: '22'
-      - name: Build actual VSIX
-        working-directory: extensions/vscode
+          node-version: '18'
+      - name: Exact upstream candidate with minimum core Node version
+        working-directory: mcp-server
         run: |
-          npm ci --ignore-scripts --no-audit --no-fund
-          npm run compile
-          git diff --exit-code -- out/extension.js out/extension.js.map
-          npm exec --yes --package=@vscode/vsce@3.6.0 -- vsce package --out "$RUNNER_TEMP/uaos-final.vsix"
-      - name: Isolated real extension host and registered commands
+          node --version
+          npm view @modelcontextprotocol/sdk@1.32.2 engines dependencies --json
+          npm pkg set 'dependencies.@modelcontextprotocol/sdk=1.32.2'
+          npm install --ignore-scripts --no-audit --no-fund
+          npm shrinkwrap
+          npm audit --json
+          npm ls --all --json
+          node -e "const fs=require('fs'),c=require('crypto');for(const [k,p] of [['MANIFEST','package.json'],['LOCK','npm-shrinkwrap.json']]){const b=fs.readFileSync(p),s=b.toString('base64');console.log('UAOS_MCP_HASH '+k+' '+c.createHash('sha256').update(b).digest('hex')+' '+b.length);for(let i=0;i<s.length;i+=3000)console.log('UAOS_MCP_CHUNK '+k+' '+(i/3000)+' '+s.slice(i,i+3000));}"
+      - name: Actual optional MCP stdio clients (current and historical)
         shell: bash
         run: |
-          mkdir -p "$RUNNER_TEMP/uaos-host/harness" "$RUNNER_TEMP/uaos-host/workspace" "$RUNNER_TEMP/uaos-host/extensions" "$RUNNER_TEMP/uaos-host/user"
-          node cli/index.js verify --package
-          (cd "$RUNNER_TEMP/uaos-host/workspace" && node "$GITHUB_WORKSPACE/cli/index.js" init --en)
-          cd "$RUNNER_TEMP/uaos-host"
-          npm install --ignore-scripts --no-audit --no-fund --no-save @vscode/test-electron@2.5.2
-          cat > harness/package.json <<'JSON'
-          {"name":"uaos-host-acceptance","publisher":"local-test","version":"0.0.1","engines":{"vscode":"^1.80.0"},"main":"./index.js","activationEvents":[]}
-          JSON
-          printf 'exports.activate=()=>{};\n' > harness/index.js
-          cat > harness/test.js <<'JS'
-          const assert=require('node:assert/strict'),vscode=require('vscode');
-          exports.run=async()=>{
-            const ext=vscode.extensions.getExtension('mehmet-aydogan.universal-agent-os-vscode');
-            assert.ok(ext,'installed extension missing'); assert.equal(ext.packageJSON.version,'1.4.7');
-            await ext.activate(); assert.equal(ext.isActive,true);
-            const commands=await vscode.commands.getCommands(true);
-            for(const c of ext.packageJSON.contributes.commands)assert.ok(commands.includes(c.command),c.command);
-            await vscode.commands.executeCommand('agent-os.planHealth');
-            console.log('UAOS_NATIVE_HOST_PASS',vscode.version,ext.packageJSON.version,ext.packageJSON.contributes.commands.length);
-          };
+          mkdir -p "$RUNNER_TEMP/mcp-old" "$RUNNER_TEMP/mcp-ws/mcp-server"
+          (cd "$RUNNER_TEMP/mcp-old" && npm install --ignore-scripts --no-audit --no-fund --no-save @modelcontextprotocol/sdk@0.6.1)
+          cp mcp-server/index.js "$RUNNER_TEMP/mcp-ws/mcp-server/"
+          cp agent_memory.json "$RUNNER_TEMP/mcp-ws/"
+          ln -s "$GITHUB_WORKSPACE/mcp-server/node_modules" "$RUNNER_TEMP/mcp-ws/mcp-server/node_modules"
+          cat > "$RUNNER_TEMP/mcp-test.cjs" <<'JS'
+          const assert=require('node:assert/strict'),path=require('node:path'),fs=require('node:fs');
+          const root=process.env.RUNNER_TEMP,ws=path.join(root,'mcp-ws'),p=path.join(ws,'agent_memory.json'),before=fs.readFileSync(p);
+          async function exercise(modules,label){
+            const {Client}=require(path.join(modules,'@modelcontextprotocol/sdk/client/index.js'));
+            const {StdioClientTransport}=require(path.join(modules,'@modelcontextprotocol/sdk/client/stdio.js'));
+            const c=new Client({name:'uaos-native-test',version:'1.0.0'},{capabilities:{}});
+            const t=new StdioClientTransport({command:process.execPath,args:[path.join(ws,'mcp-server/index.js')]});
+            try{
+              await c.connect(t);
+              const tools=await c.listTools();
+              assert.deepEqual(tools.tools.map(x=>x.name).sort(),['agent_os_log_lesson','agent_os_read_memory','agent_os_report_debt','agent_os_report_pattern']);
+              const result=await c.callTool({name:'agent_os_read_memory',arguments:{}});assert.equal(result.isError??false,false);JSON.parse(result.content[0].text);
+              for(const [name,key] of [['agent_os_log_lesson','lesson'],['agent_os_report_debt','debt'],['agent_os_report_pattern','pattern']]){
+                const r=await c.callTool({name,arguments:{[key]:'UAOS_NATIVE_'+label+'_'+key}});assert.equal(r.isError??false,false);assert.ok(r.content[0].text.includes('UAOS_NATIVE_'+label+'_'+key));
+              }
+              const d=JSON.parse(fs.readFileSync(p));assert.ok(d.collective_lessons.includes('UAOS_NATIVE_'+label+'_lesson'));assert.ok(d.technical_debt.includes('UAOS_NATIVE_'+label+'_debt'));assert.ok(d.architectural_patterns.includes('UAOS_NATIVE_'+label+'_pattern'));
+              console.log('UAOS_MCP_STDIO_PASS',label);
+            }finally{await c.close();fs.writeFileSync(p,before);}
+          }
+          (async()=>{await exercise(path.join(process.env.GITHUB_WORKSPACE,'mcp-server/node_modules'),'current');await exercise(path.join(root,'mcp-old/node_modules'),'legacy');})().catch(e=>{console.error(e);process.exitCode=1});
           JS
-          cat > run.cjs <<'JS'
-          const path=require('node:path'),{spawnSync}=require('node:child_process'),{downloadAndUnzipVSCode,resolveCliArgsFromVSCodeExecutablePath,runTests}=require('@vscode/test-electron');
-          (async()=>{const root=process.cwd(),exe=await downloadAndUnzipVSCode('1.105.1'),[cli,...args]=resolveCliArgsFromVSCodeExecutablePath(exe);
-          const extdir=path.join(root,'extensions'),user=path.join(root,'user'),ws=path.join(root,'workspace'),h=path.join(root,'harness');
-          const r=spawnSync(cli,[...args,'--extensions-dir',extdir,'--user-data-dir',user,'--install-extension',path.join(process.env.RUNNER_TEMP,'uaos-final.vsix'),'--force'],{stdio:'inherit'});if(r.status!==0)throw Error('VSIX installation '+r.status);
-          await runTests({vscodeExecutablePath:exe,extensionDevelopmentPath:h,extensionTestsPath:path.join(h,'test.js'),launchArgs:[ws,'--extensions-dir',extdir,'--user-data-dir',user,'--disable-workspace-trust','--skip-welcome','--skip-release-notes','--disable-gpu','--no-sandbox']});})().catch(e=>{console.error(e);process.exitCode=1});
+          node "$RUNNER_TEMP/mcp-test.cjs"
+      - name: Actual dependency notice and package boundary
+        if: always()
+        shell: bash
+        run: |
+          cd mcp-server
+          node - <<'JS'
+          const fs=require('fs'),c=require('crypto'),path=require('path'),l=require('./npm-shrinkwrap.json');
+          for(const [p,v] of Object.entries(l.packages)){if(!p)continue;const j=JSON.parse(fs.readFileSync(path.join(p,'package.json')));const notices=fs.readdirSync(p).filter(n=>/^(license|licence|copying|notice|thirdpartynotice)/i.test(n)).filter(n=>fs.statSync(path.join(p,n)).isFile()).map(n=>[n,c.createHash('sha256').update(fs.readFileSync(path.join(p,n))).digest('hex')]);console.log('UAOS_NEW_DEP',JSON.stringify({path:p,name:j.name,version:j.version,license:j.license,notices}));}
           JS
-          xvfb-run -a node run.cjs
+          cd ..
+          npm pack --offline --ignore-scripts --json --pack-destination "$RUNNER_TEMP" > "$RUNNER_TEMP/mcp-pack.json"
+          node -e "const p=require(process.env.RUNNER_TEMP+'/mcp-pack.json')[0];console.log('UAOS_MCP_PACKAGE',p.entryCount,p.files.some(f=>f.path==='mcp-server/npm-shrinkwrap.json'),p.files.some(f=>f.path.includes('node_modules/')));if(!p.files.some(f=>f.path==='mcp-server/npm-shrinkwrap.json')||p.files.some(f=>f.path.includes('node_modules/')||f.path.startsWith('plans/')))throw Error('MCP package boundary')"
