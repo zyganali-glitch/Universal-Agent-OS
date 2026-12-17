@@ -1,8 +1,8 @@
 {
   "format": 1,
   "baseCommit": "6b83b06212101c238ec28076a2ba7ae819f483f2",
-  "observedSource": "bad6ade968b7880814649a021d7bd6e4e6ff47da",
-  "classification": "P08-pre-merge source-only projection; exact executor-reconciled brownfield notice and native/package candidate; NOT independently reviewed or approved for integration",
+  "observedSource": "2934d36751a3ee07cae84098a88fe6f02950aedc",
+  "classification": "P08-pre-merge source-only projection; exact executor-reconciled notice repair and test correction; NOT independently reviewed or approved for integration",
   "allowed": [
     {
       "path": ".agentrules",
@@ -1018,7 +1018,7 @@
       "after": {
         "mode": "100644",
         "type": "blob",
-        "sha": "aaafdcb55abe91b76e151929733fc4f3bbcda3c7"
+        "sha": "31203ef86b438eeb5e4768443f16138739be436a"
       }
     },
     {
