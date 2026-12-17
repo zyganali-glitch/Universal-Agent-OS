@@ -12,7 +12,7 @@ def test_development_plan_isolation(root_dir):
 
 def test_private_source_marker_inventory(root_dir):
     """Development-only assertion: exact private filenames and plan title exist."""
-    from test_product_baseline import development_markers, assert_no_development_content
+    from tests.test_product_baseline import development_markers, assert_no_development_content
 
     plan = root_dir / "plans" / "PLAN_20261011_UAOS_ADAPTIVE_GOVERNANCE_EVOLUTION.md"
     status = root_dir / "plans" / "UAOS_EVOLUTION_STATUS.md"

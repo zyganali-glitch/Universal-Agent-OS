@@ -37,6 +37,8 @@ function fixture(t, locale = 'en') {
       }
     }
   }
+  // The sentinel represents a completed installation, including the exact product notices.
+  for (const name of ['LICENSE', 'LICENSING.md']) write(name, fs.readFileSync(path.join(source, name)));
   fs.writeFileSync(path.join(source, 'init-agent-os.sh'), 'printf "%s\\n" "$@" > invocation.txt\n');
   fs.writeFileSync(path.join(source, 'init-agent-os.ps1'), "Set-Content -Path invocation.txt -Value invoked\n");
   function run(args, cwd = target) {
@@ -101,11 +103,11 @@ for (const locale of ['en', 'tr']) {
     for (const args of [['verify'], ['verify', '--target'], ['verify', '--target', f.target]]) {
       const r = f.run(args);
       assert.equal(r.code, 0, r.text);
-      assert.match(r.text, /11 passed, 0 failed/);
+      assert.match(r.text, /12 passed, 0 failed/);
     }
     const r = f.run(['verify', '--target', f.target], f.root);
     assert.equal(r.code, 0, r.text);
-    assert.match(r.text, /11 passed, 0 failed/);
+    assert.match(r.text, /12 passed, 0 failed/);
     assert.match(f.run(['status']).text, /All 11 required surfaces/);
     const p = f.run(['verify', '--package']);
     assert.equal(p.code, 1, p.text);
