@@ -82,3 +82,5 @@ Handoff diagnostics: duplicate test IDs return `REVIEW_REQUIRED` with `DUPLICATE
 Reconciliation returns REVIEW_REQUIRED / INVALID_RECEIPT_SHAPE for rehashed malformed declarations; independent QA and live source evidence remain unverified.
 
 Source SHA in auditor context is declared, not authenticated. Keep exact native function/module/CLI test coverage distinct and never infer a full integration PASS.
+
+Bash, PowerShell and VS Code preserve owner license bytes; native full payload, matching-version CLI notice checks and actual package/license inventories are distinct evidence. Reduced or older target checks report NOTICE_NOT_VERIFIED.

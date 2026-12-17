@@ -52,6 +52,8 @@ test('PowerShell full-source TR brownfield install verifies contract, localizes 
   const { dir, ws } = makeFixture(t);
   fs.writeFileSync(path.join(ws, 'README.md'), 'kullanici benioku\n');
   fs.writeFileSync(path.join(ws, 'AGENTS.md'), 'eski ajan kurallari\n');
+  fs.writeFileSync(path.join(ws,'LICENSE'),Buffer.from([0,255,11]));
+  fs.writeFileSync(path.join(ws,'LICENSING.md'),'owner terms');
   fs.mkdirSync(path.join(ws, 'plans'));
   fs.writeFileSync(path.join(ws, 'plans', 'custom.md'), '# custom plan\n');
 
@@ -66,6 +68,9 @@ test('PowerShell full-source TR brownfield install verifies contract, localizes 
   assert.ok(fs.existsSync(path.join(ws, 'init-agent-os.ps1')));
   assert.ok(fs.existsSync(path.join(ws, 'init-agent-os.sh')));
   assert.equal(fs.existsSync(path.join(ws, 'plans', 'PLAN_20261011_UAOS_ADAPTIVE_GOVERNANCE_EVOLUTION.md')), false);
+  assert.deepEqual(fs.readFileSync(path.join(ws,'LICENSE')),Buffer.from([0,255,11]));
+  assert.equal(fs.readFileSync(path.join(ws,'LICENSING.md'),'utf8'),'owner terms');
+  for (const name of ['LICENSE','LICENSING.md']) assert.deepEqual(fs.readFileSync(path.join(ws,'AGENT_OS_'+name)),fs.readFileSync(path.join(repo,name)));
   const nextSteps = fs.readFileSync(path.join(ws, 'NEXT_STEPS.md'), 'utf8');
   assert.match(nextSteps, /Universal Agent OS zorunlu kurulum yapisi bu klasorde dogrulandi/);
   assert.match(nextSteps, /Legacy\/Brownfield mod aktif/);

@@ -1,6 +1,6 @@
 const path = require('path');
 const { execFileSync } = require('child_process');
-const { sourceEntries, installedEntries, payloadProblems } = require('./payload');
+const { sourceEntries, installedEntries, payloadProblems, licenseNoticeProblems } = require('./payload');
 
 function parseOptions(args) {
   let locale;
@@ -63,7 +63,8 @@ module.exports = function(args) {
       execFileSync('bash', [path.join(__dirname, '..', 'init-agent-os.sh'), '.', locale, ...(legacy ? ['--legacy'] : []), ...(preview ? ['--preview'] : [])], { stdio: 'inherit' });
     }
     if (preview) return; // A preflight result is not an installed-workspace result.
-    const remaining = payloadProblems(process.cwd(), installedEntries(locale));
+    const remaining = [...payloadProblems(process.cwd(), installedEntries(locale)),
+      ...licenseNoticeProblems(process.cwd(), source)];
     if (remaining.length) throw new Error(`Installer exited successfully but required workspace surfaces are incomplete; earlier changes may remain:\n${remaining.join('\n')}`);
     console.log("Initialization complete!");
   } catch (err) {

@@ -39,7 +39,8 @@ test('upgrade from historical v1.2.0 and main 1.2.2 releases preserves user arti
     fs.mkdirSync(outDir, { recursive: true });
     const tarPath = path.join(dir, `${name}.tar`);
     run('git', ['archive', '--format=tar', `--output=${tarPath}`, ref], repo);
-    run('tar', ['-xf', tarPath, '-C', outDir], dir);
+    // Relative operands avoid GNU tar treating Windows drive letters as remote hosts.
+    run('tar', ['-xf', `${name}.tar`, '-C', name], dir);
     return outDir;
   };
   const v120 = extractRef('v1.2.0', 'src-v120');

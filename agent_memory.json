@@ -1,6 +1,7 @@
 {
   "version": "1.0",
   "collective_lessons": [
+    "Preserve owner license files in place; collision backup is not active-license preservation. Verify exact product notice bytes and never overwrite a different product-specific destination.",
     "Partial POSIX mode/mtime restore is not full metadata or atomic rollback. Require explicit opt-in, compare owner/group identities before chmod, preserve private backup payload and never treat a defined or skipped install test as PASS.",
     "Installer preflight is not installation proof; recover a selected collision backup using its SHA-256 and exclusive publication without overwriting current files.",
     "Memory recall is targeted and advisory; verify source freshness and conflicting owner declarations. A handoff records dirty/unpublished/ownership unknown and NOT_RUN instead of inventing clean state or authority.",
@@ -40,6 +41,7 @@
     "A VERIFIED declaration must not hide linked FAILED/BLOCKED evidence on the same declared current source for a completion claim; review the conflict."
   ],
   "architectural_patterns": [
+    "Cross-surface license routing: root notice names for fresh greenfield, dedicated AGENT_OS_LICENSE and AGENT_OS_LICENSING.md for brownfield unless exact root bytes already match; stage and publish without replacement.",
     "Native installer preview reuses platform preflight and stops before payload writes; collision recovery copies bytes to a new file and does not claim full rollback.",
     "Read-only session projections expose plan health, handoff and fixed required installer inventory separately from actual IDE integration or installer execution. Unknown performance is null, collision backup is not a full rollback.",
     "Adaptive receipt projection keeps origin/verdict separate, links requirement/task/test/docs/target, compares explicit source/tree/runner/dependency/fixture fingerprints and omits arbitrary log/locator text.",

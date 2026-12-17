@@ -80,3 +80,5 @@ Preserve unique test IDs and visible missing evidence in agent handoffs; never i
 Keep receipt reconciliation conservative: malformed or conflicting declarations require review, never execution or release permission.
 
 Keep contradictory completion evidence visible; do not silently choose the successful declaration or grant independent acceptance.
+
+Preserve the project owner's licensing choice. Do not infer consent to relicensing, overwriting a product-notice conflict, or restoring an old backup in place; recover to a separate location.

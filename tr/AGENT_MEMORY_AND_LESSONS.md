@@ -64,3 +64,5 @@ Boş devir test çizelgesini doğrulanmış sayma; çelişkili veya yinelenen te
 Anahtarsız receipt hash'i yeniden hesaplanabilir; hash eşitliğini geçerli beyan veya doğrulanmış kanıt sanma.
 
 VERIFIED beyanı, kapanış iddiasında aynı beyan edilen güncel kaynağa bağlı FAILED/BLOCKED kanıtını gizlememeli; çelişkiyi incele.
+
+Çakışma yedekleri etkin kullanıcı lisansını korumaz. Farklı kullanıcı veya ürüne özgü lisans belgesini değiştirme; tam UAOS bildirim baytlarını karşılaştır.

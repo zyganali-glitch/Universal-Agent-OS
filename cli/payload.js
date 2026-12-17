@@ -1,3 +1,5 @@
+const fs = require('fs');
+const path = require('path');
 const { inspectSurface } = require('./surfaces');
 
 // Fixed runtime source contract. This is structural, not a content signature.
@@ -44,7 +46,7 @@ function installedEntries(locale) {
     // README may be preserved or renamed by the brownfield installer.
     ...localeEntries(locale).filter(file => file !== 'README.md').map(file => [file, 'file']),
     ...sharedDirectories.map(dir => [dir, 'directory']),
-    ...sharedFiles.map(file => [file, 'file']),
+    ...sharedFiles.filter(file => file !== 'LICENSE' && file !== 'LICENSING.md').map(file => [file, 'file']),
     ['plans', 'directory'], ['plans/completed', 'directory']
   ];
 }
@@ -56,4 +58,19 @@ function payloadProblems(root, entries) {
   });
 }
 
-module.exports = { sourceEntries, installedEntries, payloadProblems };
+// Verify the actual product notice, not just an unrelated owner license path.
+function licenseNoticeProblems(root, source) {
+  return [['LICENSE', 'AGENT_OS_LICENSE'], ['LICENSING.md', 'AGENT_OS_LICENSING.md']].flatMap(([name, alternate]) => {
+    try {
+      if (inspectSurface(source, name)) return [name + ': SOURCE_NOTICE_UNAVAILABLE'];
+      const bytes = fs.readFileSync(path.join(source, name));
+      const found = [name, alternate].some(candidate => !inspectSurface(root, candidate) &&
+        bytes.equals(fs.readFileSync(path.join(root, candidate))));
+      return found ? [] : [name + ': PRODUCT_NOTICE_MISSING_OR_DIFFERENT'];
+    } catch (error) {
+      return [name + ': NOTICE_UNAVAILABLE (' + (error.code || 'I/O error') + ')'];
+    }
+  });
+}
+
+module.exports = { sourceEntries, installedEntries, payloadProblems, licenseNoticeProblems };

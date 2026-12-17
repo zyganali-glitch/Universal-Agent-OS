@@ -79,3 +79,5 @@ Handoff validation rejects duplicate test identities and preserves open-evidence
 Reconciliation validates consumed receipt structure, unique task identities and conservative state recommendations separately from digest comparison.
 
 Adaptive auditor and receipt projection both flag same-source linked FAILED/BLOCKED evidence for PASS or SELFTEST_PASS_AWAITING_QA; this remains read-only/advisory.
+
+Route product notices separately in brownfield workspaces; reuse exact root or dedicated notice bytes and publish new notices without replacement. Reject conflicting dedicated destinations during preflight.

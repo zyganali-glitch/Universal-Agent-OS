@@ -82,3 +82,5 @@ Devir teşhisi: yinelenen test kimlikleri `DUPLICATE_TEST_ID` ile `REVIEW_REQUIR
 Uzlaştırma, yeniden hash'lenmiş bozuk beyanlarda REVIEW_REQUIRED / INVALID_RECEIPT_SHAPE döndürür; bağımsız QA ve canlı kaynak kanıtı doğrulanmamış kalır.
 
 Auditor context içindeki kaynak SHA'sı beyandır, doğrulanmış kimlik değildir. Kesin native fonksiyon/modül/CLI test kapsamlarını ayır, tam entegrasyon PASS'ı çıkarma.
+
+Bash, PowerShell ve VS Code kullanıcı lisansı baytlarını korur; native tam payload, aynı sürüm CLI bildirim denetimi ve gerçek paket/lisans envanteri ayrı kanıttır. Azaltılmış veya eski hedef denetimleri NOTICE_NOT_VERIFIED bildirir.

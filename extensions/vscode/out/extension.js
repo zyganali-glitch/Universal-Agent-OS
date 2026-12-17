@@ -233,12 +233,14 @@ function ensureDirectoryForFile(filePath) {
     }
 }
 // Stage each file beside its destination; a failed copy never publishes partial bytes.
-function copyFileSafely(rootPath, src, dest, backup = false) {
+function copyFileSafely(rootPath, src, dest, backup = false, noReplace = false) {
     assertDestination(rootPath, dest, false);
     const previous = fs.lstatSync(dest, { throwIfNoEntry: false });
     if (previous) {
         if (backup)
             throw new Error(`Backup already exists: ${dest}`);
+        if (noReplace)
+            throw new Error('Product license destination already exists: ' + dest);
         fs.accessSync(dest, fs.constants.W_OK);
     }
     const stage = fs.mkdtempSync(path.join(path.dirname(dest), '.agentos-stage-'));
@@ -251,7 +253,10 @@ function copyFileSafely(rootPath, src, dest, backup = false) {
         if (backup && fs.lstatSync(dest, { throwIfNoEntry: false })) {
             throw new Error(`Backup already exists: ${dest}`);
         }
-        fs.renameSync(stagedFile, dest);
+        if (noReplace)
+            fs.linkSync(stagedFile, dest);
+        else
+            fs.renameSync(stagedFile, dest);
     }
     finally {
         fs.rmSync(stage, { recursive: true, force: true });
@@ -278,6 +283,31 @@ function resolveCollisionDestination(rootPath, dest, isLegacy) {
         return path.join(rootPath, 'AGENT_OS_README.md');
     }
     return dest;
+}
+// Owner license documents are never replacement targets. Reuse exact notices only.
+function licenseAlternate(name) {
+    return name === 'LICENSE' ? 'AGENT_OS_LICENSE' : 'AGENT_OS_LICENSING.md';
+}
+function licenseNoticeDestination(rootPath, src, dest, isLegacy) {
+    assertDestination(rootPath, dest, false);
+    const present = fs.lstatSync(dest, { throwIfNoEntry: false });
+    const bytes = fs.readFileSync(src);
+    if (present && bytes.equals(fs.readFileSync(dest)))
+        return dest;
+    if (present || isLegacy)
+        dest = path.join(rootPath, licenseAlternate(path.basename(dest)));
+    assertDestination(rootPath, dest, false);
+    if (fs.lstatSync(dest, { throwIfNoEntry: false }) && !bytes.equals(fs.readFileSync(dest))) {
+        throw new Error('Product license destination contains different bytes: ' + dest);
+    }
+    return dest;
+}
+function licenseNoticeProblems(source, target) {
+    return ['LICENSE', 'LICENSING.md'].flatMap(name => {
+        const bytes = fs.readFileSync(path.join(source, name));
+        const found = [name, licenseAlternate(name)].some(candidate => !inspectSurface(target, candidate) && bytes.equals(fs.readFileSync(path.join(target, candidate))));
+        return found ? [] : ['Installed product license notice missing or different: ' + name];
+    });
 }
 // Reject links and file/directory conflicts on every write path, including ancestors.
 function assertDestination(rootPath, dest, directory) {
@@ -311,6 +341,14 @@ function copyRecursiveSync(src, dest, rootPath, isLegacy, backupRoot, preferredL
         fs.readdirSync(src).forEach((childItemName) => {
             copyRecursiveSync(path.join(src, childItemName), path.join(dest, childItemName), rootPath, isLegacy, backupRoot, preferredLocaleDir, preflight);
         });
+        return;
+    }
+    const relative = path.relative(rootPath, dest);
+    if (relative === 'LICENSE' || relative === 'LICENSING.md') {
+        const notice = licenseNoticeDestination(rootPath, src, dest, isLegacy);
+        if (!preflight && !fs.lstatSync(notice, { throwIfNoEntry: false })) {
+            copyFileSafely(rootPath, src, notice, false, true);
+        }
         return;
     }
     // A localized file wins over its shared counterpart without a second write.
@@ -382,7 +420,8 @@ function validatePayloadMapping(tempDir, rootPath, locale) {
         throw new Error('Source locale requires an ordinary AGENTS.md.');
     }
     const reserved = new Set(['plans', '.git', 'node_modules', 'extensions', 'tests', '.agentos-backups',
-        'next_steps.md', 'tech_debt_and_security.md', 'agent_os_readme.md']);
+        'next_steps.md', 'tech_debt_and_security.md', 'agent_os_readme.md',
+        'license', 'licensing.md', 'agent_os_license', 'agent_os_licensing.md']);
     const mapped = new Map();
     const walk = (entry, relative, localized, expected) => {
         const actual = kind(entry);
@@ -452,7 +491,8 @@ function runtimePayloadContract(source, target, locale, isLegacy) {
     // Fix the README destination before copying; an owner README may be preserved.
     const readme = path.relative(target, resolveCollisionDestination(target, path.join(target, 'README.md'), isLegacy));
     const installed = [...localeFiles.map((name) => [name === 'README.md' ? readme : name, 'file']),
-        ...shared, ['plans', 'directory'], ['plans/completed', 'directory']];
+        ...shared.filter(([name]) => name !== 'LICENSE' && name !== 'LICENSING.md'),
+        ['plans', 'directory'], ['plans/completed', 'directory']];
     return { fullPayload, installed };
 }
 function installAgentOSPayload(tempDir, rootPath, locale, isLegacy, snapshot, report) {
@@ -481,7 +521,12 @@ function installAgentOSPayload(tempDir, rootPath, locale, isLegacy, snapshot, re
     }
     // Probe only when a new generated note needs non-replacing publication.
     const noteMissing = (name) => !fs.lstatSync(path.join(rootPath, name), { throwIfNoEntry: false });
-    if (noteMissing('NEXT_STEPS.md') || (isLegacy && noteMissing('TECH_DEBT_AND_SECURITY.md'))) {
+    const noticeMissing = ['LICENSE', 'LICENSING.md'].some(name => {
+        const src = path.join(tempDir, name);
+        return SHARED_FILES.includes(name) && !!fs.lstatSync(src, { throwIfNoEntry: false }) &&
+            !fs.lstatSync(licenseNoticeDestination(rootPath, src, path.join(rootPath, name), isLegacy), { throwIfNoEntry: false });
+    });
+    if (noticeMissing || noteMissing('NEXT_STEPS.md') || (isLegacy && noteMissing('TECH_DEBT_AND_SECURITY.md'))) {
         try {
             const stage = fs.mkdtempSync(path.join(rootPath, '.agentos-stage-'));
             try {
@@ -517,6 +562,7 @@ function installAgentOSPayload(tempDir, rootPath, locale, isLegacy, snapshot, re
                 const problem = inspectSurface(rootPath, name, kind);
                 return problem ? [`${name}: ${problem}`] : [];
             });
+            remaining.push(...licenseNoticeProblems(tempDir, rootPath));
             if (remaining.length)
                 throw new Error(`Required installed workspace structure is incomplete or invalid: ${remaining.join('; ')}`);
         }

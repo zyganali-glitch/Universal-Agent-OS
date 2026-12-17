@@ -132,6 +132,17 @@ if [[ "$LOCALE" != "en" && "$LOCALE" != "tr" ]]; then
     exit 1
 fi
 
+# Normalize native Windows drive paths only on Git Bash/MSYS/Cygwin.
+case "$OSTYPE" in
+    msys*|cygwin*)
+        case "$TARGET_DIR" in
+            [A-Za-z]:[\\/]*)
+                TARGET_DIR="$(cygpath -u -- "$TARGET_DIR")" || exit 1
+                ;;
+        esac
+        ;;
+esac
+
 # Prefix relative paths, including a literal directory named '-', so cd
 # cannot reinterpret the argument as a directory-stack operation.
 if [[ "$TARGET_DIR" != /* ]]; then TARGET_DIR="./$TARGET_DIR"; fi
@@ -407,11 +418,73 @@ backup_collision() {
     fi
 }
 
+# Owner license documents are never replacement targets, even in legacy mode.
+license_destination() {
+    local src="$1" dest="$2" relative="${2#"$TARGET_DIR"/}" alt
+    case "$relative" in
+        LICENSE) alt="$TARGET_DIR/AGENT_OS_LICENSE" ;;
+        LICENSING.md) alt="$TARGET_DIR/AGENT_OS_LICENSING.md" ;;
+        *) return 1 ;;
+    esac
+    assert_destination "$dest" file
+    if [ -f "$dest" ] && cmp -s -- "$src" "$dest"; then
+        printf '%s/' "$dest"; return
+    fi
+    if [ -e "$dest" ] || [ "$LEGACY_MODE" -eq 1 ]; then dest="$alt"; fi
+    assert_destination "$dest" file
+    if [ -e "$dest" ] && ! cmp -s -- "$src" "$dest"; then
+        echo "ERROR: Product license destination contains different bytes: $dest" >&2
+        exit 1
+    fi
+    printf '%s/' "$dest"
+}
+
+license_publication_needed() {
+    local name dest
+    for name in LICENSE LICENSING.md; do
+        [ -f "$SOURCE_DIR/$name" ] || continue
+        dest="$(license_destination "$SOURCE_DIR/$name" "$TARGET_DIR/$name")" || return 2
+        if [ ! -e "${dest%/}" ]; then return 0; fi
+    done
+    return 1
+}
+
+copy_license_notice() {
+    local src="$1" dest="$2" final action
+    final="$(license_destination "$src" "$dest")" || exit 1
+    final="${final%/}"
+    if [ -e "$final" ]; then
+        if [ "$PREFLIGHT_ONLY" -eq 1 ] && [ "$PREVIEW_ONLY" -eq 1 ]; then
+            printf 'PREVIEW PRESERVE %q\n' "${final#"$TARGET_DIR"/}"
+        fi
+        return
+    fi
+    if [ "$PREFLIGHT_ONLY" -eq 1 ]; then
+        if [ "$PREVIEW_ONLY" -eq 1 ]; then printf 'PREVIEW CREATE %q\n' "${final#"$TARGET_DIR"/}"; fi
+        return
+    fi
+    # Stage full notice bytes and publish without replacing any existing entry.
+    create_generated_file "$final" < "$src"
+}
+
+check_license_notice() {
+    local name="$1" alt="$2" candidate
+    for candidate in "$name" "$alt"; do
+        if inspect_contract_path "$TARGET_DIR" "$candidate" file &&
+           cmp -s -- "$SOURCE_DIR/$name" "$TARGET_DIR/$candidate"; then return 0; fi
+    done
+    echo "ERROR: Installed product license notice missing or different: $name" >&2
+    exit 1
+}
+
 copy_file() {
     local src="$1"
     local dest="$2"
     local final_dest
     local relative="${dest#"$TARGET_DIR"/}"
+    case "$relative" in
+        LICENSE|LICENSING.md) copy_license_notice "$src" "$dest"; return ;;
+    esac
     # A localized file wins over its shared counterpart without a second write.
     if [[ "$src" != "$OS_SOURCE/"* ]] && [ -f "$OS_SOURCE/$relative" ]; then
         return
@@ -460,7 +533,7 @@ is_reserved_locale_root() (
     LC_ALL=C
     shopt -s nocasematch
     case "$1" in
-        plans|.git|node_modules|extensions|tests|.agentos-backups|NEXT_STEPS.md|TECH_DEBT_AND_SECURITY.md|AGENT_OS_README.md) return 0 ;;
+        plans|.git|node_modules|extensions|tests|.agentos-backups|NEXT_STEPS.md|TECH_DEBT_AND_SECURITY.md|AGENT_OS_README.md|LICENSE|LICENSING.md|AGENT_OS_LICENSE|AGENT_OS_LICENSING.md) return 0 ;;
         *) return 1 ;;
     esac
 )
@@ -616,7 +689,12 @@ check_installed_contract() {
         contract_entry "$TARGET_DIR" "$relative" file
     done
     for relative in "${SHARED_DIRECTORIES[@]}" plans plans/completed; do contract_entry "$TARGET_DIR" "$relative" directory; done
-    for relative in "${REQUIRED_SHARED_FILES[@]}" "${COPIED_BOOTSTRAPS[@]}"; do contract_entry "$TARGET_DIR" "$relative" file; done
+    for relative in "${REQUIRED_SHARED_FILES[@]}" "${COPIED_BOOTSTRAPS[@]}"; do
+        case "$relative" in LICENSE|LICENSING.md) continue ;; esac
+        contract_entry "$TARGET_DIR" "$relative" file
+    done
+    check_license_notice LICENSE AGENT_OS_LICENSE
+    check_license_notice LICENSING.md AGENT_OS_LICENSING.md
     if [ "${#CONTRACT_PROBLEMS[@]}" -ne 0 ]; then
         echo "ERROR: Required installed workspace structure is incomplete or invalid." >&2
         printf '  %s\n' "${CONTRACT_PROBLEMS[@]}" >&2
@@ -656,7 +734,11 @@ fi
 # Do not create a real note, backup, or payload until the probe succeeds.
 preflight_generated_notes() (
     local next="$TARGET_DIR/NEXT_STEPS.md" debt="$TARGET_DIR/TECH_DEBT_AND_SECURITY.md" stage
-    if { [ -e "$next" ] || [ -L "$next" ]; } &&
+    local license_probe=0
+    if license_publication_needed; then license_probe=1; else
+        if [ "$?" -ne 1 ]; then exit 1; fi
+    fi
+    if [ "$license_probe" -eq 0 ] && { [ -e "$next" ] || [ -L "$next" ]; } &&
        { [ "$LEGACY_MODE" -ne 1 ] || [ -e "$debt" ] || [ -L "$debt" ]; }; then
         exit 0
     fi
@@ -670,7 +752,7 @@ preflight_generated_notes() (
 )
 
 if ! preflight_generated_notes; then
-    echo "ERROR: Generated-note hard-link preflight failed; no payload or collision backup was written." >&2
+    echo "ERROR: Generated-note hard-link preflight failed; no payload or collision backup was written (also required for new license notices)." >&2
     exit 1
 fi
 

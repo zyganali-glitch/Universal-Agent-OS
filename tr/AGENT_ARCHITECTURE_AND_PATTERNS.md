@@ -79,3 +79,5 @@ Devir doğrulaması yinelenen test kimliklerini reddeder ve boş test çizelgele
 Uzlaştırma, kullanılan receipt yapısını, benzersiz görev kimliklerini ve ihtiyatlı durum önerilerini hash karşılaştırmasından ayrı doğrular.
 
 Adaptive auditor ve receipt projeksiyonu, PASS veya SELFTEST_PASS_AWAITING_QA için aynı kaynağa bağlı FAILED/BLOCKED kanıtını işaretler; salt-okunur/danışma amaçlı kalır.
+
+Brownfield çalışma alanında ürün bildirimlerini ayrı yönlendir; tam eşleşen kök veya ayrılmış bildirim baytlarını yeniden kullan ve yeni bildirimi üzerine yazmadan yayımla. Çakışan ayrılmış hedefi ön kontrolde reddet.

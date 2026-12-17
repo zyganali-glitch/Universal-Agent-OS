@@ -80,3 +80,5 @@ Ajan devirlerinde benzersiz test kimliklerini ve görünür eksik kanıtı koru;
 Receipt uzlaştırmasını ihtiyatlı tut: bozuk veya çelişkili beyanlar inceleme gerektirir, icra veya yayın izni vermez.
 
 Çelişkili kapanış kanıtını görünür tut; başarılı beyanı sessizce seçme veya bağımsız kabul verme.
+
+Proje sahibinin lisans seçimini koru. Yeniden lisanslama, çakışan ürün bildiriminin üzerine yazma veya eski yedeği yerinde geri yükleme rızası çıkarma; ayrı konuma kurtar.

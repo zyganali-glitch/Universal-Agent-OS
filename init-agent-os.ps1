@@ -63,7 +63,8 @@ $RequiredSharedFiles = @(
 )
 $ReservedLocaleRoots = @(
     "plans", ".git", "node_modules", "extensions", "tests", ".agentos-backups",
-    "next_steps.md", "tech_debt_and_security.md", "agent_os_readme.md"
+    "next_steps.md", "tech_debt_and_security.md", "agent_os_readme.md",
+    "license", "licensing.md", "agent_os_license", "agent_os_licensing.md"
 )
 $script:FullPayload = $false
 $script:CopiedBootstraps = @()
@@ -488,12 +489,33 @@ function Assert-AgentOsDestination {
 }
 
 # Stage file copy beside destination before replacing; failed writes never truncate existing files.
+function Test-AgentOsNoticeBytes {
+    param([string]$Source, [string]$Destination)
+    return ((Get-FileHash -LiteralPath $Source -Algorithm SHA256).Hash -eq (Get-FileHash -LiteralPath $Destination -Algorithm SHA256).Hash)
+}
+
+function Get-AgentOsLicenseDestination {
+    param([string]$RootPath, [string]$Source, [string]$Destination, [bool]$IsLegacy)
+    $relative = (Get-AgentOsRelativePath -RootPath $RootPath -Destination $Destination).Replace("\", "/")
+    $alternate = if ($relative -eq "LICENSE") { "AGENT_OS_LICENSE" } else { "AGENT_OS_LICENSING.md" }
+    Assert-AgentOsDestination -RootPath $RootPath -Destination $Destination -Directory $false
+    $existing = Get-AgentOsEntry -Path $Destination
+    if ($existing -and (Test-AgentOsNoticeBytes -Source $Source -Destination $Destination)) { return $Destination }
+    if ($existing -or $IsLegacy) { $Destination = Join-Path $RootPath $alternate }
+    Assert-AgentOsDestination -RootPath $RootPath -Destination $Destination -Directory $false
+    if ((Get-AgentOsEntry -Path $Destination) -and -not (Test-AgentOsNoticeBytes -Source $Source -Destination $Destination)) {
+        throw "Product license destination contains different bytes: $Destination"
+    }
+    return $Destination
+}
+
 function Copy-AgentOsFileStaged {
-    param([string]$RootPath, [string]$Source, [string]$Destination, [bool]$Backup = $false)
+    param([string]$RootPath, [string]$Source, [string]$Destination, [bool]$Backup = $false, [bool]$NoReplace = $false)
 
     Assert-AgentOsDestination -RootPath $RootPath -Destination $Destination -Directory $false
     $existing = Get-AgentOsEntry -Path $Destination
     if ($Backup -and $existing) { throw "Backup already exists: $Destination" }
+    if ($NoReplace -and $existing) { throw "Product license destination already exists: $Destination" }
     if ($existing -and ($existing.Attributes -band [System.IO.FileAttributes]::ReadOnly)) {
         throw "Destination is read-only: $Destination"
     }
@@ -576,6 +598,23 @@ function Copy-AgentOsItem {
         return
     }
 
+    $noticeRelative = (Get-AgentOsRelativePath -RootPath $RootPath -Destination $Destination).Replace("\", "/")
+    if ($noticeRelative -eq "LICENSE" -or $noticeRelative -eq "LICENSING.md") {
+        $noticeDest = Get-AgentOsLicenseDestination -RootPath $RootPath -Source $Source -Destination $Destination -IsLegacy $IsLegacy
+        $present = Get-AgentOsEntry -Path $noticeDest
+        if ($Preflight) {
+            if ($Preview) {
+                $action = if ($present) { "PRESERVE" } else { "CREATE" }
+                Write-Host ("PREVIEW {0} {1}" -f $action, (ConvertTo-Json -InputObject (Get-AgentOsRelativePath -RootPath $RootPath -Destination $noticeDest) -Compress))
+            }
+            return
+        }
+        if (-not $present) {
+            Copy-AgentOsFileStaged -RootPath $RootPath -Source $Source -Destination $noticeDest -NoReplace $true
+        }
+        return
+    }
+
     if ($PreferredLocaleDir) {
         $relative = Get-AgentOsRelativePath -RootPath $RootPath -Destination $Destination
         if (Test-Path -LiteralPath (Join-Path $PreferredLocaleDir $relative) -PathType Leaf) {
@@ -616,7 +655,21 @@ function Test-AgentOsInstalledContract {
     }
     $checks += ,@($workflow, "file")
     foreach ($d in $SharedDirectories) { $checks += ,@($d, "directory") }
-    foreach ($f in $RequiredSharedFiles) { $checks += ,@($f, "file") }
+    foreach ($f in $RequiredSharedFiles) {
+        if ($f -eq "LICENSE" -or $f -eq "LICENSING.md") { continue }
+        $checks += ,@($f, "file")
+    }
+    foreach ($name in @("LICENSE", "LICENSING.md")) {
+        $alternate = if ($name -eq "LICENSE") { "AGENT_OS_LICENSE" } else { "AGENT_OS_LICENSING.md" }
+        $found = $false
+        foreach ($candidate in @($name, $alternate)) {
+            if (-not (Test-AgentOsSurface -RootPath $RootPath -RelativePath $candidate -Kind "file") -and
+                (Test-AgentOsNoticeBytes -Source (Join-Path $SourceDir $name) -Destination (Join-Path $RootPath $candidate))) {
+                $found = $true; break
+            }
+        }
+        if (-not $found) { throw "Installed product license notice missing or different: $name" }
+    }
     foreach ($b in $script:CopiedBootstraps) { $checks += ,@($b, "file") }
     $checks += ,@("plans", "directory")
     $checks += ,@("plans/completed", "directory")

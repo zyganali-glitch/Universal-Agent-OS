@@ -1,7 +1,7 @@
 const fs = require('fs');
 const path = require('path');
 const { inspectSurface, inspectContinue } = require('./surfaces');
-const { sourceEntries } = require('./payload');
+const { sourceEntries, licenseNoticeProblems } = require('./payload');
 
 module.exports = function(args) {
   console.log('\n🔍 Universal Agent OS — Governance Gate Verification\n');
@@ -267,6 +267,19 @@ module.exports = function(args) {
     }
     check('plans', 'Plans directory', 'directory');
     check('plans/completed', 'Plans completed directory', 'directory');
+    // Preserve the historical 11-surface gate for reduced/older workspaces.
+    // For a recognizable same-version full installation, verify current product notice bytes.
+    const source = path.join(__dirname, '..');
+    if (['VERSION', 'agent_memory.json', 'docs/INSTALLATION_MANIFEST.md'].every(name => !inspectSurface(root, name))) {
+      try {
+        if (!inspectSurface(source, 'VERSION') &&
+            fs.readFileSync(path.join(root, 'VERSION')).equals(fs.readFileSync(path.join(source, 'VERSION')))) {
+          const problems = licenseNoticeProblems(root, source);
+          if (problems.length) problems.forEach(problem => fail('Installed UAOS license notice', problem));
+          else { console.log('  ✅ Installed UAOS license notices match source bytes'); passed++; }
+        } else console.log('  NOTICE_NOT_VERIFIED: target and verifier versions differ or source is unavailable.');
+      } catch (error) { fail('Installed UAOS license notice', 'UNAVAILABLE: ' + (error.code || 'I/O error')); }
+    } else console.log('  NOTICE_NOT_VERIFIED: reduced or older structural target.');
   }
 
   console.log('\n' + '='.repeat(60));

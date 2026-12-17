@@ -149,6 +149,8 @@ def test_complete_source_structural_verdict_and_bootstrap_copy(tmp_path, locale,
         installed = relative.removeprefix(locale + '/')
         if legacy and installed == 'README.md':
             installed = 'AGENT_OS_README.md'
+        if legacy and installed in ('LICENSE', 'LICENSING.md'):
+            installed = 'AGENT_OS_' + installed
         if kind == 'directory':
             assert (dest / installed).is_dir()
         else:

@@ -49,6 +49,18 @@ test('cross-platform brownfield init, offline packed npm upgrade and format-1 sn
   fs.writeFileSync(path.join(root, 'README.md'), 'user documentation\n');
   fs.writeFileSync(path.join(root, 'plans', 'custom.md'), '# user nonstandard plan\n');
   fs.writeFileSync(path.join(root, 'src', 'app.bin'), Buffer.from([0, 255, 10]));
+  const ownerLicense = Buffer.from([0,255,19]), ownerTerms = Buffer.from('owner license terms\n');
+  fs.writeFileSync(path.join(root,'LICENSE'),ownerLicense); fs.writeFileSync(path.join(root,'LICENSING.md'),ownerTerms);
+  function assertNotices(source) {
+    assert.deepEqual(fs.readFileSync(path.join(root,'LICENSE')),ownerLicense);
+    assert.deepEqual(fs.readFileSync(path.join(root,'LICENSING.md')),ownerTerms);
+    for (const name of ['LICENSE','LICENSING.md']) assert.deepEqual(fs.readFileSync(path.join(root,'AGENT_OS_'+name)),fs.readFileSync(path.join(source,name)));
+  }
+  fs.writeFileSync(path.join(root,'AGENT_OS_LICENSE'),'unrelated');
+  const collisionBefore=inventory(root);
+  const collision=spawnSync(process.execPath,[entry,'init','--tr','--legacy','--preview'],{cwd:root,encoding:'utf8'});
+  assert.notEqual(collision.status,0); assert.match(collision.stdout+collision.stderr,/license|notice/i);
+  assert.deepEqual(inventory(root),collisionBefore); fs.unlinkSync(path.join(root,'AGENT_OS_LICENSE'));
   const original = inventory(root);
 
   if (process.platform === 'win32') {
@@ -62,6 +74,8 @@ test('cross-platform brownfield init, offline packed npm upgrade and format-1 sn
   assert.match(output, /SNAPSHOT_CREATED/);
   assert.match(output, /Initialization complete!/);
   cli(entry, root, 'verify', '--target');
+  assertNotices(repo);
+  const noticeMtime=fs.statSync(path.join(root,'AGENT_OS_LICENSE')).mtimeMs;
   assert.deepEqual(fs.readFileSync(path.join(root, 'AGENTS.md')), fs.readFileSync(path.join(repo, 'tr', 'AGENTS.md')));
 
   const beforeSha = digest(fs.readFileSync(path.join(dir, 'before', 'manifest.json')));
@@ -89,6 +103,12 @@ test('cross-platform brownfield init, offline packed npm upgrade and format-1 sn
   assert.match(updated, /SNAPSHOT_CREATED/);
   assert.match(updated, /Initialization complete!/);
   cli(packaged, root, 'verify', '--target');
+  assertNotices(payload);
+  assert.equal(fs.statSync(path.join(root,'AGENT_OS_LICENSE')).mtimeMs,noticeMtime);
+  fs.writeFileSync(path.join(root,'AGENT_OS_LICENSE'),'changed');
+  const invalid=spawnSync(process.execPath,[packaged,'verify','--target'],{cwd:root,encoding:'utf8'});
+  assert.notEqual(invalid.status,0); assert.match(invalid.stdout+invalid.stderr,/license|notice/i);
+  fs.copyFileSync(path.join(payload,'LICENSE'),path.join(root,'AGENT_OS_LICENSE'));
   assert.deepEqual(fs.readFileSync(path.join(root, 'AGENTS.md')), fs.readFileSync(path.join(payload, 'tr', 'AGENTS.md')));
   assert.equal(fs.existsSync(path.join(root, 'plans', 'PLAN_20261011_UAOS_ADAPTIVE_GOVERNANCE_EVOLUTION.md')), false);
 

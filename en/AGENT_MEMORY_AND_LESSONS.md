@@ -64,3 +64,5 @@ Do not treat an empty handoff test ledger as verified; conflicting or repeated t
 An unkeyed receipt digest can be recomputed; never mistake digest equality for valid declarations or authenticated evidence.
 
 A VERIFIED declaration must not hide linked FAILED/BLOCKED evidence on the same declared current source for a completion claim; review the conflict.
+
+Collision backups do not preserve the active owner license. Never replace a different owner or product-specific license document; compare exact UAOS notice bytes.

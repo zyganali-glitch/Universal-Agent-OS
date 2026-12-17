@@ -40,6 +40,7 @@ function fixture(t, locale, legacy = false, full = true) {
     }
     if (legacy) {
         put(target, 'README.md', 'owner readme'); put(target, 'AGENTS.md', Buffer.from([0,255,3]));
+        put(target, 'LICENSE', Buffer.from([0,255,7])); put(target, 'LICENSING.md', 'owner terms');
     }
     const injected = Object.create(fs);
     let drop = '', dropDirectory = '', deny = '', messages = [], verdict;
@@ -88,7 +89,7 @@ for (const locale of ['en','tr']) {
         const before = snapshot(f.source); f.run(); assert.equal(f.verdict, true); assert.deepEqual(snapshot(f.source), before);
         for (const [name, kind] of inventory(locale)) {
             const relative = name.startsWith(`${locale}/`) ? name.slice(locale.length+1) : name;
-            const dest = legacy && relative === 'README.md' ? 'AGENT_OS_README.md' : relative;
+            const dest = legacy && ['README.md','LICENSE','LICENSING.md'].includes(relative) ? 'AGENT_OS_' + relative : relative;
             const actual = path.join(f.target,dest); assert.ok(kind === 'directory' ? fs.statSync(actual).isDirectory() : fs.statSync(actual).isFile());
             if (kind === 'file') assert.equal(fs.readFileSync(actual,'utf8'),name);
         }
@@ -99,6 +100,10 @@ for (const locale of ['en','tr']) {
             const [backup] = fs.readdirSync(path.join(f.target,'.agentos-backups'));
             assert.deepEqual(fs.readFileSync(path.join(f.target,'.agentos-backups',backup,'AGENTS.md')),Buffer.from([0,255,3]));
             assert.equal(fs.readFileSync(path.join(f.target,'README.md'),'utf8'),'owner readme');
+            assert.deepEqual(fs.readFileSync(path.join(f.target,'LICENSE')),Buffer.from([0,255,7]));
+            assert.equal(fs.readFileSync(path.join(f.target,'LICENSING.md'),'utf8'),'owner terms');
+            const notice = path.join(f.target,'AGENT_OS_LICENSE'), time = fs.statSync(notice).mtimeMs;
+            f.run(); assert.equal(fs.statSync(notice).mtimeMs,time); assert.deepEqual(fs.readFileSync(path.join(f.target,'LICENSE')),Buffer.from([0,255,7]));
         }
     });
     test(`${locale}: unmarked reduced copy reports reduced, not full`, t => {
@@ -138,4 +143,9 @@ test('dangling source marker cannot downgrade', { skip: process.platform==='win3
 });
 test('unavailable required source cannot downgrade', t => {
     const f=fixture(t,'en',true,false); f.deny('en/AGENT_OS_RULES.md'); f.reject(/UNAVAILABLE/);
+});
+
+test('brownfield dedicated license collision rejects before writes', t => {
+    const f=fixture(t,'en',true); put(f.target,'AGENT_OS_LICENSE','unrelated notice');
+    f.reject(/license|notice/i);
 });
