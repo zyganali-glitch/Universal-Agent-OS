@@ -1,0 +1,51 @@
+name: UAOS temporary exact development acceptance
+on:
+  push:
+    branches:
+      - 'evolution/adaptive-governance-20261212'
+    paths:
+      - '.github/workflows/uaos-dev-exact-acceptance-temporary.yml'
+permissions:
+  contents: read
+jobs:
+  exact-baseline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 'eb0739f305bb51cb6b6f54dd55ebb1d89a914264'
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Exact source and runner
+        run: |
+          git rev-parse HEAD HEAD^{tree}
+          node --version
+          npm --version
+          bash --version | head -1
+          python3 --version
+      - name: Locked extension compilation
+        working-directory: extensions/vscode
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm exec -- tsc --version
+          npm run compile
+          git diff --exit-code -- out/extension.js out/extension.js.map
+      - name: Exact native acceptance suites
+        if: always()
+        run: |
+          node --test tests/real-world-e2e-scenarios.test.cjs tests/installer-npm-upgrade-chain.test.cjs
+      - name: Source verification and offline package inventory
+        if: always()
+        run: |
+          node cli/index.js verify --package
+          npm pack --offline --ignore-scripts --json --pack-destination "$RUNNER_TEMP"
+      - name: Locked dependency license inventory (installed bytes)
+        if: always()
+        working-directory: extensions/vscode
+        run: |
+          npm ls --all --json
+          find node_modules -type f \( -iname 'license*' -o -iname 'notice*' -o -iname 'thirdpartynotice*' \) -print
+          find node_modules -type f \( -iname 'license*' -o -iname 'notice*' -o -iname 'thirdpartynotice*' \) -exec sha256sum {} +
