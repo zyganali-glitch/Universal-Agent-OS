@@ -1,51 +1,63 @@
-name: UAOS temporary exact development acceptance
+name: UAOS temporary exact repair acceptance
 on:
   push:
-    branches:
-      - 'evolution/adaptive-governance-20261212'
-    paths:
-      - '.github/workflows/uaos-dev-exact-acceptance-temporary.yml'
+    branches: ['evolution/adaptive-governance-20261212']
+    paths: ['.github/workflows/uaos-dev-exact-acceptance-temporary.yml']
 permissions:
   contents: read
 jobs:
-  exact-baseline:
+  compile-transfer:
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 'eb0739f305bb51cb6b6f54dd55ebb1d89a914264'
+          ref: 'b5964fa3bd12c43c3a2f049585c698cf46326ca4'
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Exact source and runner
-        run: |
-          git rev-parse HEAD HEAD^{tree}
-          node --version
-          npm --version
-          bash --version | head -1
-          python3 --version
-      - name: Locked extension compilation
+      - name: Locked compile and byte transfer
         working-directory: extensions/vscode
         run: |
+          git rev-parse HEAD HEAD^{tree}
           npm ci --ignore-scripts --no-audit --no-fund
           npm exec -- tsc --version
           npm run compile
-          git diff --exit-code -- out/extension.js out/extension.js.map
-      - name: Exact native acceptance suites
-        if: always()
-        run: |
-          node --test tests/real-world-e2e-scenarios.test.cjs tests/installer-npm-upgrade-chain.test.cjs
-      - name: Source verification and offline package inventory
-        if: always()
-        run: |
-          node cli/index.js verify --package
-          npm pack --offline --ignore-scripts --json --pack-destination "$RUNNER_TEMP"
-      - name: Locked dependency license inventory (installed bytes)
-        if: always()
+          node -e "const fs=require('fs'),c=require('crypto');for(const [k,p] of [['JS','out/extension.js'],['MAP','out/extension.js.map']]){const b=fs.readFileSync(p),s=b.toString('base64');console.log('UAOS_HASH '+k+' '+c.createHash('sha256').update(b).digest('hex')+' '+b.length);for(let i=0;i<s.length;i+=3000)console.log('UAOS_CHUNK '+k+' '+(i/3000)+' '+s.slice(i,i+3000));}"
+  native:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 'b5964fa3bd12c43c3a2f049585c698cf46326ca4'
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Locked compile
         working-directory: extensions/vscode
         run: |
-          npm ls --all --json
-          find node_modules -type f \( -iname 'license*' -o -iname 'notice*' -o -iname 'thirdpartynotice*' \) -print
-          find node_modules -type f \( -iname 'license*' -o -iname 'notice*' -o -iname 'thirdpartynotice*' \) -exec sha256sum {} +
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm run compile
+      - name: Native exact E2E and installer regressions
+        shell: bash
+        run: |
+          git rev-parse HEAD HEAD^{tree}
+          node --test tests/real-world-e2e-scenarios.test.cjs tests/installer-npm-upgrade-chain.test.cjs tests/cli-payload-contract.test.cjs tests/cli-structural-safety.test.cjs tests/vscode-runtime-payload-contract.test.cjs tests/vscode-installer-io-safety.test.cjs tests/vscode-installer-payload-mapping.test.cjs tests/vscode-installer-retry-safety.test.cjs tests/installer-preview.test.cjs tests/installer-upgrade-rollback.test.cjs tests/powershell-installer-parity.test.cjs
+      - name: Bash payload contract
+        if: matrix.os == 'ubuntu-latest'
+        run: |
+          python -m pip install pytest
+          python -m pytest -q tests/test_bash_payload_contract.py
+      - name: Package structural verification
+        if: always()
+        run: node cli/index.js verify --package
