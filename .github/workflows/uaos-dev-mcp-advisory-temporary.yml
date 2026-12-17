@@ -1,0 +1,94 @@
+name: UAOS bounded MCP advisory evidence
+on:
+  push:
+    branches: ['evolution/adaptive-governance-20261212']
+    paths: ['.github/workflows/uaos-dev-mcp-advisory-temporary.yml']
+permissions:
+  contents: read
+jobs:
+  advisory-evidence:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 'ba621b6189a8ef14b784ffa6b01b640dbbc13c00'
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '18.20.8'
+      - name: Locked installed backport and actual stdio boundary
+        working-directory: mcp-server
+        shell: bash
+        run: |
+          git rev-parse HEAD HEAD^{tree}
+          node --version
+          npm --version
+          before=$(sha256sum package-lock.json)
+          npm ci --ignore-scripts --engine-strict --no-audit --no-fund
+          test "$before" = "$(sha256sum package-lock.json)"
+          node <<'JS'
+          const assert = require('node:assert/strict');
+          const fs = require('node:fs');
+          const crypto = require('node:crypto');
+          const path = require('node:path');
+          const installed = JSON.parse(fs.readFileSync('node_modules/@hono/node-server/package.json','utf8'));
+          assert.equal(installed.version,'1.19.20');
+          const file = require.resolve('@hono/node-server/serve-static');
+          const body = fs.readFileSync(file,'utf8');
+          assert.ok(body.includes('allowPercentInPath'), 'installed static guard option absent');
+          assert.match(body,/\.req\.path\.includes\(["']%["']\)/);
+          assert.match(body,/\.req\.path\.replace\(\/%25\/g,\s*["']%["']\)/);
+          console.log('UAOS_INSTALLED_BACKPORT', JSON.stringify({version:installed.version,relative:path.relative(process.cwd(),file),sha256:crypto.createHash('sha256').update(body).digest('hex'),guardSourceChecks:'PASS'}));
+          JS
+          cat > "$RUNNER_TEMP/uaos-mcp-transport-guard.cjs" <<'JS'
+          const net = require('node:net');
+          const Module = require('node:module');
+          const load = Module._load;
+          net.Server.prototype.listen = function () { throw new Error('Unexpected network listener in stdio server'); };
+          Module._load = function (request, ...args) {
+            if (/serve-static|serveStatic/.test(request)) throw new Error('Unexpected static middleware in stdio server');
+            return load.call(this, request, ...args);
+          };
+          JS
+          node <<'JS'
+          const assert = require('node:assert/strict');
+          const path = require('node:path');
+          (async () => {
+            const {Client} = await import('@modelcontextprotocol/sdk/client/index.js');
+            const {StdioClientTransport} = await import('@modelcontextprotocol/sdk/client/stdio.js');
+            const client = new Client({name:'uaos-transport-evidence',version:'1.0.0'},{capabilities:{}});
+            const transport = new StdioClientTransport({command:process.execPath,args:['--require',path.join(process.env.RUNNER_TEMP,'uaos-mcp-transport-guard.cjs'),path.resolve('index.js')],stderr:'pipe'});
+            let stderr=''; transport.stderr?.on('data',b=>{stderr+=b.toString()});
+            try {
+              await client.connect(transport);
+              const result=await client.listTools();
+              assert.deepEqual(result.tools.map(t=>t.name).sort(),['agent_os_log_lesson','agent_os_read_memory','agent_os_report_debt','agent_os_report_pattern']);
+              const read=await client.callTool({name:'agent_os_read_memory',arguments:{}});
+              assert.notEqual(read.isError,true);
+              assert.ok(read.content.length);
+              JSON.parse(read.content[0].text);
+              assert.doesNotMatch(stderr,/Unexpected network listener|Unexpected static middleware/);
+              console.log('UAOS_STDIO_BOUNDARY PASS (actual client handshake/list/read; guarded net listener and CJS static imports; no memory write)');
+            } finally { await client.close(); }
+          })().catch(e=>{console.error(e);process.exitCode=1;});
+          JS
+      - name: Fresh audit report, no waiver
+        working-directory: mcp-server
+        shell: bash
+        run: |
+          set +e
+          npm audit --json > "$RUNNER_TEMP/uaos-mcp-audit.json"
+          rc=$?
+          set -e
+          echo "npm audit exit: $rc"
+          node <<'JS'
+          const assert=require('node:assert/strict');
+          const fs=require('node:fs');
+          const a=JSON.parse(fs.readFileSync(process.env.RUNNER_TEMP+'/uaos-mcp-audit.json','utf8'));
+          assert.ok(a.metadata?.vulnerabilities && a.vulnerabilities);
+          console.log('UAOS_AUDIT',JSON.stringify({counts:a.metadata.vulnerabilities,findings:Object.entries(a.vulnerabilities).map(([name,v])=>({name,severity:v.severity,range:v.range,via:v.via.map(x=>typeof x==='string'?x:{url:x.url,range:x.range,severity:x.severity})}))}));
+          assert.equal(a.metadata.vulnerabilities.high,0);
+          assert.equal(a.metadata.vulnerabilities.critical,0);
+          JS
+          test "$rc" -le 1
