@@ -82,3 +82,6 @@ Receipt uzlaştırmasını ihtiyatlı tut: bozuk veya çelişkili beyanlar incel
 Çelişkili kapanış kanıtını görünür tut; başarılı beyanı sessizce seçme veya bağımsız kabul verme.
 
 Proje sahibinin lisans seçimini koru. Yeniden lisanslama, çakışan ürün bildiriminin üzerine yazma veya eski yedeği yerinde geri yükleme rızası çıkarma; ayrı konuma kurtar.
+
+
+Hedefe ait MCP bağımlılıkları ve özel dosyaları koru; açıkça listelenen çalışma zamanı dosyaları dışında otomatik silme veya değiştirme yapma.

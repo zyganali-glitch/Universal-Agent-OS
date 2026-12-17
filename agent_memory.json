@@ -38,7 +38,8 @@
     "Bind a source projection to both exact commit identities, not only matching file content; identical trees do not imply identical commit identity.",
     "An empty handoff test ledger is open evidence, not verified; duplicate test identities require review.",
     "An unkeyed receipt digest can be recomputed; digest equality is not schema validation or authenticated evidence.",
-    "A VERIFIED declaration must not hide linked FAILED/BLOCKED evidence on the same declared current source for a completion claim; review the conflict."
+    "A VERIFIED declaration must not hide linked FAILED/BLOCKED evidence on the same declared current source for a completion claim; review the conflict.",
+    "Verify dirty-source package isolation and preserve target-managed optional dependencies."
   ],
   "architectural_patterns": [
     "Cross-surface license routing: root notice names for fresh greenfield, dedicated AGENT_OS_LICENSE and AGENT_OS_LICENSING.md for brownfield unless exact root bytes already match; stage and publish without replacement.",
@@ -82,7 +83,8 @@
     "Keep reusable native distribution regression tests independent of private development records; use optional local private-source markers and distinguish actual archive/workspace inspection from static checks.",
     "Handoff projections reject duplicate test IDs and retain OPEN_TESTS for empty test lists without granting execution authority.",
     "Reconciliation rejects malformed receipt structures and inconsistent task-state recommendations independently of the unkeyed digest; authority remains unverified.",
-    "Adaptive auditor and receipt projection both flag same-source linked FAILED/BLOCKED evidence for PASS or SELFTEST_PASS_AWAITING_QA; this remains read-only/advisory."
+    "Adaptive auditor and receipt projection both flag same-source linked FAILED/BLOCKED evidence for PASS or SELFTEST_PASS_AWAITING_QA; this remains read-only/advisory.",
+    "Explicit MCP runtime file allowlist across npm and all workspace installers."
   ],
   "technical_debt": []
 }

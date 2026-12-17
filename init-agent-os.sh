@@ -17,8 +17,17 @@ resolve_root() (
     CDPATH= cd -P -- "$1" || exit 1
     printf '%s/' "$PWD"
 )
-source_parent="${BASH_SOURCE[0]%/*}"
-if [ "$source_parent" = "${BASH_SOURCE[0]}" ]; then source_parent=.; fi
+source_entry="${BASH_SOURCE[0]}"
+# Git Bash may receive a native drive path from a Windows subprocess.
+case "$OSTYPE" in
+    msys*|cygwin*)
+        case "$source_entry" in
+            [A-Za-z]:[\\/]*) source_entry="$(cygpath -u -- "$source_entry")" || exit 1 ;;
+        esac
+        ;;
+esac
+source_parent="${source_entry%/*}"
+if [ "$source_parent" = "$source_entry" ]; then source_parent=.; fi
 if [ -z "$source_parent" ]; then source_parent=/; fi
 if [[ "$source_parent" != /* ]]; then source_parent="./$source_parent"; fi
 SOURCE_DIR="$(resolve_root "$source_parent")"
@@ -533,7 +542,7 @@ is_reserved_locale_root() (
     LC_ALL=C
     shopt -s nocasematch
     case "$1" in
-        plans|.git|node_modules|extensions|tests|.agentos-backups|NEXT_STEPS.md|TECH_DEBT_AND_SECURITY.md|AGENT_OS_README.md|LICENSE|LICENSING.md|AGENT_OS_LICENSE|AGENT_OS_LICENSING.md) return 0 ;;
+        plans|.git|node_modules|extensions|tests|mcp-server|.agentos-backups|NEXT_STEPS.md|TECH_DEBT_AND_SECURITY.md|AGENT_OS_README.md|LICENSE|LICENSING.md|AGENT_OS_LICENSE|AGENT_OS_LICENSING.md) return 0 ;;
         *) return 1 ;;
     esac
 )
@@ -584,7 +593,15 @@ copy_tree() (
     # Check the complete traversal result before processing any entries.
     listing="$(mktemp)"
     trap 'rm -f -- "$listing"' EXIT
-    find "$src" -mindepth 1 -print0 > "$listing"
+    if [ "$src" = "$SOURCE_DIR/mcp-server" ]; then
+        # Only declared runtime files; never traverse installed dependencies.
+        for item in "$src/index.js" "$src/package.json"; do
+            assert_source_kind "$item" file
+            if [ -f "$item" ]; then printf '%s\0' "$item"; fi
+        done > "$listing"
+    else
+        find "$src" -mindepth 1 -print0 > "$listing"
+    fi
     assert_destination "$dest" directory
     if [ "$PREFLIGHT_ONLY" -eq 0 ]; then mkdir -p "$dest"; fi
     while IFS= read -r -d '' item; do

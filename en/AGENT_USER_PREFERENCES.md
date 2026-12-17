@@ -82,3 +82,6 @@ Keep receipt reconciliation conservative: malformed or conflicting declarations 
 Keep contradictory completion evidence visible; do not silently choose the successful declaration or grant independent acceptance.
 
 Preserve the project owner's licensing choice. Do not infer consent to relicensing, overwriting a product-notice conflict, or restoring an old backup in place; recover to a separate location.
+
+
+Preserve target-owned MCP dependencies and custom files; no automatic removal or replacement outside explicitly enumerated runtime files.

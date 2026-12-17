@@ -66,3 +66,6 @@ An unkeyed receipt digest can be recomputed; never mistake digest equality for v
 A VERIFIED declaration must not hide linked FAILED/BLOCKED evidence on the same declared current source for a completion claim; review the conflict.
 
 Collision backups do not preserve the active owner license. Never replace a different owner or product-specific license document; compare exact UAOS notice bytes.
+
+
+Lesson: recursive optional dependency copying can leak generated artifacts; test actual dirty-source packages and preserve target-managed files.

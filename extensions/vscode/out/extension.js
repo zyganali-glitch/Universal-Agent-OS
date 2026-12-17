@@ -338,7 +338,16 @@ function copyRecursiveSync(src, dest, rootPath, isLegacy, backupRoot, preferredL
         if (!preflight && !fs.existsSync(dest)) {
             fs.mkdirSync(dest, { recursive: true });
         }
-        fs.readdirSync(src).forEach((childItemName) => {
+        const mcpRoot = path.relative(rootPath, dest) === 'mcp-server';
+        const names = mcpRoot ? ['index.js', 'package.json'] : fs.readdirSync(src);
+        names.forEach((childItemName) => {
+            if (mcpRoot) {
+                const child = fs.lstatSync(path.join(src, childItemName), { throwIfNoEntry: false });
+                if (!child)
+                    return;
+                if (!child.isFile() || child.isSymbolicLink())
+                    throw new Error('Unsafe MCP runtime file: ' + childItemName);
+            }
             copyRecursiveSync(path.join(src, childItemName), path.join(dest, childItemName), rootPath, isLegacy, backupRoot, preferredLocaleDir, preflight);
         });
         return;
@@ -419,7 +428,7 @@ function validatePayloadMapping(tempDir, rootPath, locale) {
     if (kind(localeDir) !== 'directory' || kind(path.join(localeDir, 'AGENTS.md')) !== 'file') {
         throw new Error('Source locale requires an ordinary AGENTS.md.');
     }
-    const reserved = new Set(['plans', '.git', 'node_modules', 'extensions', 'tests', '.agentos-backups',
+    const reserved = new Set(['plans', '.git', 'node_modules', 'extensions', 'tests', 'mcp-server', '.agentos-backups',
         'next_steps.md', 'tech_debt_and_security.md', 'agent_os_readme.md',
         'license', 'licensing.md', 'agent_os_license', 'agent_os_licensing.md']);
     const mapped = new Map();
@@ -439,8 +448,14 @@ function validatePayloadMapping(tempDir, rootPath, locale) {
             throw new Error(`Shared/locale payload type conflict: ${relative}`);
         mapped.set(relative, actual);
         if (actual === 'directory') {
-            for (const name of fs.readdirSync(entry))
-                walk(path.join(entry, name), path.join(relative, name), localized);
+            if (!localized && relative === 'mcp-server') {
+                for (const name of ['index.js', 'package.json'])
+                    walk(path.join(entry, name), path.join(relative, name), false, 'file');
+            }
+            else {
+                for (const name of fs.readdirSync(entry))
+                    walk(path.join(entry, name), path.join(relative, name), localized);
+            }
         }
     };
     for (const folder of SHARED_DIRECTORIES)

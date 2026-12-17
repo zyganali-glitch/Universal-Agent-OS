@@ -62,7 +62,7 @@ $RequiredSharedFiles = @(
     ".gitlab/duo/agent-os-flow.yaml", "agents/universal-agent-os.yml"
 )
 $ReservedLocaleRoots = @(
-    "plans", ".git", "node_modules", "extensions", "tests", ".agentos-backups",
+    "plans", ".git", "node_modules", "extensions", "tests", "mcp-server", ".agentos-backups",
     "next_steps.md", "tech_debt_and_security.md", "agent_os_readme.md",
     "license", "licensing.md", "agent_os_license", "agent_os_licensing.md"
 )
@@ -164,6 +164,12 @@ function Test-AgentOsPayloadMapping {
             $mapped[$norm] = $actual
         }
         if ($actual -eq "directory") {
+            if (-not $Localized -and $RelPath -ceq "mcp-server") {
+                foreach ($name in @("index.js", "package.json")) {
+                    Walk-Payload -EntryPath (Join-Path $EntryPath $name) -RelPath "$RelPath/$name" -Localized $false -ExpectedKind "file"
+                }
+                return
+            }
             foreach ($child in (Get-ChildItem -LiteralPath $EntryPath -Force)) {
                 $childRel = if ($RelPath) { "$RelPath/$($child.Name)" } else { $child.Name }
                 Walk-Payload -EntryPath $child.FullName -RelPath $childRel -Localized $Localized
@@ -585,7 +591,16 @@ function Copy-AgentOsItem {
             New-Item -Path $Destination -ItemType Directory -Force | Out-Null
         }
 
-        Get-ChildItem -LiteralPath $Source -Force | ForEach-Object {
+        $children = if ((Get-AgentOsRelativePath -RootPath $RootPath -Destination $Destination).Replace("\", "/") -ceq "mcp-server") {
+            foreach ($name in @("index.js", "package.json")) {
+                $child = Get-AgentOsEntry -Path (Join-Path $Source $name)
+                if ($child) {
+                    if ($child.PSIsContainer) { throw "Unexpected MCP runtime file type: $($child.FullName)" }
+                    $child
+                }
+            }
+        } else { Get-ChildItem -LiteralPath $Source -Force }
+        $children | ForEach-Object {
             Copy-AgentOsItem `
                 -Source $_.FullName `
                 -Destination (Join-Path $Destination $_.Name) `

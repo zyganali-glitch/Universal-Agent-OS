@@ -81,3 +81,6 @@ Reconciliation validates consumed receipt structure, unique task identities and 
 Adaptive auditor and receipt projection both flag same-source linked FAILED/BLOCKED evidence for PASS or SELFTEST_PASS_AWAITING_QA; this remains read-only/advisory.
 
 Route product notices separately in brownfield workspaces; reuse exact root or dedicated notice bytes and publish new notices without replacement. Reject conflicting dedicated destinations during preflight.
+
+
+MCP distribution boundary: the npm package and Bash, PowerShell and VS Code workspace installers transfer only `mcp-server/index.js` and `mcp-server/package.json`. The shared MCP root is not recursively copied; generated dependency trees, lock/shrinkwrap files and caches are not transferred. Locale packs cannot override this shared root. Existing target-local dependencies and user files outside these two runtime paths are preserved. No automatic dependency installation, upgrade or removal is performed. Any future reviewed lock or notice file must be explicitly included in the distribution inventory. Optional MCP dependency security, stdio compatibility and rights acceptance are separate gates.

@@ -84,3 +84,6 @@ Uzlaştırma, yeniden hash'lenmiş bozuk beyanlarda REVIEW_REQUIRED / INVALID_RE
 Auditor context içindeki kaynak SHA'sı beyandır, doğrulanmış kimlik değildir. Kesin native fonksiyon/modül/CLI test kapsamlarını ayır, tam entegrasyon PASS'ı çıkarma.
 
 Bash, PowerShell ve VS Code kullanıcı lisansı baytlarını korur; native tam payload, aynı sürüm CLI bildirim denetimi ve gerçek paket/lisans envanteri ayrı kanıttır. Azaltılmış veya eski hedef denetimleri NOTICE_NOT_VERIFIED bildirir.
+
+
+MCP isteğe bağlı ve yereldir. Gerçek arşiv incelemesi, native kurucu testleri, SDK güvenlik bulguları, subprocess uyumluluğu ve hak envanterini ayrı değerlendir; birinden diğerini çıkarma.

@@ -1,3 +1,4 @@
+// MCP shared-root presence does not authorize recursive copying; installers enumerate its runtime files.
 const fs = require('fs');
 const path = require('path');
 const { inspectSurface } = require('./surfaces');

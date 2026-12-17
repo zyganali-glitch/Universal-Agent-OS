@@ -66,3 +66,6 @@ Anahtarsız receipt hash'i yeniden hesaplanabilir; hash eşitliğini geçerli be
 VERIFIED beyanı, kapanış iddiasında aynı beyan edilen güncel kaynağa bağlı FAILED/BLOCKED kanıtını gizlememeli; çelişkiyi incele.
 
 Çakışma yedekleri etkin kullanıcı lisansını korumaz. Farklı kullanıcı veya ürüne özgü lisans belgesini değiştirme; tam UAOS bildirim baytlarını karşılaştır.
+
+
+Ders: isteğe bağlı bağımlılıkların recursive kopyalanması üretilmiş artifaktları sızdırabilir; gerçek kirli kaynak paketlerini test et ve hedefin yönettiği dosyaları koru.

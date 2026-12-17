@@ -84,3 +84,6 @@ Reconciliation returns REVIEW_REQUIRED / INVALID_RECEIPT_SHAPE for rehashed malf
 Source SHA in auditor context is declared, not authenticated. Keep exact native function/module/CLI test coverage distinct and never infer a full integration PASS.
 
 Bash, PowerShell and VS Code preserve owner license bytes; native full payload, matching-version CLI notice checks and actual package/license inventories are distinct evidence. Reduced or older target checks report NOTICE_NOT_VERIFIED.
+
+
+MCP remains optional and local. Distinguish actual archive inspection, native installer tests, SDK advisories, subprocess interoperability and rights inventory; never infer one from another.
