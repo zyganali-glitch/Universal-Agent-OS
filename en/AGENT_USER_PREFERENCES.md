@@ -85,3 +85,6 @@ Preserve the project owner's licensing choice. Do not infer consent to relicensi
 
 
 Preserve target-owned MCP dependencies and custom files; no automatic removal or replacement outside explicitly enumerated runtime files.
+
+
+Keep user-managed MCP lockfiles and installed dependencies intact during upgrades; disclose engine requirements and unresolved advisory evidence.

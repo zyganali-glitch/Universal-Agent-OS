@@ -26,6 +26,7 @@ function fixture(t) {
   put(source,'mcp-server/cache.bin','dirty cache');
   put(target,'mcp-server/node_modules/owner/dependency.bin',Buffer.from([0,255,7]));
   put(target,'mcp-server/user-config.json','owner config');
+  put(target,'mcp-server/package-lock.json','owner lock');
   put(target,'AGENTS.md','owner rules');
   return {source,target};
 }
@@ -33,6 +34,8 @@ function check(f) {
   for(const name of ['index.js','package.json']) assert.deepEqual(fs.readFileSync(path.join(f.target,'mcp-server',name)),fs.readFileSync(path.join(f.source,'mcp-server',name)));
   assert.deepEqual(fs.readFileSync(path.join(f.target,'mcp-server/node_modules/owner/dependency.bin')),Buffer.from([0,255,7]));
   assert.equal(fs.readFileSync(path.join(f.target,'mcp-server/user-config.json'),'utf8'),'owner config');
+  assert.equal(fs.readFileSync(path.join(f.target,'mcp-server/package-lock.json'),'utf8'),'owner lock');
+  assert.equal(fs.existsSync(path.join(f.target,'mcp-server/DEPENDENCY_NOTICES.json')),false);
   for(const name of ['node_modules/.package-lock.json','npm-shrinkwrap.json','cache.bin']) assert.equal(fs.existsSync(path.join(f.target,'mcp-server',name)),false,name);
   assert.deepEqual(fs.readFileSync(path.join(f.source,'mcp-server/node_modules/owner/dependency.bin')),Buffer.from([1,2,3]));
   const backups=path.join(f.target,'.agentos-backups');
@@ -64,3 +67,24 @@ for(const locale of ['en','tr']){
     check(f);
   });
 }
+
+test('optional MCP source lock and notice inventory agree without distributing dependency bytes',()=>{
+  const read=name=>JSON.parse(fs.readFileSync(path.join(repo,'mcp-server',name),'utf8'));
+  const manifest=read('package.json'),lock=read('package-lock.json'),inventory=read('DEPENDENCY_NOTICES.json');
+  assert.equal(manifest.dependencies['@modelcontextprotocol/sdk'],'1.32.2');
+  assert.deepEqual(lock.packages[''].dependencies,manifest.dependencies);
+  assert.equal(lock.packages['node_modules/@modelcontextprotocol/sdk'].version,manifest.dependencies['@modelcontextprotocol/sdk']);
+  for(const [name,version] of Object.entries(manifest.overrides)) assert.equal(lock.packages['node_modules/'+name].version,version);
+  const byPath=new Map(inventory.packages.map(p=>[p.path,p]));
+  const entries=Object.entries(lock.packages).filter(([p])=>p!=='');
+  assert.equal(byPath.size,entries.length);
+  assert.equal(inventory.packages.length,entries.length);
+  for(const [p,entry] of entries){
+    const actual=byPath.get(p);
+    assert.ok(actual,p);
+    assert.equal(actual.version,entry.version,p);
+    assert.equal(actual.integrity,entry.integrity,p);
+    assert.ok(actual.license&&actual.integrity&&actual.notices.length,p);
+    for(const n of actual.notices) assert.match(n.sha256,/^[0-9a-f]{64}$/);
+  }
+});

@@ -84,3 +84,6 @@ Brownfield çalışma alanında ürün bildirimlerini ayrı yönlendir; tam eşl
 
 
 MCP dağıtım sınırı: npm paketi ile Bash, PowerShell ve VS Code çalışma alanı kurucuları yalnızca `mcp-server/index.js` ve `mcp-server/package.json` dosyalarını taşır. Ortak MCP kökü recursive kopyalanmaz; oluşturulan bağımlılık ağaçları, lock/shrinkwrap dosyaları ve önbellekler taşınmaz. Dil paketleri bu ortak kökü geçersiz kılamaz. Bu iki çalışma zamanı yolu dışındaki hedefe ait bağımlılıklar ve kullanıcı dosyaları korunur. Otomatik bağımlılık kurulumu, yükseltmesi veya kaldırılması yapılmaz. Gelecekte incelenmiş lock veya bildirim dosyası dağıtım envanterine açıkça eklenmelidir. İsteğe bağlı MCP bağımlılık güvenliği, stdio uyumluluğu ve hak kabulü ayrı kapılardır.
+
+
+İsteğe bağlı MCP kaynak lock ve bildirim envanteri yalnız bakım içindir; runtime dağıtımı açık iki dosyalık izin listesi olarak kalır, hedef bağımlılıklar otomatik değiştirilmez.

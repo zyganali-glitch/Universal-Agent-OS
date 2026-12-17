@@ -69,3 +69,6 @@ VERIFIED beyanı, kapanış iddiasında aynı beyan edilen güncel kaynağa bağ
 
 
 Ders: isteğe bağlı bağımlılıkların recursive kopyalanması üretilmiş artifaktları sızdırabilir; gerçek kirli kaynak paketlerini test et ve hedefin yönettiği dosyaları koru.
+
+
+Upstream düzeltilmiş sürüm açıklaması ile npm audit raporu çelişebilir. İkisini de koru, gerçek kilitli çalışma zamanını doğrula ve risk azaltmadan bağımsız güvenlik onayı çıkarma.

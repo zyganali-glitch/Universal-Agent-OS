@@ -69,3 +69,6 @@ Collision backups do not preserve the active owner license. Never replace a diff
 
 
 Lesson: recursive optional dependency copying can leak generated artifacts; test actual dirty-source packages and preserve target-managed files.
+
+
+An upstream patched-range statement and an npm audit report can disagree. Preserve both, verify actual locked runtime and do not infer independent security approval from risk reduction.

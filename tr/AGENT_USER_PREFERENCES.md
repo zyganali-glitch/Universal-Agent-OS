@@ -85,3 +85,6 @@ Proje sahibinin lisans seçimini koru. Yeniden lisanslama, çakışan ürün bil
 
 
 Hedefe ait MCP bağımlılıkları ve özel dosyaları koru; açıkça listelenen çalışma zamanı dosyaları dışında otomatik silme veya değiştirme yapma.
+
+
+Yükseltmelerde kullanıcının yönettiği MCP lock dosyalarını ve kurulu bağımlılıkları olduğu gibi koru; engine koşullarını ve çözülmemiş güvenlik bulgularını açıkla.

@@ -84,3 +84,6 @@ Route product notices separately in brownfield workspaces; reuse exact root or d
 
 
 MCP distribution boundary: the npm package and Bash, PowerShell and VS Code workspace installers transfer only `mcp-server/index.js` and `mcp-server/package.json`. The shared MCP root is not recursively copied; generated dependency trees, lock/shrinkwrap files and caches are not transferred. Locale packs cannot override this shared root. Existing target-local dependencies and user files outside these two runtime paths are preserved. No automatic dependency installation, upgrade or removal is performed. Any future reviewed lock or notice file must be explicitly included in the distribution inventory. Optional MCP dependency security, stdio compatibility and rights acceptance are separate gates.
+
+
+Optional MCP source lock and notice inventory are maintenance-only; runtime distribution remains an explicit two-file allowlist, with no automatic target dependency changes.

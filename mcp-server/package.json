@@ -7,6 +7,10 @@
     "start": "node index.js"
   },
   "dependencies": {
-    "@modelcontextprotocol/sdk": "^0.6.0"
+    "@modelcontextprotocol/sdk": "1.32.2"
+  },
+  "overrides": {
+    "@hono/node-server": "1.19.20",
+    "zod": "4.6.7"
   }
 }
