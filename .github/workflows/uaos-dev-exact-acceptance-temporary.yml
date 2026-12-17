@@ -1,4 +1,4 @@
-name: UAOS temporary exact repair acceptance
+name: UAOS temporary artifact and dependency evidence
 on:
   push:
     branches: ['evolution/adaptive-governance-20261212']
@@ -6,55 +6,63 @@ on:
 permissions:
   contents: read
 jobs:
-  native:
-    strategy:
-      fail-fast: false
-      matrix:
-        os: [ubuntu-latest, windows-latest]
-    runs-on: ${{ matrix.os }}
-    timeout-minutes: 15
+  artifacts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
         with:
           ref: '424b2eb47cba8bead6a9233edb9d9f21b1981c97'
           persist-credentials: false
-          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - name: Historical test refs
-        shell: bash
+      - name: Exact npm archive
         run: |
-          git fetch --no-tags origin refs/heads/main:refs/heads/main refs/tags/v1.2.0:refs/tags/v1.2.0
-          test "$(git rev-parse main)" = 6b83b06212101c238ec28076a2ba7ae819f483f2
-      - name: Locked compile
+          git rev-parse HEAD HEAD^{tree}
+          npm pack --offline --ignore-scripts --json --pack-destination "$RUNNER_TEMP" > "$RUNNER_TEMP/npm.json"
+          python3 - <<'PY'
+          import tarfile,json,os,pathlib,hashlib
+          r=pathlib.Path(os.environ['RUNNER_TEMP']); p=json.loads((r/'npm.json').read_text())[0]; f=r/p['filename']
+          with tarfile.open(f) as z:
+              names=z.getnames()
+              assert len(names)==len(set(names))
+              assert not any(x.startswith('package/plans/') or 'PLAN_20261011' in x for x in names)
+              for name in names:
+                  assert name.startswith('package/')
+                  member=z.getmember(name)
+                  assert member.isfile()
+                  assert z.extractfile(member).read()==pathlib.Path(name[len('package/'):]).read_bytes(), name
+          print('UAOS_NPM',p['filename'],len(names),hashlib.sha256(f.read_bytes()).hexdigest(),p['integrity'])
+          PY
+      - name: Locked compile and exact VSIX
         working-directory: extensions/vscode
         run: |
           npm ci --ignore-scripts --no-audit --no-fund
+          npm exec -- tsc --version
           npm run compile
           git diff --exit-code -- out/extension.js out/extension.js.map
-      - name: Native exact E2E and installer regressions
-        shell: bash
-        run: |
-          git rev-parse HEAD HEAD^{tree}
-          node --test tests/real-world-e2e-scenarios.test.cjs tests/installer-npm-upgrade-chain.test.cjs tests/cli-payload-contract.test.cjs tests/cli-structural-safety.test.cjs tests/vscode-runtime-payload-contract.test.cjs tests/vscode-installer-io-safety.test.cjs tests/vscode-installer-payload-mapping.test.cjs tests/vscode-installer-retry-safety.test.cjs tests/installer-preview.test.cjs tests/installer-upgrade-rollback.test.cjs tests/powershell-installer-parity.test.cjs
-      - name: Bash payload contract
-        if: always() && matrix.os == 'ubuntu-latest'
-        run: |
-          python -m pip install pytest
-          python -m pytest -q tests/test_bash_payload_contract.py
-      - name: Package structural verification
-        if: always()
-        run: node cli/index.js verify --package
-      - name: Exact package and VSIX acceptance
-        if: always() && matrix.os == 'ubuntu-latest'
-        shell: bash
-        run: |
-          npm pack --offline --ignore-scripts --json --pack-destination "$RUNNER_TEMP" > "$RUNNER_TEMP/npm.json"
-          node -e "const p=require(process.env.RUNNER_TEMP+'/npm.json')[0];if(p.files.some(f=>f.path.startsWith('plans/')))throw Error('plan leak');console.log('UAOS_NPM',p.filename,p.entryCount,p.integrity)"
-          cd extensions/vscode
           npm exec --yes --package=@vscode/vsce@3.6.0 -- vsce package --out "$RUNNER_TEMP/uaos-candidate.vsix"
-          python -c "import zipfile,os,hashlib,pathlib; p=pathlib.Path(os.environ['RUNNER_TEMP'])/'uaos-candidate.vsix'; z=zipfile.ZipFile(p); n=z.namelist(); assert z.testzip() is None; assert not any('/plans/' in x or 'PLAN_20261011' in x for x in n); assert z.read('extension/out/extension.js')==pathlib.Path('out/extension.js').read_bytes(); assert z.read('extension/LICENSE')==pathlib.Path('LICENSE').read_bytes(); print('UAOS_VSIX',len(n),hashlib.sha256(p.read_bytes()).hexdigest()); print('\n'.join(n))"
+          python3 - <<'PY'
+          import zipfile,os,hashlib,pathlib,json
+          p=pathlib.Path(os.environ['RUNNER_TEMP'])/'uaos-candidate.vsix'
+          with zipfile.ZipFile(p) as z:
+              n=z.namelist()
+              assert len(n)==len(set(n)) and z.testzip() is None
+              assert not any('/plans/' in x or 'PLAN_20261011' in x or '/node_modules/' in x for x in n)
+              for a,b in [('extension/out/extension.js','out/extension.js'),('extension/out/extension.js.map','out/extension.js.map'),('extension/LICENSE.txt','LICENSE')]:
+                  assert z.read(a)==pathlib.Path(b).read_bytes(), a
+              assert json.loads(z.read('extension/package.json'))['version']==json.loads(pathlib.Path('package.json').read_text())['version']
+              print('UAOS_VSIX',len(n),hashlib.sha256(p.read_bytes()).hexdigest(),n)
+          PY
+      - name: MCP actual dependency and notice inventory (unlocked resolution)
+        if: always()
+        run: |
+          mkdir "$RUNNER_TEMP/mcp-audit"
+          cp mcp-server/package.json "$RUNNER_TEMP/mcp-audit/"
+          cd "$RUNNER_TEMP/mcp-audit"
+          npm install --ignore-scripts --no-audit --no-fund
+          node - <<'JS'
+          const fs=require('fs'),crypto=require('crypto'),path=require('path'),l=require('./package-lock.json');
+          for(const [p,v] of Object.entries(l.packages)){if(!p)continue;const j=JSON.parse(fs.readFileSync(path.join(p,'package.json')));const notices=fs.readdirSync(p).filter(n=>/^(license|licence|copying|notice|thirdpartynotice)/i.test(n)).filter(n=>fs.statSync(path.join(p,n)).isFile()).map(n=>[n,crypto.createHash('sha256').update(fs.readFileSync(path.join(p,n))).digest('hex')]);console.log('UAOS_DEP',JSON.stringify({path:p,name:j.name,version:j.version,license:j.license,resolved:v.resolved,integrity:v.integrity,notices}));}
+          JS
