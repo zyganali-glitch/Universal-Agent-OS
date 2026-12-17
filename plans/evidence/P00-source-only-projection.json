@@ -1,8 +1,8 @@
 {
   "format": 1,
   "baseCommit": "6b83b06212101c238ec28076a2ba7ae819f483f2",
-  "observedSource": "eb0739f305bb51cb6b6f54dd55ebb1d89a914264",
-  "classification": "P08-pre-merge rehearsal candidate only; executor-reconciled portable baseline test; NOT independently reviewed or approved for integration",
+  "observedSource": "bad6ade968b7880814649a021d7bd6e4e6ff47da",
+  "classification": "P08-pre-merge source-only projection; exact executor-reconciled brownfield notice and native/package candidate; NOT independently reviewed or approved for integration",
   "allowed": [
     {
       "path": ".agentrules",
@@ -192,7 +192,7 @@
       "after": {
         "mode": "100644",
         "type": "blob",
-        "sha": "354d66f19a527b008a31eeef1fb2db951d77e448"
+        "sha": "d31605816843634c470c1a351bbf5eebe8366b10"
       }
     },
     {
@@ -205,7 +205,7 @@
       "after": {
         "mode": "100644",
         "type": "blob",
-        "sha": "0b44195320ace9301bfb19b10e6c2a71aa526f63"
+        "sha": "b7a96575435968b816d27707855ef03d6204dc69"
       }
     },
     {
@@ -294,7 +294,7 @@
       "after": {
         "mode": "100644",
         "type": "blob",
-        "sha": "c8a635c826b10464371adb71943d1727dc07ea7d"
+        "sha": "ea34361ecf80e3ad568649cd004fb9fd26414305"
       }
     },
     {
@@ -303,7 +303,7 @@
       "after": {
         "mode": "100644",
         "type": "blob",
-        "sha": "f4ca60db363aed20af223623a211a2dd59252b50"
+        "sha": "dc852653f43259bd22ddf8fea5eab3328e7d6224"
       }
     },
     {
@@ -365,7 +365,7 @@
       "after": {
         "mode": "100644",
         "type": "blob",
-        "sha": "f5c16437322886edfbf0db4877d88fba9952a4dc"
+        "sha": "8e8ac54692ece269d5e2ebeea34cd4e99b80f286"
       }
     },
     {
@@ -405,7 +405,7 @@
       "after": {
         "mode": "100644",
         "type": "blob",
-        "sha": "81c927889202068890e7f3c9a4d10ed29f95f0ca"
+        "sha": "a873abea1759b58507e4b467719f11475df8dd35"
       }
     },
     {
@@ -418,7 +418,7 @@
       "after": {
         "mode": "100644",
         "type": "blob",
-        "sha": "8985515c0ce18de7c8bc5da845afe1c55832c6e9"
+        "sha": "3f0ca360965684613ea2602f52c9905fee6f0c5e"
       }
     },
     {
@@ -444,7 +444,7 @@
       "after": {
         "mode": "100644",
         "type": "blob",
-        "sha": "1c9528560d467150bfd2ceddda396e78d52a7db0"
+        "sha": "1c1780681340b783ef3e10345979fe3db3b0d6a3"
       }
     },
     {
@@ -678,7 +678,7 @@
       "after": {
         "mode": "100644",
         "type": "blob",
-        "sha": "28095ba38f2a436596d140ab29c524b57b471b43"
+        "sha": "1fc6696c586bf86596bc9f64313ee31938c96576"
       }
     },
     {
@@ -691,7 +691,7 @@
       "after": {
         "mode": "100644",
         "type": "blob",
-        "sha": "d048264b4c04b6302f3bd08b01bfcc048f7b9e78"
+        "sha": "627c3944e49da94dffe5cb62e5abed788a2eea65"
       }
     },
     {
@@ -704,7 +704,7 @@
       "after": {
         "mode": "100644",
         "type": "blob",
-        "sha": "1a665b64e7d65d695145b65c08cf07af1b83b2b4"
+        "sha": "8022696b00f8cdda33928ea68579fd30af752168"
       }
     },
     {
@@ -743,7 +743,7 @@
       "after": {
         "mode": "100644",
         "type": "blob",
-        "sha": "c8f38b1d9349d21e281053973645719c7a3d3148"
+        "sha": "b406672253ceb9f44f1f7c9697dcdc1017d4f6de"
       }
     },
     {
@@ -795,7 +795,7 @@
       "after": {
         "mode": "100644",
         "type": "blob",
-        "sha": "f886abeea29b63aae3e716442e9306d0ac460596"
+        "sha": "35fe86dd2503e176f0f1467889ad8e457795ade4"
       }
     },
     {
@@ -886,7 +886,7 @@
       "after": {
         "mode": "100644",
         "type": "blob",
-        "sha": "04af65e67250d12277992a44640972290e3a7ec8"
+        "sha": "0849c631c9944fbe293cec6bf188ecc79552ed65"
       }
     },
     {
@@ -899,7 +899,7 @@
       "after": {
         "mode": "100644",
         "type": "blob",
-        "sha": "8994c7ab9694c4ab1eb0a75d0d31d1bd7cef9ad1"
+        "sha": "4c95169712dc31eab8148be2d169ab2348cdcfad"
       }
     },
     {
@@ -938,7 +938,7 @@
       "after": {
         "mode": "100644",
         "type": "blob",
-        "sha": "6bab24a47abe5f089cdf4ea30f05a763943026ed"
+        "sha": "a83fecc780f2aab402893d0a3a338b61b5f01b0a"
       }
     },
     {
@@ -951,7 +951,7 @@
       "after": {
         "mode": "100644",
         "type": "blob",
-        "sha": "8c549058496e9f0cd90b78c2ee60c96e431b53a8"
+        "sha": "c69dbd57caf0c285244235b9baff11ff0a53ae2e"
       }
     },
     {
@@ -964,7 +964,7 @@
       "after": {
         "mode": "100644",
         "type": "blob",
-        "sha": "f3f42a8e060ee1f1b63a6edcd29af83aba3cb1bc"
+        "sha": "2c9feb06c1af2cbdcc5fb2a959646daef608c185"
       }
     },
     {
@@ -1090,7 +1090,7 @@
       "after": {
         "mode": "100644",
         "type": "blob",
-        "sha": "be277bd62967458d25e7c28703b4f987ac96d13a"
+        "sha": "02b60bf4fb7222a59bbccd366fb4e3e643c4ab8e"
       }
     },
     {
@@ -1162,7 +1162,7 @@
       "after": {
         "mode": "100644",
         "type": "blob",
-        "sha": "961a5ec14c74475fea2ebb93d9d91a1ea4f41533"
+        "sha": "e32b088d5f2c4cb7661b6910438b24f57eb47d99"
       }
     },
     {
@@ -1180,7 +1180,7 @@
       "after": {
         "mode": "100644",
         "type": "blob",
-        "sha": "6d6f10dc3d02c1a9d85d579aa6ebe8c3c1dfcbd9"
+        "sha": "a6f0f2b3a07a9812a8dff5fb283cacd4c173bf8f"
       }
     },
     {
@@ -1225,7 +1225,7 @@
       "after": {
         "mode": "100644",
         "type": "blob",
-        "sha": "2ac70ee97395692a7d556488e9527c3c5019dce1"
+        "sha": "e6f2a56fbc4088c592cd0e3418788314401f99e9"
       }
     },
     {
@@ -1364,7 +1364,7 @@
       "after": {
         "mode": "100644",
         "type": "blob",
-        "sha": "40e7cdff04548b66b11fd37014dff43961625ad9"
+        "sha": "43a4e33c6ac40a7f12233589ce4e4349e3fdb2aa"
       }
     },
     {
@@ -1594,7 +1594,7 @@
       "after": {
         "mode": "100644",
         "type": "blob",
-        "sha": "ccb9f21b90e90f9483d83d252867258a6e1f0db2"
+        "sha": "61b32398035bf2ab1932f855577982693d3b8ad2"
       }
     },
     {
@@ -1607,7 +1607,7 @@
       "after": {
         "mode": "100644",
         "type": "blob",
-        "sha": "2a6a3ac763209cf6c2e37dfbcf9a876af041be1f"
+        "sha": "b5ccdcbba8f3a7c8092c477e0e81f0d82b02eb5b"
       }
     },
     {
@@ -1620,7 +1620,7 @@
       "after": {
         "mode": "100644",
         "type": "blob",
-        "sha": "ea479ee37e763f22994da8fbdfbcebdb74d1ef7e"
+        "sha": "ac6921d6b025ef8452cff100e84c2d7610e91a01"
       }
     },
     {
@@ -1659,7 +1659,7 @@
       "after": {
         "mode": "100644",
         "type": "blob",
-        "sha": "e806f9ad7e1b8f2e0571b101bd435bbd65e395ae"
+        "sha": "212d68195a8276ffd3dc9162198e644e9778df44"
       }
     },
     {
@@ -1711,7 +1711,7 @@
       "after": {
         "mode": "100644",
         "type": "blob",
-        "sha": "ee37a911fca9f4bceb33e7186468ff65b82377e8"
+        "sha": "99f9c0124b29151e096a2ec0ae7c626fde404614"
       }
     }
   ],
