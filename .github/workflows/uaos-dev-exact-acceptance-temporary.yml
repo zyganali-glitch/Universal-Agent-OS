@@ -1,73 +1,25 @@
-name: UAOS bounded optional MCP advisory repair trial
+name: UAOS exact fixture correction check (temporary)
 on:
   push:
     branches: ['evolution/adaptive-governance-20261212']
-    paths: ['.github/workflows/uaos-dev-exact-acceptance-temporary.yml']
 permissions:
   contents: read
 jobs:
-  mcp-security-candidate:
+  fixture-check:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 'c54eafd7a39cc166f1aac36d4ced1f8fe7c50266'
+          ref: 'f96d00765f7964976a9edeaf35fbd8d439c17f9f'
           persist-credentials: false
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
-          node-version: '18'
-      - name: Exact upstream candidate with minimum core Node version
-        working-directory: mcp-server
-        run: |
-          node --version
-          npm view @modelcontextprotocol/sdk@1.32.2 engines dependencies --json
-          npm pkg set 'dependencies.@modelcontextprotocol/sdk=1.32.2'
-          npm install --ignore-scripts --no-audit --no-fund
-          npm shrinkwrap
-          npm audit --json
-          npm ls --all --json
-          node -e "const fs=require('fs'),c=require('crypto');for(const [k,p] of [['MANIFEST','package.json'],['LOCK','npm-shrinkwrap.json']]){const b=fs.readFileSync(p),s=b.toString('base64');console.log('UAOS_MCP_HASH '+k+' '+c.createHash('sha256').update(b).digest('hex')+' '+b.length);for(let i=0;i<s.length;i+=3000)console.log('UAOS_MCP_CHUNK '+k+' '+(i/3000)+' '+s.slice(i,i+3000));}"
-      - name: Actual optional MCP stdio clients (current and historical)
-        shell: bash
-        run: |
-          mkdir -p "$RUNNER_TEMP/mcp-old" "$RUNNER_TEMP/mcp-ws/mcp-server"
-          (cd "$RUNNER_TEMP/mcp-old" && npm install --ignore-scripts --no-audit --no-fund --no-save @modelcontextprotocol/sdk@0.6.1)
-          cp mcp-server/index.js "$RUNNER_TEMP/mcp-ws/mcp-server/"
-          cp agent_memory.json "$RUNNER_TEMP/mcp-ws/"
-          ln -s "$GITHUB_WORKSPACE/mcp-server/node_modules" "$RUNNER_TEMP/mcp-ws/mcp-server/node_modules"
-          cat > "$RUNNER_TEMP/mcp-test.cjs" <<'JS'
-          const assert=require('node:assert/strict'),path=require('node:path'),fs=require('node:fs');
-          const root=process.env.RUNNER_TEMP,ws=path.join(root,'mcp-ws'),p=path.join(ws,'agent_memory.json'),before=fs.readFileSync(p);
-          async function exercise(modules,label){
-            const {Client}=require(path.join(modules,'@modelcontextprotocol/sdk/client/index.js'));
-            const {StdioClientTransport}=require(path.join(modules,'@modelcontextprotocol/sdk/client/stdio.js'));
-            const c=new Client({name:'uaos-native-test',version:'1.0.0'},{capabilities:{}});
-            const t=new StdioClientTransport({command:process.execPath,args:[path.join(ws,'mcp-server/index.js')]});
-            try{
-              await c.connect(t);
-              const tools=await c.listTools();
-              assert.deepEqual(tools.tools.map(x=>x.name).sort(),['agent_os_log_lesson','agent_os_read_memory','agent_os_report_debt','agent_os_report_pattern']);
-              const result=await c.callTool({name:'agent_os_read_memory',arguments:{}});assert.equal(result.isError??false,false);JSON.parse(result.content[0].text);
-              for(const [name,key] of [['agent_os_log_lesson','lesson'],['agent_os_report_debt','debt'],['agent_os_report_pattern','pattern']]){
-                const r=await c.callTool({name,arguments:{[key]:'UAOS_NATIVE_'+label+'_'+key}});assert.equal(r.isError??false,false);assert.ok(r.content[0].text.includes('UAOS_NATIVE_'+label+'_'+key));
-              }
-              const d=JSON.parse(fs.readFileSync(p));assert.ok(d.collective_lessons.includes('UAOS_NATIVE_'+label+'_lesson'));assert.ok(d.technical_debt.includes('UAOS_NATIVE_'+label+'_debt'));assert.ok(d.architectural_patterns.includes('UAOS_NATIVE_'+label+'_pattern'));
-              console.log('UAOS_MCP_STDIO_PASS',label);
-            }finally{await c.close();fs.writeFileSync(p,before);}
-          }
-          (async()=>{await exercise(path.join(process.env.GITHUB_WORKSPACE,'mcp-server/node_modules'),'current');await exercise(path.join(root,'mcp-old/node_modules'),'legacy');})().catch(e=>{console.error(e);process.exitCode=1});
-          JS
-          node "$RUNNER_TEMP/mcp-test.cjs"
-      - name: Actual dependency notice and package boundary
-        if: always()
-        shell: bash
-        run: |
-          cd mcp-server
-          node - <<'JS'
-          const fs=require('fs'),c=require('crypto'),path=require('path'),l=require('./npm-shrinkwrap.json');
-          for(const [p,v] of Object.entries(l.packages)){if(!p)continue;const j=JSON.parse(fs.readFileSync(path.join(p,'package.json')));const notices=fs.readdirSync(p).filter(n=>/^(license|licence|copying|notice|thirdpartynotice)/i.test(n)).filter(n=>fs.statSync(path.join(p,n)).isFile()).map(n=>[n,c.createHash('sha256').update(fs.readFileSync(path.join(p,n))).digest('hex')]);console.log('UAOS_NEW_DEP',JSON.stringify({path:p,name:j.name,version:j.version,license:j.license,notices}));}
-          JS
-          cd ..
-          npm pack --offline --ignore-scripts --json --pack-destination "$RUNNER_TEMP" > "$RUNNER_TEMP/mcp-pack.json"
-          node -e "const p=require(process.env.RUNNER_TEMP+'/mcp-pack.json')[0];console.log('UAOS_MCP_PACKAGE',p.entryCount,p.files.some(f=>f.path==='mcp-server/npm-shrinkwrap.json'),p.files.some(f=>f.path.includes('node_modules/')));if(!p.files.some(f=>f.path==='mcp-server/npm-shrinkwrap.json')||p.files.some(f=>f.path.includes('node_modules/')||f.path.startsWith('plans/')))throw Error('MCP package boundary')"
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: git rev-parse HEAD
+      - run: node --test tests/cli-argument-safety.test.cjs
+      - run: python -m pip install -r requirements-dev.txt
+      - run: python -m pytest -q tests/test_development_plan_isolation.py
